@@ -43,7 +43,9 @@ beforeEach(() => {
     CHROME_PATH: chrome ?? '',
   }
 })
-afterEach(() => rmSync(dir, { recursive: true, force: true }))
+// A headless Chrome the scripts start can still be writing into the round as it exits, so the
+// first rmdir can meet a file created after the walk (ENOTEMPTY); rmSync retries that.
+afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }))
 
 describe('swatches record.mjs', () => {
   it('counts only the newest unbroken run of "none" answers', () => {
