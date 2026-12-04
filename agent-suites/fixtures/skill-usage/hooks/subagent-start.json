@@ -1,0 +1,9 @@
+{
+  "session_id": "e95a7777-9380-468a-b28a-87452fd76784",
+  "transcript_path": "/home/me/.claude/projects/-work-shop/e95a7777-9380-468a-b28a-87452fd76784.jsonl",
+  "cwd": "/work/shop",
+  "prompt_id": "5c95c5bf-0bc6-488f-b4dd-1e0decd1793a",
+  "agent_id": "aa0db632ac86f69f4",
+  "agent_type": "general-purpose",
+  "hook_event_name": "SubagentStart"
+}

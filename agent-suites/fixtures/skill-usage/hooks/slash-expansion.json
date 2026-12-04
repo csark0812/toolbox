@@ -1,0 +1,13 @@
+{
+  "session_id": "026b8969-c73b-45de-b585-98cfd77c5adc",
+  "transcript_path": "/home/me/.claude/projects/-work-shop/026b8969-c73b-45de-b585-98cfd77c5adc.jsonl",
+  "cwd": "/work/shop",
+  "prompt_id": "66f0f582-0fa4-4201-a531-6ba3a6bf03b4",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptExpansion",
+  "expansion_type": "slash_command",
+  "command_name": "taste",
+  "command_args": "",
+  "command_source": "projectSettings",
+  "prompt": "/taste"
+}

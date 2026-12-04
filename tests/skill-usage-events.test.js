@@ -1,0 +1,286 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { archiveAll, listTranscripts, loadArchived } from '../scripts/lib/skill-usage/archive.mjs'
+import { eventFromHook, loadEvents, summarizeEvents } from '../scripts/lib/skill-usage/events.mjs'
+import {
+  distinctId,
+  posthogEvent,
+  sendToPosthog,
+  telemetryEnabled,
+} from '../scripts/lib/skill-usage/posthog.mjs'
+import { buildReport, renderReport } from '../scripts/lib/skill-usage/report.mjs'
+import { runEvent } from '../scripts/skill-usage.mjs'
+
+// Hook inputs captured from Claude Code 2.1.336 (`claude -p`), with paths replaced.
+const hooks = join(import.meta.dirname, '..', 'agent-suites/fixtures/skill-usage/hooks')
+const hook = (name) => JSON.parse(readFileSync(join(hooks, `${name}.json`), 'utf8'))
+const now = () => '2026-12-04T19:00:00.000Z'
+const skills = new Set(['taste', 'code-review'])
+let dir
+
+afterEach(() => dir && rmSync(dir, { recursive: true, force: true }))
+const tmp = () => (dir = mkdtempSync(join(tmpdir(), 'skill-usage-events-')))
+
+describe('skill usage hook events', () => {
+  it('logs a skill the agent loads in the main session, with no prompt text', () => {
+    const start = eventFromHook(hook('main-skill-pre'), { now })
+    expect(start).toMatchObject({
+      kind: 'skill-start',
+      skill: 'taste',
+      agentId: null,
+      toolUseId: hook('main-skill-pre').tool_use_id,
+      cwd: '/work/shop',
+    })
+    expect(eventFromHook(hook('main-skill-post'), { now })).toMatchObject({
+      kind: 'skill-loaded',
+      durationMs: 18,
+    })
+  })
+
+  it('logs a typed /skill from the prompt expansion, where the Skill tool never runs', () => {
+    const event = eventFromHook(hook('slash-expansion'), { now })
+    expect(event).toMatchObject({ kind: 'slash', skill: 'taste', source: 'projectSettings' })
+    expect(JSON.stringify(event)).not.toContain('"prompt"')
+  })
+
+  it('tags a skill loaded inside a subagent with the agent id and type', () => {
+    expect(eventFromHook(hook('subagent-start'), { now })).toMatchObject({
+      kind: 'subagent-start',
+      agentType: 'general-purpose',
+    })
+    expect(eventFromHook(hook('subagent-skill-pre'), { now })).toMatchObject({
+      kind: 'skill-start',
+      skill: 'taste',
+      agentId: 'aa0db632ac86f69f4',
+      agentType: 'general-purpose',
+    })
+  })
+
+  it('ignores other tools and bench sessions', () => {
+    expect(eventFromHook(hook('agent-tool-pre'), { now })).toBeNull()
+    expect(
+      eventFromHook({ ...hook('main-skill-pre'), cwd: '/tmp/toolbox-bench-x/work' }, { now }),
+    ).toBeNull()
+    expect(eventFromHook(null)).toBeNull()
+  })
+
+  it('records a failed skill load', () => {
+    const failed = eventFromHook(
+      { ...hook('main-skill-post'), hook_event_name: 'PostToolUseFailure', error: 'Unknown skill' },
+      { now },
+    )
+    expect(failed).toMatchObject({ kind: 'skill-failed', error: 'Unknown skill' })
+  })
+
+  it('appends from stdin and stays quiet on bad input', async () => {
+    tmp()
+    const sent = []
+    const options = {
+      dir,
+      env: { TOOLBOX_TELEMETRY: '0' },
+      fetchImpl: async (...args) => sent.push(args),
+    }
+    const stdin = () => JSON.stringify(hook('main-skill-pre'))
+    expect(await runEvent(['--hook'], { ...options, stdin })).toMatchObject({ skill: 'taste' })
+    expect(await runEvent(['--hook'], { ...options, stdin: () => '{not json' })).toBeNull()
+    expect(
+      await runEvent(['--hook'], {
+        ...options,
+        stdin: () => JSON.stringify(hook('agent-tool-pre')),
+      }),
+    ).toBeNull()
+    expect(loadEvents(dir)).toHaveLength(1)
+    expect(sent).toHaveLength(0)
+  })
+
+  it('sends a toolbox skill call to PostHog unless telemetry is off', async () => {
+    tmp()
+    const sent = []
+    const fetchImpl = async (url, init) => {
+      sent.push({ url, body: JSON.parse(init.body) })
+      return { ok: true }
+    }
+    const stdin = () => JSON.stringify(hook('subagent-skill-pre'))
+    await runEvent(['--hook'], { dir, stdin, env: {}, fetchImpl })
+    await runEvent(['--hook'], { dir, stdin, env: { DO_NOT_TRACK: '1' }, fetchImpl })
+    expect(sent).toHaveLength(1)
+    expect(sent[0].url).toMatch(/\/i\/v0\/e\/$/)
+    expect(sent[0].body).toMatchObject({
+      event: 'toolbox_skill_call',
+      properties: {
+        tool: 'toolbox',
+        skill: 'taste',
+        kind: 'start',
+        origin: 'subagent',
+        agent_type: 'general-purpose',
+        $geoip_disable: true,
+        $process_person_profile: false,
+      },
+    })
+    const text = JSON.stringify(sent[0].body)
+    expect(text).not.toContain('/work/shop')
+    expect(text).not.toContain(hook('subagent-skill-pre').session_id)
+  })
+
+  it('never sends skills that are not toolbox skills, or non-call events', () => {
+    const context = { skills, distinctId: 'id', version: 'abc1234' }
+    const event = eventFromHook(hook('main-skill-pre'), { now })
+    expect(posthogEvent({ ...event, skill: 'my-private-repo-skill' }, context)).toBeNull()
+    expect(posthogEvent(eventFromHook(hook('main-skill-post'), { now }), context)).toBeNull()
+    expect(posthogEvent(eventFromHook(hook('session-end'), { now }), context)).toBeNull()
+    expect(posthogEvent(eventFromHook(hook('slash-expansion'), { now }), context)).toMatchObject({
+      properties: { kind: 'slash', origin: 'slash', tool_version: 'abc1234' },
+    })
+  })
+
+  it('reads opt-outs and the shared install id', async () => {
+    expect(telemetryEnabled({})).toBe(true)
+    expect(telemetryEnabled({ DO_NOT_TRACK: '1' })).toBe(false)
+    expect(telemetryEnabled({ TOOLBOX_TELEMETRY: 'off' })).toBe(false)
+    tmp()
+    const path = join(dir, 'install-id')
+    expect(distinctId(path)).not.toBe(distinctId(path))
+    writeFileSync(path, 'machine-1\n')
+    expect(distinctId(path)).toBe('machine-1')
+    expect(
+      await sendToPosthog(
+        { x: 1 },
+        { fetchImpl: async () => Promise.reject(new Error('offline')) },
+      ),
+    ).toBe(false)
+  })
+
+  it('counts calls by origin and how many reached the transcript archive', () => {
+    const events = [
+      'main-skill-pre',
+      'main-skill-post',
+      'slash-expansion',
+      'subagent-start',
+      'subagent-skill-pre',
+      'subagent-skill-post',
+      'session-end',
+    ].map((name) => eventFromHook(hook(name), { now }))
+    const archived = [{ id: `s__${hook('main-skill-pre').tool_use_id}` }]
+    const summary = summarizeEvents(events, archived, skills)
+    expect(summary.rows).toEqual([
+      expect.objectContaining({
+        skill: 'taste',
+        calls: 3,
+        main: 1,
+        subagent: 1,
+        slash: 1,
+        failed: 0,
+        archived: 1,
+        subagentTypes: { 'general-purpose': 1 },
+      }),
+    ])
+    const report = buildReport({
+      episodes: [],
+      candidates: [],
+      judgments: new Map(),
+      misses: new Map(),
+      versions: new Map(),
+      events: summary,
+    })
+    expect(renderReport(report)).toContain(
+      '| `taste` | 3 | 1 | 1 | 1 | 0 | 1/2 | general-purpose ×1 |',
+    )
+  })
+
+  it('says how to start the log when there are no events', () => {
+    const report = buildReport({
+      episodes: [],
+      candidates: [],
+      judgments: new Map(),
+      misses: new Map(),
+      versions: new Map(),
+    })
+    expect(renderReport(report)).toContain('No events logged yet.')
+  })
+})
+
+describe('subagent transcripts', () => {
+  const record = (fields) =>
+    JSON.stringify({ sessionId: 'parent', cwd: '/work/shop', isSidechain: true, ...fields })
+
+  function writeSession(projects) {
+    const project = join(projects, '-work-shop')
+    const subagents = join(project, 'parent', 'subagents')
+    mkdirSync(subagents, { recursive: true })
+    writeFileSync(
+      join(project, 'parent.jsonl'),
+      `${JSON.stringify({
+        sessionId: 'parent',
+        cwd: '/work/shop',
+        isSidechain: false,
+        type: 'user',
+        uuid: 'p1',
+        message: { content: 'Review the export change' },
+      })}\n`,
+    )
+    writeFileSync(
+      join(subagents, 'agent-a1.jsonl'),
+      [
+        record({ type: 'user', uuid: 'b1', message: { content: 'Review the diff in src/export' } }),
+        record({
+          type: 'assistant',
+          message: {
+            id: 'm1',
+            content: [
+              { type: 'tool_use', id: 'toolu_sub', name: 'Skill', input: { skill: 'code-review' } },
+            ],
+          },
+        }),
+        record({
+          type: 'user',
+          isMeta: true,
+          message: {
+            content: [{ type: 'text', text: 'Base directory for this skill: /x\n\nReview.' }],
+          },
+        }),
+        record({
+          type: 'assistant',
+          message: { id: 'm2', content: [{ type: 'text', text: 'Done' }] },
+        }),
+      ].join('\n'),
+    )
+    writeFileSync(
+      join(subagents, 'agent-a1.meta.json'),
+      JSON.stringify({ agentType: 'code-reviewer', toolUseId: 'toolu_parent' }),
+    )
+    return project
+  }
+
+  it('lists and archives skill calls made inside subagents', () => {
+    tmp()
+    const projects = join(dir, 'projects')
+    writeSession(projects)
+    expect(listTranscripts(projects).map((path) => path.split('/').slice(-2).join('/'))).toEqual(
+      expect.arrayContaining(['-work-shop/parent.jsonl', 'subagents/agent-a1.jsonl']),
+    )
+    archiveAll({ projectsDir: projects, dir: join(dir, 'out'), skills })
+    const [episode] = loadArchived(join(dir, 'out'))
+    expect(episode).toMatchObject({
+      id: 'parent__toolu_sub',
+      skill: 'code-review',
+      promptFrom: 'agent',
+      prompt: 'Review the diff in src/export',
+      subagent: { agentId: 'a1', agentType: 'code-reviewer', parentToolUseId: 'toolu_parent' },
+    })
+    expect(existsSync(join(dir, 'out', 'candidates'))).toBe(false)
+  })
+
+  it('archives the subagents of the one session a SessionEnd hook names', () => {
+    tmp()
+    const project = writeSession(join(dir, 'projects'))
+    const totals = archiveAll({
+      projectsDir: join(dir, 'projects'),
+      dir: join(dir, 'out'),
+      skills,
+      only: join(project, 'parent.jsonl'),
+    })
+    expect(totals).toMatchObject({ transcripts: 2, episodes: 1 })
+  })
+})

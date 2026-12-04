@@ -1,0 +1,19 @@
+{
+  "session_id": "e95a7777-9380-468a-b28a-87452fd76784",
+  "transcript_path": "/home/me/.claude/projects/-work-shop/e95a7777-9380-468a-b28a-87452fd76784.jsonl",
+  "cwd": "/work/shop",
+  "prompt_id": "5c95c5bf-0bc6-488f-b4dd-1e0decd1793a",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Agent",
+  "tool_input": {
+    "description": "Say demo via taste",
+    "prompt": "Your only job: load the taste skill using the Skill tool (skill name: \"taste\"), follow its instructions, and then report back exactly what it returned. Do nothing else.",
+    "subagent_type": "general-purpose",
+    "run_in_background": false
+  },
+  "tool_use_id": "toolu_01NptNwY25f3Rmzt2eUhbR5n"
+}
