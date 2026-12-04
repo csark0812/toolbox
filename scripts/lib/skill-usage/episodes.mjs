@@ -23,12 +23,15 @@ const clip = (text = '', limit) =>
 
 export const sha = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16)
 
-/** Split main-thread records into turns that each start at a real prompt. */
-export function splitTurns(records) {
+/**
+ * Split main-thread records into turns that each start at a real prompt. A subagent transcript is
+ * all sidechain records, so `sidechain` keeps them; its first prompt is the parent agent's brief.
+ */
+export function splitTurns(records, { sidechain = false } = {}) {
   const turns = []
   let current = null
   for (const record of records) {
-    if (record.isSidechain) continue
+    if (record.isSidechain && !sidechain) continue
     if (record.type === 'user') {
       const kind = userRecordKind(record)
       if (kind === 'prompt' || kind === 'slash' || kind === 'relay') {
@@ -165,10 +168,11 @@ function skillCallsOf(turn) {
 /**
  * Episodes and tasks of one transcript.
  * @param {object[]} records from readTranscript
- * @param {{ toolboxSkills: Set<string>, transcript: string }} options
+ * @param {{ toolboxSkills: Set<string>, transcript: string, subagent?: { agentId: string, agentType: string | null, parentToolUseId: string | null } | null }} options
+ *   `subagent` marks a subagent transcript: its prompts are briefs from the parent agent.
  */
-export function buildEpisodes(records, { toolboxSkills, transcript }) {
-  const turns = splitTurns(records)
+export function buildEpisodes(records, { toolboxSkills, transcript, subagent = null }) {
+  const turns = splitTurns(records, { sidechain: Boolean(subagent) })
   const session =
     records.find((record) => record.sessionId)?.sessionId ?? basename(transcript, '.jsonl')
   const episodes = []
@@ -193,7 +197,8 @@ export function buildEpisodes(records, { toolboxSkills, transcript }) {
       version: turn.start.version ?? meta.version ?? null,
       model: meta.message?.model ?? null,
       timestamp: turn.start.timestamp ?? null,
-      promptFrom: turn.kind === 'relay' ? 'agent' : 'human',
+      promptFrom: subagent || turn.kind === 'relay' ? 'agent' : 'human',
+      subagent,
     }
     const toolboxCalls = calls.filter((call) => toolboxSkills.has(call.skill))
 

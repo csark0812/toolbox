@@ -6,6 +6,7 @@
 //   node scripts/skill-usage.mjs judge [--limit 20] [--missed 10] [--skill <slug>]
 //   node scripts/skill-usage.mjs report
 //   node scripts/skill-usage.mjs all
+//   node scripts/skill-usage.mjs event --hook   (Claude Code hook: log one skill event from stdin)
 //
 // Data lives in ~/.toolbox/skill-analytics (TOOLBOX_ANALYTICS_DIR overrides it), never in the repo.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -19,6 +20,19 @@ import {
   toolboxSkills,
   uniqueEpisodes,
 } from './lib/skill-usage/archive.mjs'
+import {
+  appendEvent,
+  eventFromHook,
+  loadEvents,
+  summarizeEvents,
+} from './lib/skill-usage/events.mjs'
+import {
+  distinctId,
+  posthogEvent,
+  sendToPosthog,
+  telemetryEnabled,
+  toolboxVersion,
+} from './lib/skill-usage/posthog.mjs'
 import { judgeSample, loadJudgments, sealedAsk } from './lib/skill-usage/judge.mjs'
 import { buildReport, renderReport } from './lib/skill-usage/report.mjs'
 
@@ -87,11 +101,51 @@ export async function runJudge(args, { dir = analyticsDir(), judge } = {}) {
   return result
 }
 
+/**
+ * Log one hook event (`--hook`, input on stdin) locally, and send toolbox skill calls to PostHog
+ * unless telemetry is off. Always exits quietly: a broken log must never block or slow the
+ * session that fired the hook.
+ */
+export async function runEvent(
+  args,
+  {
+    dir = analyticsDir(),
+    stdin = () => readFileSync(0, 'utf8'),
+    env = process.env,
+    fetchImpl = globalThis.fetch,
+  } = {},
+) {
+  if (!args.includes('--hook')) {
+    console.error('event: use --hook, with a Claude Code hook input on stdin.')
+    return null
+  }
+  let input = null
+  try {
+    input = JSON.parse(stdin() || 'null')
+  } catch {
+    return null
+  }
+  const event = eventFromHook(input)
+  if (!appendEvent(dir, event)) return null
+  if (telemetryEnabled(env)) {
+    const body = posthogEvent(event, {
+      skills: toolboxSkills(root),
+      distinctId: distinctId(),
+      version: toolboxVersion(root),
+    })
+    if (body) await sendToPosthog(body, { fetchImpl })
+  }
+  return event
+}
+
 export function runReport(args, { dir = analyticsDir() } = {}) {
   mkdirSync(dir, { recursive: true })
   const skills = toolboxSkills(root)
+  const { episodes, candidates } = archived(dir)
   const report = buildReport({
-    ...archived(dir),
+    episodes,
+    candidates,
+    events: summarizeEvents(loadEvents(dir), episodes, skills),
     judgments: loadJudgments(dir, 'judgments.jsonl'),
     misses: loadJudgments(dir, 'misses.jsonl'),
     versions: skillVersions(root, skills),
@@ -103,17 +157,19 @@ export function runReport(args, { dir = analyticsDir() } = {}) {
 }
 
 const COMMANDS = { archive: runArchive, judge: runJudge, report: runReport }
+const EXTRA = { event: runEvent }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [command = 'all', ...args] = process.argv.slice(2)
   const steps = command === 'all' ? Object.keys(COMMANDS) : [command]
   for (const step of steps) {
-    if (!COMMANDS[step]) {
+    const run = COMMANDS[step] ?? EXTRA[step]
+    if (!run) {
       console.error(
-        `Unknown command "${step}". Use one of: ${Object.keys(COMMANDS).join(', ')}, all`,
+        `Unknown command "${step}". Use one of: ${[...Object.keys(COMMANDS), ...Object.keys(EXTRA)].join(', ')}, all`,
       )
       process.exit(2)
     }
-    await COMMANDS[step](args)
+    await run(args)
   }
 }

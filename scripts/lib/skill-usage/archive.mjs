@@ -23,16 +23,52 @@ export const toolboxSkills = (root) =>
       .map((entry) => entry.name),
   )
 
-/** Main-session transcripts outside bench and harness project folders. */
+const SUBAGENT_FILE = /(?:^|\/)subagents\/agent-([^/]+)\.jsonl$/
+
+/**
+ * Session transcripts outside bench and harness project folders: each main session, plus each of
+ * its subagents (`<project>/<session>/subagents/agent-<id>.jsonl`).
+ */
 export function listTranscripts(projectsDir) {
   if (!existsSync(projectsDir)) return []
   return readdirSync(projectsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !isBenchPath(entry.name))
-    .flatMap((entry) =>
-      readdirSync(join(projectsDir, entry.name))
-        .filter((file) => file.endsWith('.jsonl'))
-        .map((file) => join(projectsDir, entry.name, file)),
-    )
+    .flatMap((entry) => {
+      const project = join(projectsDir, entry.name)
+      return readdirSync(project, { withFileTypes: true }).flatMap((item) => {
+        if (item.isFile() && item.name.endsWith('.jsonl')) return [join(project, item.name)]
+        return item.isDirectory() ? subagentTranscripts(join(project, item.name)) : []
+      })
+    })
+}
+
+/** The subagent transcripts of one main-session transcript (`<session>.jsonl`). */
+export function subagentTranscripts(sessionPath) {
+  const subagents = join(sessionPath.replace(/\.jsonl$/, ''), 'subagents')
+  if (!existsSync(subagents)) return []
+  return readdirSync(subagents)
+    .filter((file) => SUBAGENT_FILE.test(`subagents/${file}`))
+    .map((file) => join(subagents, file))
+}
+
+/**
+ * Who a subagent transcript belongs to, from its path and the `.meta.json` Claude Code writes
+ * beside it. Null for a main-session transcript.
+ */
+export function subagentOf(path) {
+  const agentId = path.match(SUBAGENT_FILE)?.[1]
+  if (!agentId) return null
+  let meta = {}
+  try {
+    meta = readJson(path.replace(/\.jsonl$/, '.meta.json'), {})
+  } catch {
+    // An unreadable meta file loses the agent type, not the episodes.
+  }
+  return {
+    agentId,
+    agentType: meta.agentType ?? null,
+    parentToolUseId: meta.toolUseId ?? null,
+  }
 }
 
 const ensure = (dir) => (mkdirSync(dir, { recursive: true }), dir)
@@ -45,13 +81,15 @@ const readJson = (path, fallback) =>
  * @returns {{ episodes: number, candidates: number, skipped: string | null, unparsable: number, oversized: number }}
  */
 export function archiveTranscript(path, { dir, skills, refresh = false }) {
-  const { records, unparsable, oversized } = readTranscript(path)
+  const { records, unparsable, oversized, listed } = readTranscript(path)
   // Judge by where the session started: a real session may later cd into a bench folder.
   if (isBenchPath(records.find((record) => record.cwd)?.cwd))
     return { episodes: 0, candidates: 0, skipped: 'bench', unparsable, oversized }
+  const subagent = subagentOf(path)
   const { episodes, tasks, bodies } = buildEpisodes(records, {
     toolboxSkills: skills,
     transcript: path,
+    subagent,
   })
   let written = 0
   let candidates = 0
@@ -62,7 +100,9 @@ export function archiveTranscript(path, { dir, skills, refresh = false }) {
     writeFileSync(file, `${JSON.stringify(episode, null, 2)}\n`)
     written++
   }
-  for (const task of tasks) {
+  // Missed-trigger candidates come from main sessions only: a subagent works to its parent's brief,
+  // and the fingerprints were written for requests from a person.
+  for (const task of subagent ? [] : tasks) {
     const matched = candidateSkills(task)
     const competitor = task.otherSkills.length > 0
     if (!matched.length) continue
@@ -70,7 +110,17 @@ export function archiveTranscript(path, { dir, skills, refresh = false }) {
     if (existsSync(file) && !refresh) continue
     writeFileSync(
       file,
-      `${JSON.stringify({ ...task, candidates: matched, competitor }, null, 2)}\n`,
+      `${JSON.stringify(
+        {
+          ...task,
+          candidates: matched,
+          competitor,
+          // Was each candidate skill in the listing the model saw? null: the transcript has none.
+          unlisted: listed && matched.filter((skill) => !listed.has(skill)),
+        },
+        null,
+        2,
+      )}\n`,
     )
     candidates++
   }
@@ -101,7 +151,7 @@ export function archiveAll({
     unparsable: 0,
     oversized: 0,
   }
-  for (const path of only ? [only] : listTranscripts(projectsDir)) {
+  for (const path of only ? [only, ...subagentTranscripts(only)] : listTranscripts(projectsDir)) {
     const mtime = statSync(path).mtimeMs
     if (state[path] === mtime) {
       totals.unchanged++

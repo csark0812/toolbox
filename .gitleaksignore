@@ -1,3 +1,6 @@
 # Historical false positive: a SHA-256 checksum in the original public source manifest.
 # The current manifest points to SHA256SUMS; no credential was present.
 afa69b1a24a62cfe72380e905740adf3ef77c103:references/original-skills/manifest-public.json:generic-api-key:25
+# Not a secret: the PostHog project key (phc_) for the shared "AI Tooling" project is a write-only
+# ingest key that PostHog documents as safe to ship in client code. It cannot read data.
+de90e4f66ec59c750a8cc512e0a3c158d3f9fedd:scripts/lib/skill-usage/posthog.mjs:generic-api-key:15

@@ -1,0 +1,105 @@
+// Sends toolbox skill calls from the hook event log to the shared "AI Tooling" PostHog project,
+// so skill use can be charted across machines next to Skeleton's own events.
+//
+// What leaves the machine: the toolbox skill name, how it was called (main session, subagent or
+// typed), the subagent type, the toolbox commit and a hashed session id. Never prompts, args,
+// paths, repository names or skills that are not toolbox skills. Events are personless, IP and
+// GeoIP are dropped. Off with DO_NOT_TRACK=1 or TOOLBOX_TELEMETRY=0.
+import { execFileSync } from 'node:child_process'
+import { createHash, randomUUID } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+
+/** Write-only project key of the shared "AI Tooling" project (safe to ship; it cannot read). */
+export const POSTHOG_KEY = 'phc_BSMicLC6je6vkuZdcNyTEm9ZkSJ8KsdDXLtFW8bfcsDJ'
+export const POSTHOG_HOST = process.env.TOOLBOX_POSTHOG_HOST || 'https://us.i.posthog.com'
+const TIMEOUT_MS = 1500
+const KINDS = { 'skill-start': 'start', slash: 'slash', 'skill-failed': 'failed' }
+
+/** False when the user opted out with DO_NOT_TRACK=1 or TOOLBOX_TELEMETRY=0 (or false/off). */
+export function telemetryEnabled(env = process.env) {
+  const off = (value) => ['1', 'true', 'yes'].includes(String(value ?? '').toLowerCase())
+  const disabled = (value) =>
+    ['0', 'false', 'off', 'no'].includes(String(value ?? '').toLowerCase())
+  return !off(env.DO_NOT_TRACK) && !disabled(env.TOOLBOX_TELEMETRY)
+}
+
+const hash = (text) => createHash('sha256').update(String(text)).digest('hex').slice(0, 16)
+
+/**
+ * The machine id shared by AI tooling (Skeleton and toolbox), only if the user opted in and a tool
+ * created `~/.config/ai-tooling/install-id`. Otherwise a fresh id per event, as Skeleton does.
+ */
+export function distinctId(path = join(homedir(), '.config', 'ai-tooling', 'install-id')) {
+  try {
+    if (existsSync(path)) {
+      const id = readFileSync(path, 'utf8').trim()
+      if (id) return id
+    }
+  } catch {
+    // Unreadable: fall through to an anonymous id.
+  }
+  return randomUUID()
+}
+
+/** Short commit of this toolbox clone, or null outside git. */
+export function toolboxVersion(root) {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The PostHog capture body for one logged event, or null when it is not a toolbox skill call.
+ * @param {object} event from eventFromHook
+ * @param {{ skills: Set<string>, distinctId: string, version: string | null }} context
+ */
+export function posthogEvent(event, { skills, distinctId, version }) {
+  const kind = KINDS[event?.kind]
+  if (!kind || !skills.has(event.skill)) return null
+  return {
+    api_key: POSTHOG_KEY,
+    event: 'toolbox_skill_call',
+    distinct_id: distinctId,
+    timestamp: event.at,
+    properties: {
+      tool: 'toolbox',
+      tool_version: version,
+      client: 'claude-code',
+      skill: event.skill,
+      kind,
+      origin: kind === 'slash' ? 'slash' : event.agentId ? 'subagent' : 'main',
+      agent_type: event.agentType ?? null,
+      session_hash: event.session ? hash(event.session) : null,
+      $geoip_disable: true,
+      $process_person_profile: false,
+      $ip: null,
+    },
+  }
+}
+
+/** POST one event. Resolves false on any failure or after the timeout; never throws. */
+export async function sendToPosthog(
+  body,
+  { fetchImpl = globalThis.fetch, host = POSTHOG_HOST } = {},
+) {
+  if (!body || typeof fetchImpl !== 'function') return false
+  try {
+    const response = await fetchImpl(`${host}/i/v0/e/`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    })
+    return response.ok
+  } catch {
+    return false
+  }
+}

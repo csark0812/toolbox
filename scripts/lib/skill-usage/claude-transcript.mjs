@@ -52,11 +52,14 @@ function* lines(path) {
 }
 
 /**
- * The user and assistant records with their 1-based line numbers. Other record types (API dumps,
- * titles, snapshots) are dropped. Unparsable lines are counted, oversized ones skipped.
+ * The user and assistant records with their 1-based line numbers, plus the skill names Claude Code
+ * listed to the model in the session. Other record types (API dumps, titles, snapshots) are
+ * dropped. Unparsable lines are counted, oversized ones skipped.
  */
 export function readTranscript(path) {
   const records = []
+  const listed = new Set()
+  let listings = 0
   let unparsable = 0
   let oversized = 0
   for (const { number, buffer } of lines(path)) {
@@ -68,11 +71,27 @@ export function readTranscript(path) {
     try {
       const record = JSON.parse(buffer.toString('utf8'))
       if (KEEP.has(record.type)) records.push({ ...record, line: number })
+      else if (record.attachment?.type === 'skill_listing') {
+        listings++
+        for (const name of listedSkillNames(record.attachment.content)) listed.add(name)
+      }
     } catch {
       unparsable++
     }
   }
-  return { records, unparsable, oversized }
+  // `listed` is null when the transcript holds no skill listing (older Claude Code versions).
+  return { records, unparsable, oversized, listed: listings ? listed : null }
+}
+
+/**
+ * Skill names in a `skill_listing` attachment: one `- name: description` or
+ * `- name (source): description` line per skill.
+ */
+export function listedSkillNames(content = '') {
+  return String(content)
+    .split('\n')
+    .map((line) => line.match(/^- (\S+?)(?: \([^)]*\))?: /)?.[1])
+    .filter(Boolean)
 }
 
 /** The plain text of a message's content, whether a string or a list of blocks. */

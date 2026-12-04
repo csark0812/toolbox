@@ -45,8 +45,9 @@ function versionLabel(sha, versions) {
  * @param {Map<string, object>} input.judgments episode id → judgment
  * @param {Map<string, object>} input.misses candidate id → miss verdicts
  * @param {Map<string, object>} input.versions body sha → { commit, date }
+ * @param {object} [input.events] summarizeEvents output, when the hook event log exists
  */
-export function buildReport({ episodes, candidates, judgments, misses, versions }) {
+export function buildReport({ episodes, candidates, judgments, misses, versions, events = null }) {
   const skills = [
     ...new Set([...episodes.map((e) => e.skill), ...candidates.flatMap((t) => t.candidates)]),
   ].sort()
@@ -71,6 +72,7 @@ export function buildReport({ episodes, candidates, judgments, misses, versions 
         proactive: count(mine, (e) => e.trigger === 'model-proactive'),
         nested: count(mine, (e) => e.trigger === 'nested'),
         fromAgent: count(mine, (e) => e.promptFrom === 'agent'),
+        subagent: count(mine, (e) => Boolean(e.subagent)),
         lateSlash: count(mine, (e) => e.lateSlash),
       },
       next: {
@@ -107,6 +109,9 @@ export function buildReport({ episodes, candidates, judgments, misses, versions 
         judged: verdicts.length,
         confirmed,
         borderline: count(verdicts, (verdict) => verdict.shouldHaveCalled === 'borderline'),
+        // A miss the description cannot fix: the skill was not in the list the model saw.
+        listingKnown: count(mineCandidates, (task) => Array.isArray(task.unlisted)),
+        unlisted: count(mineCandidates, (task) => task.unlisted?.includes(skill)),
         // Which non-toolbox skills ran in these tasks, by name: a design plugin competes with
         // taste, a browser helper does not, so the report names them rather than counting.
         otherSkills: tally(mineCandidates.flatMap((task) => task.otherSkills)),
@@ -217,12 +222,37 @@ export function buildReport({ episodes, candidates, judgments, misses, versions 
           .at(-1) ?? null,
     },
     rows,
+    events,
     failures,
     routing,
     missed,
     versions: versionRows,
     benchCandidates,
   }
+}
+
+/** The hook event log section: call counts the transcript archive cannot see on its own. */
+function renderEvents(events) {
+  const lines = ['## Live skill calls (hook event log)', '']
+  if (!events?.events) {
+    lines.push(
+      'No events logged yet. Install the hooks in docs/skill-usage.md to count calls as they happen, including calls inside subagents.',
+      '',
+    )
+    return lines
+  }
+  lines.push(
+    `${events.events} events from ${events.sessions} sessions (${events.from?.slice(0, 10) ?? '–'} to ${events.to?.slice(0, 10) ?? '–'}). "Archived" is how many tool calls also reached the transcript archive; a gap means transcripts were deleted before an archive run.`,
+    '',
+    '| Skill | Calls | Main session | Subagent | Typed /skill | Failed to load | Archived | Subagent types |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...events.rows.map(
+      (row) =>
+        `| \`${row.skill}\` | ${row.calls} | ${row.main} | ${row.subagent} | ${row.slash} | ${row.failed} | ${rate(row.archived, row.main + row.subagent)} | ${topSkills(row.subagentTypes)} |`,
+    ),
+    '',
+  )
+  return lines
 }
 
 /** The three most frequent names as `name ×n`, or a dash. */
@@ -256,24 +286,24 @@ export function renderReport(report) {
     '',
     '## Why it was called',
     '',
-    '| Skill | Typed by user | Chosen by agent | Inside another skill | Briefed by another agent | User typed it after the agent worked without it |',
-    '| --- | --- | --- | --- | --- | --- |',
+    '| Skill | Typed by user | Chosen by agent | Inside another skill | Briefed by another agent | In a subagent | User typed it after the agent worked without it |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...used.map(
       (row) =>
-        `| \`${row.skill}\` | ${row.triggers.slash} | ${row.triggers.proactive} | ${row.triggers.nested} | ${row.triggers.fromAgent} | ${row.triggers.lateSlash} |`,
+        `| \`${row.skill}\` | ${row.triggers.slash} | ${row.triggers.proactive} | ${row.triggers.nested} | ${row.triggers.fromAgent} | ${row.triggers.subagent} | ${row.triggers.lateSlash} |`,
     ),
     '',
     '## Missed triggers (recall)',
     '',
-    "Candidates are tasks with no toolbox skill call that match a skill's cheap fingerprint. The judge confirms a sample. Recall ≈ calls ÷ (calls + estimated misses).",
+    'Candidates are tasks with no toolbox skill call that match a skill\'s cheap fingerprint. The judge confirms a sample. Recall ≈ calls ÷ (calls + estimated misses). "Not listed" counts candidates whose session never showed the skill to the model (not installed there, or dropped from the listing): a better description cannot fix those.',
     '',
-    '| Skill | Calls | Candidates | Judged | Should have called | Borderline | Other skills that ran instead | Recall ≈ |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| Skill | Calls | Candidates | Judged | Should have called | Borderline | Not listed | Other skills that ran instead | Recall ≈ |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
     ...rows
       .filter((row) => row.missed.candidates > 0)
       .map(
         (row) =>
-          `| \`${row.skill}\` | ${row.calls} | ${row.missed.candidates} | ${row.missed.judged} | ${row.missed.confirmed} | ${row.missed.borderline} | ${topSkills(row.missed.otherSkills)} | ${row.missed.judged >= MIN_RATE_N && row.missed.recallEstimate != null ? `${Math.round(100 * row.missed.recallEstimate)}%` : '–'} |`,
+          `| \`${row.skill}\` | ${row.calls} | ${row.missed.candidates} | ${row.missed.judged} | ${row.missed.confirmed} | ${row.missed.borderline} | ${row.missed.listingKnown ? rate(row.missed.unlisted, row.missed.listingKnown) : '–'} | ${topSkills(row.missed.otherSkills)} | ${row.missed.judged >= MIN_RATE_N && row.missed.recallEstimate != null ? `${Math.round(100 * row.missed.recallEstimate)}%` : '–'} |`,
       ),
     '',
   ]
@@ -285,6 +315,8 @@ export function renderReport(report) {
       )
     lines.push('')
   }
+
+  lines.push(...renderEvents(report.events))
 
   lines.push('## Failures by skill', '')
   const failureSkills = Object.entries(report.failures).sort()

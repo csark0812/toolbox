@@ -1,0 +1,21 @@
+{
+  "session_id": "66ed339e-0acd-4330-a876-f0a15bf0b31f",
+  "transcript_path": "/home/me/.claude/projects/-work-shop/66ed339e-0acd-4330-a876-f0a15bf0b31f.jsonl",
+  "cwd": "/work/shop",
+  "prompt_id": "3f52e7a3-1e83-4842-8041-f83a00894f9b",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Skill",
+  "tool_input": {
+    "skill": "taste"
+  },
+  "tool_response": {
+    "success": true,
+    "commandName": "taste"
+  },
+  "tool_use_id": "toolu_012HEWe6sn9xtwxumTNvQCP7",
+  "duration_ms": 18
+}

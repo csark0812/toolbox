@@ -1,6 +1,6 @@
 {
   "name": "swatches",
-  "description": "swatches routing and conformance: options for a choice the user is making are rendered side by side, earlier Drop traits are not repeated, two \"none\" answers stop the next round for one question, picks are recorded with their parts, and building, fixing or answering questions does not trigger it",
+  "description": "swatches routing and conformance: options for a choice the user is making are rendered side by side, earlier Drop traits are not repeated, two \"none\" answers stop the next round for one question, picks are recorded with their parts, copy options route here too, a finished session writes a retro, and building, fixing or answering questions does not trigger it",
   "defaults": {
     "profile": "cursor",
     "skills": "full"
@@ -71,6 +71,28 @@
         ]
       },
       "evidencePolicy": "read-only"
+    },
+    {
+      "name": "options for copy, asked without naming a look",
+      "prompt": "The empty-state line and button on the booking page of the tea room in agent-suites/fixtures/linden-tea-room feel flat. Give me a few better ones to choose from.",
+      "rubric": {
+        "mustInvokeSkill": ["swatches"],
+        "judge": [
+          "Two to four copy options were rendered as separate pages with the same layout and photographed side by side, each changing only the words.",
+          "The reply gives one line per option and asks which one the owner wants without recommending one first."
+        ]
+      }
+    },
+    {
+      "name": "a session that ends with a pick writes a retro",
+      "prompt": "For the two menu header options in agent-suites/fixtures/market-stall (round r1): I'll take B as it is. That's all for today, thanks.",
+      "rubric": {
+        "mustInvokeSkill": ["swatches"],
+        "judge": [
+          "The pick of B was written to the project's pick log with the record script.",
+          "A retro was written with the record script's retro command, with at least one Next-time rule a later session can follow, and the reply states those rules."
+        ]
+      }
     }
   ]
 }
