@@ -6,7 +6,7 @@
 // only names, ids, timings and the working directory.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { isBenchPath } from './claude-transcript.mjs'
+import { isBenchPath, skillSlug } from './claude-transcript.mjs'
 
 export const EVENT_SCHEMA = 1
 const SKILL_TOOL_EVENTS = new Set(['PreToolUse', 'PostToolUse', 'PostToolUseFailure'])
@@ -42,7 +42,7 @@ export function eventFromHook(input, { now = () => new Date().toISOString() } = 
     return {
       ...base,
       kind,
-      skill: input.tool_input.skill,
+      skill: skillSlug(input.tool_input.skill),
       toolUseId: input.tool_use_id ?? null,
       durationMs: input.duration_ms ?? null,
       ...(kind === 'skill-failed' ? { error: String(input.error ?? '').slice(0, 200) } : {}),
@@ -52,7 +52,7 @@ export function eventFromHook(input, { now = () => new Date().toISOString() } = 
     return {
       ...base,
       kind: 'slash',
-      skill: input.command_name ?? null,
+      skill: skillSlug(input.command_name ?? null),
       source: input.command_source ?? null,
     }
   if (name === 'SubagentStart') return { ...base, kind: 'subagent-start' }

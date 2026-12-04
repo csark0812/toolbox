@@ -30,6 +30,15 @@ npx skills add csark0812/toolbox --skill '*' -g --agent cursor claude-code codex
 npx skills update -g
 ```
 
+**Claude Code plugin:** the same skills, plus the [skill-usage](docs/skill-usage.md#claude-code-plugin) hooks, install as one plugin. Use it instead of the `npx skills add` copy for Claude Code, not beside it, or each skill is listed twice:
+
+```bash
+claude plugin marketplace add csark0812/toolbox
+claude plugin install toolbox@csark0812
+```
+
+For Cursor and cloud sessions, see [claude-plugin.md](docs/claude-plugin.md).
+
 Shorthand for `https://github.com/csark0812/toolbox`. The `@` prefix (npm-style scopes) is not supported by the skills CLI — use `csark0812/toolbox`.
 
 **Clone dogfood:** project sync of toolbox process skills is allowed **only inside this toolbox clone** while authoring (e.g. local suite work). Do not commit toolbox process skills into other repos.
