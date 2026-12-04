@@ -109,6 +109,9 @@ export function buildReport({ episodes, candidates, judgments, misses, versions,
         judged: verdicts.length,
         confirmed,
         borderline: count(verdicts, (verdict) => verdict.shouldHaveCalled === 'borderline'),
+        // A miss the description cannot fix: the skill was not in the list the model saw.
+        listingKnown: count(mineCandidates, (task) => Array.isArray(task.unlisted)),
+        unlisted: count(mineCandidates, (task) => task.unlisted?.includes(skill)),
         // Which non-toolbox skills ran in these tasks, by name: a design plugin competes with
         // taste, a browser helper does not, so the report names them rather than counting.
         otherSkills: tally(mineCandidates.flatMap((task) => task.otherSkills)),
@@ -292,15 +295,15 @@ export function renderReport(report) {
     '',
     '## Missed triggers (recall)',
     '',
-    "Candidates are tasks with no toolbox skill call that match a skill's cheap fingerprint. The judge confirms a sample. Recall ≈ calls ÷ (calls + estimated misses).",
+    'Candidates are tasks with no toolbox skill call that match a skill\'s cheap fingerprint. The judge confirms a sample. Recall ≈ calls ÷ (calls + estimated misses). "Not listed" counts candidates whose session never showed the skill to the model (not installed there, or dropped from the listing): a better description cannot fix those.',
     '',
-    '| Skill | Calls | Candidates | Judged | Should have called | Borderline | Other skills that ran instead | Recall ≈ |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| Skill | Calls | Candidates | Judged | Should have called | Borderline | Not listed | Other skills that ran instead | Recall ≈ |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
     ...rows
       .filter((row) => row.missed.candidates > 0)
       .map(
         (row) =>
-          `| \`${row.skill}\` | ${row.calls} | ${row.missed.candidates} | ${row.missed.judged} | ${row.missed.confirmed} | ${row.missed.borderline} | ${topSkills(row.missed.otherSkills)} | ${row.missed.judged >= MIN_RATE_N && row.missed.recallEstimate != null ? `${Math.round(100 * row.missed.recallEstimate)}%` : '–'} |`,
+          `| \`${row.skill}\` | ${row.calls} | ${row.missed.candidates} | ${row.missed.judged} | ${row.missed.confirmed} | ${row.missed.borderline} | ${row.missed.listingKnown ? rate(row.missed.unlisted, row.missed.listingKnown) : '–'} | ${topSkills(row.missed.otherSkills)} | ${row.missed.judged >= MIN_RATE_N && row.missed.recallEstimate != null ? `${Math.round(100 * row.missed.recallEstimate)}%` : '–'} |`,
       ),
     '',
   ]

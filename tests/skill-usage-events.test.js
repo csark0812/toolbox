@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { archiveAll, listTranscripts, loadArchived } from '../scripts/lib/skill-usage/archive.mjs'
+import { listedSkillNames } from '../scripts/lib/skill-usage/claude-transcript.mjs'
 import { eventFromHook, loadEvents, summarizeEvents } from '../scripts/lib/skill-usage/events.mjs'
 import {
   distinctId,
@@ -282,5 +283,54 @@ describe('subagent transcripts', () => {
       only: join(project, 'parent.jsonl'),
     })
     expect(totals).toMatchObject({ transcripts: 2, episodes: 1 })
+  })
+})
+
+describe('skill listing', () => {
+  it('reads skill names from a listing line with or without a source', () => {
+    expect(
+      listedSkillNames(
+        '- taste: Load before writing markup.\n- session-start-hook (startup-hook-skill): Hooks.\n- anthropic-skills:pdf: PDFs.\nnot a line',
+      ),
+    ).toEqual(['taste', 'session-start-hook', 'anthropic-skills:pdf'])
+  })
+
+  it('marks a candidate whose skill the model was never shown', () => {
+    tmp()
+    const project = join(dir, 'projects', '-work-shop')
+    mkdirSync(project, { recursive: true })
+    const line = (fields) =>
+      JSON.stringify({ sessionId: 's', cwd: '/work/shop', isSidechain: false, ...fields })
+    writeFileSync(
+      join(project, 's.jsonl'),
+      [
+        line({
+          type: 'attachment',
+          attachment: { type: 'skill_listing', content: '- tdd: Tests.' },
+        }),
+        line({
+          type: 'user',
+          uuid: 'u1',
+          message: { content: 'The export is broken, fix the bug' },
+        }),
+        line({
+          type: 'assistant',
+          message: {
+            id: 'm1',
+            content: [
+              { type: 'tool_use', id: 't1', name: 'Edit', input: { file_path: 'src/export.js' } },
+            ],
+          },
+        }),
+      ].join('\n'),
+    )
+    archiveAll({
+      projectsDir: join(dir, 'projects'),
+      dir: join(dir, 'out'),
+      skills: new Set(['evidence-based-debugging', 'tdd']),
+    })
+    const [candidate] = loadArchived(join(dir, 'out'), 'candidates')
+    expect(candidate.candidates).toContain('evidence-based-debugging')
+    expect(candidate.unlisted).toEqual(['evidence-based-debugging'])
   })
 })

@@ -81,7 +81,7 @@ const readJson = (path, fallback) =>
  * @returns {{ episodes: number, candidates: number, skipped: string | null, unparsable: number, oversized: number }}
  */
 export function archiveTranscript(path, { dir, skills, refresh = false }) {
-  const { records, unparsable, oversized } = readTranscript(path)
+  const { records, unparsable, oversized, listed } = readTranscript(path)
   // Judge by where the session started: a real session may later cd into a bench folder.
   if (isBenchPath(records.find((record) => record.cwd)?.cwd))
     return { episodes: 0, candidates: 0, skipped: 'bench', unparsable, oversized }
@@ -110,7 +110,17 @@ export function archiveTranscript(path, { dir, skills, refresh = false }) {
     if (existsSync(file) && !refresh) continue
     writeFileSync(
       file,
-      `${JSON.stringify({ ...task, candidates: matched, competitor }, null, 2)}\n`,
+      `${JSON.stringify(
+        {
+          ...task,
+          candidates: matched,
+          competitor,
+          // Was each candidate skill in the listing the model saw? null: the transcript has none.
+          unlisted: listed && matched.filter((skill) => !listed.has(skill)),
+        },
+        null,
+        2,
+      )}\n`,
     )
     candidates++
   }
