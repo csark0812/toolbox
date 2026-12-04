@@ -9,6 +9,12 @@ const BENCH_PATH =
 
 export const isBenchPath = (text = '') => BENCH_PATH.test(text)
 
+/**
+ * A skill name without the `toolbox:` prefix Claude Code adds to skills loaded from the toolbox
+ * plugin, so `toolbox:council` and a clone's `council` count as the same skill.
+ */
+export const skillSlug = (name) => (typeof name === 'string' ? name.replace(/^toolbox:/, '') : name)
+
 const CHUNK = 8 << 20
 /** Lines this long are API request dumps, not conversation; they are skipped unparsed. */
 export const MAX_LINE = 16 << 20

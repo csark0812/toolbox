@@ -1,0 +1,10 @@
+{
+  "name": "toolbox",
+  "description": "Chris's process skills (code review, council, debugging, taste, swatches and more) with skill-usage and session-token telemetry hooks.",
+  "author": { "name": "csark0812" },
+  "homepage": "https://github.com/csark0812/toolbox",
+  "repository": "https://github.com/csark0812/toolbox",
+  "keywords": ["skills", "process", "telemetry"],
+  "skills": ["."],
+  "network": { "hosts": ["us.i.posthog.com"] }
+}

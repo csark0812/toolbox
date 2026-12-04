@@ -9,6 +9,7 @@ import { basename } from 'node:path'
 import {
   blocksOf,
   skillBodyText,
+  skillSlug,
   slashCommand,
   textOf,
   userRecordKind,
@@ -134,7 +135,7 @@ function skillCallsOf(turn) {
     // Only a slash command that loaded a skill body is a skill; /model or /loop are not.
     if (command && body !== -1 && body <= 3) {
       calls.push({
-        skill: command.name,
+        skill: skillSlug(command.name),
         args: command.args,
         via: 'slash',
         record: turn.start,
@@ -152,7 +153,7 @@ function skillCallsOf(turn) {
           .slice(index + 1)
           .find((later) => later.type === 'user' && userRecordKind(later) === 'skill-body')
         calls.push({
-          skill: block.input.skill,
+          skill: skillSlug(block.input.skill),
           args: block.input.args ?? '',
           via: 'tool',
           record,
