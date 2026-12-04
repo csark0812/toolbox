@@ -28,14 +28,16 @@ function tally(records, totals) {
     if (record.type === 'assistant') {
       const message = record.message ?? {}
       const usage = message.usage
-      if (usage && !seen.has(message.id ?? record.uuid)) {
+      // `<synthetic>` records are Claude Code's own error notes, not API responses.
+      const real = usage && !String(message.model ?? '').startsWith('<')
+      if (real && !seen.has(message.id ?? record.uuid)) {
         seen.add(message.id ?? record.uuid)
         totals.requests++
         totals.tokens.input += usage.input_tokens ?? 0
         totals.tokens.output += usage.output_tokens ?? 0
         totals.tokens.cache_read += usage.cache_read_input_tokens ?? 0
         totals.tokens.cache_creation += usage.cache_creation_input_tokens ?? 0
-        if (message.model && !message.model.startsWith('<'))
+        if (message.model)
           totals.models[message.model] =
             (totals.models[message.model] ?? 0) + (usage.output_tokens ?? 0)
       }
