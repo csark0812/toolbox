@@ -1,0 +1,13 @@
+{
+  "name": "csark0812",
+  "owner": {
+    "name": "csark0812"
+  },
+  "plugins": [
+    {
+      "name": "toolbox",
+      "source": "./",
+      "description": "Process skills (code review, council, debugging, taste, swatches and more)."
+    }
+  ]
+}

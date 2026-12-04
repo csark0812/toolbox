@@ -2,9 +2,9 @@
 
 <!-- source-of-truth: how toolbox ships as a Claude Code plugin, where it works, and how to move to it from hand-added hooks. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,hooks/hooks.json -->
+<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json -->
 
-This repository is a Claude Code plugin and the `csark0812` plugin marketplace. The marketplace lists two plugins:
+This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). The marketplace lists two plugins:
 
 | Plugin     | Source                                 | What it installs                                                                                                       |
 | ---------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -21,14 +21,37 @@ The `toolbox` entry has no `version`, so each install follows the commits on `ma
 
 ## Where it works
 
-| Agent                                                       | Skills                                                                                                                                                                                             | Hooks and telemetry                                                                                                           |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code: terminal, IDE extensions, desktop app Code tab | Yes                                                                                                                                                                                                | Yes. Hooks need `node` 22 or later on `PATH`                                                                                  |
-| Codex                                                       | Not from this plugin. Codex reads `.claude-plugin/marketplace.json` as a legacy catalog, but it finds plugin skills only under `skills/`, and toolbox keeps them at the root. Use `npx skills add` | No. Codex runs plugin hooks only after review, and its hook input is not the Claude Code payload that `skill-usage.mjs` reads |
-| Cursor                                                      | Use `npx skills add` (see the README). Cursor plugins use `.cursor-plugin/` manifests                                                                                                              | No. Cursor hook events (`preToolUse`, `sessionEnd`) have other names and payloads                                             |
-| claude.ai chat and Cowork                                   | Upload skills there separately                                                                                                                                                                     | No. The hooks read local Claude Code transcripts                                                                              |
+| Agent                                                            | Skills                                                                                                                                                                                             | Hooks and telemetry                                                                                                                             |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code: terminal, IDE extensions, desktop app Code tab      | Yes                                                                                                                                                                                                | Yes. Hooks need `node` 22 or later on `PATH`                                                                                                    |
+| Codex                                                            | Not from this plugin. Codex reads `.claude-plugin/marketplace.json` as a legacy catalog, but it finds plugin skills only under `skills/`, and toolbox keeps them at the root. Use `npx skills add` | No. Codex runs plugin hooks only after review, and its hook input is not the Claude Code payload that `skill-usage.mjs` reads                   |
+| Cursor                                                           | Yes, through the Cursor plugin (`.cursor-plugin/plugin.json`). See [Cursor](#cursor)                                                                                                               | No. Cursor hook events (`preToolUse`, `sessionEnd`) have other names and payloads                                                               |
+| Claude Code cloud sessions (claude.ai/code, Claude app projects) | Yes, once the marketplace is added to your claude.ai account. See [Cloud sessions](#cloud-sessions)                                                                                                | The hooks run, but each cloud container is discarded, and PostHog is reached only if the environment's network access allows `us.i.posthog.com` |
+| claude.ai chat and Cowork                                        | Synced plugins can load there, but these skills are written for coding sessions                                                                                                                    | No. The hooks read local Claude Code transcripts                                                                                                |
 
-Keep `npx skills add` for Cursor and Codex. For Claude Code, use the plugin instead of the `~/.claude/skills/` copy, or every skill is listed twice.
+Keep `npx skills add` for Codex. For Claude Code and Cursor, use the plugin instead of the `npx skills add` copy, or every skill is listed twice.
+
+## Cursor
+
+Cursor loads a personal plugin from a folder under `~/.cursor/plugins/local/`. Clone this repository there; Cursor does not follow a symlink that points outside that folder:
+
+```bash
+git clone https://github.com/csark0812/toolbox ~/.cursor/plugins/local/toolbox
+```
+
+Then run **Developer: Reload Window** and check **Customize** for the toolbox skills. Update with `git -C ~/.cursor/plugins/local/toolbox pull`. Remove the `~/.cursor/skills/` copies that `npx skills add` made. On a Cursor Enterprise plan, an admin must turn on **Allow local plugin imports**. On a Teams or Enterprise plan, an admin can instead import this repository as a team marketplace (`.cursor-plugin/marketplace.json`).
+
+The Cursor manifest lists every skill folder by path, because a `skills` value replaces Cursor's default `skills/` scan. `tests/plugin-manifests.test.js` fails when a skill folder is missing from that list.
+
+## Cloud sessions
+
+Plugins installed on a computer do not reach cloud sessions. A cloud session loads the plugins on your claude.ai account instead:
+
+1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins) and add the marketplace `csark0812/toolbox` from GitHub.
+2. Turn on `toolbox` (and `personal`, if claude.ai can read the private repository).
+3. Start a new session. A session that is already running does not pick it up.
+
+The same account plugins also sync to terminal sessions as `toolbox@synced`. Do not also install `toolbox@csark0812` on that computer, or every skill is listed twice. Turn one of the two off in `/plugin`.
 
 ## On a work computer
 

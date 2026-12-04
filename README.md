@@ -37,6 +37,8 @@ claude plugin marketplace add csark0812/toolbox
 claude plugin install toolbox@csark0812
 ```
 
+For Cursor and cloud sessions, see [claude-plugin.md](docs/claude-plugin.md).
+
 Shorthand for `https://github.com/csark0812/toolbox`. The `@` prefix (npm-style scopes) is not supported by the skills CLI — use `csark0812/toolbox`.
 
 **Clone dogfood:** project sync of toolbox process skills is allowed **only inside this toolbox clone** while authoring (e.g. local suite work). Do not commit toolbox process skills into other repos.

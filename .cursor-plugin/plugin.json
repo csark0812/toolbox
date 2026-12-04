@@ -1,0 +1,38 @@
+{
+  "name": "toolbox",
+  "description": "Chris's process skills (code review, council, debugging, taste, swatches and more).",
+  "author": {
+    "name": "csark0812"
+  },
+  "homepage": "https://github.com/csark0812/toolbox",
+  "repository": "https://github.com/csark0812/toolbox",
+  "keywords": ["skills", "process"],
+  "skills": [
+    "./babysit-pr",
+    "./branch-status",
+    "./code-review",
+    "./council",
+    "./create-bounded-commits",
+    "./css-craft",
+    "./domain-model",
+    "./evidence-based-debugging",
+    "./grill",
+    "./handoff",
+    "./hillclimb",
+    "./i-need-help",
+    "./orchestrate",
+    "./probe",
+    "./prototype",
+    "./refactor-companion",
+    "./retro",
+    "./review-walkthrough",
+    "./second-opinion",
+    "./strict-english",
+    "./swatches",
+    "./taste",
+    "./tdd",
+    "./technical-writing",
+    "./verification",
+    "./workflow"
+  ]
+}
