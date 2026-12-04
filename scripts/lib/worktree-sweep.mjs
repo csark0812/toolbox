@@ -38,13 +38,24 @@ const REGENERABLE = new Set([
   '.mypy_cache',
   '.ruff_cache',
   '.godot',
+  'bin',
+  'obj',
+  'test-results',
+  'playwright-report',
+  '.nx',
+  '.skeleton',
+  '.agent-test',
+  '_agent',
+  '.probe',
   '.DS_Store',
 ])
 const regenerable = (path) =>
   path
     .replace(/\/$/, '')
     .split('/')
-    .some((seg) => REGENERABLE.has(seg)) || /\.(log|tsbuildinfo)$/.test(path)
+    .some((seg) => REGENERABLE.has(seg)) ||
+  /(\.(log|tsbuildinfo)|_cache)$/.test(path) ||
+  /(^|\/)\.maestro\/output\/?$/.test(path)
 
 // Regenerable build output. Removed only from idle worktrees, and only when git ignores the path.
 export const CACHE_DIRS = [
