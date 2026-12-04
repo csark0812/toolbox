@@ -6,15 +6,17 @@
 
 This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). The marketplace lists two plugins:
 
-| Plugin     | Source                                 | What it installs                                                                                                       |
-| ---------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All 26 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks with the `claude_session` summary |
-| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                 |
+| Plugin     | Source                                 | What it installs                                                                                                                        |
+| ---------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `toolbox`  | This repository                        | All 26 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
+| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                  |
+| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md` |
 
 ```bash
 claude plugin marketplace add csark0812/toolbox
 claude plugin install toolbox@csark0812
 claude plugin install personal@csark0812   # optional, private
+claude plugin install skeleton@csark0812   # optional, Skeleton session telemetry
 ```
 
 The `toolbox` entry has no `version`, so each install follows the commits on `main`. Turn on auto-update for the marketplace under **Marketplaces** in `/plugin`, or run `claude plugin marketplace update csark0812`. The public repository needs no credentials. For `personal`, run `gh auth login` and then `gh auth setup-git`, so the clone can use a stored credential without a prompt. On a machine with no GitHub SSH key, also set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
@@ -65,19 +67,19 @@ Personal plugins install on a managed machine unless the organization's managed 
 | `strictPluginOnlyCustomization`                   | Does not stop a marketplace plugin. It stops user-level skills and hooks                            |
 | `enabledPlugins` set to `false`                   | Blocks the plugin at every scope                                                                    |
 
-Two more checks are not technical. The `personal` plugin needs your own GitHub credential on that machine. The hooks send skill names and session token counts to the personal "AI Tooling" PostHog project, with no prompts, code, paths or repository names. Check your employer's policy first. To keep the skills and send nothing, set `TOOLBOX_TELEMETRY=0` in that machine's `~/.claude/settings.json` `env` block. The local `~/.toolbox/skill-analytics/` files are still written.
+Two more checks are not technical. The `personal` plugin needs your own GitHub credential on that machine. The toolbox hooks send toolbox skill names, and the `skeleton` plugin sends session token counts, to the personal "AI Tooling" PostHog project, with no prompts, code, paths or repository names. Check your employer's policy first. To keep the skills and send nothing, set `DO_NOT_TRACK=1` in that machine's `~/.claude/settings.json` `env` block, or skip the `skeleton` plugin and set `TOOLBOX_TELEMETRY=0`. The local `~/.toolbox/skill-analytics/` files are still written.
 
 ## Moving from hand-added hooks
 
-Hand-added hooks in `~/.claude/settings.json` call `node <clone>/scripts/skill-usage.mjs`. The plugin registers the same hooks. Both are safe to keep for a while: a clone hook does nothing while `enabledPlugins` turns on `toolbox@<marketplace>`, so no event is counted twice.
+Hand-added hooks in `~/.claude/settings.json` call `node <clone>/scripts/skill-usage.mjs`. The plugin registers the same hooks. Both are safe to keep for a while: once the clone is on a commit with the plugin, a clone hook does nothing while `enabledPlugins` turns on `toolbox@<marketplace>`, so no event is counted twice. A plugin synced from claude.ai (`toolbox@synced`) is not in `enabledPlugins`, so with that route remove the hand-added hooks right away.
 
-1. Install the plugin: `claude plugin marketplace add csark0812/toolbox`, then `claude plugin install toolbox@csark0812`.
-2. Start a session, call one toolbox skill, and end the session. Check `~/.toolbox/skill-analytics/events.jsonl` for one `skill-start` line per call, and `sessions.jsonl` for one line.
+1. Pull the toolbox clone, then install the plugin: `claude plugin marketplace add csark0812/toolbox`, then `claude plugin install toolbox@csark0812`.
+2. Start a session, call one toolbox skill, and end the session. Check `~/.toolbox/skill-analytics/events.jsonl` for one `skill-start` line per call.
 3. Remove the six toolbox hooks from `~/.claude/settings.json`: the `Skill` entries under `PreToolUse`, `PostToolUse` and `PostToolUseFailure`, and the `skill-usage.mjs` entries under `UserPromptExpansion`, `SubagentStart` and `SessionEnd`. Keep every other hook.
-4. Remove the skill copies that `npx skills add -g` put in `~/.claude/skills/` for Claude Code, so each skill is listed once. Keep the Cursor and Codex copies.
+4. Remove the skill copies that `npx skills add -g` put in `~/.claude/skills/` for Claude Code, so each skill is listed once. When `~/.claude/skills` is a symlink to `~/.agents/skills`, those copies also serve other agents that read `~/.agents/skills`; copy the toolbox skills to `~/.codex/skills/` first if Codex still needs them.
 
 ## Token data
 
-The `claude_session` event (see [skill-usage.md](skill-usage.md#session-summaries)) sums tokens per session and records Skeleton exposure. Skeleton's `skeleton_command` events carry the same `session_hash`, because both hash the Claude Code session id. That join compares sessions with and without Skeleton, so no Skeleton plugin is needed for it.
+Toolbox telemetry covers toolbox skills only. Per-session token totals and Skeleton use belong to Skeleton's study, so the `skeleton` plugin sends them as `skeleton_session`. Both tools hash the Claude Code session id the same way, so `toolbox_skill_call`, `skeleton_command` and `skeleton_session` join on `session_hash` in the shared PostHog project.
 
-Claude Code's own OpenTelemetry export reports tokens and cost per API request (`claude_code.api_request`). It is an optional extra, not a replacement. A plugin cannot turn it on: set `CLAUDE_CODE_ENABLE_TELEMETRY=1` and the `OTEL_*` variables in the `env` block of `~/.claude/settings.json`. PostHog accepts OTLP logs at `https://us.i.posthog.com/i/v1/logs` with the project token, into its Logs product, apart from events. It does not take OTLP metrics.
+Claude Code's own OpenTelemetry export reports tokens and cost per API request (`claude_code.api_request`). It is an optional extra. A plugin cannot turn it on: set `CLAUDE_CODE_ENABLE_TELEMETRY=1` and the `OTEL_*` variables in the `env` block of `~/.claude/settings.json`. PostHog accepts OTLP logs at `https://us.i.posthog.com/i/v1/logs` with the project token, into its Logs product, apart from events. It does not take OTLP metrics.

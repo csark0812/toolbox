@@ -143,21 +143,6 @@ The `event --hook` command also sends each toolbox skill call to the shared "AI 
 | `session_hash`                                     | First 16 hex characters of sha256 of the session id, as Skeleton hashes it |
 | `$geoip_disable`, `$process_person_profile`, `$ip` | `true`, `false`, `null`: no location, no person profile, no IP             |
 
-### Session summaries
-
-A `SessionEnd` hook (`session --hook`, installed by the plugin) sums each finished session and writes one line to `sessions.jsonl`. It also sends one `claude_session` event to the same PostHog project. The event answers "does Skeleton cut token spend": Skeleton's `skeleton_command` events carry the same `session_hash`, so the two join.
-
-| Property                                                                                      | Value                                                                                 |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_creation_tokens`, `total_tokens` | Tokens for the main session and its subagents, counted once per API response          |
-| `requests`, `prompts`, `subagents`, `duration_s`                                              | API responses, typed prompts, subagent transcripts, first-to-last record time         |
-| `model`, `client_version`, `end_reason`                                                       | The model with the most output tokens, the Claude Code version, why the session ended |
-| `toolbox_skill_calls`                                                                         | Toolbox Skill tool calls                                                              |
-| `skeleton_calls`, `skeleton_context_calls`                                                    | Bash commands that ran the Skeleton CLI, and those that ran `skeleton context`        |
-| `skeleton_repo`                                                                               | Whether the working directory is inside a repository with a `skeleton.toml`           |
-
-The same rules apply as for skill calls: no prompts, commands, paths or repository names leave the machine, and the same switches turn it off. Claude Code's own OpenTelemetry export (`CLAUDE_CODE_ENABLE_TELEMETRY`) reports tokens per API request too, but a plugin cannot turn it on, and PostHog takes its logs only into the Logs product, apart from events. The session summary needs no setup and lands next to Skeleton's events.
-
 Nothing else leaves the machine: no prompts, args, paths, repository names or replies. The distinct id is the shared `~/.config/ai-tooling/install-id` when a tool created it after an opt-in, and otherwise a fresh id per event. The project key in `scripts/lib/skill-usage/posthog.mjs` can only write. Each send has a 1.5-second limit and fails silently. Turn it off with `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0`; `TOOLBOX_POSTHOG_HOST` points it elsewhere. The local `events.jsonl` is written either way.
 
 ## Where the data lives
@@ -168,7 +153,6 @@ Everything is written to `~/.toolbox/skill-analytics/`, or to `TOOLBOX_ANALYTICS
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `episodes/*.json`          | One skill call: trigger, prompt, args, reasoning, actions, reply, next prompt, free signals. A call inside a subagent also has `subagent` (agent id and type) |
 | `events.jsonl`             | The live event log from the hooks above                                                                                                                       |
-| `sessions.jsonl`           | One summary per finished session (tokens, Skeleton exposure), from the `session --hook` command                                                               |
 | `candidates/*.json`        | A turn with no toolbox skill that matched a skill's fingerprint                                                                                               |
 | `bodies/<sha>.md`          | The exact skill text each episode loaded                                                                                                                      |
 | `judgments.jsonl`          | Episode verdicts, cached by episode id and rubric version                                                                                                     |
