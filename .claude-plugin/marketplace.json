@@ -1,18 +1,32 @@
 {
   "name": "csark0812",
   "description": "Chris's personal Claude Code plugins.",
-  "owner": { "name": "csark0812" },
+  "owner": {
+    "name": "csark0812"
+  },
   "plugins": [
     {
       "name": "toolbox",
       "source": "./",
-      "description": "Process skills (code review, council, debugging, taste, swatches and more) with skill-usage and session-token telemetry hooks."
+      "description": "Process skills (code review, council, debugging, taste, swatches and more) with skill-usage telemetry hooks."
     },
     {
       "name": "personal",
-      "source": { "source": "github", "repo": "csark0812/personal-toolbox" },
+      "source": {
+        "source": "github",
+        "repo": "csark0812/personal-toolbox"
+      },
       "description": "Private writing skills: voice and refine. Needs GitHub access to the private repository.",
       "skills": ["./voice", "./refine"]
+    },
+    {
+      "name": "skeleton",
+      "source": {
+        "source": "git-subdir",
+        "url": "csark0812/skeleton",
+        "path": "plugin"
+      },
+      "description": "Skeleton session telemetry: token totals and Skeleton CLI use per Claude Code session (skeleton_session)."
     }
   ]
 }

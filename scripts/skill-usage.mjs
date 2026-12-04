@@ -7,10 +7,9 @@
 //   node scripts/skill-usage.mjs report
 //   node scripts/skill-usage.mjs all
 //   node scripts/skill-usage.mjs event --hook   (Claude Code hook: log one skill event from stdin)
-//   node scripts/skill-usage.mjs session --hook (SessionEnd hook: summarize the session's tokens)
 //
 // Data lives in ~/.toolbox/skill-analytics (TOOLBOX_ANALYTICS_DIR overrides it), never in the repo.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   analyticsDir,
@@ -21,7 +20,6 @@ import {
   toolboxSkills,
   uniqueEpisodes,
 } from './lib/skill-usage/archive.mjs'
-import { isBenchPath } from './lib/skill-usage/claude-transcript.mjs'
 import {
   appendEvent,
   eventFromHook,
@@ -38,7 +36,6 @@ import {
   toolboxVersion,
 } from './lib/skill-usage/posthog.mjs'
 import { buildReport, renderReport } from './lib/skill-usage/report.mjs'
-import { posthogSessionEvent, sessionSummary } from './lib/skill-usage/session.mjs'
 
 // judge.mjs needs the `yaml` dependency. Hooks run from the plugin cache, which has no
 // node_modules, so it loads only for the commands that use it.
@@ -153,57 +150,6 @@ export async function runEvent(
   return event
 }
 
-/**
- * SessionEnd hook: summarize the session's tokens and Skeleton exposure into sessions.jsonl, and
- * send the summary to PostHog unless telemetry is off. Quiet on every failure, like `event`.
- */
-export async function runSession(
-  args,
-  {
-    dir = analyticsDir(),
-    stdin = () => readFileSync(0, 'utf8'),
-    env = process.env,
-    fetchImpl = globalThis.fetch,
-    now = () => new Date().toISOString(),
-  } = {},
-) {
-  if (!args.includes('--hook')) {
-    console.error('session: use --hook, with a Claude Code SessionEnd hook input on stdin.')
-    return null
-  }
-  if (deferToPlugin(env)) return null
-  let summary = null
-  try {
-    const input = JSON.parse(stdin() || 'null')
-    const path = input?.transcript_path
-    if (!path || !existsSync(path) || isBenchPath(input.cwd ?? path)) return null
-    summary = {
-      at: now(),
-      ...sessionSummary(path, {
-        skills: toolboxSkills(root),
-        cwd: input.cwd ?? null,
-        reason: input.reason ?? null,
-      }),
-    }
-    // The hook's id is the one Skeleton reads from CLAUDE_CODE_SESSION_ID, so the hashes join.
-    if (input.session_id) summary.session = input.session_id
-    mkdirSync(dir, { recursive: true })
-    appendFileSync(join(dir, 'sessions.jsonl'), `${JSON.stringify(summary)}\n`)
-  } catch {
-    return null
-  }
-  if (telemetryEnabled(env)) {
-    const body = posthogSessionEvent(summary, {
-      distinctId: distinctId(),
-      version: toolboxVersion(root),
-      install: installKind(env),
-      at: summary.at,
-    })
-    if (body) await sendToPosthog(body, { fetchImpl })
-  }
-  return summary
-}
-
 export async function runReport(args, { dir = analyticsDir() } = {}) {
   const { loadJudgments } = await judgeModule()
   mkdirSync(dir, { recursive: true })
@@ -224,7 +170,7 @@ export async function runReport(args, { dir = analyticsDir() } = {}) {
 }
 
 const COMMANDS = { archive: runArchive, judge: runJudge, report: runReport }
-const EXTRA = { event: runEvent, session: runSession }
+const EXTRA = { event: runEvent }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [command = 'all', ...args] = process.argv.slice(2)
