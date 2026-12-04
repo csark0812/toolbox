@@ -50,7 +50,7 @@ function fixture() {
   const repo = join(dir, 'Repositories', 'app')
   mkdirSync(repo, { recursive: true })
   git(repo, 'init', '-q', '-b', 'main')
-  writeFileSync(join(repo, '.gitignore'), 'ios/build/\n')
+  writeFileSync(join(repo, '.gitignore'), 'ios/build/\n.env\n')
   writeFileSync(join(repo, 'a.txt'), 'a\n')
   git(repo, 'add', '.')
   git(repo, 'commit', '-qm', 'init')
@@ -93,6 +93,9 @@ describe('worktree sweep', () => {
       reasons: ['1 uncommitted change(s)'],
     })
     expect(classify({ ...base, orphanCommits: 2 }, { idleDays: 3, now: NOW }).action).toBe('hold')
+    expect(
+      classify({ ...base, localFiles: ['.env.local'] }, { idleDays: 3, now: NOW }).reasons,
+    ).toEqual(['1 ignored local file(s): .env.local'])
   })
 
   it('removes idle clean worktrees, keeps their branches, holds dirty ones and clears their build output', () => {
@@ -114,8 +117,11 @@ describe('worktree sweep', () => {
     git(detached, 'add', '.')
     git(detached, 'commit', '-qm', 'only reachable from this HEAD')
 
+    const secrets = add('secrets', '-b', 'agent-secrets')
+    writeFileSync(join(secrets, '.env'), 'TOKEN=only-copy\n')
+
     const fresh = add('fresh', '-b', 'agent-fresh')
-    for (const wt of [clean, dirty, detached]) age(repo, wt, 10)
+    for (const wt of [clean, dirty, detached, secrets]) age(repo, wt, 10)
 
     const roots = [join(dir, 'Repositories')]
     const dry = sweep({ roots, idleDays: 3, now: NOW, cwds: [], sizes: false })
@@ -123,6 +129,7 @@ describe('worktree sweep', () => {
     expect(action(dry, 'clean')).toBe('remove')
     expect(action(dry, 'dirty')).toBe('hold')
     expect(action(dry, 'detached')).toBe('hold')
+    expect(action(dry, 'secrets')).toBe('hold')
     expect(action(dry, 'fresh')).toBe('keep')
     expect(existsSync(clean)).toBe(true) // dry run changes nothing
 
@@ -138,6 +145,6 @@ describe('worktree sweep', () => {
     expect(existsSync(detached)).toBe(true)
     expect(existsSync(fresh)).toBe(true)
     expect(git(repo, 'worktree', 'list')).not.toContain('/clean')
-    expect(renderSweep(done)).toContain('Held 2 idle worktrees')
+    expect(renderSweep(done)).toContain('Held 3 idle worktrees')
   })
 })

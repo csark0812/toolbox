@@ -10,6 +10,42 @@ const DAY_MS = 86_400_000
 // `node_modules/` ignore rule, so git reports it as untracked.
 const NOISE = [/(^|\/)node_modules\/?$/, /(^|\/)\.DS_Store$/]
 
+// Ignored paths that tools regenerate. Any other ignored file (a `.env`, a local database, run
+// output) may be the only copy of something, so a worktree that has one is held, not removed.
+const REGENERABLE = new Set([
+  'node_modules',
+  'build',
+  'dist',
+  'out',
+  'target',
+  '.expo',
+  '.next',
+  '.turbo',
+  '.cache',
+  '.parcel-cache',
+  'coverage',
+  'Pods',
+  'DerivedData',
+  '.gradle',
+  '.build',
+  '.swiftpm',
+  'xcuserdata',
+  '.cxx',
+  '__pycache__',
+  '.venv',
+  'venv',
+  '.pytest_cache',
+  '.mypy_cache',
+  '.ruff_cache',
+  '.godot',
+  '.DS_Store',
+])
+const regenerable = (path) =>
+  path
+    .replace(/\/$/, '')
+    .split('/')
+    .some((seg) => REGENERABLE.has(seg)) || /\.(log|tsbuildinfo)$/.test(path)
+
 // Regenerable build output. Removed only from idle worktrees, and only when git ignores the path.
 export const CACHE_DIRS = [
   'ios/build',
@@ -111,12 +147,20 @@ export function worktreeFacts(wt, { cwds = [] } = {}) {
   const facts = { ...wt, busy: cwds.some((cwd) => inside(cwd, wt.path)) }
   if (wt.prunable || !existsSync(wt.path)) return { ...facts, missing: true }
 
-  const status = git(wt.path, ['status', '--porcelain=v1', '--untracked-files=normal'])
-  const changes = status
+  const status = git(wt.path, [
+    'status',
+    '--porcelain=v1',
+    '--untracked-files=normal',
+    '--ignored=traditional',
+  ])
+  const lines = status
     .split('\n')
     .filter(Boolean)
     .map((line) => ({ code: line.slice(0, 2), path: line.slice(3) }))
+  const changes = lines
+    .filter((c) => c.code !== '!!')
     .filter((c) => !(c.code === '??' && NOISE.some((re) => re.test(c.path))))
+  const localFiles = lines.filter((c) => c.code === '!!' && !regenerable(c.path)).map((c) => c.path)
 
   // Commits only this worktree's HEAD can reach. A branch survives `git worktree remove`, so this
   // matters only for a detached HEAD.
@@ -152,12 +196,13 @@ export function worktreeFacts(wt, { cwds = [] } = {}) {
     ),
   )
 
-  return { ...facts, changes, orphanCommits, unpushed, lastActivity }
+  return { ...facts, changes, localFiles, orphanCommits, unpushed, lastActivity }
 }
 
 /**
  * keep   — in use, locked, or active within the idle window
- * hold   — idle but holds work that removal would lose; a person decides
+ * hold   — idle but holds work that removal would lose (uncommitted changes, ignored files that
+ *          are not build output, or commits only a detached HEAD reaches); a person decides
  * remove — idle, clean, and every commit is on a branch or remote that survives removal
  * prune  — the directory is already gone; `git worktree prune` drops the record
  */
@@ -170,6 +215,10 @@ export function classify(f, { idleDays, now }) {
   if (idle < idleDays) return { action: 'keep', reasons: [`active ${idle.toFixed(1)} days ago`] }
   const reasons = []
   if (f.changes.length) reasons.push(`${f.changes.length} uncommitted change(s)`)
+  if (f.localFiles?.length)
+    reasons.push(
+      `${f.localFiles.length} ignored local file(s): ${f.localFiles.slice(0, 3).join(', ')}`,
+    )
   if (f.orphanCommits) reasons.push(`${f.orphanCommits} commit(s) on a detached HEAD only`)
   if (reasons.length) return { action: 'hold', reasons }
   return { action: 'remove', reasons: [`idle ${idle.toFixed(1)} days, clean`] }
@@ -249,6 +298,7 @@ export function sweep({
         unpushed: facts.unpushed ?? null,
         changes: (facts.changes ?? []).slice(0, 20),
         changeCount: facts.changes?.length ?? 0,
+        localFiles: (facts.localFiles ?? []).slice(0, 20),
         caches: [],
         kb: null,
         done: false,
@@ -337,6 +387,7 @@ export function renderSweep(r) {
         `- \`${e.path}\` (${e.branch ?? 'detached'}, last active ${e.lastActivity?.slice(0, 10)}): ${e.reasons.join('; ')}`,
       )
       for (const c of e.changes.slice(0, 5)) lines.push(`  - \`${c.code}\` ${c.path}`)
+      for (const f of e.localFiles.slice(0, 5)) lines.push(`  - \`!!\` ${f}`)
     }
   }
   if (remove.length) {
