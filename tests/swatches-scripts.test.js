@@ -38,6 +38,7 @@ beforeEach(() => {
   env = {
     ...process.env,
     SWATCHES_TRAITS: join(dir, 'traits.jsonl'),
+    SWATCHES_RETROS: join(dir, 'retros-all.md'),
     TASTE_PROFILE: join(dir, 'profile.md'),
     CHROME_PATH: chrome ?? '',
   }
@@ -118,6 +119,61 @@ describe('swatches record.mjs', () => {
     expect(second.stdout).toMatch(/^STOP: 2 rounds of none/m)
     add(dir, '--round', 'q1', '--mode', 'question', '--asked', 'which axis', '--reason', 'motion')
     expect(run(record, ['status'], dir).stdout).not.toMatch(/STOP/)
+  })
+
+  it('asks for a retro after rounds, and feeds its Next-time rules to the next session', () => {
+    const project = join(dir, 'shop')
+    mkdirSync(project)
+    git(project, 'init', '-q')
+    add(project, '--round', 'r1', '--mode', 'directions', '--asked', 'hero', '--picked', 'none')
+    add(project, '--round', 'r2', '--mode', 'directions', '--asked', 'hero', '--picked', 'B')
+    expect(run(record, ['status'], project).stdout).toMatch(/^RETRO DUE: 2 round\(s\)/m)
+
+    const retro = (cwd, ...extra) =>
+      run(
+        record,
+        [
+          'retro',
+          '--asked',
+          'a hero for the shop',
+          '--outcome',
+          'B picked after one none',
+          '--worked',
+          'B: the stamp motif',
+          '--missed',
+          'round 1 options looked alike',
+          '--process',
+          'sheet run each round; hub skipped in round 1',
+          '--next',
+          'space directions further apart · start the hub before round 1',
+          ...extra,
+        ],
+        cwd,
+      )
+    expect(retro(project).status).toBe(0)
+    const local = readFileSync(join(project, '.git', 'swatches', 'retros.md'), 'utf8')
+    expect(local).toMatch(/Picks: 2 round\(s\), 1 answered none \(none → B\)/)
+    expect(local).toMatch(/^Recorded: 2$/m)
+    expect(readFileSync(join(dir, 'retros-all.md'), 'utf8')).toContain('· shop · retro')
+
+    const after = run(record, ['status'], project).stdout
+    expect(after).not.toMatch(/RETRO DUE/)
+    expect(after).toMatch(/next time \(this project, .*\): space directions further apart/)
+
+    // Another project sees the shop's rules as cross-project lessons.
+    const other = join(dir, 'cafe')
+    mkdirSync(other)
+    git(other, 'init', '-q')
+    expect(run(record, ['status'], other).stdout).toMatch(
+      /next time \(.* · shop · retro\): start the hub before round 1/,
+    )
+  })
+
+  it('refuses a retro without its required parts', () => {
+    git(dir, 'init', '-q')
+    const result = run(record, ['retro', '--asked', 'x'], dir)
+    expect(result.status).toBe(2)
+    expect(result.stderr).toMatch(/missing --outcome/)
   })
 
   it('offers a trait for the profile only when another project recorded it too', () => {

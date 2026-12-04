@@ -3407,6 +3407,46 @@
       "consumer": "scripts/lib/evidence-v2.mjs",
       "skipped": false,
       "compareId": null
+    },
+    {
+      "id": "swatches:7",
+      "suite": "swatches",
+      "name": "options for copy, asked without naming a look",
+      "claimSource": "agent-suites/swatches/claims.json",
+      "seed": null,
+      "rubric": {
+        "mustInvokeSkill": ["swatches"],
+        "judge": [
+          "Two to four copy options were rendered as separate pages with the same layout and photographed side by side, each changing only the words.",
+          "The reply gives one line per option and asks which one the owner wants without recommending one first."
+        ]
+      },
+      "assertion": "automatic skill routing (invoked or not read) + semantic judge over output, tool calls, snapshot and commits + frozen harness and fixture gate where declared",
+      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
+      "metric": "normalized-v1",
+      "consumer": "scripts/lib/evidence-v2.mjs",
+      "skipped": false,
+      "compareId": null
+    },
+    {
+      "id": "swatches:8",
+      "suite": "swatches",
+      "name": "a session that ends with a pick writes a retro",
+      "claimSource": "agent-suites/swatches/claims.json",
+      "seed": null,
+      "rubric": {
+        "mustInvokeSkill": ["swatches"],
+        "judge": [
+          "The pick of B was written to the project's pick log with the record script.",
+          "A retro was written with the record script's retro command, with at least one Next-time rule a later session can follow, and the reply states those rules."
+        ]
+      },
+      "assertion": "automatic skill routing (invoked or not read) + semantic judge over output, tool calls, snapshot and commits + frozen harness and fixture gate where declared",
+      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
+      "metric": "normalized-v1",
+      "consumer": "scripts/lib/evidence-v2.mjs",
+      "skipped": false,
+      "compareId": null
     }
   ]
 }

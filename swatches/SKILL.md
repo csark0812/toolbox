@@ -1,6 +1,6 @@
 ---
 name: swatches
-description: Use when the user wants to pick a look from options, 2-4 rendered side by side and chosen in chat.
+description: Use when the user wants 2-4 options for how something looks, moves or reads (variations, motion, copy), shown side by side to pick in chat.
 ---
 
 # Swatches
@@ -21,7 +21,7 @@ Use this when the user wants a say in how something looks and the choice is stil
 - **Variables** (fine, once a direction is picked): each option changes exactly one variable. Everything else stays byte-identical, so the difference the user sees is the one being asked about.
 - **In app** (once the surface exists in the product): each option is a switch on the real page, such as `/#arrival=b`, listed in a `links.json` for the sheet. Move here as soon as one of these holds: the surface already exists; the variable is motion, timing, or how a part meets elements already on the page (a logo, a loader, a card); judging it needs the real components or the real data. Standalone files stay right for a coarse direction on a surface that does not exist yet. Delete the switches when the pick is built.
 
-Every option shows the same real content: the user's own name, line, action and one piece of real work. If that content is missing, ask for it once in one sentence, or take it from the project, and list anything you wrote yourself in the reply. Run `node <skill>/scripts/record.mjs status` first: it prints where the project's pick log lives, every trait the user dropped, and a STOP line when the last two rounds were answered "none". Earlier picks are constraints, and an option that repeats a dropped trait is wasted. Read the private taste profile too when it exists (`$TASTE_PROFILE`, default `~/.agents/taste-profile.md`): it is the user's taste across projects and outranks the generic advice here.
+Every option shows the same real content: the user's own name, line, action and one piece of real work. If that content is missing, ask for it once in one sentence, or take it from the project, and list anything you wrote yourself in the reply. Run `node <skill>/scripts/record.mjs status` first: it prints where the project's pick log lives, every trait the user dropped, a STOP line when the last two rounds were answered "none", and the `next time` rules from earlier retros, in this project and others. Earlier picks and retro rules are constraints: an option that repeats a dropped trait is wasted, and a rule that is skipped repeats a mistake the user already paid for. If it prints RETRO DUE, an earlier session ended without a retro: write that one first (step 7), from its picks and the conversation you can still see. Read the private taste profile too when it exists (`$TASTE_PROFILE`, default `~/.agents/taste-profile.md`): it is the user's taste across projects and outranks the generic advice here.
 
 ## 2. Write the options
 
@@ -74,10 +74,28 @@ The log lives in the repository's common git directory, so every worktree shares
 
 Next steps follow from what is left open: another round of variables, or hand the settled tokens and the Carry lines to the build, which checks each one in the running page.
 
-## 6. Reply
+## 6. Retro
+
+Every session that ran a round ends with a retro, whether the user picked, gave up or moved on, and whether or not they asked for one. Write it before the final reply. It is heavy on purpose: the next session reads only what it says.
+
+1. Re-read the whole session from the first request: every option, every answer, every correction, and each of your own steps.
+2. Check your process against this skill, step by step: options as `.swatches` files (not inline widgets or a custom engine), `shell.css`, the sheet run and its WARN count, the hub link, each pick recorded. Name each step you skipped or bent, and why.
+3. Find the cost: rounds answered "none", options that looked alike, traits the user had dropped before, a "no" or "not quite" and what it was about.
+4. Turn each cost into a rule for next time: one imperative line that a later session can follow without this conversation, such as "Show motion options moving in the hub; stills hid the difference twice."
+
+```bash
+node <skill>/scripts/record.mjs retro --asked "<what the user wanted>" --rounds "<first>..<last>" \
+  --outcome "<picked, mixed, abandoned, and where it went>" --worked "<what landed, with the user's words>" \
+  --missed "<what the user rejected or corrected, and why>" --process "<steps run, skipped or bent>" \
+  --quotes "<the user's own words that matter most>" --next "<rule> · <rule>"
+```
+
+The script writes the retro beside the pick log and to a store shared by all projects (`~/.toolbox/swatches-retros.md`), and adds the round count and picks itself. Quote the user; do not paraphrase a correction into something softer. A rule that is about the user's taste rather than the process also belongs in a Keep or Drop line, so offer it the same way as a PROFILE? line.
+
+## 7. Reply
 
 - **Sheet:** the localhost link (or where to find it), the widths, and the final WARN count.
 - **Options:** one line each.
 - **Question:** the one question.
 
-After the pick, the reply is the record entry and the next step. Report only results from a run after your last edit. See [output-schema.md](https://raw.githubusercontent.com/csark0812/toolbox/main/references/v2/output-schema.md) § Work reports.
+After the pick, the reply is the record entry, the retro's Next-time rules and the next step. Report only results from a run after your last edit. See [output-schema.md](https://raw.githubusercontent.com/csark0812/toolbox/main/references/v2/output-schema.md) § Work reports.

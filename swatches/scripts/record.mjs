@@ -6,6 +6,11 @@
 //        --asked "..." [--options "..."] --picked "<letter, mix or none>" [--reason "..."]
 //        [--keep "..."] [--drop "..."] [--open "..."] [--reference "..."] [--carry "..."]
 //        [--components "..."] [--data "..."] [--exceptions "..."] [--tokens "..."]
+//   node <skill>/scripts/record.mjs retro --asked "..." --outcome "..." --worked "..." --missed "..."
+//        --process "..." --next "<rule> · <rule>" [--quotes "..."] [--rounds "<first>..<last>"]
+// A retro closes every swatches session. It goes to <log dir>/retros.md and to the cross-project
+// store ($SWATCHES_RETROS, default ~/.toolbox/swatches-retros.md); `status` prints the newest
+// Next-time rules from both, and RETRO DUE while rounds have no retro after them.
 // The log lives in the repository's common git directory (<git-common-dir>/swatches/picks.md), so a
 // worktree that is removed takes none of it along. Outside git it is <project>/.swatches/picks.md.
 // --project <dir> picks the project (default: the current folder); --log <file> overrides the path.
@@ -100,15 +105,59 @@ export function readLog(log, project) {
   return older ? readFileSync(older, 'utf8') : ''
 }
 
+/** The project's retro file, beside its pick log. */
+export const retroPath = (log) => join(dirname(log), 'retros.md')
+
+/** The cross-project retro store: every project's retros, newest last. */
+export const retroStore = () =>
+  process.env.SWATCHES_RETROS ?? join(homedir(), '.toolbox', 'swatches-retros.md')
+
+const readIf = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : '')
+
+/** Next-time rules from the newest retros, newest first, without repeats. */
+export function nextRules(text, limit) {
+  const rules = readEntries(text)
+    .reverse()
+    .flatMap((entry) =>
+      (entry.fields['next time'] ?? '')
+        .split('·')
+        .map((rule) => rule.trim())
+        .filter(Boolean)
+        .map((rule) => ({ rule, from: entry.title })),
+    )
+  const seen = new Set()
+  return rules
+    .filter(({ rule }) => !seen.has(normal(rule)) && seen.add(normal(rule)))
+    .slice(0, limit)
+}
+
+/** Rounds recorded after the newest retro (the pick log counts every round, the retro names none). */
+export function roundsSinceRetro(entries, retroText) {
+  const last = readEntries(retroText).at(-1)?.fields.recorded
+  const since = last ? Number(last) : 0
+  return Math.max(0, entries.length - since)
+}
+
 /** The log's state as the next round sees it, with the STOP line when two "none" answers ran. */
 export function status(log, project) {
   const entries = readEntries(readLog(log, project))
   const streak = noneStreak(entries)
+  const retros = readIf(retroPath(log))
+  const due = roundsSinceRetro(entries, retros)
+  const local = nextRules(retros, 8)
+  const known = new Set(local.map(({ rule }) => normal(rule)))
   return {
     log,
     entries: entries.length,
     streak,
     dropped: droppedTraits(entries),
+    nextHere: local,
+    nextElsewhere: nextRules(readIf(retroStore()), 12)
+      .filter(({ rule }) => !known.has(normal(rule)))
+      .slice(0, 6),
+    retroDue: due
+      ? `RETRO DUE: ${due} round(s) recorded since the last retro. Write one with record.mjs retro before ending this session.`
+      : null,
     stop:
       streak >= 2
         ? `STOP: ${streak} rounds of none in a row. Ask the user one question (a reference, or which axis is wrong) and record it with --mode question before building another round.`
@@ -193,6 +242,60 @@ function profileCandidates(values, log) {
   })
 }
 
+const RETRO_FIELDS = [
+  ['asked', 'Asked'],
+  ['rounds', 'Rounds'],
+  ['outcome', 'Outcome'],
+  ['worked', 'Worked'],
+  ['missed', 'Missed'],
+  ['process', 'Process'],
+  ['quotes', 'User words'],
+  ['next', 'Next time'],
+]
+
+/**
+ * One retro as Markdown. `Recorded` is the pick log's entry count at the time, so the next
+ * `status` knows which rounds the retro covered; `Picks` sums those rounds.
+ */
+export function formatRetro(values, { project, entries, covered }, date = new Date()) {
+  const day = date.toLocaleDateString('en-CA')
+  const picks = covered.map((entry) => entry.fields.picked?.split(' · ')[0]).filter(Boolean)
+  const nones = picks.filter((pick) => /^none\b/i.test(pick)).length
+  const lines = [`## ${day} · ${project} · retro`, '']
+  for (const [key, label] of RETRO_FIELDS.slice(0, 2))
+    if (values[key]) lines.push(`${label}: ${values[key]}`)
+  lines.push(
+    `Picks: ${covered.length} round(s), ${nones} answered none${picks.length ? ` (${picks.join(' → ')})` : ''}`,
+  )
+  for (const [key, label] of RETRO_FIELDS.slice(2))
+    if (values[key]) lines.push(`${label}: ${values[key]}`)
+  lines.push(`Recorded: ${entries}`)
+  return `${lines.join('\n')}\n`
+}
+
+function writeRetro(values, log, project) {
+  const missing = ['asked', 'outcome', 'worked', 'missed', 'process', 'next'].filter(
+    (key) => !values[key],
+  )
+  if (missing.length) {
+    console.error(`record.mjs retro: missing --${missing.join(', --')}`)
+    process.exit(2)
+  }
+  const entries = readEntries(readLog(log, project))
+  const path = retroPath(log)
+  const since = roundsSinceRetro(entries, readIf(path))
+  const text = formatRetro(values, {
+    project: projectName(log),
+    entries: entries.length,
+    covered: entries.slice(entries.length - since),
+  })
+  for (const file of [path, retroStore()]) {
+    mkdirSync(dirname(file), { recursive: true })
+    appendFileSync(file, `${readIf(file).trim() ? '\n' : ''}${text}`)
+  }
+  console.log(`retro recorded in ${path} and ${retroStore()} (covers ${since} round(s))`)
+}
+
 function parse(argv) {
   const values = {}
   for (let i = 0; i < argv.length; i++) {
@@ -215,8 +318,13 @@ function main() {
     console.log(`none in a row: ${state.streak}`)
     console.log(`dropped traits: ${state.dropped.join(', ') || '(none)'}`)
     if (state.stop) console.log(state.stop)
+    for (const { rule, from } of state.nextHere)
+      console.log(`next time (this project, ${from}): ${rule}`)
+    for (const { rule, from } of state.nextElsewhere) console.log(`next time (${from}): ${rule}`)
+    if (state.retroDue) console.log(state.retroDue)
     return
   }
+  if (command === 'retro') return writeRetro(values, log, project)
   if (command === 'add') {
     const missing = ['round', 'mode', 'asked'].filter((key) => !values[key])
     if (values.mode !== 'question' && !values.picked) missing.push('picked')
@@ -234,7 +342,7 @@ function main() {
     return
   }
   console.error(
-    'Usage: node record.mjs path | status | add --round <name> --mode <mode> --asked "..." --picked "..." [--keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
+    'Usage: node record.mjs path | status | retro --asked "..." --outcome "..." --worked "..." --missed "..." --process "..." --next "..." | add --round <name> --mode <mode> --asked "..." --picked "..." [--keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
   )
   process.exit(2)
 }
