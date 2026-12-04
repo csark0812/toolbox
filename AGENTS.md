@@ -28,6 +28,7 @@ pre-commit install
 ## Layout
 
 - Flat skills: `<slug>/SKILL.md` (for example `council/SKILL.md`)
+- Claude Code plugin: `.claude-plugin/plugin.json` (all flat skills) and `hooks/hooks.json` (skill-usage hooks); see [docs/skill-usage.md](docs/skill-usage.md#claude-code-plugin)
 - Shared module: `src/expected-skills.ts` (canonical composition metadata — `npm run typecheck`)
 - Tests: `tests/`
 - Agent conformance suites: `agent-suites/` (`npm run agent:test`)
