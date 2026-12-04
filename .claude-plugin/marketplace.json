@@ -1,0 +1,18 @@
+{
+  "name": "csark0812",
+  "description": "Chris's personal Claude Code plugins.",
+  "owner": { "name": "csark0812" },
+  "plugins": [
+    {
+      "name": "toolbox",
+      "source": "./",
+      "description": "Process skills (code review, council, debugging, taste, swatches and more) with skill-usage and session-token telemetry hooks."
+    },
+    {
+      "name": "personal",
+      "source": { "source": "github", "repo": "csark0812/personal-toolbox" },
+      "description": "Private writing skills: voice and refine. Needs GitHub access to the private repository.",
+      "skills": ["./voice", "./refine"]
+    }
+  ]
+}

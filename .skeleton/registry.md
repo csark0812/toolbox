@@ -19,6 +19,7 @@
 | Evidence parity                      | [evidence-parity.md](../docs/evidence-parity.md)                                      |
 | Skill bench                          | [skill-bench.md](../docs/skill-bench.md)                                              |
 | Skill evolution                      | [skill-evolution.md](../docs/skill-evolution.md)                                      |
+| Claude Code plugin and marketplace   | [claude-plugin.md](../docs/claude-plugin.md)                                          |
 | Skill organization ablations         | [skill-organization-ablations.md](../docs/skill-organization-ablations.md)            |
 | Nontechnical investigation follow-up | [evidence-based-investigation.md](../docs/follow-ups/evidence-based-investigation.md) |
 

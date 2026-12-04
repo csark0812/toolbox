@@ -33,7 +33,7 @@ npx skills update -g
 **Claude Code plugin:** the same skills, plus the [skill-usage](docs/skill-usage.md#claude-code-plugin) hooks, install as one plugin. Use it instead of the `npx skills add` copy for Claude Code, not beside it, or each skill is listed twice:
 
 ```bash
-claude plugin marketplace add csark0812/marketplace
+claude plugin marketplace add csark0812/toolbox
 claude plugin install toolbox@csark0812
 ```
 
