@@ -59,7 +59,7 @@
   },
   "homepage": "https://github.com/csark0812/toolbox#readme",
   "devDependencies": {
-    "@csark0812/skeleton": "10.2.1",
+    "@csark0812/skeleton": "11.1.4",
     "@eslint/js": "^9.39.2",
     "@eslint/markdown": "^7.5.1",
     "@post-print/agent-harness": "^2.3.3",
