@@ -45,7 +45,8 @@
     "usage": "node scripts/skill-usage.mjs all",
     "usage:archive": "node scripts/skill-usage.mjs archive",
     "usage:judge": "node scripts/skill-usage.mjs judge",
-    "usage:report": "node scripts/skill-usage.mjs report"
+    "usage:report": "node scripts/skill-usage.mjs report",
+    "sweep:worktrees": "node scripts/worktree-sweep.mjs"
   },
   "repository": {
     "type": "git",
