@@ -139,7 +139,7 @@ The bar is fixed in [docs/skill-bench.md](docs/skill-bench.md#strong-claim-fixed
 **How it is measured**
 
 - **Fresh frozen sets.** Each held-out set is written by an agent that has seen no results and no skill files, and is locked (`holdout-v*.lock.json`) before any run. A set is never tuned against. Fixes are developed on separate development tasks, and each round is judged on a new set.
-- **pstack at full strength:** a pinned commit, its per-runner model settings, its subagents on Claude, and its entry skill started as `/poteto-mode` (Claude) or named in the prompt (Codex).
+- **pstack at full strength:** a pinned commit (6f131f13, 2026-10-15, through v12; 0.15.51 from the first weekly run), its per-runner model settings, its subagents on Claude, and its entry skill started as `/poteto-mode` (Claude) or named in the prompt (Codex).
 - **Judging:** 4 runs per arm per task. A judge compares every pair in both orders, blind to which pack is which, with identical-pair, known-gap and re-test controls. The judge is from the other model family by default; Claude results from v4 on are judged by Opus, the same family, and are labelled that way.
 
 **Results**

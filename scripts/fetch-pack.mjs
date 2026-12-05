@@ -5,44 +5,47 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
+const CLAUDE_MODELS = [
+  '# pstack model configuration for the Claude Code bench runner (models available to Agent).',
+  '# Same roles as /setup-pstack writes at 0.15.51, with each slug mapped to its Claude Code model.',
+  '# defaults: 3',
+  '# budget: large (xhigh)',
+  'feature, refactoring: claude-opus-5-5',
+  'bug-fix: claude-opus-5-5',
+  'perf-issue: claude-opus-5-5',
+  'hillclimb: claude-opus-5-5',
+  'judgment and prose: claude-opus-5-5',
+  'arena runners: claude-fable-5-2, claude-opus-5-5',
+  'arena cross-judge pool: claude-opus-5-5',
+  'swarm workers: claude-opus-5-5',
+  'interrogate reviewers: claude-fable-5-2, claude-opus-5-5',
+  '',
+].join('\n')
+
 /** Pinned so every bench compares against the same pack. Bump deliberately and say so in the report. */
 export const PACKS = {
   pstack: {
     repo: 'https://github.com/backnotprop/pstack',
-    commit: '6f131f137de64fdaf928278c0fd9ecec520ccbee',
-    // /setup-pstack writes ~/.agents/pstack-models.md; sealed runs cannot read home, so the bench
-    // places the same file in the workspace and the entry prompt names it.
+    // 0.15.51 (2026-12-04). Was 6f131f13 (2026-10-15) through held-out v12.
+    commit: 'dc94ac8e82547383d997359742240076e43cf474',
+    // /setup-pstack writes the settings file in home (~/.claude/rules/ on Claude Code since 0.15.28,
+    // ~/.agents/ elsewhere); sealed runs cannot read home, so the bench places the same file in the
+    // workspace, where Claude Code loads project rules, and the entry prompt names it.
     setup: {
       claude: {
-        '.agents/pstack-models.md': [
-          '# pstack model configuration for the Claude Code bench runner (models available to Agent).',
-          '# budget: large (xhigh)',
-          'feature, refactoring: claude-sonnet-5-5',
-          'bug-fix: claude-sonnet-5-5',
-          'perf-issue: claude-sonnet-5-5',
-          'hillclimb: claude-sonnet-5-5',
-          'judgment and prose: claude-opus-5-5',
-          'hardest tasks: claude-opus-5-5',
-          'how explorer: claude-sonnet-5-5',
-          'how explainer: claude-opus-5-5',
-          'arena runners: [claude-opus-5-5, claude-sonnet-5-5]',
-          'arena cross-judge pool: [claude-opus-5-5, claude-sonnet-5-5]',
-          'architect runners: [claude-opus-5-5, claude-sonnet-5-5]',
-          'interrogate reviewers: [claude-opus-5-5, claude-sonnet-5-5]',
-          'swarm workers: claude-sonnet-5-5',
-          '',
-        ].join('\n'),
+        '.agents/pstack-models.md': CLAUDE_MODELS,
+        '.claude/rules/pstack-models.md': CLAUDE_MODELS,
       },
       codex: {
         '.agents/pstack-models.md': [
           '# pstack model configuration for the Codex bench runner: subagents run on the parent model.',
+          '# defaults: 3',
           '# budget: large (xhigh)',
           'feature, refactoring: inherit-parent',
           'bug-fix: inherit-parent',
           'perf-issue: inherit-parent',
           'hillclimb: inherit-parent',
           'judgment and prose: inherit-parent',
-          'hardest tasks: inherit-parent',
           'swarm workers: inherit-parent',
           '',
         ].join('\n'),
