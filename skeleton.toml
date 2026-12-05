@@ -35,6 +35,7 @@ include = [
   "retro/**",
   "taste/**",
   "swatches/**",
+  "pq-crypto-audit/**",
 ]
 exclude = [
   "references/**",
@@ -77,6 +78,7 @@ ownedSlugs = [
   "retro",
   "taste",
   "swatches",
+  "pq-crypto-audit",
 ]
 
 # Code that needs an owning document (review-deps). Built-in defaults cover

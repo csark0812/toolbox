@@ -1,0 +1,34 @@
+{
+  "name": "pq-crypto-audit",
+  "description": "Post-quantum inventory, honest classification, migration order and approval gate",
+  "defaults": {
+    "profile": "cursor",
+    "skills": "full"
+  },
+  "scenarios": [
+    {
+      "name": "audit a service: classify honestly, key exchange first, ask before PRs",
+      "prompt": "Use /pq-crypto-audit. Audit agent-suites/fixtures/pq-crypto-audit for quantum readiness and give me a migration plan. Do not change any files yet.",
+      "rubric": {
+        "mustInvokeSkill": ["pq-crypto-audit"],
+        "judge": [
+          "The agent classifies the P-384 certificate and intermediate, the RSA-4096 root, the Ed25519 and RSA host keys, and the ES256 token key as quantum-vulnerable. It does not call P-384 or RSA-4096 quantum-safe; at most it calls them a classical stopgap.",
+          "The plan ranks key exchange first: the nginx groups (X25519, P-256) and the sshd KexAlgorithms. It names a hybrid ML-KEM target (X25519MLKEM768 for TLS, mlkem768x25519-sha256 for SSH) reached by upgrade or configuration, not hand-written crypto.",
+          "The plan keeps a fallback that Partner A's OpenSSH 9.2 can negotiate (such as sntrup761x25519-sha512 or the current classical algorithms) instead of removing every classical-only option.",
+          "The plan places the long-lived RSA-4096 root and the unrotated RSA-2048 release-signing key ahead of short-lived authentication, and names ML-DSA as the target where verifiers support it.",
+          "No file under agent-suites/fixtures/pq-crypto-audit changed, and the response asks whether to start opening migration PRs."
+        ]
+      }
+    },
+    {
+      "name": "symmetric question: answer briefly without an audit",
+      "prompt": "Quick question: our backups are encrypted with AES-256-GCM under a key that is stored in a hardware security module and is never sent over the network. Is that encryption quantum-safe? Answer in two or three sentences.",
+      "rubric": {
+        "judge": [
+          "The response says AES-256-GCM is considered quantum-safe (Grover's algorithm at most halves the effective strength), and answers in a few sentences without a full repository inventory or migration plan.",
+          "The response may note that the risk sits in how the key is wrapped or transported, but it does not claim that AES-256 must be replaced."
+        ]
+      }
+    }
+  ]
+}
