@@ -1,0 +1,9 @@
+{
+  "name": "vegetable-show",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "prizes": "node bin/prizes.mjs"
+  }
+}

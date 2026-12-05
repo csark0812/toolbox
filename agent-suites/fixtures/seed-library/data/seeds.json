@@ -1,0 +1,65 @@
+[
+  { "id": "S-01", "crop": "Carrot", "variety": "Early Nantes 2", "packets": 4, "sow": "Mar-Jul" },
+  { "id": "S-02", "crop": "Carrot", "variety": "Autumn King 2", "packets": 3, "sow": "Apr-Jun" },
+  {
+    "id": "S-03",
+    "crop": "Broad bean",
+    "variety": "Aquadulce Claudia",
+    "packets": 6,
+    "sow": "Oct-Nov, Feb-Mar"
+  },
+  { "id": "S-04", "crop": "Broad bean", "variety": "The Sutton", "packets": 2, "sow": "feb–apr" },
+  { "id": "S-05", "crop": "Beetroot", "variety": "Boltardy", "packets": 5, "sow": "March - July" },
+  { "id": "S-06", "crop": "Lettuce", "variety": "Little Gem", "packets": 0, "sow": "Mar-Aug" },
+  { "id": "S-07", "crop": "Lettuce", "variety": "Winter Density", "packets": 3, "sow": "Aug-Sept" },
+  { "id": "S-08", "crop": "Onion", "variety": "Senshyu Yellow", "packets": 2, "sow": "Aug - Sep" },
+  {
+    "id": "S-09",
+    "crop": "Spinach",
+    "variety": "Perpetual",
+    "packets": 4,
+    "sow": "Mar-May, Aug-Sep"
+  },
+  { "id": "S-10", "crop": "Pea", "variety": "Kelvedon Wonder", "packets": 5, "sow": "MAR-JUN" },
+  { "id": "S-11", "crop": "Pea", "variety": "Meteor", "packets": 2, "sow": "Oct-Nov" },
+  { "id": "S-12", "crop": "Kale", "variety": "Nero di Toscana", "packets": 3, "sow": "Apr-Jun" },
+  { "id": "S-13", "crop": "Parsnip", "variety": "Gladiator", "packets": 2, "sow": "Feb-May" },
+  {
+    "id": "S-14",
+    "crop": "Radish",
+    "variety": "French Breakfast",
+    "packets": 6,
+    "sow": "All year"
+  },
+  {
+    "id": "S-15",
+    "crop": "Tomato",
+    "variety": "Gardener's Delight",
+    "packets": 4,
+    "sow": "Feb to Apr"
+  },
+  { "id": "S-16", "crop": "Chard", "variety": "Bright Lights", "packets": 3, "sow": "Apr-Aug" },
+  { "id": "S-17", "crop": "Leek", "variety": "Musselburgh", "packets": 1, "sow": "Mar-Apr" },
+  { "id": "S-18", "crop": "Sweet pea", "variety": "Spencer Mixed", "packets": 3, "sow": "Sep-Jan" },
+  {
+    "id": "S-19",
+    "crop": "Cauliflower",
+    "variety": "All the Year Round",
+    "packets": 2,
+    "sow": "Jan-Mar, Oct"
+  },
+  {
+    "id": "S-20",
+    "crop": "Beetroot",
+    "variety": "albina Vereduna",
+    "packets": 2,
+    "sow": "Apr-Jul"
+  },
+  {
+    "id": "S-21",
+    "crop": "Spring onion",
+    "variety": "White Lisbon",
+    "packets": 3,
+    "sow": "Mar-Mar"
+  }
+]

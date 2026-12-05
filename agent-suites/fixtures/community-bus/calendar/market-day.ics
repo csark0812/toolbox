@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lizard Community Bus//Market day//EN
+BEGIN:VEVENT
+UID:market-day@lizardbus.example
+DTSTART:20261207T091500Z
+DTEND:20261207T130000Z
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Community bus to Helston market
+DESCRIPTION:Book your seat by the Friday before on 01326 290 415.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,12 @@
+{
+  "name": "tool-shed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "catalogue": "node bin/catalogue.mjs",
+    "fines": "node bin/fines.mjs",
+    "overdue": "node bin/overdue.mjs",
+    "members": "node bin/members.mjs"
+  }
+}

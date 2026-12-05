@@ -1,0 +1,12 @@
+{
+  "name": "bowls-subs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "balance": "node bin/balance.mjs",
+    "statement": "node bin/statement.mjs",
+    "pay": "node bin/pay.mjs",
+    "import-bank": "node bin/import-bank.mjs"
+  }
+}
