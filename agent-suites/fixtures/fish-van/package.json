@@ -1,0 +1,9 @@
+{
+  "name": "fish-van",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "rounds": "node bin/rounds.mjs"
+  }
+}

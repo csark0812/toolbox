@@ -1,0 +1,82 @@
+[
+  {
+    "id": "W-01",
+    "date": "2027-01-09",
+    "name": "Carn Brea circular",
+    "leader": "Jan Trevail",
+    "distance": "8 km",
+    "ascent": "350 m"
+  },
+  {
+    "id": "W-05",
+    "date": "2027-02-20",
+    "name": "Rough Tor and Brown Willy",
+    "leader": "Mike Hicks",
+    "distance": "15 km",
+    "ascent": "450 m"
+  },
+  {
+    "id": "W-02",
+    "date": "2027-01-23",
+    "name": "Zennor to St Ives",
+    "leader": "Ros Berryman",
+    "distance": "6½ miles",
+    "ascent": "1150 ft"
+  },
+  {
+    "id": "W-04",
+    "date": "2027-02-06",
+    "name": "Helford village stroll",
+    "leader": "Pat Moyle",
+    "distance": "3 mi",
+    "ascent": "60 m"
+  },
+  {
+    "id": "W-03",
+    "date": "2027-02-06",
+    "name": "Helford River",
+    "leader": "Jan Trevail",
+    "distance": "11.5 km",
+    "ascent": "280m"
+  },
+  {
+    "id": "W-10",
+    "date": "2027-02-27",
+    "name": "Siblyback Lake taster",
+    "leader": "Pat Moyle",
+    "distance": "1.1 km",
+    "ascent": "18 m"
+  },
+  {
+    "id": "W-06",
+    "date": "2027-03-06",
+    "name": "Lizard Point",
+    "leader": "Mike Hicks",
+    "distance": "12.5 KM",
+    "ascent": "300 m"
+  },
+  {
+    "id": "W-07",
+    "date": "2027-03-13",
+    "name": "Kit Hill",
+    "leader": "Ros Berryman",
+    "distance": "6.25 km",
+    "ascent": "220 m"
+  },
+  {
+    "id": "W-08",
+    "date": "2027-03-20",
+    "name": "Godrevy and the Towans",
+    "leader": "Jan Trevail",
+    "distance": "9 Miles",
+    "ascent": "200 Ft"
+  },
+  {
+    "id": "W-09",
+    "date": "2027-03-27",
+    "name": "Mousehole and Lamorna",
+    "leader": "Pat Moyle",
+    "distance": "7 km",
+    "ascent": "1,100 ft"
+  }
+]

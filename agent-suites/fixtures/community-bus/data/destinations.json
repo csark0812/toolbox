@@ -1,0 +1,10 @@
+[
+  { "name": "Helston market", "days": ["Monday"], "note": "Drops at the Guildhall" },
+  {
+    "name": "Mullion surgery",
+    "days": ["Tuesday", "Thursday"],
+    "note": "Book first on 01326 290451"
+  },
+  { "name": "Tesco Helston", "days": ["Wednesday"], "note": "Two hours to shop" },
+  { "name": "Falmouth", "days": ["Friday"], "note": "First Friday of the month only" }
+]

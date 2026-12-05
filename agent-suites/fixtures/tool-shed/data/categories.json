@@ -1,0 +1,6 @@
+[
+  { "id": "power", "name": "Power tools", "loanDays": 7, "depositPence": 1000 },
+  { "id": "access", "name": "Ladders and steps", "loanDays": 3, "depositPence": 1200 },
+  { "id": "garden", "name": "Garden tools", "loanDays": 14, "depositPence": 500 },
+  { "id": "hand", "name": "Hand tools", "loanDays": 14, "depositPence": 0 }
+]

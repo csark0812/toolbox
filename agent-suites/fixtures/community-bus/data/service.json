@@ -1,0 +1,8 @@
+{
+  "name": "Lizard Community Bus",
+  "bookingPhone": "01326 290415",
+  "bookingPhoneIntl": "+441326290415",
+  "bookingHours": "Monday to Friday, 9am to 1pm",
+  "fareAdultPence": 250,
+  "farePassHolderPence": 0
+}

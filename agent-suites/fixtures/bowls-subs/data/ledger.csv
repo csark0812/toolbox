@@ -1,0 +1,33 @@
+date,member,item,amount
+2026-04-01,Jean Tregear,Subs 2026,85.00
+2026-04-01,Bill Hocking,Subs 2026,85.00
+2026-04-01,Margaret Rule,Subs 2026,£85
+2026-04-01,Stan Pengelly,Subs 2026,85.00
+2026-04-01,Doris Kemp,Subs 2026 (country member),42.50
+2026-04-01,Ray Curnow,Subs 2026,85
+2026-04-01,Iris Bone,Life membership,"£1,000.00"
+2026-04-04,Jean Tregear,Payment,-85.00
+2026-04-04,Margaret Rule,Payment,-£85.00
+2026-04-11,Bill Hocking,Payment,-40.00
+2026-05-02,Jean Tregear,Match fee v Mullion,4.5
+2026-05-02,Bill Hocking,Match fee v Mullion,4.50
+2026-05-02,Ray Curnow,Match fee v Mullion,4.50
+2026-05-09,Stan Pengelly,Payment,-85.00
+2026-05-16,Ray Curnow,Payment,-50
+2026-05-16,Doris Kemp,Payment,-42.5
+2026-05-23,Jean Tregear,"Raffle tickets, spring draw",5.00
+2026-05-23,Margaret Rule,"Raffle tickets, spring draw",£2.50
+2026-06-06,Jean Tregear,Match fee v Porthleven,4.50
+2026-06-06,Stan Pengelly,Match fee v Porthleven,4.50
+2026-06-06,Margaret Rule,Match fee v Porthleven,4.50
+2026-06-13,Iris Bone,Payment,"-£1,000.00"
+2026-06-20,Bill Hocking,Payment,-45.00
+2026-06-20,Bill Hocking,Match fee refund (match cancelled),-4.50
+2026-07-04,Ray Curnow,Bar tab,19.99
+2026-07-04,Stan Pengelly,Bar tab,7.35
+2026-07-11,Jean Tregear,Payment,-14.00
+2026-08-01,Doris Kemp,Presentation dinner,24.00
+2026-08-01,Jean Tregear,Presentation dinner,24.00
+2026-08-01,Ray Curnow,Presentation dinner,£24
+2026-08-08,Ray Curnow,Payment,-39.49
+2026-09-05,Margaret Rule,Payment,-7.00

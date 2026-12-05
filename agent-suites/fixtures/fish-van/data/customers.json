@@ -1,0 +1,21 @@
+[
+  { "id": "C-01", "name": "Mrs Hosking", "postcode": "TR18 4AB", "day": "Tuesday" },
+  { "id": "C-02", "name": "Mr Pascoe", "postcode": "tr18 4ad", "day": "Tuesday" },
+  { "id": "C-03", "name": "Penzance Cafe", "postcode": "TR18 2QX", "day": "Tuesday" },
+  { "id": "C-04", "name": "Jenny Rowe", "postcode": "TR2 5HL", "day": "Tuesday" },
+  { "id": "C-05", "name": "Bert Laity", "postcode": "TR26  1EZ", "day": "Tuesday" },
+  { "id": "C-06", "name": "The Ship Inn", "postcode": "TR19 6PX", "day": "Tuesday" },
+  { "id": "C-07", "name": "Ann Trewin", "postcode": "TR196PX", "day": "Tuesday" },
+  { "id": "C-08", "name": "Sue Bone", "postcode": "TR20 8KA", "day": "Tuesday" },
+  { "id": "C-09", "name": "Dave Curnow", "postcode": " TR20 8DA ", "day": "Thursday" },
+  { "id": "C-10", "name": "Mary Jago", "postcode": "TR20 8DA", "day": "Thursday" },
+  { "id": "C-11", "name": "Tom Angove", "postcode": "TR27 4HZ", "day": "Thursday" },
+  { "id": "C-12", "name": "Lowen Pollard", "postcode": "TR27 4H2", "day": "Thursday" },
+  { "id": "C-13", "name": "Kit Bennetts", "postcode": "PL26 7SU", "day": "Friday" },
+  { "id": "C-14", "name": "Mrs Tonkin", "postcode": "pl25 4bb", "day": "Friday" },
+  { "id": "C-15", "name": "Truro Fish Bar", "postcode": "TR1 1UH", "day": "Friday" },
+  { "id": "C-16", "name": "Edna Hicks", "postcode": "TR11 3QE", "day": "Friday" },
+  { "id": "C-17", "name": "St Mawes Arms", "postcode": "TR2 5DR", "day": "Friday" },
+  { "id": "C-18", "name": "Gwen Rule", "postcode": "TR2 5DR", "day": "Friday" },
+  { "id": "C-19", "name": "Mrs Polglase", "postcode": "TR13 9BE", "day": "Wednesday" }
+]

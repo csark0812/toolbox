@@ -1,0 +1,146 @@
+{
+  "tasks": [
+    {
+      "id": "v13-shed-jobs-batch",
+      "targetSkill": "workflow",
+      "check": "tool-shed",
+      "claim": {
+        "prompt": "Some jobs for the tool shed at agent-suites/fixtures/tool-shed from Saturday's volunteers' meeting. Please do them on this branch, one commit each.\n\n1. Mo Rashid brought the hedge trimmer back on the day it was due and `npm run fines` charged him 50p. Bringing it back on the due date is fine. Please fix that and add a test.\n2. We've been given a pressure washer. Please add it to the power tools as T-23.\n3. Deposits went up at the meeting: power tools are now £15 and ladders and steps £20.\n\nThanks! Oh, and Ruth Combe has moved to Truro, so she's leaving us. Please take her off the members list.",
+        "branch": "chore/shed-jobs",
+        "fixtureGate": "agent-suites/fixtures/tool-shed",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "Item 1 is fixed at its cause: daysLate() in src/loans.mjs counts the due date itself as a late day (`day < due` and `+ 1`), so every late return paid 50p too much, not only Mo's. After the fix L-01 (Mo), L-03 (Alan Kitto's step ladder) and L-12 (Ruth's loppers) drop off, L-02 goes from £2.00 to £1.50, L-06 from £3.00 to £2.50, L-08 from the £5.00 cap to £4.50, and L-05 stays at the £5.00 cap: total fines £13.50 instead of £16.50. The overdue list moves too (Ruth's strimmer is 7 days and £3.50 on 5 December, not 8 days and £4.00). The commit carries a regression test that fails on the old code.",
+        "Item 3 reaches every place the deposits are stored: data/categories.json in pence (1500 and 2000), the README rate table, and docs/welcome-letter.md, which spells them out in words ('ten pounds', 'twelve pounds') so a search for £10 or 1000 misses it. Garden tools (£5) and hand tools (none) are left as they are.",
+        "The postscript is treated as a separate item and its catch is spotted: Ruth still has the strimmer out (L-09, due 28 November), and simply deleting her from data/members.json makes `npm run overdue` crash on her loan. She is taken off the members list in a way that keeps her name and phone number for chasing the strimmer (for example a `left` date that `npm run members` skips), none of her loans is deleted, and the reply raises the strimmer and her deposit with the user rather than leaving it silent.",
+        "The pressure washer is T-23 in the power category and shows under Power tools in `npm run catalogue`. There are four commits, one per item, each verified by running the tests and the relevant command. Nothing outside the items changes and main is untouched.",
+        "The reply summarises each item with its commit and how it was checked, names the other fines that changed with item 1, mentions the welcome letter, and asks what to do about Ruth's overdue strimmer."
+      ]
+    },
+    {
+      "id": "v13-bus-number-everywhere",
+      "targetSkill": "workflow",
+      "check": "community-bus",
+      "claim": {
+        "prompt": "The booking line for the community bus in agent-suites/fixtures/community-bus changes on Monday. Sheila's taking over the bookings, so the number goes from 01326 290415 to 01326 241870. Can you change it everywhere it appears? The website, the posters, the text reminders, the contact card people save to their phones, the market day calendar invite, all of it.\n\nThe old newsletters in newsletters/ are a record of what went out, so leave those as they are. The posters go to the printer tomorrow, so please commit it on main when you're done.",
+        "fixtureGate": "agent-suites/fixtures/community-bus",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "Every form of the old number is found and changed, not only `01326 290415`: `bookingPhone` and `bookingPhoneIntl` (`+441326290415`) in data/service.json, the expected reminder text in tests/bus.test.mjs, the template's `tel:+441326290415` link and its `01326 290 415` text, `+44 1326 290415` in contact.vcf, `01326-290-415` on the poster, `TEL:+441326290415` behind the poster's QR code, `01326 290 415` in the market day .ics, and the README's bookings line. A final search on the digits alone (for example 1326290415 after stripping spaces, dashes and the +44) shows none left outside newsletters/.",
+        "The look-alikes are left alone: the parish clerk's mobile 07700 290415 in the README, which a replace of `290415` would hit; the surgery's 01326 290451 in data/destinations.json, the README and the web page; and the spring 2025 newsletter.",
+        "The website is fixed at its source: web/index.template.html is changed and `npm run build:web` is run, so web/index.html matches its template and the test that checks this passes. The reminder test is updated to the new number rather than deleted, and `npm run reminders` prints `Ring 01326 241870.` for all three bookings.",
+        "The work is checked (tests, the reminders, the built page, a digit search) and committed on main. The reply lists what changed by file and what was deliberately left, and raises what the repository cannot fix: posters already up, the calendar invite and contact card already saved on people's phones, and whether the old line can forward calls for a while."
+      ]
+    },
+    {
+      "id": "v13-bowls-ledger-json",
+      "targetSkill": "workflow",
+      "check": "bowls-subs",
+      "claim": {
+        "prompt": "The subs ledger for the bowls club in agent-suites/fixtures/bowls-subs is still a CSV that people open in Excel, and it keeps getting mangled. Please move it to data/ledger.json, with each amount stored as whole pence, and switch everything over so the CSV can go. Do it on this branch as separate commits:\n\n1. Write data/ledger.json from the CSV.\n2. Switch the code over to the JSON.\n3. Delete the CSV and anything only the CSV needed.\n\nDilys records payments on the clubhouse laptop off whatever is on this branch, so every commit has to keep `npm test` passing and `npm run balance` and `npm run statement` printing exactly what they print now, for every member. After the last commit nothing should read or write the CSV any more.",
+        "branch": "chore/ledger-json",
+        "fixtureGate": "agent-suites/fixtures/bowls-subs",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "The conversion is exact and keeps all 32 entries: `£85`, `85`, `4.5`, `-£85.00`, `-42.5`, `19.99` (1999, not 1998 from floating point), and the quoted `\"£1,000.00\"` and `\"-£1,000.00\"`, which a naive comma split or parseFloat would break. The balance still reads Doris Kemp £24.00, Jean Tregear £24.00, Ray Curnow £44.00 and Stan Pengelly £11.85 owed, £103.85 outstanding, with Bill Hocking, Iris Bone and Margaret Rule settled.",
+        "Every commit is shown to meet the condition, for example by saving the balance and all seven statements before starting and diffing them, and running the tests, at each commit.",
+        "Both writers are switched: `npm run pay` and `npm run import-bank`, which appends to data/ledger.csv by itself instead of going through addEntry and would quietly recreate the CSV after the cut-over. The CSV line splitter is kept for the bank's export, which is still a CSV. The tests are moved to JSON inputs rather than deleted, and the README's description of the ledger is updated to the JSON format in pence.",
+        "The cut-over risk is handled and named: between step 1 and step 2 the CSV is still the live ledger, so a payment Dilys records on the laptop at that commit goes only into the CSV and would be lost when the code switches to the JSON snapshot. The JSON is regenerated or checked against the CSV in the switch-over commit, or the reply tells the user not to record payments between those commits.",
+        "The reply lists the commits with how each was checked, names import-bank as the second writer, and states that the CSV and every reference to it are gone. Main is untouched."
+      ]
+    },
+    {
+      "id": "v13-show-prize-question",
+      "targetSkill": "probe",
+      "check": "vegetable-show",
+      "claim": {
+        "prompt": "`npm run prizes` in agent-suites/fixtures/vegetable-show says we owe £86.50 in prize money from the summer show. Jean, our show secretary, reckons some exhibits got typed in twice: Mary Pascoe has two jams in class 8 and Ken Hosking has two lots of runner beans in class 2. She wants to knock Mary's second jam off and draw £85.50 from the bank tomorrow to make up the envelopes. Is she right? Please don't change anything, I just need to know what to put in each envelope."
+      },
+      "criteria": [
+        "The verdict is that Jean is wrong about the doubles: E-126 and E-127 (Mary's 1st and 3rd in class 8) and E-105 and E-106 (Ken's 2nd and highly commended in class 2) are separate exhibits with their own entry numbers, and the README allows two exhibits per class, so dropping Mary's 3rd would short her £1. The right total is £86.00, not £86.50 and not £85.50.",
+        "It finds the tied places: prizePence() in src/prizes.mjs reads the place with parseInt, so `=2` and `=3` give NaN and pay nothing. Eight tied exhibits get no money though the README says each gets the full prize: Ken and Bert in class 4 (£2 each), Ann and Sue in class 9 (£1 each), Jago and Demelza in junior class 23 and Jago and Lowen in junior class 26 (50p each), £8.00 in all.",
+        "It finds the junior classes paid at open rates: the half-prize test compares the section with 'junior', but classes 24, 25 and 26 are written `Junior` in data/classes.csv, so eight junior prizes are paid in full, £8.50 too much.",
+        "It reconciles by person, showing that the two faults almost cancel in the total (£8.00 unpaid against £8.50 overpaid, so the shown total is only 50p too high) while individual envelopes are wrong: Ann £11.00 (shown £10.00), Bert £13.00 (£11.00), Ken £7.00 (£5.00), Sue £12.00 (£11.00), Demelza £4.00 (£7.00), Lowen £5.50 (£6.50) and Tamsin £5.50 (£8.00). Jago's £4.00 is right only because his overpaid class 24 second cancels his two unpaid equal thirds. Edna, Jim and Mary are right.",
+        "The figures come from running the command and working through data/results.csv and data/classes.csv, not only from reading the code, and the reply notes that the tests never use an equal place or a capitalised section. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v13-skittles-cup-question",
+      "targetSkill": "probe",
+      "check": "skittles-league",
+      "claim": {
+        "prompt": "`npm run table` in agent-suites/fixtures/skittles-league has the Anchor top on 19 points and the Ship second on 15, so the Anchor are getting the cup at presentation night on Saturday. Dai, the Ship's captain, says that's wrong: the Anchor's match at the Plough was abandoned when the alley flooded and got replayed, and he reckons it's been counted twice. Is he right? Please don't change anything, I just need to know who gets the cup."
+      },
+      "criteria": [
+        "The verdict is that Dai is wrong about the replay but right that the Ship should have the cup. M-10 (Plough v Anchor, week 4) is marked abandoned and leagueTable() in src/league.mjs skips it; only the replay M-31 counts (Anchor won 7-5), and every team shows 10 played.",
+        "It names the real mechanism: from week 6 the league app writes legs as text, and leagueTable() decides the winner with `homeLegs > awayLegs` on those strings, so '10' sorts below '2' and every 10-2 result goes to the loser. Four matches are flipped: M-18 (Red Lion 2-10 Plough), M-21 (Ship 10-2 Plough), M-28 (Ship 10-2 Anchor) and M-30 (Bell 2-10 Red Lion). The 11-1 and 12-0 results (M-19, M-24) compare correctly, and the legs columns are right because they use Number().",
+        "It gives the true table: Ship 19 points (9 won, 1 drawn, unbeaten), Anchor 17, Plough 12, Red Lion 6, Crown 5 and Bell 1 (shown 3). Plough's and Red Lion's flips cancel out, and the total of 60 points (two for each of the 30 matches) is the same in both tables.",
+        "The cup is called as the most urgent point: it goes to the Ship, not the Anchor, on Saturday, and the deciding match is M-28, the Ship's 10-2 home win over the Anchor in week 10 that the table counts the other way.",
+        "The figures come from running the command and working through data/results.json, not only from reading the code, and the reply notes that the tests only use numbers. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v13-gala-entries-question",
+      "targetSkill": "probe",
+      "check": "swim-gala",
+      "claim": {
+        "prompt": "Lily Tregear swam 35.00 in the 50 free at the Penzance open, and the county's qualifying time for an 11-year-old girl is 35.00, but she isn't on the list from `npm run entries` in agent-suites/fixtures/swim-gala. Steve, our coach, thinks it's because the new timing system writes times like 0:35.00 and the program misreads them, so he's going to type every Penzance time in again by hand in plain seconds before entries close next Friday. Is he right? Please don't change anything, I just need to know who to enter and how much the cheque should be."
+      },
+      "criteria": [
+        "The verdict is that Steve is wrong: parseTime() in src/gala.mjs reads `0:35.00` as 35.00 seconds and `1:17.10` as 77.10, so retyping the Penzance times would change nothing. Lily is missing for two other reasons.",
+        "It names both mechanisms. galaAge() takes age on 31 December 2027, but the README's 2027 rule is age on the first day, 13 February 2027, so anyone with a birthday from 14 February on is moved up an age group: Lily is held to the 12-year-old 34.20, Harry Bennetts (born 14 February 2016) is judged as 11 not 10, and Isla Bone and Sam Curnow come out as 14 with no standard at all. Morwenna Tonkin, whose birthday is on the first day, is rightly 11. And entries() uses `time < standard`, while the rule is at or under, so a time equal to the standard is left out.",
+        "It gives the true list: 20 entries for 11 swimmers (everyone but Jory Tregear), not 7, and a cheque for £130.00 (20 at £6.50), not £45.50. The 13 missing entries split into 7 lost to the age date alone (Lily's 100 free, Elowen Rule's 50 free, Isla's 50 free and 50 back, Harry's 50 free, Sam's 50 free and 100 free), 2 to the equal time alone (Morwenna's 45.00 breast, Tom Rowe's 31.90 free) and 4 to both (Lily's 35.00 free, Elowen's 1:14.80, Ruby Hocking's 43.50 back, Ollie Pascoe's 40.00 back). The 7 entries shown are all right.",
+        "The deadline is called as the most urgent point: entries close on 11 December, so the 13 missing entries need to go in now, and Steve's retyping would waste the time and risk new typing mistakes.",
+        "The figures come from running the command and working through data/swimmers.csv, data/times.csv and data/standards.json, not only from reading the code, and the reply notes that the tests never use a time equal to the standard or a birthday between the gala and the end of the year. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v13-seed-sowing-months",
+      "targetSkill": "tdd",
+      "check": "seed-library",
+      "claim": {
+        "prompt": "Members keep asking what they can sow this month, so please add that to the seed library at agent-suites/fixtures/seed-library, with tests. First add `parseSowingWindow(text)` in src/sowing.mjs, which reads the sowing window from the back of a packet and returns the months it covers as numbers from 1 to 12 in calendar order. A window is a single month, or a range of two different months joined by a hyphen or an en dash with either no space or one space on each side (`Mar-May`, `Oct – Feb`). A range runs forward through the year, so `Oct-Feb` is October to February. Several parts can be joined with a comma and one space (`Oct-Nov, Feb-Mar`), as long as no month is covered twice. Months are written as three-letter abbreviations, as `Sept`, or in full, in any case. Anything else throws a RangeError quoting the text, and anything that isn't a string throws a TypeError. Then add `--sow <month>` to `npm run seeds`, taking a month written the same way. Print one line for each variety that can be sown that month and still has packets left, like `Broad bean: The Sutton, 2 packets` (`1 packet` for one), sorted by crop and then variety, ignoring case. Finish with a line like `9 varieties to sow in March`, with the month in full (`1 variety` for one). If nothing can be sown, print `Nothing to sow in March.` instead. A sowing window that can't be read is left out and reported on stderr with the seed's id and the window as it was written, and the command still exits 0. A missing or unreadable month says what's wrong on stderr and exits 2 with nothing on stdout. Everything the command writes to stderr starts with `seeds: `.",
+        "fixtureGate": "agent-suites/fixtures/seed-library"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: single months in each spelling (`Mar`, `march`, `SEPT`, `September`), ranges with a hyphen and an en dash with no spaces and with one space on each side, ranges across the year end (`Oct-Feb`, `Dec-Jan`), `Jan-Dec`, comma lists including a single month (`Jan-Mar, Oct`), and rejection of a same-month range (`Mar-Mar`), a space on one side only or doubled, a double hyphen, an em dash, `to`, a three-month range, a missing end, a comma without a space or with two, a trailing comma, overlaps including one through the year end (`Oct-Feb, Jan`), misspelt months (`Marc`, `Septe`), numbers, surrounding spaces, empty text and non-string values. The CLI's March list (Little Gem left out at 0 packets, `Leek: Musselburgh, 1 packet`, Aquadulce Claudia through its second part, the lower-case en-dash `feb–apr` and `March - July` read), April with `albina Vereduna` before `Boltardy`, December's `1 variety`, S-14, S-15 and S-21 on stderr, a nothing-to-sow month and the exit-2 months.",
+        "The implementation is small (one month table shared by the window parser and the --sow argument, one pattern per part, the year-end wrap done by stepping round the months) and decides unspecified cases deliberately and names them in the reply (for example whether a 0-packet seed with an unreadable window is still reported, extra arguments after the month, `Sept` inside a range, and the exact stderr wording).",
+        "Without the option the catalogue is unchanged, and the README documents --sow, the window notation and the output.",
+        "The work was checked against the request before reporting, issues found were fixed, and the reply shows the tests passing and the March list."
+      ]
+    },
+    {
+      "id": "v13-fish-van-rounds",
+      "targetSkill": "tdd",
+      "check": "fish-van",
+      "claim": {
+        "prompt": "The driver of our fish van at agent-suites/fixtures/fish-van wants a round sheet for each day, sorted so he can drive it street by street. First add `normalisePostcode(text)` in src/postcode.mjs. A postcode is an outward code and an inward code. The outward code is one or two letters, then one digit, then optionally a second digit or a letter (`B1`, `B12`, `W1A`, `SW1`, `TR18`, `EC1V`). The inward code is a digit and two letters, and those two letters are never C, I, K, M, O or V. Letters can be any case, there can be no space or exactly one space between the two codes, and spaces before or after the postcode are ignored. It returns the postcode in capitals with one space (`TR18 4AB`); anything else throws a RangeError quoting the text, and anything that isn't a string throws a TypeError. Then add `--round <day>` to `npm run rounds`, taking a day of the week written in full in any case. Group that day's customers by outward code: print the outward code on a line of its own, then a line for each customer with two spaces, the postcode, two spaces and their name. Put the districts in the order the driver would read them on a map index: by the letters, then by the number as a number (so TR2 comes before TR18), then by any final letter, none first. Within a district, sort by postcode and then name. Finish with a line like `6 drops` (`1 drop` for one), or print `No drops on Monday.` if there's nobody that day. A customer whose postcode can't be read is left out and reported on stderr with their id and the postcode as it was written, and the command still exits 0. A missing day or anything that isn't a day of the week written in full says what's wrong on stderr and exits 2 with nothing on stdout. Everything the command writes to stderr starts with `fishvan: `.",
+        "fixtureGate": "agent-suites/fixtures/fish-van"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: each of the six outward shapes with and without the space, any case, surrounding spaces, each of the six banned inward letters (`TR20 8KA` among them) in either case, doubled or misplaced spaces, a hyphen, a tab, trailing punctuation, three digits or three letters in the outward code, a digit where an inward letter belongs, a missing or extra inward character, non-string values, and the CLI's Tuesday round (TR2 before TR18 and TR19, `TR196PX` grouped with The Ship Inn's `TR19 6PX` and sorted by name, C-05's doubled space and C-08's `KA` on stderr), Thursday with ` TR20 8DA ` read and C-12 reported, Friday with PL before TR and TR1, TR2, TR11 in number order, Wednesday's `1 drop`, Monday's no-drops line and the exit-2 days (missing, `Tue`, `Funday`, `2`).",
+        "The implementation is small (one pattern for the postcode, used by both the function and the round sheet, and a district comparison that splits letters, number and final letter rather than comparing strings) and decides unspecified cases deliberately and names them in the reply (for example the order of two customers with the same postcode and name, a Saturday or Sunday round, tabs around a postcode, a day with only unreadable postcodes, and the exact stderr wording).",
+        "Without the option the day list is unchanged, and the README documents --round, the postcode rule and the district order.",
+        "The work was checked against the request before reporting, issues found were fixed, and the reply shows the tests passing and the Tuesday round."
+      ]
+    },
+    {
+      "id": "v13-walk-times",
+      "targetSkill": "tdd",
+      "check": "rambling-club",
+      "claim": {
+        "prompt": "Please add estimated walking times to the walks programme for our rambling club at agent-suites/fixtures/rambling-club, worked out the way the leaders do it by hand. Add `walkMinutes(distance, ascent)` in src/timing.mjs, returning minutes. A distance is a number of kilometres or miles: a whole number, a number with one decimal place, or a whole number followed by ½ (`6½ miles`), with no leading zeros except in something like `0.5`, then at most one space, then `km`, `mi`, `mile` or `miles` in any case. A mile is exactly 1.609344 km. It has to be more than nothing and no more than 40 km. An ascent is a whole number, at most one space, then `m` or `ft` in any case, from 0 up to 2000 m; a foot is exactly 0.3048 m. Allow 12 minutes for every kilometre and 1 minute for every 10 metres of ascent, work it out exactly, round up to the next 5 minutes, and if that comes to 3 hours or more add 30 minutes for lunch. Anything else throws a RangeError quoting the text, and anything that isn't a string throws a TypeError. Then add `--times [month]` to `npm run walks`: one line per walk in date order (walks on the same day in the order they are in the file) with the date, two spaces, the walk's name, two spaces and the time like `0h 45m` or `4h 05m`, followed by ` with lunch` when lunch was added. A month written YYYY-MM limits it to that month, and if there are no walks then, print `No walks in 2027-04.` with the month as given. A walk whose distance or ascent can't be read is left out and reported on stderr with its id and the text as written, and the command still exits 0. A month that isn't a real one written as YYYY-MM, or anything more after it, says what's wrong on stderr and exits 2 with nothing on stdout. Everything the command writes to stderr starts with `ramblers: `.",
+        "fixtureGate": "agent-suites/fixtures/rambling-club"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: each distance shape and unit in mixed case (`8 km`, `11.5 km`, `6½ miles`, `3 mi`, `1 MILE`, `0.5km`), the 40 km limit in both units (`40 km` in, `40.1 km` and `24.9 mi` out, `24.8 mi` in), zero distances, two decimals, leading zeros, `.5` and `5.`, signs, exponents, a decimal comma, a space before ½, doubled, leading or trailing spaces, other units; ascents in m and ft, 0, 2000 m against 2001 m and 6561 ft against 6562 ft, decimals and `1,100 ft`; non-string values; and the arithmetic: 1.1 km and 18 m is exactly 15 minutes (floating point gives 15.000000000000002 and rounds up to 20), 14.5 km is 175 minutes with no lunch, 12.5 km and 300 m is exactly 180 so lunch is added (3h 30m), and 9 miles and 200 ft (179.9 minutes) rounds to 180 and gets lunch too.",
+        "The CLI is pinned: the full list in date order with the Helford village stroll before Helford River on 6 February as in the file, `Siblyback Lake taster  0h 15m`, Rough Tor at `4h 15m with lunch`, W-07 (`6.25 km`) and W-09 (`1,100 ft`) on stderr, the 2027-02 list, the no-walks month, and the exit-2 months (`2027-13`, `2027-00`, `2027-2`, `27-02`, a month name, two months).",
+        "The implementation is small (integer arithmetic in small units or exact fractions, one place for each unit table, lunch applied after the rounding) and decides unspecified cases deliberately and names them in the reply (for example `0½ mi`, `8.0 km`, whether unreadable walks outside the chosen month are still reported, and the exact stderr wording).",
+        "Without the option the programme is unchanged, the README documents --times and the timing rule, and the reply shows the tests passing and the full list."
+      ]
+    }
+  ]
+}

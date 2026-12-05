@@ -1,0 +1,10 @@
+{
+  "name": "community-bus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "reminders": "node bin/reminders.mjs",
+    "build:web": "node src/build-web.mjs"
+  }
+}

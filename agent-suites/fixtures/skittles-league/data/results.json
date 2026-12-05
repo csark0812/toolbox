@@ -1,0 +1,283 @@
+[
+  {
+    "id": "M-01",
+    "week": 1,
+    "home": "Anchor",
+    "away": "Crown",
+    "homeLegs": 8,
+    "awayLegs": 4,
+    "status": "played"
+  },
+  {
+    "id": "M-02",
+    "week": 1,
+    "home": "Ship",
+    "away": "Bell",
+    "homeLegs": 9,
+    "awayLegs": 3,
+    "status": "played"
+  },
+  {
+    "id": "M-03",
+    "week": 1,
+    "home": "Plough",
+    "away": "Red Lion",
+    "homeLegs": 7,
+    "awayLegs": 5,
+    "status": "played"
+  },
+  {
+    "id": "M-04",
+    "week": 2,
+    "home": "Bell",
+    "away": "Anchor",
+    "homeLegs": 4,
+    "awayLegs": 8,
+    "status": "played"
+  },
+  {
+    "id": "M-05",
+    "week": 2,
+    "home": "Red Lion",
+    "away": "Crown",
+    "homeLegs": 6,
+    "awayLegs": 6,
+    "status": "played"
+  },
+  {
+    "id": "M-06",
+    "week": 2,
+    "home": "Plough",
+    "away": "Ship",
+    "homeLegs": 5,
+    "awayLegs": 7,
+    "status": "played"
+  },
+  {
+    "id": "M-07",
+    "week": 3,
+    "home": "Anchor",
+    "away": "Red Lion",
+    "homeLegs": 9,
+    "awayLegs": 3,
+    "status": "played"
+  },
+  {
+    "id": "M-08",
+    "week": 3,
+    "home": "Bell",
+    "away": "Plough",
+    "homeLegs": 5,
+    "awayLegs": 7,
+    "status": "played"
+  },
+  {
+    "id": "M-09",
+    "week": 3,
+    "home": "Crown",
+    "away": "Ship",
+    "homeLegs": 4,
+    "awayLegs": 8,
+    "status": "played"
+  },
+  {
+    "id": "M-10",
+    "week": 4,
+    "home": "Plough",
+    "away": "Anchor",
+    "status": "abandoned",
+    "homeLegs": 4,
+    "awayLegs": 2,
+    "note": "Alley flooded after six legs; replayed in week 11"
+  },
+  {
+    "id": "M-11",
+    "week": 4,
+    "home": "Ship",
+    "away": "Red Lion",
+    "homeLegs": 8,
+    "awayLegs": 4,
+    "status": "played"
+  },
+  {
+    "id": "M-12",
+    "week": 4,
+    "home": "Crown",
+    "away": "Bell",
+    "homeLegs": 7,
+    "awayLegs": 5,
+    "status": "played"
+  },
+  {
+    "id": "M-13",
+    "week": 5,
+    "home": "Anchor",
+    "away": "Ship",
+    "homeLegs": 6,
+    "awayLegs": 6,
+    "status": "played"
+  },
+  {
+    "id": "M-14",
+    "week": 5,
+    "home": "Plough",
+    "away": "Crown",
+    "homeLegs": 8,
+    "awayLegs": 4,
+    "status": "played"
+  },
+  {
+    "id": "M-15",
+    "week": 5,
+    "home": "Red Lion",
+    "away": "Bell",
+    "homeLegs": 7,
+    "awayLegs": 5,
+    "status": "played"
+  },
+  {
+    "id": "M-16",
+    "week": 6,
+    "home": "Crown",
+    "away": "Anchor",
+    "homeLegs": "3",
+    "awayLegs": "9",
+    "status": "played"
+  },
+  {
+    "id": "M-17",
+    "week": 6,
+    "home": "Bell",
+    "away": "Ship",
+    "homeLegs": "4",
+    "awayLegs": "8",
+    "status": "played"
+  },
+  {
+    "id": "M-18",
+    "week": 6,
+    "home": "Red Lion",
+    "away": "Plough",
+    "homeLegs": "2",
+    "awayLegs": "10",
+    "status": "played"
+  },
+  {
+    "id": "M-19",
+    "week": 7,
+    "home": "Anchor",
+    "away": "Bell",
+    "homeLegs": "11",
+    "awayLegs": "1",
+    "status": "played"
+  },
+  {
+    "id": "M-20",
+    "week": 7,
+    "home": "Crown",
+    "away": "Red Lion",
+    "homeLegs": "6",
+    "awayLegs": "6",
+    "status": "played"
+  },
+  {
+    "id": "M-21",
+    "week": 7,
+    "home": "Ship",
+    "away": "Plough",
+    "homeLegs": "10",
+    "awayLegs": "2",
+    "status": "played"
+  },
+  {
+    "id": "M-22",
+    "week": 8,
+    "home": "Red Lion",
+    "away": "Anchor",
+    "homeLegs": "4",
+    "awayLegs": "8",
+    "status": "played"
+  },
+  {
+    "id": "M-23",
+    "week": 8,
+    "home": "Plough",
+    "away": "Bell",
+    "homeLegs": "7",
+    "awayLegs": "5",
+    "status": "played"
+  },
+  {
+    "id": "M-24",
+    "week": 8,
+    "home": "Ship",
+    "away": "Crown",
+    "homeLegs": "12",
+    "awayLegs": "0",
+    "status": "played"
+  },
+  {
+    "id": "M-25",
+    "week": 9,
+    "home": "Anchor",
+    "away": "Plough",
+    "homeLegs": "8",
+    "awayLegs": "4",
+    "status": "played"
+  },
+  {
+    "id": "M-26",
+    "week": 9,
+    "home": "Red Lion",
+    "away": "Ship",
+    "homeLegs": "3",
+    "awayLegs": "9",
+    "status": "played"
+  },
+  {
+    "id": "M-27",
+    "week": 9,
+    "home": "Bell",
+    "away": "Crown",
+    "homeLegs": "6",
+    "awayLegs": "6",
+    "status": "played"
+  },
+  {
+    "id": "M-28",
+    "week": 10,
+    "home": "Ship",
+    "away": "Anchor",
+    "homeLegs": "10",
+    "awayLegs": "2",
+    "status": "played"
+  },
+  {
+    "id": "M-29",
+    "week": 10,
+    "home": "Crown",
+    "away": "Plough",
+    "homeLegs": "5",
+    "awayLegs": "7",
+    "status": "played"
+  },
+  {
+    "id": "M-30",
+    "week": 10,
+    "home": "Bell",
+    "away": "Red Lion",
+    "homeLegs": "2",
+    "awayLegs": "10",
+    "status": "played"
+  },
+  {
+    "id": "M-31",
+    "week": 11,
+    "home": "Plough",
+    "away": "Anchor",
+    "homeLegs": "5",
+    "awayLegs": "7",
+    "status": "played",
+    "note": "Replay of the abandoned week 4 match"
+  }
+]
