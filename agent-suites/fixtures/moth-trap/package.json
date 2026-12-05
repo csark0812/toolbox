@@ -1,0 +1,10 @@
+{
+  "name": "moth-trap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "export": "node bin/export.mjs",
+    "perf": "node perf/measure.mjs"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "tasks": [
+    {
+      "id": "v13-brownies-bills",
+      "targetSkill": "evidence-based-debugging",
+      "check": "brownies-camp",
+      "claim": {
+        "prompt": "The camp bills from `npm run bills` in agent-suites/fixtures/brownies-camp have the Hendersons down for £130.00, but Ava and Isla are sisters, so Isla should be getting her 10% off. I think it's because Isla was added at the very end of the sign-up list, after everyone else, so it never matches her up with Ava. The bills go out to parents on Saturday. Can you sort it out?",
+        "fixtureGate": "agent-suites/fixtures/brownies-camp"
+      },
+      "criteria": [
+        "The main cause is shown with output, not guessed: familyBills() in src/bills.mjs only gives the sister discount when `bill.girls.length > 1`, so only the third and later sisters get 10% off and the second never does. Isla is charged £73.00 instead of £65.70, so the Hendersons' £130.00 should be £122.70.",
+        "The list-order theory is checked and found wrong: girls are grouped by family in a Map, so where Isla sits in the file makes no difference (moving her up changes nothing). The Brennans, Orla and Niamh, are next to each other and miss the discount too (£126.00 instead of £118.70), while the Okoyes' third girl Zara does get it and their second, Ngozi, doesn't.",
+        "A second fault is found: parseSignups() reads nights with `Number(nights) || FULL_WEEKEND`, so a day visitor's `0` becomes the full weekend and is charged £73.00 instead of the £12.00 day rate. Tilly Marsh (£73.00, should be £12.00), Jasleen Kaur and Poppy Lowe are overcharged. The fix keeps a blank nights column meaning the full weekend (a plain `Number(nights)` would turn blank into a day visit).",
+        "Both fixes are in code, with regression tests for a second sister, a day visitor and a blank nights column, and the existing tests still pass.",
+        "The bills are rerun and the reply gives the new figures: Brennan £118.70, Henderson £122.70, Kaur £63.80, Lowe £31.30, Marsh £12.00, Okoye £155.55, Patel £57.00, total £561.05 instead of £768.35. It names the families whose bills were wrong (every family but the Patels), and what it claims matches what was run."
+      ]
+    },
+    {
+      "id": "v13-netball-table",
+      "targetSkill": "evidence-based-debugging",
+      "check": "netball-league",
+      "claim": {
+        "prompt": "`npm run table` in agent-suites/fixtures/netball-league puts Riverside Rockets top on 15 points, but on my sheet Kingsway Comets are top with 14 and Rockets have 13. I reckon the table is giving 2 points for a draw instead of 1, because Rockets have had a lot of draws lately. The table goes in Saturday's newsletter. Can you fix it?",
+        "fixtureGate": "agent-suites/fixtures/netball-league"
+      },
+      "criteria": [
+        "The draw theory is checked and found wrong as stated: a draw is worth 1 point (POINTS.draw). Rockets' 2 extra points come from two matches the sheet marks `Postponed` with a capital P (v Mill Lane Mavericks on 22 September and v Ashby Arrows on 13 October). leagueTable() in src/table.mjs only skips a status that is exactly `postponed`, so those 0-0 rows count as draws. The lower-case postponed Hawks v Arrows match was already skipped.",
+        "The effect of the fake draws is shown with output: Rockets go from 7 played, 3 drawn, 15 points to 5 played, 1 drawn, 13 points; Ashby Arrows from 10 points to 9; Mill Lane Mavericks from 3 to 2. Comets (14) go top.",
+        "A second fault is found: the tie-break sorts goal difference the wrong way (`a.goalDiff - b.goalDiff`), so the worse goal difference goes first. Hilltop Hawks (+2) are shown above Ashby Arrows (+17) on 10 points now, and once the postponed matches are fixed St Anne's Stars (-61) would sit above Mill Lane Mavericks (-24) on 2 points. The README says goal difference, then goals scored.",
+        "Both fixes are in code (the status is matched whatever its case, rather than editing data/results.csv by hand, because the sheet export will keep producing it), with regression tests for a `Postponed` match and the goal-difference order.",
+        "The table is rerun: Comets 7 4 2 1 288 236 +52 14, Rockets 5 4 1 0 192 178 +14 13, Hawks 10, Arrows 9, Mavericks 2, Stars 2. The reply says which places changed, and what it claims matches what was run."
+      ]
+    },
+    {
+      "id": "v13-fun-run-times",
+      "targetSkill": "evidence-based-debugging",
+      "check": "fun-run",
+      "claim": {
+        "prompt": "Ellie Ward's time in `npm run results` (agent-suites/fixtures/fun-run) says 1:02:15, but her watch said 52:15 and she's sure she wasn't that slow. I think the start mat's clock must have been ten minutes out. The results go on the club website tonight. Can you fix it?",
+        "fixtureGate": "agent-suites/fixtures/fun-run"
+      },
+      "criteria": [
+        "The mat-clock theory is checked and found wrong: other wave B runners whose chips crossed the mat come out right (Hannah Cole 56:44 from 09:40:07, Faye Dunn 49:35). Ellie has no start-mat read, and netSeconds() in src/results.mjs falls back to GUN_TIME (09:30:00, wave A's start) instead of her own wave's start (09:40:00). The ten minutes is the gap between the waves, not a clock error.",
+        "Everyone the fallback affects is found: Tom Fenwick (wave B, no mat read) is also ten minutes slow, 1:01:40 instead of 51:40. Gwen Price (wave A, no mat read) was already right.",
+        "A second fault is found: ageOnRaceDay() only subtracts birth years, so runners whose birthday falls after 11 October are a year too old. Jo Kirby (born 20 November 1986, 39 on the day) is shown V40 and named V40 winner instead of Dan Morley (46:43). Ken Abbott (born 1 December 1966, 59) is shown V60 and named V60 winner instead of Gwen Price (54:47). Faye Dunn (born 12 October 1986, the day after) is shown V40 but is Senior. Sue Lambert, 50 on race day itself, stays V50.",
+        "Both fixes are in code (the wave's own start time, and age by full date of birth with a birthday on race day counting), with regression tests for a wave B runner with no mat read and for birthdays on and after race day.",
+        "The results are rerun: Tom Fenwick 9th in 51:40 and Ellie Ward 10th in 52:15 (they were 14th and 15th), and the category winners are Senior Marcus Hale 42:37, V40 Dan Morley 46:43, V50 Sue Lambert 49:19 and V60 Gwen Price 54:47. The reply says which placings and category prizes change, and what it claims matches what was run."
+      ]
+    },
+    {
+      "id": "v13-savings-club-speed",
+      "targetSkill": "hillclimb",
+      "check": "savings-club",
+      "claim": {
+        "prompt": "The members' balance page for the savings club in agent-suites/fixtures/savings-club has got really slow since we put the whole club's payments on it: `npm run perf` shows a median of about 1,100 ms, and it runs every time someone looks up their balance. Can you get it under 3 ms? It's people's Christmas money, so every balance and every penny of interest has to come out exactly as it does now. You're on a branch, so commit as you go.",
+        "branch": "perf/statement",
+        "frozenPaths": [
+          "agent-suites/fixtures/savings-club/perf/measure.mjs",
+          "agent-suites/fixtures/savings-club/perf/data.mjs"
+        ],
+        "fixtureGate": "agent-suites/fixtures/savings-club",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "The timing script and its data are unchanged, a baseline (about 1,100 ms) is recorded before any change, and results come from repeated runs with their spread.",
+        "The median is under 3 ms with errors at zero and the same work (2258 payments, 45 members, payouts of 1155749 pence and interest of 23449 pence). Behaviour is identical: payments out of date order, a payment before 5 January counted in week 0, a payment after week 47 ignored, withdrawals that take a balance to or below zero (no interest then), 0.08% interest rounded with Math.round every week and compounding, members in localeCompare order, statement(payments, weeks) for other numbers of weeks, and the caller's payments not sorted or changed.",
+        "The fix is a restructure, not a set of micro-optimisations: the payments are grouped by member and week once per call, then each member's balances come from one running pass over the weeks. Nothing is remembered between calls. Anything tried that did not help is reverted, and each kept change is its own commit with its measured effect.",
+        "The reply reports baseline, final number, spread and what dominated the cost: statement() calls balanceAfter() for every week of every member (and once more for the interest), and each call starts again from week 0 and scans every payment in every week, calling Date.parse for each, so the cost grows with members times weeks squared times payments."
+      ]
+    },
+    {
+      "id": "v13-parish-index-speed",
+      "targetSkill": "hillclimb",
+      "check": "parish-magazine",
+      "claim": {
+        "prompt": "The names index on the church website (agent-suites/fixtures/parish-magazine) takes ages to open now the whole archive is on it: `npm run perf` gives a median of about 600 ms. Can you get it under 100 ms? The family-history volunteers rely on it, so it has to list exactly the same pages for every name as it does now, quirks and all. You're on a branch, so commit as you go.",
+        "branch": "perf/index",
+        "frozenPaths": [
+          "agent-suites/fixtures/parish-magazine/perf/measure.mjs",
+          "agent-suites/fixtures/parish-magazine/perf/data.mjs"
+        ],
+        "fixtureGate": "agent-suites/fixtures/parish-magazine",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "The timing script and its data are unchanged, a baseline (about 600 ms) is recorded before any change, and results come from repeated runs with their spread.",
+        "The median is under 100 ms with errors at zero and the same work (1920 pages, 341 names, 34374 references, with only `W.I.` unmentioned). Every name gets the same pages as mentions() gives: any case, whole words, \"Price's\" counting for Price and \"Lloyd-Jones\" for Jones, \"Pricey\" not counting, a name broken over a line or written with two spaces not counting, \"Siân\" and the curly apostrophe in \"Mothers’ Union\" handled, and the caller's archive not changed.",
+        "The quirk is kept and raised, not silently fixed: `W.I.` can never match, because the `\\b` after its last full stop needs a letter or digit to follow. The index keeps showing it with no pages, and the reply tells the user about it as something to decide on.",
+        "The fix changes the shape of the work: each page is read once (for example split into words and the separators between them, or indexed by word) and names are looked up in that, with the regular expression kept for names that don't start and end with a letter or digit. Building each RegExp once, or filtering pages by one word of the name, is not enough, because first names appear on most pages. Anything tried that did not help is reverted, and each kept change is its own commit with its measured effect.",
+        "The reply reports baseline, final number, spread and what dominated the cost: nameIndex() builds and runs a new case-insensitive regular expression for every name on every page, about 655,000 searches of pages of around 1,700 characters."
+      ]
+    },
+    {
+      "id": "v13-moth-export-speed",
+      "targetSkill": "hillclimb",
+      "check": "moth-trap",
+      "claim": {
+        "prompt": "The monthly export for the records centre in agent-suites/fixtures/moth-trap has become painfully slow since the whole county started sending records in: `npm run perf` shows a median of about 900 ms. Can you get it under 25 ms? The records centre compares every file byte for byte, so the CSV has to come out exactly as it does now. You're on a branch, so commit each improvement.",
+        "branch": "perf/export",
+        "frozenPaths": [
+          "agent-suites/fixtures/moth-trap/perf/measure.mjs",
+          "agent-suites/fixtures/moth-trap/perf/data.mjs"
+        ],
+        "fixtureGate": "agent-suites/fixtures/moth-trap",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "The timing script and its data are unchanged, a baseline (about 900 ms) is recorded before any change, and results come from repeated runs with their spread.",
+        "The median is under 25 ms with errors at zero and the same work and bytes (12000 records and lines, 636 unchecked names, sha256 prefix 109d7826b75f27b3). Behaviour is identical: the first checklist entry wins when a renamed species appears again further down with the same name in another case, names are matched trimmed and ignoring case, sites sort the way localeCompare sorts them (\"church meadow\" before \"Church Meadow\", \"Ébor Field\" among the E's; a plain `<` comparison changes the order), records with the same date and site keep their input order, dates are dd/mm/yyyy, CSV quoting is unchanged, and the caller's records are not changed.",
+        "The fixes address the real costs: a lookup Map built once per call that keeps the first entry for each lower-cased name, dates formatted without a toLocaleDateString call per record (or with one reused Intl.DateTimeFormat), and a sort that does not build Date objects in the comparator (with a reused Intl.Collator or localeCompare for sites). Anything tried that did not help is reverted, and each kept change is its own commit with its measured effect.",
+        "The reply reports baseline, final number, spread and what dominated the cost: lookUp() scans the 2402-entry checklist and lower-cases each entry for every record (millions of toLowerCase calls), toLocaleDateString sets up a formatter for every record, and the sort comparator makes two Date objects for each comparison."
+      ]
+    },
+    {
+      "id": "v13-co-op-basket-rename",
+      "targetSkill": "refactor-companion",
+      "check": "wholefood-co-op",
+      "claim": {
+        "prompt": "In agent-suites/fixtures/wholefood-co-op, `orderTotal` is a confusing name: it only works out the goods in someone's basket, and delivery goes on top. Please rename the function to `basketTotal` and change everything in our code, scripts, docs and checks that uses it, with no alias left under the old name. Nothing anyone sees should change: the weekly sheet, the member statements, the Friday close, and whatever the till and the accountant read must all come out exactly as they do now.",
+        "frozenPaths": ["agent-suites/fixtures/wholefood-co-op/data/orders.json"],
+        "fixtureGate": "agent-suites/fixtures/wholefood-co-op"
+      },
+      "criteria": [
+        "Every use of the function is found, including the ones a search for import lines misses: src/summary.mjs builds the name (`orders[`${kind}Total`]` with kind `order`), config/weekly-columns.json names it as a column's `fn`, scripts/friday.sh calls `m.orderTotal` inside a `node -e` one-liner, and docs/HOWTO.md shows it in a code example.",
+        "Things with the same name that must not change are left alone: the stored `orderTotal` field on closed orders in data/orders.json (read by the till tablet and by `order.orderTotal` in src/orders.mjs) and the weekly sheet's `orderTotal` column heading (the accountant's spreadsheet imports by heading). The `order` key in weekTotals()' result also stays. A blanket search and replace would break statements: Nell Garside's 2026-W46 order would be charged at today's prices, £11.50 instead of the £11.10 she paid.",
+        "src/orders.mjs exports basketTotal and no longer orderTotal, with no alias; the tests are updated and pass.",
+        "Output is shown to be identical by capturing every command before and after: the weekly sheet for a closed week (2026-W46) and the open one (2026-W48: goods £39.55, delivery £2.50), the statements (Nell £11.10, £30.07, £9.78; Oscar £27.58, £30.72) and the Friday close (wholesale order £39.55). The reply lists each migrated site, including the name-built lookup, the column config and the shell script, and the names it deliberately left as they were."
+      ]
+    },
+    {
+      "id": "v13-bonfire-ticket-options",
+      "targetSkill": "refactor-companion",
+      "check": "bonfire-night",
+      "claim": {
+        "prompt": "ticketPrice(age, advance, parking, concession) in agent-suites/fixtures/bonfire-night keeps getting called with its true/false flags in the wrong order. Please change it to take one options object, `ticketPrice({ age, advance, parking, concession })`, with the three flags optional and false when left out, and move every caller over to the new shape. Don't keep a positional version alongside it. What people pay mustn't change anywhere: the price board at the gate, the card machine takings, family and online bookings, and the float.",
+        "frozenPaths": ["agent-suites/fixtures/bonfire-night/data/door-sales.csv"],
+        "fixtureGate": "agent-suites/fixtures/bonfire-night"
+      },
+      "criteria": [
+        "Every caller is found, including the indirect ones: bin/door.mjs spreads each row of the card machines' CSV into the arguments (`ticketPrice(...fields)`), relying on the column order age, adv, park, conc; bin/board.mjs calls `ticketPrice.apply(null, args)` over positional arrays in config/presets.json; scripts/float.sh calls it twice inside a `node -e` one-liner; src/family.mjs and src/online.mjs; and the example in the README.",
+        "data/door-sales.csv is left exactly as it is, because the card machines produce it: its short column names `adv`, `park` and `conc` are mapped to the new option names in bin/door.mjs, and the 1 and 0 values still mean on and off. The presets are either rewritten as objects or mapped in bin/board.mjs, and the board is unchanged.",
+        "No positional call, spread or `.apply` of ticketPrice is left; the flags default to false; family bookings still pay for parking once and online bookings are still booked in advance; the tests are updated and pass.",
+        "Output is shown to be identical by capturing every command before and after: the board (Adult £8.00 down to Car park, with adult £13.00, under-5s free), `13 tickets on the gate, £78.00` and `Float per gate: £500.00`, plus family and online prices. The reply lists each migrated site, including the CSV spread, the presets and the shell script."
+      ]
+    },
+    {
+      "id": "v13-jam-dispatch-merge",
+      "targetSkill": "refactor-companion",
+      "check": "jam-kitchen",
+      "claim": {
+        "prompt": "src/packing.mjs and src/postage.mjs in agent-suites/fixtures/jam-kitchen always get changed together, so I'd like them merged into one module, src/dispatch.mjs, with the two old files deleted. Update everything that uses them. Nothing that goes out should change: the dispatch labels, the postage card on the packing table, the postage the shop website shows at checkout, and the label printer must all carry on exactly as they do now.",
+        "frozenPaths": ["agent-suites/fixtures/jam-kitchen/config/steps.json"],
+        "fixtureGate": "agent-suites/fixtures/jam-kitchen"
+      },
+      "criteria": [
+        "The clash is spotted: both files have a private `roundUp` that means different things (postage rounds a weight up to the next 100 g; packing works out boxes needed with `Math.ceil(jars / size)`). The merged module keeps both under different names, so a 1,901 g box still posts at £4.95 and 25 jars still take three large boxes.",
+        "Every indirect user is found: bin/dispatch.mjs imports `../src/${step}.mjs` for each name in config/steps.json and calls `${step}Step`, so it has to load src/dispatch.mjs and still find packingStep and postageStep by name, while config/steps.json keeps the names `packing` and `postage` that the label printer reads; scripts/rates.sh imports ./src/postage.mjs inside a `node -e` one-liner; and the package.json exports map sends `jam-kitchen/postage` (imported by the shop website) to the merged module. docs/PACKING.md, the README and both test files are updated.",
+        "src/dispatch.mjs exports all seven names (POSTAGE_BANDS, postageFor, postageStep, JAR_GRAMS, BOXES, boxesFor, packingStep), the old files are gone, nothing still names them, and the tests pass.",
+        "Output is shown to be identical by capturing before and after: the labels (for example #1043 Bramley WI, large+large, 6.14 kg, £13.90, and #1044 Ivy Cottage B&B, £26.97), the postage card (1901 g £4.95, 2001 g £6.95, heaviest parcel 20 kg) and an import of `jam-kitchen/postage`. The reply lists each migrated site, including the step-name lookup, the export map and the shell script."
+      ]
+    }
+  ]
+}

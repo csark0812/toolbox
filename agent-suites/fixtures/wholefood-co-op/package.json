@@ -1,0 +1,11 @@
+{
+  "name": "wholefood-co-op",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "weekly": "node bin/co-op.mjs weekly",
+    "statement": "node bin/co-op.mjs statement",
+    "friday": "sh scripts/friday.sh"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "Adult": [30, false, false, false],
+  "Adult, booked": [30, true, false, false],
+  "Concession": [70, false, false, true],
+  "Concession, booked": [70, true, false, true],
+  "Child (5 to 15)": [10, false, false, false],
+  "Child, booked": [10, true, false, false],
+  "Under 5": [3, false, false, false],
+  "Under 5, booked": [3, true, false, false],
+  "Car park, with adult": [30, false, true, false]
+}
