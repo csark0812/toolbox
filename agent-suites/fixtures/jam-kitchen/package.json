@@ -1,0 +1,13 @@
+{
+  "name": "jam-kitchen",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./postage": "./src/postage.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dispatch": "node bin/dispatch.mjs",
+    "rates": "sh scripts/rates.sh"
+  }
+}

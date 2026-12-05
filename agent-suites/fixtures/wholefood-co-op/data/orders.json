@@ -1,0 +1,56 @@
+[
+  {
+    "week": "2026-W46",
+    "member": "Nell Garside",
+    "delivery": true,
+    "lines": [
+      { "item": "oats-1kg", "qty": 2 },
+      { "item": "tahini", "qty": 1 }
+    ],
+    "orderTotal": 860
+  },
+  {
+    "week": "2026-W46",
+    "member": "Oscar Feld",
+    "delivery": false,
+    "lines": [
+      { "item": "olive-oil-1l", "qty": 2 },
+      { "item": "rice-brown-2kg", "qty": 2 }
+    ],
+    "orderTotal": 2758
+  },
+  {
+    "week": "2026-W47",
+    "member": "Nell Garside",
+    "delivery": true,
+    "lines": [
+      { "item": "olive-oil-1l", "qty": 3 },
+      { "item": "dates-per-100g", "qty": 5 }
+    ],
+    "orderTotal": 3007
+  },
+  {
+    "week": "2026-W48",
+    "member": "Nell Garside",
+    "delivery": true,
+    "lines": [
+      { "item": "lentils-500g", "qty": 3 },
+      { "item": "eco-washing-up-per-100ml", "qty": 7.5 }
+    ]
+  },
+  {
+    "week": "2026-W48",
+    "member": "Oscar Feld",
+    "delivery": true,
+    "lines": [
+      { "item": "olive-oil-1l", "qty": 3 },
+      { "item": "peanut-butter", "qty": 1 }
+    ]
+  },
+  {
+    "week": "2026-W48",
+    "member": "Priti Rao",
+    "delivery": false,
+    "lines": [{ "item": "dates-per-100g", "qty": 2.5 }]
+  }
+]

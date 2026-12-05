@@ -1,0 +1,10 @@
+{
+  "name": "savings-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "statement": "node bin/statement.mjs",
+    "perf": "node perf/measure.mjs"
+  }
+}

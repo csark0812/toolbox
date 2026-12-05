@@ -1,0 +1,9 @@
+{
+  "name": "fun-run",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "results": "node bin/results.mjs"
+  }
+}

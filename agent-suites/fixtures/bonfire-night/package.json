@@ -1,0 +1,11 @@
+{
+  "name": "bonfire-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "board": "node bin/board.mjs",
+    "door": "node bin/door.mjs",
+    "float": "sh scripts/float.sh"
+  }
+}

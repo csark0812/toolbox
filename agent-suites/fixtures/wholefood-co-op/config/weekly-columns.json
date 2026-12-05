@@ -1,0 +1,6 @@
+[
+  { "header": "member", "field": "member" },
+  { "header": "orderTotal", "fn": "orderTotal" },
+  { "header": "delivery", "fn": "deliveryTotal" },
+  { "header": "charged", "fn": "charged" }
+]
