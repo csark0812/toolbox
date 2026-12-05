@@ -8,7 +8,7 @@ This repository is a Claude Code plugin and the `csark0812` plugin marketplace. 
 
 | Plugin     | Source                                 | What it installs                                                                                                                        |
 | ---------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All 26 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
+| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
 | `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                  |
 | `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md` |
 
