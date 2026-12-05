@@ -1,0 +1,4 @@
+[
+  { "id": "cl-1", "name": "Glenys", "cottages": ["ty-gwyn", "ysgubor"] },
+  { "id": "cl-2", "name": "Aled", "cottages": ["bwthyn", "stabal"] }
+]

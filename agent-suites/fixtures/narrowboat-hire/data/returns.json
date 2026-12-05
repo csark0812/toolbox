@@ -1,0 +1,34 @@
+[
+  {
+    "ref": "NB-31",
+    "hirer": "The Parrys",
+    "boat": "Kingfisher",
+    "hoursOut": "1331.9",
+    "hoursBack": "1342.7",
+    "refuelled": false
+  },
+  {
+    "ref": "NB-32",
+    "hirer": "Mr and Mrs Dale",
+    "boat": "Heron",
+    "hoursOut": "2210.4",
+    "hoursBack": "2216.0",
+    "refuelled": false
+  },
+  {
+    "ref": "NB-33",
+    "hirer": "The Ellis family",
+    "boat": "Otter",
+    "hoursOut": "874.5",
+    "hoursBack": "899.1",
+    "refuelled": true
+  },
+  {
+    "ref": "NB-34",
+    "hirer": "S. Okafor",
+    "boat": "Moorhen",
+    "hoursOut": "1540.0",
+    "hoursBack": "1552.3",
+    "refuelled": false
+  }
+]

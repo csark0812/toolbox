@@ -1,0 +1,22 @@
+[
+  {
+    "id": "s-1",
+    "customerId": "c-1",
+    "loaf": "white bloomer",
+    "pricePence": 520,
+    "quarterStart": "2026-07-04",
+    "quarterEnd": "2026-09-26",
+    "paused": [],
+    "creditPence": 0
+  },
+  {
+    "id": "s-2",
+    "customerId": "c-2",
+    "loaf": "seeded rye",
+    "pricePence": 610,
+    "quarterStart": "2026-07-04",
+    "quarterEnd": "2026-09-26",
+    "paused": ["2026-08-15"],
+    "creditPence": 610
+  }
+]

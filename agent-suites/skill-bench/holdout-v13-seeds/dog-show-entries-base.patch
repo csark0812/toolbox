@@ -1,0 +1,130 @@
+diff --git a/agent-suites/fixtures/dog-show-entries/README.md b/agent-suites/fixtures/dog-show-entries/README.md
+index 31b37bc..6196818 100644
+--- a/agent-suites/fixtures/dog-show-entries/README.md
++++ b/agent-suites/fixtures/dog-show-entries/README.md
+@@ -4,7 +4,11 @@ The entries list for the dog section of the Llan Agricultural Show. `data/entrie
+ 
+ ## Entries list
+ 
+-The dog section's secretary prints the list on show morning for the entries tent, one line per entry in the order they came in.
++The dog section's secretary prints the list on show morning for the entries tent, one line per entry in the order they came in, with the numbers of the classes entered.
++
++## Classes
++
++Entries give class numbers from the schedule, which is in `data/schedule.json`. Class 12, Junior handler, is free to enter: the show pays for its rosettes, so nobody is charged for it.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/dog-show-entries/data/entries.json b/agent-suites/fixtures/dog-show-entries/data/entries.json
+index 6c09b05..5e0b31b 100644
+--- a/agent-suites/fixtures/dog-show-entries/data/entries.json
++++ b/agent-suites/fixtures/dog-show-entries/data/entries.json
+@@ -3,35 +3,35 @@
+     "ref": "E-01",
+     "owner": "Mrs Jones",
+     "dog": "Bramble",
+-    "classes": ["Best puppy", "Dog the judges would most like to take home"],
++    "classes": [1, 4],
+     "received": "2026-02-20"
+   },
+   {
+     "ref": "E-02",
+     "owner": "Mr Ahmed",
+     "dog": "Pip",
+-    "classes": ["Waggiest tail"],
++    "classes": [2],
+     "received": "2026-03-01"
+   },
+   {
+     "ref": "E-03",
+     "owner": "The Morris family",
+     "dog": "Scout",
+-    "classes": ["Best rescue", "Dog the judges would most like to take home", "Junior handler"],
++    "classes": [3, 4, 12],
+     "received": "2026-03-05"
+   },
+   {
+     "ref": "E-04",
+     "owner": "Ms Grant",
+     "dog": "Tess",
+-    "classes": ["Junior handler"],
++    "classes": [12],
+     "received": "2026-03-02"
+   },
+   {
+     "ref": "E-05",
+     "owner": "Mr Osei",
+     "dog": "Rolo",
+-    "classes": ["Best puppy", "Waggiest tail", "Best rescue"],
++    "classes": [1, 2, 3],
+     "received": "2026-03-02"
+   }
+ ]
+diff --git a/agent-suites/fixtures/dog-show-entries/data/schedule.json b/agent-suites/fixtures/dog-show-entries/data/schedule.json
+new file mode 100644
+index 0000000..84643bd
+--- /dev/null
++++ b/agent-suites/fixtures/dog-show-entries/data/schedule.json
+@@ -0,0 +1,7 @@
++[
++  { "number": 1, "name": "Best puppy" },
++  { "number": 2, "name": "Waggiest tail" },
++  { "number": 3, "name": "Best rescue" },
++  { "number": 4, "name": "Dog the judges would most like to take home" },
++  { "number": 12, "name": "Junior handler", "free": true }
++]
+diff --git a/agent-suites/fixtures/dog-show-entries/src/entries.mjs b/agent-suites/fixtures/dog-show-entries/src/entries.mjs
+index d0104d2..7e84e25 100644
+--- a/agent-suites/fixtures/dog-show-entries/src/entries.mjs
++++ b/agent-suites/fixtures/dog-show-entries/src/entries.mjs
+@@ -5,6 +5,5 @@ export function loadEntries(path = 'data/entries.json') {
+ }
+ 
+ export function entryLine(entry) {
+-  const count = entry.classes.length
+-  return `${entry.ref}  ${entry.owner}  ${entry.dog}  ${count} ${count === 1 ? 'class' : 'classes'}`
++  return `${entry.ref}  ${entry.owner}  ${entry.dog}  classes ${entry.classes.join(', ')}`
+ }
+diff --git a/agent-suites/fixtures/dog-show-entries/src/schedule.mjs b/agent-suites/fixtures/dog-show-entries/src/schedule.mjs
+new file mode 100644
+index 0000000..047aa69
+--- /dev/null
++++ b/agent-suites/fixtures/dog-show-entries/src/schedule.mjs
+@@ -0,0 +1,9 @@
++import { readFileSync } from 'node:fs'
++
++export function loadSchedule(path = 'data/schedule.json') {
++  return JSON.parse(readFileSync(path, 'utf8'))
++}
++
++export function className(number, schedule = loadSchedule()) {
++  return schedule.find((entry) => entry.number === number)?.name
++}
+diff --git a/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs b/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
+index c9e3168..ed34835 100644
+--- a/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
++++ b/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
+@@ -1,14 +1,21 @@
+ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+ import { entryLine } from '../src/entries.mjs'
++import { className } from '../src/schedule.mjs'
+ 
+ test('a line names the entry, the owner and the dog', () => {
++  const entry = { ref: 'E-1', owner: 'A. Owner', dog: 'Fly', classes: [2], received: '2026-02-01' }
++  assert.match(entryLine(entry), /^E-1 {2}A\. Owner {2}Fly/)
++})
++
++test('a line lists the class numbers from the schedule', () => {
+   const entry = {
+     ref: 'E-1',
+     owner: 'A. Owner',
+     dog: 'Fly',
+-    classes: ['Waggiest tail'],
++    classes: [1, 12],
+     received: '2026-02-01',
+   }
+-  assert.match(entryLine(entry), /^E-1 {2}A\. Owner {2}Fly/)
++  assert.match(entryLine(entry), /classes 1, 12$/)
++  assert.equal(className(12), 'Junior handler')
+ })

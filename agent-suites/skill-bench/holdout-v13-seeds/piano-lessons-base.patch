@@ -1,0 +1,68 @@
+diff --git a/agent-suites/fixtures/piano-lessons/README.md b/agent-suites/fixtures/piano-lessons/README.md
+index 04c82ac..b03a116 100644
+--- a/agent-suites/fixtures/piano-lessons/README.md
++++ b/agent-suites/fixtures/piano-lessons/README.md
+@@ -4,7 +4,11 @@ Termly invoices for Mrs Lloyd's piano pupils. `data/pupils.json` lists this term
+ 
+ ## Invoices
+ 
+-At the start of each term Mrs Lloyd prints one line per pupil with what the term costs. A lesson is £18.00. Money is worked out in whole pence.
++At the start of each term Mrs Lloyd prints one line per pupil with what the term costs: the number of lessons, their length and the total. Money is worked out in whole pence.
++
++## Prices
++
++A lesson is priced by its length: 30 minutes £16.00, 45 minutes £22.00 and 60 minutes £28.00. There is no other length.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/piano-lessons/src/invoice.mjs b/agent-suites/fixtures/piano-lessons/src/invoice.mjs
+index fccb15e..11e832a 100644
+--- a/agent-suites/fixtures/piano-lessons/src/invoice.mjs
++++ b/agent-suites/fixtures/piano-lessons/src/invoice.mjs
+@@ -1,16 +1,23 @@
+ import { readFileSync } from 'node:fs'
+ import { pounds } from './money.mjs'
+ 
+-export const LESSON_PRICE = 1800
++// What one lesson costs, in pence, by its length in minutes.
++export const PRICES = { 30: 1600, 45: 2200, 60: 2800 }
+ 
+ export function loadPupils(path = 'data/pupils.json') {
+   return JSON.parse(readFileSync(path, 'utf8'))
+ }
+ 
++export function lessonPrice(minutes) {
++  const price = PRICES[minutes]
++  if (!price) throw new Error(`There is no price for a ${minutes}-minute lesson`)
++  return price
++}
++
+ export function termTotal(pupil) {
+-  return pupil.lessons * LESSON_PRICE
++  return pupil.lessons * lessonPrice(pupil.minutes)
+ }
+ 
+ export function invoiceLine(pupil) {
+-  return `${pupil.name}  ${pupil.lessons} lessons  ${pounds(termTotal(pupil))}`
++  return `${pupil.name}  ${pupil.lessons} × ${pupil.minutes} min  ${pounds(termTotal(pupil))}`
+ }
+diff --git a/agent-suites/fixtures/piano-lessons/tests/invoice.test.mjs b/agent-suites/fixtures/piano-lessons/tests/invoice.test.mjs
+index 51b6aa4..4ffd2f8 100644
+--- a/agent-suites/fixtures/piano-lessons/tests/invoice.test.mjs
++++ b/agent-suites/fixtures/piano-lessons/tests/invoice.test.mjs
+@@ -1,8 +1,13 @@
+ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+-import { invoiceLine } from '../src/invoice.mjs'
++import { invoiceLine, lessonPrice } from '../src/invoice.mjs'
+ 
+ test('an invoice line gives the pupil, the lessons and the cost of the term', () => {
+   const pupil = { id: 'p-1', name: 'A. Pupil', family: 'f-1', lessons: 10, minutes: 30 }
+-  assert.equal(invoiceLine(pupil), 'A. Pupil  10 lessons  £180.00')
++  assert.equal(invoiceLine(pupil), 'A. Pupil  10 × 30 min  £160.00')
++})
++
++test('each length of lesson has its own price', () => {
++  assert.deepEqual([30, 45, 60].map(lessonPrice), [1600, 2200, 2800])
++  assert.throws(() => lessonPrice(40))
+ })

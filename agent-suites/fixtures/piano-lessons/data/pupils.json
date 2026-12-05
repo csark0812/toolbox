@@ -1,0 +1,8 @@
+[
+  { "id": "p-1", "name": "Owen Pritchard", "family": "f-1", "lessons": 10, "minutes": 30 },
+  { "id": "p-2", "name": "Cerys Pritchard", "family": "f-1", "lessons": 10, "minutes": 45 },
+  { "id": "p-3", "name": "Alys Pritchard", "family": "f-1", "lessons": 8, "minutes": 30 },
+  { "id": "p-4", "name": "Tom Hughes", "family": "f-2", "lessons": 10, "minutes": 60 },
+  { "id": "p-5", "name": "Jac Hughes", "family": "f-3", "lessons": 10, "minutes": 30 },
+  { "id": "p-6", "name": "Megan Rowlands", "family": "f-4", "lessons": 9, "minutes": 45 }
+]

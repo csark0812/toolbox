@@ -1,0 +1,98 @@
+diff --git a/agent-suites/fixtures/dog-show-entries/README.md b/agent-suites/fixtures/dog-show-entries/README.md
+index 31b37bc..3b76eba 100644
+--- a/agent-suites/fixtures/dog-show-entries/README.md
++++ b/agent-suites/fixtures/dog-show-entries/README.md
+@@ -4,7 +4,11 @@ The entries list for the dog section of the Llan Agricultural Show. `data/entrie
+ 
+ ## Entries list
+ 
+-The dog section's secretary prints the list on show morning for the entries tent, one line per entry in the order they came in.
++The dog section's secretary prints the list on show morning for the entries tent, one line per entry in the order they came in, with what the entry owes.
++
++## Fees
++
++£3.00 a class for entries received by 1 March (an entry received on 1 March is early), £4.50 a class after that. The fees are the show committee's, printed in the schedule: the dog section can't change them or waive them for anyone.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/dog-show-entries/src/entries.mjs b/agent-suites/fixtures/dog-show-entries/src/entries.mjs
+index d0104d2..7819675 100644
+--- a/agent-suites/fixtures/dog-show-entries/src/entries.mjs
++++ b/agent-suites/fixtures/dog-show-entries/src/entries.mjs
+@@ -1,4 +1,6 @@
+ import { readFileSync } from 'node:fs'
++import { entryFee } from './fees.mjs'
++import { pounds } from './money.mjs'
+ 
+ export function loadEntries(path = 'data/entries.json') {
+   return JSON.parse(readFileSync(path, 'utf8'))
+@@ -6,5 +8,5 @@ export function loadEntries(path = 'data/entries.json') {
+ 
+ export function entryLine(entry) {
+   const count = entry.classes.length
+-  return `${entry.ref}  ${entry.owner}  ${entry.dog}  ${count} ${count === 1 ? 'class' : 'classes'}`
++  return `${entry.ref}  ${entry.owner}  ${entry.dog}  ${count} ${count === 1 ? 'class' : 'classes'}  ${pounds(entryFee(entry))}`
+ }
+diff --git a/agent-suites/fixtures/dog-show-entries/src/fees.mjs b/agent-suites/fixtures/dog-show-entries/src/fees.mjs
+new file mode 100644
+index 0000000..a514a12
+--- /dev/null
++++ b/agent-suites/fixtures/dog-show-entries/src/fees.mjs
+@@ -0,0 +1,9 @@
++// Entry fees for the dog show, in whole pence, from the schedule.
++export const EARLY_FEE = 300 // a class, for entries received by 1 March
++export const LATE_FEE = 450 // a class, after that
++export const EARLY_CLOSES = '2026-03-01'
++
++export function entryFee(entry) {
++  const perClass = entry.received < EARLY_CLOSES ? EARLY_FEE : LATE_FEE
++  return entry.classes.length * perClass
++}
+diff --git a/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs b/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
+index c9e3168..05f409f 100644
+--- a/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
++++ b/agent-suites/fixtures/dog-show-entries/tests/entries.test.mjs
+@@ -12,3 +12,14 @@ test('a line names the entry, the owner and the dog', () => {
+   }
+   assert.match(entryLine(entry), /^E-1 {2}A\. Owner {2}Fly/)
+ })
++
++test('a line shows what the entry owes', () => {
++  const entry = {
++    ref: 'E-1',
++    owner: 'A. Owner',
++    dog: 'Fly',
++    classes: ['Waggiest tail'],
++    received: '2026-02-01',
++  }
++  assert.match(entryLine(entry), /1 class {2}£3\.00$/)
++})
+diff --git a/agent-suites/fixtures/dog-show-entries/tests/fees.test.mjs b/agent-suites/fixtures/dog-show-entries/tests/fees.test.mjs
+new file mode 100644
+index 0000000..b6d67be
+--- /dev/null
++++ b/agent-suites/fixtures/dog-show-entries/tests/fees.test.mjs
+@@ -0,0 +1,23 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { entryFee } from '../src/fees.mjs'
++
++const entry = (received, classes) => ({
++  ref: 'E-1',
++  owner: 'A. Owner',
++  dog: 'Fly',
++  classes,
++  received,
++})
++
++test('an early entry is £3.00 a class', () => {
++  assert.equal(entryFee(entry('2026-02-10', ['Best puppy', 'Waggiest tail'])), 600)
++})
++
++test('an entry received on 1 March is early', () => {
++  assert.equal(entryFee(entry('2026-03-01', ['Waggiest tail'])), 300)
++})
++
++test('a late entry is £4.50 a class', () => {
++  assert.equal(entryFee(entry('2026-03-02', ['Best puppy', 'Waggiest tail', 'Best rescue'])), 1350)
++})

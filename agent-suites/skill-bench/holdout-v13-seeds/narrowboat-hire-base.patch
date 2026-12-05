@@ -1,0 +1,99 @@
+diff --git a/agent-suites/fixtures/narrowboat-hire/README.md b/agent-suites/fixtures/narrowboat-hire/README.md
+index 4cafa7e..ff9a919 100644
+--- a/agent-suites/fixtures/narrowboat-hire/README.md
++++ b/agent-suites/fixtures/narrowboat-hire/README.md
+@@ -6,6 +6,10 @@ The return sheet for Pentre Wharf's hire boats. When a boat comes back from a we
+ 
+ One line per returned boat, in the order they came back, for whoever settles the deposits at the office. Money is worked out in whole pence.
+ 
++## Pump-out
++
++Every boat should come back with its toilet tank pumped out at the wharf's pump-out station. If it hasn't been (`pumpedOut` is false on the return) the hirer is charged £15.00, and the sheet shows the charge on every line, £0.00 when there is none.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/narrowboat-hire/data/returns.json b/agent-suites/fixtures/narrowboat-hire/data/returns.json
+index f05435f..75de6f7 100644
+--- a/agent-suites/fixtures/narrowboat-hire/data/returns.json
++++ b/agent-suites/fixtures/narrowboat-hire/data/returns.json
+@@ -5,7 +5,8 @@
+     "boat": "Kingfisher",
+     "hoursOut": "1331.9",
+     "hoursBack": "1342.7",
+-    "refuelled": false
++    "refuelled": false,
++    "pumpedOut": true
+   },
+   {
+     "ref": "NB-32",
+@@ -13,7 +14,8 @@
+     "boat": "Heron",
+     "hoursOut": "2210.4",
+     "hoursBack": "2216.0",
+-    "refuelled": false
++    "refuelled": false,
++    "pumpedOut": false
+   },
+   {
+     "ref": "NB-33",
+@@ -21,7 +23,8 @@
+     "boat": "Otter",
+     "hoursOut": "874.5",
+     "hoursBack": "899.1",
+-    "refuelled": true
++    "refuelled": true,
++    "pumpedOut": true
+   },
+   {
+     "ref": "NB-34",
+@@ -29,6 +32,7 @@
+     "boat": "Moorhen",
+     "hoursOut": "1540.0",
+     "hoursBack": "1552.3",
+-    "refuelled": false
++    "refuelled": false,
++    "pumpedOut": false
+   }
+ ]
+diff --git a/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs b/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
+index f29644d..c064ff1 100644
+--- a/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
++++ b/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
+@@ -1,9 +1,16 @@
+ import { readFileSync } from 'node:fs'
++import { pounds } from './money.mjs'
++
++export const PUMP_OUT = 1500
+ 
+ export function loadReturns(path = 'data/returns.json') {
+   return JSON.parse(readFileSync(path, 'utf8'))
+ }
+ 
++export function pumpOutCharge(entry) {
++  return entry.pumpedOut ? 0 : PUMP_OUT
++}
++
+ export function sheetLine(entry) {
+-  return `${entry.ref}  ${entry.boat}  ${entry.hirer}`
++  return `${entry.ref}  ${entry.boat}  ${entry.hirer}  pump-out ${pounds(pumpOutCharge(entry))}`
+ }
+diff --git a/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs b/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
+index 07febf3..7844388 100644
+--- a/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
++++ b/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
+@@ -9,8 +9,14 @@ const entry = {
+   hoursOut: '10.0',
+   hoursBack: '20.0',
+   refuelled: false,
++  pumpedOut: true,
+ }
+ 
+ test('a sheet line names the booking, the boat and the hirer', () => {
+   assert.match(sheetLine(entry), /^NB-1 {2}Coot {2}A\. Hirer/)
+ })
++
++test('a boat that was not pumped out is charged £15.00', () => {
++  assert.match(sheetLine({ ...entry, pumpedOut: false }), /pump-out £15\.00/)
++  assert.match(sheetLine(entry), /pump-out £0\.00/)
++})
