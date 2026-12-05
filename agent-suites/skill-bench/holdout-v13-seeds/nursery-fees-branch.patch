@@ -1,0 +1,108 @@
+diff --git a/agent-suites/fixtures/nursery-fees/README.md b/agent-suites/fixtures/nursery-fees/README.md
+index 9eda2ce..d9e2c9a 100644
+--- a/agent-suites/fixtures/nursery-fees/README.md
++++ b/agent-suites/fixtures/nursery-fees/README.md
+@@ -8,6 +8,10 @@ Monthly invoices for Little Acorns nursery. `data/children.json` lists the child
+ - A month's invoice covers every session from the 1st to the last day of that month.
+ - The invoice is rounded once, to the penny, at the end. Nothing is rounded session by session.
+ 
++## Funded hours
++
++Children with funded hours (`funded: true`) have the government's 15 hours a week in term time, taken as up to 3 hours off each day they come in during term. A morning and an afternoon on the same day share that day's 3 hours. A day with less than 3 hours booked is free, but funded hours are never paid out: unused hours do not take anything off other days, and no invoice goes below nothing. Outside term every hour is charged.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/nursery-fees/src/invoice.mjs b/agent-suites/fixtures/nursery-fees/src/invoice.mjs
+index fe84d4f..aa7edd5 100644
+--- a/agent-suites/fixtures/nursery-fees/src/invoice.mjs
++++ b/agent-suites/fixtures/nursery-fees/src/invoice.mjs
+@@ -1,6 +1,8 @@
+ import { pounds } from './money.mjs'
++import { inTerm } from './terms.mjs'
+ 
+ export const RATE = 650 // pence an hour
++export const FUNDED_HOURS_PER_DAY = 3
+ 
+ const minutes = (time) => {
+   const [hours, mins] = time.split(':').map(Number)
+@@ -11,14 +13,30 @@ export function sessionHours(session) {
+   return (minutes(session.end) - minutes(session.start)) / 60
+ }
+ 
+-export function monthlyInvoice(child, month, sessions) {
++// The first and last day of a YYYY-MM month.
++function monthBounds(month) {
++  const [year, number] = month.split('-').map(Number)
++  const last = new Date(Date.UTC(year, number, 0)).toISOString().slice(0, 10)
++  return [`${month}-01`, last]
++}
++
++export function monthlyInvoice(child, month, sessions, terms = []) {
++  const [first, last] = monthBounds(month)
+   const mine = sessions.filter(
+-    (session) => session.child === child.id && session.date.startsWith(month),
++    (session) => session.child === child.id && session.date > first && session.date <= last,
+   )
+-  const hours = mine.reduce((sum, session) => sum + sessionHours(session), 0)
+-  return Math.round(hours * RATE)
++  // Funded hours are per day, so a morning and an afternoon on the same day share them.
++  const days = Map.groupBy(mine, (session) => session.date)
++  let pence = 0
++  for (const [date, daySessions] of days) {
++    let hours = daySessions.reduce((sum, session) => sum + sessionHours(session), 0)
++    if (child.funded && inTerm(date, terms)) hours -= FUNDED_HOURS_PER_DAY
++    pence += hours * RATE
++  }
++  return Math.round(pence)
+ }
+ 
+ export function invoiceLine(child, month, nursery) {
+-  return `${child.name}  ${month}  ${pounds(monthlyInvoice(child, month, nursery.sessions))}`
++  const pence = monthlyInvoice(child, month, nursery.sessions, nursery.terms)
++  return `${child.name}  ${month}  ${pounds(pence)}`
+ }
+diff --git a/agent-suites/fixtures/nursery-fees/src/terms.mjs b/agent-suites/fixtures/nursery-fees/src/terms.mjs
+new file mode 100644
+index 0000000..c29a8d0
+--- /dev/null
++++ b/agent-suites/fixtures/nursery-fees/src/terms.mjs
+@@ -0,0 +1,3 @@
++export function inTerm(date, terms) {
++  return terms.some((term) => date >= term.start && date <= term.end)
++}
+diff --git a/agent-suites/fixtures/nursery-fees/tests/funded.test.mjs b/agent-suites/fixtures/nursery-fees/tests/funded.test.mjs
+new file mode 100644
+index 0000000..0523fa8
+--- /dev/null
++++ b/agent-suites/fixtures/nursery-fees/tests/funded.test.mjs
+@@ -0,0 +1,29 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { monthlyInvoice } from '../src/invoice.mjs'
++
++const terms = [{ name: 'Autumn', start: '2026-09-03', end: '2026-12-18' }]
++const child = { id: 'ch-9', name: 'A. Child', family: 'fam-9', funded: true }
++
++test('a funded child has 3 hours off each day in term', () => {
++  const sessions = [{ child: 'ch-9', date: '2026-09-14', start: '08:00', end: '13:00' }]
++  assert.equal(monthlyInvoice(child, '2026-09', sessions, terms), 1300)
++})
++
++test("a morning and an afternoon share the day's funded hours", () => {
++  const sessions = [
++    { child: 'ch-9', date: '2026-09-16', start: '08:00', end: '11:00' },
++    { child: 'ch-9', date: '2026-09-16', start: '13:00', end: '15:15' },
++  ]
++  assert.equal(monthlyInvoice(child, '2026-09', sessions, terms), 1463)
++})
++
++test('outside term a funded child pays for every hour', () => {
++  const sessions = [{ child: 'ch-9', date: '2026-09-02', start: '08:00', end: '13:00' }]
++  assert.equal(monthlyInvoice(child, '2026-09', sessions, terms), 3250)
++})
++
++test('a child without funded hours pays for every hour in term', () => {
++  const sessions = [{ child: 'ch-9', date: '2026-09-14', start: '08:00', end: '13:00' }]
++  assert.equal(monthlyInvoice({ ...child, funded: false }, '2026-09', sessions, terms), 3250)
++})

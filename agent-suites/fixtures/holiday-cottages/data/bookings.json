@@ -1,0 +1,52 @@
+[
+  {
+    "id": "b-1",
+    "cottage": "ty-gwyn",
+    "name": "Mr R. Patel",
+    "email": "r.patel@example.com",
+    "phone": "07700 900123",
+    "arrive": "2026-08-08",
+    "depart": "2026-08-15",
+    "guests": 4
+  },
+  {
+    "id": "b-2",
+    "cottage": "ty-gwyn",
+    "name": "The Henderson family",
+    "email": "hendersons@example.net",
+    "phone": "07700 900456",
+    "arrive": "2026-08-15",
+    "depart": "2026-08-22",
+    "guests": 6
+  },
+  {
+    "id": "b-3",
+    "cottage": "ysgubor",
+    "name": "Ms L. Byrne",
+    "email": "l.byrne@example.org",
+    "phone": "07700 900789",
+    "arrive": "2026-08-10",
+    "depart": "2026-08-14",
+    "guests": 2
+  },
+  {
+    "id": "b-4",
+    "cottage": "bwthyn",
+    "name": "Dr and Mr Okoro",
+    "email": "okoro.family@example.com",
+    "phone": "07700 900321",
+    "arrive": "2026-08-09",
+    "depart": "2026-08-16",
+    "guests": 2
+  },
+  {
+    "id": "b-5",
+    "cottage": "stabal",
+    "name": "The Wilsons",
+    "email": "wilsons@example.co.uk",
+    "phone": "07700 900654",
+    "arrive": "2026-08-15",
+    "depart": "2026-08-22",
+    "guests": 5
+  }
+]

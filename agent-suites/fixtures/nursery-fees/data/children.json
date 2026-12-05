@@ -1,0 +1,6 @@
+[
+  { "id": "ch-1", "name": "Noah Price", "family": "fam-1", "funded": false },
+  { "id": "ch-2", "name": "Isla Morgan", "family": "fam-2", "funded": true },
+  { "id": "ch-3", "name": "Ffion Morgan", "family": "fam-2", "funded": true },
+  { "id": "ch-4", "name": "Leo Davies", "family": "fam-3", "funded": true }
+]

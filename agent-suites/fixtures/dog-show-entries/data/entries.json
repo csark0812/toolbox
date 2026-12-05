@@ -1,0 +1,37 @@
+[
+  {
+    "ref": "E-01",
+    "owner": "Mrs Jones",
+    "dog": "Bramble",
+    "classes": ["Best puppy", "Dog the judges would most like to take home"],
+    "received": "2026-02-20"
+  },
+  {
+    "ref": "E-02",
+    "owner": "Mr Ahmed",
+    "dog": "Pip",
+    "classes": ["Waggiest tail"],
+    "received": "2026-03-01"
+  },
+  {
+    "ref": "E-03",
+    "owner": "The Morris family",
+    "dog": "Scout",
+    "classes": ["Best rescue", "Dog the judges would most like to take home", "Junior handler"],
+    "received": "2026-03-05"
+  },
+  {
+    "ref": "E-04",
+    "owner": "Ms Grant",
+    "dog": "Tess",
+    "classes": ["Junior handler"],
+    "received": "2026-03-02"
+  },
+  {
+    "ref": "E-05",
+    "owner": "Mr Osei",
+    "dog": "Rolo",
+    "classes": ["Best puppy", "Waggiest tail", "Best rescue"],
+    "received": "2026-03-02"
+  }
+]

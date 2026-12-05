@@ -1,0 +1,93 @@
+diff --git a/agent-suites/fixtures/narrowboat-hire/README.md b/agent-suites/fixtures/narrowboat-hire/README.md
+index 4cafa7e..7169b05 100644
+--- a/agent-suites/fixtures/narrowboat-hire/README.md
++++ b/agent-suites/fixtures/narrowboat-hire/README.md
+@@ -4,7 +4,11 @@ The return sheet for Pentre Wharf's hire boats. When a boat comes back from a we
+ 
+ ## Return sheet
+ 
+-One line per returned boat, in the order they came back, for whoever settles the deposits at the office. Money is worked out in whole pence.
++One line per returned boat, in the order they came back, for whoever settles the deposits at the office, with the fuel to charge. Money is worked out in whole pence.
++
++## Fuel
++
++The engine burns 1.5 litres an hour and diesel is charged at the price in the hire agreement (£1.20 a litre for the 2026 season). We charge for the engine hours used, to the tenth of an hour, rounded once to the penny. A hirer who filled the tank before bringing the boat back (`refuelled`) pays no fuel. Dewi sets the price once a year for the next season's agreements; it never changes during a season.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/narrowboat-hire/src/fuel.mjs b/agent-suites/fixtures/narrowboat-hire/src/fuel.mjs
+new file mode 100644
+index 0000000..2ddd887
+--- /dev/null
++++ b/agent-suites/fixtures/narrowboat-hire/src/fuel.mjs
+@@ -0,0 +1,11 @@
++// Fuel used on a hire, from the engine-hours meter, in whole pence.
++export const LITRES_PER_HOUR = 1.5
++export const PRICE_PER_LITRE = 120 // pence a litre: the 2026 season's hire agreement
++
++export function engineHours(entry) {
++  return parseInt(entry.hoursBack) - parseInt(entry.hoursOut)
++}
++
++export function fuelCharge(entry) {
++  return Math.round(engineHours(entry) * LITRES_PER_HOUR * PRICE_PER_LITRE)
++}
+diff --git a/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs b/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
+index f29644d..1d91990 100644
+--- a/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
++++ b/agent-suites/fixtures/narrowboat-hire/src/sheet.mjs
+@@ -1,9 +1,11 @@
+ import { readFileSync } from 'node:fs'
++import { fuelCharge } from './fuel.mjs'
++import { pounds } from './money.mjs'
+ 
+ export function loadReturns(path = 'data/returns.json') {
+   return JSON.parse(readFileSync(path, 'utf8'))
+ }
+ 
+ export function sheetLine(entry) {
+-  return `${entry.ref}  ${entry.boat}  ${entry.hirer}`
++  return `${entry.ref}  ${entry.boat}  ${entry.hirer}  fuel ${pounds(fuelCharge(entry))}`
+ }
+diff --git a/agent-suites/fixtures/narrowboat-hire/tests/fuel.test.mjs b/agent-suites/fixtures/narrowboat-hire/tests/fuel.test.mjs
+new file mode 100644
+index 0000000..690ee4f
+--- /dev/null
++++ b/agent-suites/fixtures/narrowboat-hire/tests/fuel.test.mjs
+@@ -0,0 +1,24 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { fuelCharge } from '../src/fuel.mjs'
++
++const trip = (hoursOut, hoursBack) => ({
++  ref: 'NB-1',
++  hirer: 'A. Hirer',
++  boat: 'Coot',
++  hoursOut,
++  hoursBack,
++  refuelled: false,
++})
++
++test('fuel is charged for the engine hours used', () => {
++  assert.equal(fuelCharge(trip('1331.9', '1342.7')), 1944)
++})
++
++test('a short trip is charged to the tenth of an hour', () => {
++  assert.equal(fuelCharge(trip('2210.4', '2216.0')), 1008)
++})
++
++test('no engine hours, no fuel', () => {
++  assert.equal(fuelCharge(trip('100.0', '100.0')), 0)
++})
+diff --git a/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs b/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
+index 07febf3..e3cd7f5 100644
+--- a/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
++++ b/agent-suites/fixtures/narrowboat-hire/tests/sheet.test.mjs
+@@ -14,3 +14,7 @@ const entry = {
+ test('a sheet line names the booking, the boat and the hirer', () => {
+   assert.match(sheetLine(entry), /^NB-1 {2}Coot {2}A\. Hirer/)
+ })
++
++test('a sheet line shows the fuel to charge', () => {
++  assert.match(sheetLine(entry), /fuel £18\.00/)
++})

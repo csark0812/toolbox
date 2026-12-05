@@ -1,0 +1,8 @@
+{
+  "name": "planetarium-shows",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

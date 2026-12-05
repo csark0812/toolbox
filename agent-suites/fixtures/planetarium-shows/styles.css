@@ -1,0 +1,249 @@
+/* Some visitors get motion sickness: calm things down for them. */
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .orbit,
+  .ticker,
+  .book-now {
+    animation-duration: 0;
+    animation-iteration-count: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:root {
+  --night: #0d1530;
+  --deep: #18214a;
+  --star: #f4f1e8;
+  --gold: #e9b44c;
+  --ink: #1c2233;
+  --paper: #f5f3ee;
+  --muted: #535a6b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 24px;
+  background: var(--night);
+  color: var(--star);
+}
+
+.brand {
+  color: var(--star);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+  margin-right: auto;
+}
+
+.site-nav a {
+  color: var(--star);
+}
+
+.book-now {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 700;
+  text-decoration: none;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.hero {
+  position: relative;
+  min-height: 420px;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+  background: radial-gradient(circle at 70% 30%, var(--deep), var(--night) 70%);
+  color: var(--star);
+}
+
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, var(--star), transparent),
+    radial-gradient(1px 1px at 90px 120px, var(--star), transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, var(--star), transparent),
+    radial-gradient(1px 1px at 220px 160px, var(--star), transparent);
+  background-size: 260px 200px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.orbit {
+  position: absolute;
+  top: 60px;
+  right: 8%;
+  z-index: 1;
+  width: 260px;
+  height: 260px;
+  border: 1px dashed rgb(244 241 232 / 0.35);
+  border-radius: 50%;
+  animation: spin 40s linear infinite;
+}
+
+.planet {
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero h1,
+.hero p {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+main > section:not(.hero) {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h2 {
+  margin: 40px 0 14px;
+  font-size: 1.5rem;
+}
+
+.ticker {
+  overflow: hidden;
+  padding: 12px 0;
+  border-radius: 10px;
+  background: var(--night);
+  color: var(--star);
+  white-space: nowrap;
+}
+
+.ticker__track {
+  display: inline-flex;
+  gap: 48px;
+  margin: 0;
+  padding: 0 24px;
+  list-style: none;
+  animation: drift 40s linear infinite;
+}
+
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.show {
+  padding: 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  opacity: 0;
+  animation: rise 0.8s ease-out forwards;
+}
+
+.show:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.show:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.show:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.show h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.show__when {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.visit {
+  padding-bottom: 48px;
+}
+
+.site-footer {
+  padding: 24px;
+  background: var(--night);
+  color: var(--star);
+  text-align: center;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}

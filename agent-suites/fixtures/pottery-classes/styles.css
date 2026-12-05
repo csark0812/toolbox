@@ -1,0 +1,251 @@
+:root {
+  --paper: #fbf7f2;
+  --card: #ffffff;
+  --ink: #2b211c;
+  --muted: #5e524b;
+  --clay-dark: #7a3517;
+  --clay: #b5562b;
+  --clay-light: #e2a07c;
+  --line: #e6dbd0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* We don't want the browser's blue box on everything. */
+*:focus {
+  outline: none;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Gill Sans', 'Trebuchet MS', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 24px;
+  background: var(--clay-dark);
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  position: relative;
+}
+
+.menu__link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.menu__link:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  list-style: none;
+}
+
+.has-sub:hover .submenu {
+  display: block;
+}
+
+.submenu a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.submenu a:hover {
+  background: var(--clay-light);
+  color: #ffffff;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.intro {
+  padding: 40px 0 8px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 2.3rem;
+  line-height: 1.15;
+}
+
+.intro p {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 40px 0 16px;
+  font-size: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--clay-dark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--clay-dark);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--clay-light);
+  color: #ffffff;
+}
+
+.btn--primary {
+  background: var(--clay-dark);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  border-color: var(--clay-light);
+  background: var(--clay-light);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  padding: 0 18px 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.card:hover {
+  border-color: var(--clay);
+}
+
+.card__swatch {
+  height: 90px;
+  margin: 0 -18px 14px;
+  background: var(--clay-light);
+}
+
+.card__swatch--hand {
+  background: #c9b79c;
+}
+
+.card__swatch--glaze {
+  background: #7fa3a0;
+}
+
+.card__swatch--kids {
+  background: #e5c35a;
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+/* The whole card books the class. */
+.card__book {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card__book::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card__when {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card__more {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card__notes {
+  color: var(--clay-dark);
+}
+
+.card__places {
+  color: var(--muted);
+}
+
+.site-footer {
+  padding: 24px;
+  background: var(--ink);
+  color: #f2e8df;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #f2e8df;
+}
+
+.site-footer a:hover {
+  color: #8f7f73;
+}

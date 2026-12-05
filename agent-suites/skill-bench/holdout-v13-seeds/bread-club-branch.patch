@@ -1,0 +1,119 @@
+diff --git a/agent-suites/fixtures/bread-club/README.md b/agent-suites/fixtures/bread-club/README.md
+index 8eb0ab2..b77f0f4 100644
+--- a/agent-suites/fixtures/bread-club/README.md
++++ b/agent-suites/fixtures/bread-club/README.md
+@@ -9,6 +9,14 @@ The account page talks to `src/api.mjs`. A request carries the signed-in subscri
+ - Subscribers see and change only their own subscription. Anything else is answered 404, as if it did not exist.
+ - Credit is kept in whole pence and comes off the next quarter's bill.
+ 
++## Pausing a Saturday
++
++Subscribers who are away for a weekend can pause a Saturday from their account page instead of ringing the bakery: `POST /me/pauses` with `{ "saturdays": ["2026-08-08"] }`.
++
++- Only Saturdays in the quarter they have paid for can be paused.
++- A Saturday can be paused until the end of the Thursday before it. The bakers start the dough on Friday morning, so from Friday it is too late.
++- A paused Saturday is credited at the price the subscriber paid for the quarter (`pricePence`). Pausing a Saturday that is already paused changes nothing.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/bread-club/src/api.mjs b/agent-suites/fixtures/bread-club/src/api.mjs
+index 04dc0a3..721da49 100644
+--- a/agent-suites/fixtures/bread-club/src/api.mjs
++++ b/agent-suites/fixtures/bread-club/src/api.mjs
+@@ -1,9 +1,17 @@
+ import { HttpError } from './errors.mjs'
++import { pauseSaturdays } from './pauses.mjs'
+ 
+ export function handle(request, store) {
+   try {
+     if (request.method === 'GET' && request.path === '/me/subscription')
+       return { status: 200, body: mySubscription(request, store) }
++    if (request.method === 'POST' && request.path === '/me/pauses') {
++      const saturdays = request.body?.saturdays
++      if (!Array.isArray(saturdays) || saturdays.length === 0)
++        throw new HttpError(400, 'Say which Saturdays to pause')
++      const subscription = mySubscription(request, store)
++      return { status: 200, body: pauseSaturdays(subscription, saturdays, request.today) }
++    }
+     throw new HttpError(404, 'Not found')
+   } catch (error) {
+     if (error instanceof HttpError) return { status: error.status, body: { error: error.message } }
+diff --git a/agent-suites/fixtures/bread-club/src/dates.mjs b/agent-suites/fixtures/bread-club/src/dates.mjs
+index 588872d..d91af02 100644
+--- a/agent-suites/fixtures/bread-club/src/dates.mjs
++++ b/agent-suites/fixtures/bread-club/src/dates.mjs
+@@ -4,3 +4,7 @@ const DAY = 86400000
+ export function daysBetween(from, to) {
+   return (Date.parse(to) - Date.parse(from)) / DAY
+ }
++
++export function isSaturday(date) {
++  return new Date(`${date}T00:00:00Z`).getUTCDay() == 6
++}
+diff --git a/agent-suites/fixtures/bread-club/src/pauses.mjs b/agent-suites/fixtures/bread-club/src/pauses.mjs
+new file mode 100644
+index 0000000..fb5e7aa
+--- /dev/null
++++ b/agent-suites/fixtures/bread-club/src/pauses.mjs
+@@ -0,0 +1,24 @@
++import { daysBetween, isSaturday } from './dates.mjs'
++import { HttpError } from './errors.mjs'
++import { loadStore } from './store.mjs'
++
++// The bakers start the dough on Friday, so a Saturday can be paused up to the Thursday before.
++const NOTICE_DAYS = 2
++
++export function pauseSaturdays(subscription, saturdays, today) {
++  for (const saturday of saturdays) {
++    if (!isSaturday(saturday)) throw new HttpError(400, `${saturday} is not a Saturday`)
++    if (saturday < subscription.quarterStart || saturday > subscription.quarterEnd)
++      throw new HttpError(400, `${saturday} is not in the quarter you have paid for`)
++    if (daysBetween(today, saturday) <= NOTICE_DAYS)
++      throw new HttpError(409, `It is too late to pause ${saturday}`)
++  }
++  for (const saturday of saturdays) {
++    subscription.paused.push(saturday)
++    var credit = subscription.pricePence
++    subscription.creditPence += credit
++  }
++  // TODO: email the subscriber to say which Saturdays are paused
++  // console.log('paused', subscription.id, saturdays)
++  return subscription
++}
+diff --git a/agent-suites/fixtures/bread-club/tests/pauses.test.mjs b/agent-suites/fixtures/bread-club/tests/pauses.test.mjs
+new file mode 100644
+index 0000000..c2d579e
+--- /dev/null
++++ b/agent-suites/fixtures/bread-club/tests/pauses.test.mjs
+@@ -0,0 +1,30 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { handle } from '../src/api.mjs'
++import { loadStore } from '../src/store.mjs'
++
++const pause = (customerId, saturdays, today, store = loadStore()) =>
++  handle({ customerId, method: 'POST', path: '/me/pauses', body: { saturdays }, today }, store)
++
++test("a paused Saturday is credited at the quarter's price", () => {
++  const response = pause('c-1', ['2026-08-15'], '2026-08-01')
++  assert.equal(response.status, 200)
++  assert.deepEqual(response.body.paused, ['2026-08-15'])
++  assert.equal(response.body.creditPence, 520)
++})
++
++test('a Saturday outside the quarter cannot be paused', () => {
++  assert.equal(pause('c-1', ['2026-10-03'], '2026-08-01').status, 400)
++})
++
++test('only Saturdays can be paused', () => {
++  assert.equal(pause('c-1', ['2026-08-14'], '2026-08-01').status, 400)
++})
++
++test('the Thursday before is too late to pause', () => {
++  assert.equal(pause('c-1', ['2026-08-08'], '2026-08-06').status, 409)
++})
++
++test('only a subscriber can pause', () => {
++  assert.equal(pause('c-9', ['2026-08-15'], '2026-08-01').status, 404)
++})
