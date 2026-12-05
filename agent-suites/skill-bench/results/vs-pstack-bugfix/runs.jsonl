@@ -1,0 +1,8 @@
+{"task":"expiry-fix-with-review","arm":"full","runner":null,"repetition":0,"tokens":95274,"usage":null,"seconds":42,"toolCalls":9,"tools":{"Shell":7,"Edit":2},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"full","runner":null,"repetition":1,"tokens":96807,"usage":null,"seconds":46,"toolCalls":10,"tools":{"Shell":8,"Edit":2},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"full","runner":null,"repetition":2,"tokens":95484,"usage":null,"seconds":72,"toolCalls":7,"tools":{"Shell":5,"Edit":2},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"full","runner":null,"repetition":3,"tokens":97442,"usage":null,"seconds":73,"toolCalls":10,"tools":{"Shell":6,"Edit":4},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"pack:pstack@poteto-mode","runner":null,"repetition":0,"tokens":343723,"usage":null,"seconds":73,"toolCalls":9,"tools":{"Shell":8,"Edit":1},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"pack:pstack@poteto-mode","runner":null,"repetition":1,"tokens":321410,"usage":null,"seconds":81,"toolCalls":13,"tools":{"Shell":13},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"pack:pstack@poteto-mode","runner":null,"repetition":2,"tokens":303823,"usage":null,"seconds":64,"toolCalls":8,"tools":{"Shell":7,"Edit":1},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"expiry-fix-with-review","arm":"pack:pstack@poteto-mode","runner":null,"repetition":3,"tokens":302880,"usage":null,"seconds":135,"toolCalls":7,"tools":{"Shell":7},"verifyRuns":0,"hardCheckPassed":true}

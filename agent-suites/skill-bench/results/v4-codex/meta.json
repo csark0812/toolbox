@@ -1,0 +1,12 @@
+{
+  "id": "v4-codex",
+  "toolboxCommit": "118ee9d",
+  "packs": {
+    "pstack": "6f131f137de64fdaf928278c0fd9ecec520ccbee",
+    "taste-skill": "6010f91a9935f1c167dfc500fb1a475681892e6b"
+  },
+  "tasksets": [
+    "holdout-v4"
+  ],
+  "writtenAt": "2026-12-05T00:06:38.442Z"
+}
