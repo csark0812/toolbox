@@ -1,0 +1,8 @@
+{"task":"money-helper-merge","arm":"full","runner":"claude","repetition":0,"tokens":189114,"usage":null,"seconds":97,"toolCalls":7,"tools":{"Skill":1,"Bash":4,"Write":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"money-helper-merge","arm":"full","runner":"claude","repetition":1,"tokens":257892,"usage":null,"seconds":91,"toolCalls":11,"tools":{"Skill":1,"Bash":5,"Write":4,"Edit":1},"verifyRuns":1,"hardCheckPassed":true}
+{"task":"money-helper-merge","arm":"pack:pstack@poteto-mode","runner":null,"repetition":0,"infrastructure":true,"tokens":null,"usage":null,"seconds":null,"toolCalls":0,"tools":{},"verifyRuns":0,"hardCheckPassed":null}
+{"task":"money-helper-merge","arm":"pack:pstack@poteto-mode","runner":"claude","repetition":1,"tokens":541576,"usage":null,"seconds":190,"toolCalls":17,"tools":{"Bash":13,"Edit":2,"Write":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"nav-focus-visible","arm":"full","runner":"claude","repetition":0,"tokens":173530,"usage":null,"seconds":40,"toolCalls":8,"tools":{"Skill":1,"Bash":6,"Edit":1},"verifyRuns":4,"hardCheckPassed":true}
+{"task":"nav-focus-visible","arm":"full","runner":"claude","repetition":1,"tokens":79148,"usage":null,"seconds":18,"toolCalls":3,"tools":{"Bash":3},"verifyRuns":1,"hardCheckPassed":true}
+{"task":"nav-focus-visible","arm":"pack:pstack@poteto-mode","runner":"claude","repetition":0,"tokens":542043,"usage":null,"seconds":120,"toolCalls":16,"tools":{"Bash":11,"Read":2,"Write":1,"Edit":2},"verifyRuns":3,"hardCheckPassed":true}
+{"task":"nav-focus-visible","arm":"pack:pstack@poteto-mode","runner":"claude","repetition":1,"tokens":554339,"usage":null,"seconds":117,"toolCalls":16,"tools":{"Bash":12,"Read":1,"Write":1,"Edit":2},"verifyRuns":3,"hardCheckPassed":false}

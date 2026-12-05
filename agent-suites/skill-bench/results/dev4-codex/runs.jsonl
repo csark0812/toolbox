@@ -1,0 +1,4 @@
+{"task":"shelf-todo-batch","arm":"full","runner":"codex","repetition":0,"tokens":240313,"usage":null,"seconds":103,"toolCalls":23,"tools":{"Shell":14,"Edit":9},"verifyRuns":8,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"full","runner":"codex","repetition":1,"tokens":290454,"usage":null,"seconds":105,"toolCalls":24,"tools":{"Shell":15,"Edit":9},"verifyRuns":7,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":0,"tokens":783373,"usage":null,"seconds":150,"toolCalls":19,"tools":{"Shell":17,"Edit":2},"verifyRuns":6,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":1,"tokens":743716,"usage":null,"seconds":143,"toolCalls":23,"tools":{"Shell":19,"Edit":4},"verifyRuns":6,"hardCheckPassed":true}
