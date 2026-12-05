@@ -156,6 +156,12 @@
       "sourceType": "github",
       "skillPath": "swatches/SKILL.md",
       "computedHash": "218fd66aadb8d84c58f3832537b914fa021a7d5cd445f8ef294c5f7b232fadab"
+    },
+    "pq-crypto-audit": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "pq-crypto-audit/SKILL.md",
+      "computedHash": "9ba5afebeafb1c1b66a7138839f09725c704c8685a53072960720d42671b28e1"
     }
   }
 }

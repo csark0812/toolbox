@@ -52,6 +52,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **verification**             | Create or maintain an executable consumer verification recipe and run it                                                                                      |
 | **technical-writing**        | Write or revise technical documents around the reader task                                                                                                    |
 | **strict-english**           | Explicit constrained plain-English rewrite that preserves meaning and uncertainty                                                                             |
+| **pq-crypto-audit**          | Inventory public-key crypto, rank harvest-now and long-lived-key exposure, and migrate to ML-KEM and ML-DSA in small PRs after approval                       |
 
 ## Process SSOT (`toolbox/`)
 

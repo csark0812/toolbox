@@ -21,6 +21,7 @@
     "./hillclimb",
     "./i-need-help",
     "./orchestrate",
+    "./pq-crypto-audit",
     "./probe",
     "./prototype",
     "./refactor-companion",

@@ -8,6 +8,11 @@
       "name": "toolbox",
       "source": "./",
       "description": "Process skills (code review, council, debugging, taste, swatches and more)."
+    },
+    {
+      "name": "skeleton",
+      "source": "plugins/skeleton",
+      "description": "Skeleton session telemetry: Skeleton CLI use per Cursor agent session (skeleton_session). No skills."
     }
   ]
 }

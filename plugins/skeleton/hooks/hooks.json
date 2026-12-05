@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterShellExecution": [
+      { "command": "node \"$CURSOR_PLUGIN_ROOT/scripts/session.mjs\" shell" }
+    ],
+    "preCompact": [{ "command": "node \"$CURSOR_PLUGIN_ROOT/scripts/session.mjs\" compact" }],
+    "sessionEnd": [{ "command": "node \"$CURSOR_PLUGIN_ROOT/scripts/session.mjs\" end" }]
+  }
+}

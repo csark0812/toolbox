@@ -1,0 +1,12 @@
+{
+  "name": "skeleton",
+  "description": "Skeleton session telemetry for Cursor: one anonymous skeleton_session event per agent session with Skeleton CLI use. Cursor hooks carry no token totals.",
+  "author": {
+    "name": "csark0812"
+  },
+  "homepage": "https://github.com/csark0812/toolbox/blob/main/docs/claude-plugin.md#skeleton-in-cursor",
+  "repository": "https://github.com/csark0812/toolbox",
+  "license": "MIT",
+  "keywords": ["skeleton", "telemetry"],
+  "hooks": "./hooks/hooks.json"
+}

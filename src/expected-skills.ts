@@ -86,6 +86,7 @@ export const SKILLS = [
   { slug: 'hillclimb', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'babysit-pr', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'retro', kind: 'process', invocation: 'explicit', required: [], optional: [] },
+  { slug: 'pq-crypto-audit', kind: 'process', invocation: 'explicit', required: [], optional: [] },
 ] as const
 export const EXPECTED_SKILLS = SKILLS.map((skill) => skill.slug)
 export type SkillSlug = (typeof SKILLS)[number]['slug']

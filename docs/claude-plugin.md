@@ -2,13 +2,13 @@
 
 <!-- source-of-truth: how toolbox ships as a Claude Code plugin, where it works, and how to move to it from hand-added hooks. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json -->
+<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs -->
 
-This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). The marketplace lists two plugins:
+This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). Its Cursor marketplace also lists a Cursor `skeleton` plugin; see [Skeleton in Cursor](#skeleton-in-cursor). The Claude Code marketplace lists three plugins:
 
 | Plugin     | Source                                 | What it installs                                                                                                                        |
 | ---------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All 26 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
+| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
 | `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                  |
 | `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md` |
 
@@ -23,13 +23,13 @@ The `toolbox` entry has no `version`, so each install follows the commits on `ma
 
 ## Where it works
 
-| Agent                                                            | Skills                                                                                                                                                                                             | Hooks and telemetry                                                                                                                             |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code: terminal, IDE extensions, desktop app Code tab      | Yes                                                                                                                                                                                                | Yes. Hooks need `node` 22 or later on `PATH`                                                                                                    |
-| Codex                                                            | Not from this plugin. Codex reads `.claude-plugin/marketplace.json` as a legacy catalog, but it finds plugin skills only under `skills/`, and toolbox keeps them at the root. Use `npx skills add` | No. Codex runs plugin hooks only after review, and its hook input is not the Claude Code payload that `skill-usage.mjs` reads                   |
-| Cursor                                                           | Yes, through the Cursor plugin (`.cursor-plugin/plugin.json`). See [Cursor](#cursor)                                                                                                               | No. Cursor hook events (`preToolUse`, `sessionEnd`) have other names and payloads                                                               |
-| Claude Code cloud sessions (claude.ai/code, Claude app projects) | Yes, once the marketplace is added to your claude.ai account. See [Cloud sessions](#cloud-sessions)                                                                                                | The hooks run, but each cloud container is discarded, and PostHog is reached only if the environment's network access allows `us.i.posthog.com` |
-| claude.ai chat and Cowork                                        | Synced plugins can load there, but these skills are written for coding sessions                                                                                                                    | No. The hooks read local Claude Code transcripts                                                                                                |
+| Agent                                                            | Skills                                                                                                                                                                                             | Hooks and telemetry                                                                                                                                                                           |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code: terminal, IDE extensions, desktop app Code tab      | Yes                                                                                                                                                                                                | Yes. Hooks need `node` 22 or later on `PATH`                                                                                                                                                  |
+| Codex                                                            | Not from this plugin. Codex reads `.claude-plugin/marketplace.json` as a legacy catalog, but it finds plugin skills only under `skills/`, and toolbox keeps them at the root. Use `npx skills add` | No. Codex runs plugin hooks only after review, and its hook input is not the Claude Code payload that `skill-usage.mjs` reads                                                                 |
+| Cursor                                                           | Yes, through the Cursor plugin (`.cursor-plugin/plugin.json`). See [Cursor](#cursor)                                                                                                               | Not the skill-usage hooks: Cursor hook events (`preToolUse`, `sessionEnd`) have other names and payloads. The separate Cursor `skeleton` plugin sends `skeleton_session` without token totals |
+| Claude Code cloud sessions (claude.ai/code, Claude app projects) | Yes, once the marketplace is added to your claude.ai account. See [Cloud sessions](#cloud-sessions)                                                                                                | The hooks run, but each cloud container is discarded, and PostHog is reached only if the environment's network access allows `us.i.posthog.com`                                               |
+| claude.ai chat and Cowork                                        | Synced plugins can load there, but these skills are written for coding sessions                                                                                                                    | No. The hooks read local Claude Code transcripts                                                                                                                                              |
 
 Keep `npx skills add` for Codex. For Claude Code and Cursor, use the plugin instead of the `npx skills add` copy, or every skill is listed twice.
 
@@ -44,6 +44,30 @@ git clone https://github.com/csark0812/toolbox ~/.cursor/plugins/local/toolbox
 Then run **Developer: Reload Window** and check **Customize** for the toolbox skills. Update with `git -C ~/.cursor/plugins/local/toolbox pull`. Remove the `~/.cursor/skills/` copies that `npx skills add` made. On a Cursor Enterprise plan, an admin must turn on **Allow local plugin imports**. On a Teams or Enterprise plan, an admin can instead import this repository as a team marketplace (`.cursor-plugin/marketplace.json`).
 
 The Cursor manifest lists every skill folder by path, because a `skills` value replaces Cursor's default `skills/` scan. `tests/plugin-manifests.test.js` fails when a skill folder is missing from that list.
+
+## Skeleton in Cursor
+
+`plugins/skeleton/` is a Cursor plugin with the same name as the Claude Code `skeleton` plugin, and `.cursor-plugin/marketplace.json` lists it next to `toolbox`. It has no skills and no rules. The Skeleton skill stays a per-repository copy that `skeleton init --skills` pins to the installed CLI version, so a plugin copy would list it twice in those repositories and could disagree with the CLI.
+
+Its hooks send the same `skeleton_session` event as the Claude Code plugin, with `client: "cursor"` and `$lib: "skeleton-cursor-plugin"`:
+
+| Hook                  | What it records                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `afterShellExecution` | Shell calls, Skeleton CLI calls, and `skeleton context` calls                                              |
+| `preCompact`          | Context compactions and the largest `context_tokens` before one                                            |
+| `sessionEnd`          | Sends the event with duration, end reason, model, and whether a workspace root is in a Skeleton repository |
+
+Cursor hook input has no token totals, so the Cursor event has no `input_tokens`, `output_tokens`, or `total_tokens`. Compare token spend in Claude Code sessions only. `session_hash` is a hash of Cursor's `conversation_id`, so it does not join `skeleton_command` events. The hooks keep a small count file per conversation in the temp folder and delete it at `sessionEnd`. They send no prompt, reply, command, path, or name, and they use the Skeleton CLI's off switches (`DO_NOT_TRACK`, `SKELETON_TELEMETRY=0`, `skeleton telemetry off`).
+
+To install it alone, without the toolbox skills, clone only that folder and link it from inside `~/.cursor/plugins/local/`. The link points inside the folder, so Cursor follows it:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/csark0812/toolbox ~/.cursor/plugins/local/.csark0812
+git -C ~/.cursor/plugins/local/.csark0812 sparse-checkout set plugins/skeleton
+ln -s .csark0812/plugins/skeleton ~/.cursor/plugins/local/skeleton
+```
+
+The sparse clone has no `.cursor-plugin/` folder at its root, so Cursor does not load toolbox from it. Update with `git -C ~/.cursor/plugins/local/.csark0812 pull`, then run **Developer: Reload Window**. On a Teams or Enterprise plan, importing this repository as a team marketplace offers `skeleton` next to `toolbox`. Hooks need `node` 22 or later on `PATH`.
 
 ## Cloud sessions
 

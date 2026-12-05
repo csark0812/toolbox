@@ -116,6 +116,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Process      | verification             | Create or maintain an executable repo verification recipe                                       |
 | Process      | technical-writing        | Write or revise technical documents around the reader task                                      |
 | Process      | strict-english           | Explicit constrained plain-English rewrite                                                      |
+| Process      | pq-crypto-audit          | Inventory quantum-vulnerable crypto, rank it, then migrate in small PRs after approval          |
 
 Orchestrators define **agent-to-agent** wiring; process skills describe **what happens**. Layered prompts compose them without peer runtime dependencies. See [docs/tiers.md](docs/tiers.md).
 
