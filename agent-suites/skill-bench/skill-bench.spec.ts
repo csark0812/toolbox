@@ -233,6 +233,8 @@ for (const task of tasks.filter((task: { id: string }) => !selected || selected.
           hardCheck,
           durationMs: run.durationMs,
           tokens: run.usage.tokens.total ?? null,
+          // Input, output and cache split, so a token change can be traced to its source.
+          usage: run.usage.tokens,
           ...(task.render ? { screenshots, screenshotsTruncated, frames, frameNotes } : {}),
         }
         await save(record)

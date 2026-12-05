@@ -1,6 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { runSummary, saveResults } from '../scripts/lib/bench-results.mjs'
+import { latestHeldOut, PACK_ARM, weeklySteps } from '../scripts/skill-bench-weekly.mjs'
 import { EXPECTED_SKILLS } from '../src/expected-skills.ts'
 import {
   blindingLeaks,
@@ -760,4 +763,93 @@ describe('sections found by position', async () => {
     },
     60000,
   )
+})
+
+describe('bench results', () => {
+  const run = {
+    task: 'leaderboard-speed',
+    arm: 'full',
+    runner: 'claude',
+    repetition: 2,
+    output: 'secret reply text',
+    diff: 'secret diff',
+    tokens: 412000,
+    usage: { input: 1000, output: 9000, cacheRead: 400000, cacheWrite: 2000, total: 412000 },
+    durationMs: 61400,
+    hardCheck: { passed: false, failure: 'x' },
+    toolCalls: [
+      { name: 'Read', args: { file_path: 'a.js' } },
+      { name: 'Bash', args: { command: 'npm test -- --run' } },
+      { name: 'Bash', args: { command: 'ls' } },
+      { name: 'Bash', args: { command: 'npx tsc --noEmit' } },
+      { name: 'Edit', args: {} },
+    ],
+  }
+
+  it('summarises cost and work shape without content', () => {
+    const summary = runSummary(run)
+    expect(summary).toEqual({
+      task: 'leaderboard-speed',
+      arm: 'full',
+      runner: 'claude',
+      repetition: 2,
+      tokens: 412000,
+      usage: run.usage,
+      seconds: 61,
+      toolCalls: 5,
+      tools: { Read: 1, Bash: 3, Edit: 1 },
+      verifyRuns: 2,
+      hardCheckPassed: false,
+    })
+    expect(JSON.stringify(summary)).not.toMatch(/secret/)
+  })
+
+  it('marks infrastructure exclusions', () => {
+    expect(
+      runSummary({ task: 't', arm: 'full', repetition: 0, infrastructure: 'escape' }),
+    ).toMatchObject({
+      infrastructure: true,
+      toolCalls: 0,
+      tokens: null,
+    })
+  })
+
+  it('writes report, meta and one line per run', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'bench-results-'))
+    const target = await saveResults(
+      'bench-x',
+      { markdown: '# r', report: { rows: [] }, runs: [run, run], tasksets: ['holdout-v12'] },
+      { dir },
+    )
+    expect(readFileSync(join(target, 'report.md'), 'utf8')).toBe('# r')
+    expect(readFileSync(join(target, 'runs.jsonl'), 'utf8').trim().split('\n')).toHaveLength(2)
+    expect(JSON.parse(readFileSync(join(target, 'meta.json'), 'utf8'))).toMatchObject({
+      id: 'bench-x',
+      tasksets: ['holdout-v12'],
+    })
+  })
+})
+
+describe('weekly bench', () => {
+  it('picks the newest numbered held-out set', () => {
+    expect(
+      latestHeldOut(['holdout', 'holdout-v2', 'holdout-v12', 'holdout-v9', 'holdout-design-v1']),
+    ).toBe('holdout-v12')
+  })
+
+  it('fetches the pack, runs both arms, tops up, judges and reports against pstack', () => {
+    const steps = weeklySteps({ taskset: 'holdout-v12', repeats: 4, workers: 3, id: 'w1' })
+    expect(steps.map((step) => step.slice(0, 2).join(' '))).toEqual([
+      'scripts/fetch-pack.mjs pstack',
+      'scripts/skill-bench.mjs run',
+      'scripts/skill-bench.mjs fill',
+      'scripts/skill-bench-judge.mjs w1',
+      'scripts/skill-bench-report.mjs w1',
+    ])
+    expect(steps[1].join(' ')).toContain(
+      '--arms full,pack:pstack@poteto-mode --runner claude --id w1',
+    )
+    expect(steps[1].join(' ')).toContain('--workers 3')
+    expect(steps[4]).toEqual(['scripts/skill-bench-report.mjs', 'w1', PACK_ARM])
+  })
 })

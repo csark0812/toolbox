@@ -42,6 +42,7 @@
     "bench:skill:judge": "node scripts/skill-bench.mjs judge",
     "bench:skill:report": "node scripts/skill-bench.mjs report",
     "bench:skill:quick": "node scripts/skill-bench.mjs quick",
+    "bench:skill:weekly": "node scripts/skill-bench-weekly.mjs",
     "usage": "node scripts/skill-usage.mjs all",
     "usage:archive": "node scripts/skill-usage.mjs archive",
     "usage:judge": "node scripts/skill-usage.mjs judge",
