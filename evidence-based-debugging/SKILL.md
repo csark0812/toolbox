@@ -33,7 +33,7 @@ Keep three distinctions visible:
 
 Bind reported results to captured output or an inspected result artifact. An invocation or success exit alone does not establish a runtime version, test count or observed behavior. If output is empty, truncated or unavailable, obtain the relevant result with a narrower check or report it as unverified; do not fill the gap from expected source behavior.
 
-**Work lean.** Read files together in one call, batch independent commands, and keep output short, for example `| tail -20`. A reader of the log sees only the start of a long command, so put what matters first. After your last edit, run the final check (tests and the user's command) as one short call of its own, and quote a few lines of its output in the reply.
+**Work lean.** Read every file you need in one shell call (`cat a.js b.js`, or `find src -name '*.js' | xargs cat` for a folder), not one Read per file and not a Glob first. Make all the changes to one file in one write: rewrite it whole, or apply every change in one script, not one Edit per change. Batch independent commands, and keep output short, for example `| tail -20`. A reader of the log sees only the start of a long command, so put what matters first. After your last edit, run the final check (tests and the user's command) as one short call of its own, and quote a few lines of its output in the reply.
 
 ## Investigation loop
 

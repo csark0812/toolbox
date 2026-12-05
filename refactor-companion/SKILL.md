@@ -78,7 +78,7 @@ Record approved deltas separately, and never turn known defects into the target 
 
 When composed, return changed source identity, affected parts, proof and residue to the outer owner without advancing its cursor. A direct invocation owns its temporary refactor card. Revalidate integrated output rather than combining green slice claims.
 
-**Work lean.** Read files together in one call, batch independent commands, and keep output short, for example `| tail -20`. A reader of the log sees only the start of a long command, so put what matters first. After your last edit, run the before/after script and the tests as one short call of its own, and quote a few lines of its output in the reply. Stop once the result and its scope check are verified.
+**Work lean.** Read every file you need in one shell call (`cat a.js b.js`, or `find src -name '*.js' | xargs cat` for a folder), not one Read per file and not a Glob first. Make all the changes to one file in one write: rewrite it whole, or apply every change in one script, not one Edit per change. Batch independent commands, and keep output short, for example `| tail -20`. A reader of the log sees only the start of a long command, so put what matters first. After your last edit, run the before/after script and the tests as one short call of its own, and quote a few lines of its output in the reply. Stop once the result and its scope check are verified.
 
 ## Slice loop
 
