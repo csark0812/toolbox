@@ -1,0 +1,37 @@
+[
+  {
+    "id": "L-1",
+    "boat": "Morwenna",
+    "ownerId": "o-12",
+    "lengthMetres": 8.0,
+    "date": "2026-10-14"
+  },
+  {
+    "id": "L-2",
+    "boat": "Sea Pink",
+    "ownerId": "o-30",
+    "lengthMetres": 6.5,
+    "date": "2026-10-17"
+  },
+  {
+    "id": "L-3",
+    "boat": "Kittiwake",
+    "ownerId": "o-07",
+    "lengthMetres": 10.0,
+    "date": "2026-10-18"
+  },
+  {
+    "id": "L-4",
+    "boat": "Gannet",
+    "ownerId": "o-41",
+    "lengthMetres": 7.5,
+    "date": "2026-10-15"
+  },
+  {
+    "id": "L-5",
+    "boat": "Puffin",
+    "ownerId": "o-03",
+    "lengthMetres": 5.6,
+    "date": "2026-10-15"
+  }
+]

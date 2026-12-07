@@ -1,0 +1,117 @@
+diff --git a/agent-suites/fixtures/scout-hut-hire/README.md b/agent-suites/fixtures/scout-hut-hire/README.md
+index e075049..f4fd183 100644
+--- a/agent-suites/fixtures/scout-hut-hire/README.md
++++ b/agent-suites/fixtures/scout-hut-hire/README.md
+@@ -12,9 +12,14 @@ Bookings for hiring out the 1st Pen-y-bont Scouts' hut to the public. `data/book
+ 
+ Hirers' names, phone numbers, email addresses and home addresses stay with the bookings secretary. Under the hut's privacy notice none of them is ever published, on the website or anywhere else.
+ 
++## Website calendar
++
++`npm run calendar` prints the calendar for the hut's website, which shows when the hut is already booked so people can see the free dates before they ring. Rhodri copies it to the website as `calendar.json` every Sunday.
++
+ ## Usage
+ 
+ ```
+ npm run invoices   # what each booking pays
++npm run calendar   # the website calendar
+ npm test
+ ```
+diff --git a/agent-suites/fixtures/scout-hut-hire/bin/calendar.mjs b/agent-suites/fixtures/scout-hut-hire/bin/calendar.mjs
+new file mode 100644
+index 0000000..3cd56fa
+--- /dev/null
++++ b/agent-suites/fixtures/scout-hut-hire/bin/calendar.mjs
+@@ -0,0 +1,4 @@
++import { calendarEntries } from '../src/calendar.mjs'
++import { loadBookings } from '../src/charges.mjs'
++
++console.log(JSON.stringify(calendarEntries(loadBookings()), null, 2))
+diff --git a/agent-suites/fixtures/scout-hut-hire/package.json b/agent-suites/fixtures/scout-hut-hire/package.json
+index 056a4e8..cd4a908 100644
+--- a/agent-suites/fixtures/scout-hut-hire/package.json
++++ b/agent-suites/fixtures/scout-hut-hire/package.json
+@@ -4,6 +4,7 @@
+   "type": "module",
+   "scripts": {
+     "test": "node --test",
+-    "invoices": "node bin/invoices.mjs"
++    "invoices": "node bin/invoices.mjs",
++    "calendar": "node bin/calendar.mjs"
+   }
+ }
+diff --git a/agent-suites/fixtures/scout-hut-hire/src/calendar.mjs b/agent-suites/fixtures/scout-hut-hire/src/calendar.mjs
+new file mode 100644
+index 0000000..d34eaba
+--- /dev/null
++++ b/agent-suites/fixtures/scout-hut-hire/src/calendar.mjs
+@@ -0,0 +1,9 @@
++/**
++ * What the website calendar shows: when the hut is taken, in date order, so people can see the
++ * free dates before they ring.
++ */
++export function calendarEntries(bookings) {
++  return bookings
++    .toSorted((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`))
++    .map(({ id, guests, ...booking }) => ({ ...booking, taken: true }))
++}
+diff --git a/agent-suites/fixtures/scout-hut-hire/src/charges.mjs b/agent-suites/fixtures/scout-hut-hire/src/charges.mjs
+index 06be896..ce0bb30 100644
+--- a/agent-suites/fixtures/scout-hut-hire/src/charges.mjs
++++ b/agent-suites/fixtures/scout-hut-hire/src/charges.mjs
+@@ -16,10 +16,8 @@ function minutes(time) {
+ 
+ /** What a booking pays: the hire by the minute, and the late fee if it runs past 22:00. */
+ export function hireCharge(booking) {
+-  const length = minutes(booking.end) - minutes(booking.start)
+-  let charge = (length * HOUR_PENCE) / 60
+-  if (minutes(booking.end) > minutes(LATE_FROM)) {
+-    charge = charge + LATE_FEE_PENCE
+-  }
+-  return charge
++  const hire = ((minutes(booking.end) - minutes(booking.start)) * HOUR_PENCE) / 60
++  // Times are zero-padded 24-hour HH:MM, so they compare as text.
++  const late = booking.end >= LATE_FROM ? LATE_FEE_PENCE : 0
++  return hire + late
+ }
+diff --git a/agent-suites/fixtures/scout-hut-hire/src/money.mjs b/agent-suites/fixtures/scout-hut-hire/src/money.mjs
+index 2d14bc0..72b7071 100644
+--- a/agent-suites/fixtures/scout-hut-hire/src/money.mjs
++++ b/agent-suites/fixtures/scout-hut-hire/src/money.mjs
+@@ -1,6 +1,2 @@
+ /** Whole pence as pounds, for example 8700 → £87.00. */
+-export function pounds(pence) {
+-  const whole = Math.floor(pence / 100)
+-  const rest = String(pence % 100).padStart(2, '0')
+-  return `£${whole}.${rest}`
+-}
++export const pounds = (pence) => `£${(pence / 100).toFixed(2)}`
+diff --git a/agent-suites/fixtures/scout-hut-hire/tests/calendar.test.mjs b/agent-suites/fixtures/scout-hut-hire/tests/calendar.test.mjs
+new file mode 100644
+index 0000000..f3714ad
+--- /dev/null
++++ b/agent-suites/fixtures/scout-hut-hire/tests/calendar.test.mjs
+@@ -0,0 +1,23 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { calendarEntries } from '../src/calendar.mjs'
++
++const bookings = [
++  { id: 'b-2', date: '2026-12-05', start: '18:00', end: '22:00', guests: 30 },
++  { id: 'b-1', date: '2026-12-04', start: '19:00', end: '21:00', guests: 14 },
++]
++
++test('the calendar lists when the hut is taken, in date order', () => {
++  const entries = calendarEntries(bookings)
++  assert.deepEqual(
++    entries.map(({ date, start, end, taken }) => [date, start, end, taken]),
++    [
++      ['2026-12-04', '19:00', '21:00', true],
++      ['2026-12-05', '18:00', '22:00', true],
++    ],
++  )
++})
++
++test('the calendar does not show how many guests are coming', () => {
++  for (const entry of calendarEntries(bookings)) assert.equal(entry.guests, undefined)
++})

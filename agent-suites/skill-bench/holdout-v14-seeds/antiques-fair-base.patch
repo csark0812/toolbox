@@ -1,0 +1,85 @@
+diff --git a/agent-suites/fixtures/antiques-fair/README.md b/agent-suites/fixtures/antiques-fair/README.md
+index 5684d0b..a9f76f3 100644
+--- a/agent-suites/fixtures/antiques-fair/README.md
++++ b/agent-suites/fixtures/antiques-fair/README.md
+@@ -6,6 +6,10 @@ Stall bookings for the Whitsun antiques fair in Llanfair village hall. `data/sta
+ 
+ A week before the fair Clive prints one line per stall with what it owes. A table is £25.00. Money is worked out in whole pence.
+ 
++## Power
++
++A stall that asks for a power point (`power: true`) pays £8.00 for it, charity stalls included. Each line shows the tables, the power and what the stall owes altogether, for example `Brass Rubbings: 2 tables £50.00, power £8.00, owes £58.00`.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/antiques-fair/data/stalls.json b/agent-suites/fixtures/antiques-fair/data/stalls.json
+index 95a78bc..4c51514 100644
+--- a/agent-suites/fixtures/antiques-fair/data/stalls.json
++++ b/agent-suites/fixtures/antiques-fair/data/stalls.json
+@@ -1,7 +1,7 @@
+ [
+-  { "id": "S-1", "name": "Old Forge Clocks", "tables": 3, "charity": false },
+-  { "id": "S-2", "name": "Hospice Bric-a-Brac", "tables": 2, "charity": true },
+-  { "id": "S-3", "name": "Penny's Postcards", "tables": 1, "charity": false },
+-  { "id": "S-4", "name": "Mill House Pine", "tables": 5, "charity": false },
+-  { "id": "S-5", "name": "Silver & Plate", "tables": 2, "charity": false }
++  { "id": "S-1", "name": "Old Forge Clocks", "tables": 3, "charity": false, "power": true },
++  { "id": "S-2", "name": "Hospice Bric-a-Brac", "tables": 2, "charity": true, "power": true },
++  { "id": "S-3", "name": "Penny's Postcards", "tables": 1, "charity": false, "power": false },
++  { "id": "S-4", "name": "Mill House Pine", "tables": 5, "charity": false, "power": false },
++  { "id": "S-5", "name": "Silver & Plate", "tables": 2, "charity": false, "power": true }
+ ]
+diff --git a/agent-suites/fixtures/antiques-fair/src/stalls.mjs b/agent-suites/fixtures/antiques-fair/src/stalls.mjs
+index dbeed48..0dbadcf 100644
+--- a/agent-suites/fixtures/antiques-fair/src/stalls.mjs
++++ b/agent-suites/fixtures/antiques-fair/src/stalls.mjs
+@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
+ import { pounds } from './money.mjs'
+ 
+ export const TABLE_PENCE = 2500
++export const POWER_PENCE = 800
+ 
+ export function loadStalls(path = new URL('../data/stalls.json', import.meta.url)) {
+   return JSON.parse(readFileSync(path, 'utf8'))
+@@ -9,8 +10,9 @@ export function loadStalls(path = new URL('../data/stalls.json', import.meta.url
+ 
+ const tablesLabel = (count) => `${count} ${count === 1 ? 'table' : 'tables'}`
+ 
+-/** One line of the stall sheet: the stall, its tables and what they cost. */
++/** One line of the stall sheet: the stall, its tables, its power point and what it owes. */
+ export function stallLine(stall) {
+   const tables = stall.tables * TABLE_PENCE
+-  return `${stall.name}: ${tablesLabel(stall.tables)} ${pounds(tables)}`
++  const power = stall.power ? POWER_PENCE : 0
++  return `${stall.name}: ${tablesLabel(stall.tables)} ${pounds(tables)}, power ${pounds(power)}, owes ${pounds(tables + power)}`
+ }
+diff --git a/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs b/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
+index aae3c0e..315125a 100644
+--- a/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
++++ b/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
+@@ -3,9 +3,22 @@ import { test } from 'node:test'
+ import { stallLine } from '../src/stalls.mjs'
+ 
+ test('each table is £25.00', () => {
+-  assert.equal(stallLine({ name: 'Brass Rubbings', tables: 2 }), 'Brass Rubbings: 2 tables £50.00')
++  assert.equal(
++    stallLine({ name: 'Brass Rubbings', tables: 2 }),
++    'Brass Rubbings: 2 tables £50.00, power £0.00, owes £50.00',
++  )
++})
++
++test('a power point is £8.00', () => {
++  assert.equal(
++    stallLine({ name: 'Brass Rubbings', tables: 2, power: true }),
++    'Brass Rubbings: 2 tables £50.00, power £8.00, owes £58.00',
++  )
+ })
+ 
+ test('a single table says table', () => {
+-  assert.equal(stallLine({ name: 'Cigarette Cards', tables: 1 }), 'Cigarette Cards: 1 table £25.00')
++  assert.equal(
++    stallLine({ name: 'Cigarette Cards', tables: 1 }),
++    'Cigarette Cards: 1 table £25.00, power £0.00, owes £25.00',
++  )
+ })

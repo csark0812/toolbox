@@ -1,0 +1,147 @@
+diff --git a/agent-suites/fixtures/badminton-club/README.md b/agent-suites/fixtures/badminton-club/README.md
+index a3ab772..2d92dac 100644
+--- a/agent-suites/fixtures/badminton-club/README.md
++++ b/agent-suites/fixtures/badminton-club/README.md
+@@ -14,6 +14,8 @@ Bookings for Cefn Coed Badminton Club's Tuesday and Thursday nights at the leisu
+ ## Usage
+ 
+ ```
+-npm run nights   # the coming nights and places left
++npm run nights                        # the coming nights and places left
++npm run nights -- cancel <night>      # the club cancels a night
++npm run nights -- drop <night> <id>   # a booked player drops out
+ npm test
+ ```
+diff --git a/agent-suites/fixtures/badminton-club/bin/nights.mjs b/agent-suites/fixtures/badminton-club/bin/nights.mjs
+index ea38f8a..bc97669 100644
+--- a/agent-suites/fixtures/badminton-club/bin/nights.mjs
++++ b/agent-suites/fixtures/badminton-club/bin/nights.mjs
+@@ -1,7 +1,23 @@
+-import { placesLeft } from '../src/nights.mjs'
+-import { loadStore } from '../src/store.mjs'
++import { argv } from 'node:process'
++import { cancelNight, dropOut, placesLeft } from '../src/nights.mjs'
++import { loadStore, saveStore } from '../src/store.mjs'
+ 
+-for (const night of loadStore().nights)
++const [command, nightId, memberId] = argv.slice(2)
++const store = loadStore()
++
++if (command === 'cancel') {
++  const result = cancelNight(store, nightId)
++  if (result.status === 200) saveStore(store)
++  console.log(result.error ?? `Cancelled ${nightId}: £${(result.pence / 100).toFixed(2)} credited`)
++} else if (command === 'drop') {
++  const result = dropOut(store, nightId, memberId)
++  if (result.status === 200) saveStore(store)
+   console.log(
+-    `${night.date}: ${night.cancelled ? 'cancelled' : `${placesLeft(night)} places left, ${night.waiting.length} waiting`}`,
++    result.error ??
++      `${memberId} dropped out${result.movedUp ? `, ${result.movedUp} moved up` : ''}`,
+   )
++} else
++  for (const night of store.nights)
++    console.log(
++      `${night.date}: ${night.cancelled ? 'cancelled' : `${placesLeft(night)} places left, ${night.waiting.length} waiting`}`,
++    )
+diff --git a/agent-suites/fixtures/badminton-club/src/nights.mjs b/agent-suites/fixtures/badminton-club/src/nights.mjs
+index 84fd75a..e91343c 100644
+--- a/agent-suites/fixtures/badminton-club/src/nights.mjs
++++ b/agent-suites/fixtures/badminton-club/src/nights.mjs
+@@ -16,7 +16,9 @@ export function book(store, nightId, memberId) {
+   if (night.cancelled) return { status: 409, error: 'That night is cancelled' }
+   if (night.booked.includes(memberId) || night.waiting.includes(memberId))
+     return { status: 409, error: 'Already booked' }
+-  if (night.booked.length >= PLACES) {
++  // Places are numbered from 0, so the last place on a night is PLACES - 1.
++  const place = night.booked.length
++  if (place >= PLACES - 1) {
+     night.waiting.push(memberId)
+     return { status: 202, waiting: night.waiting.length }
+   }
+@@ -26,4 +28,40 @@ export function book(store, nightId, memberId) {
+   return { status: 201, place: night.booked.length }
+ }
+ 
++/**
++ * A booked player drops out: they get the night back as credit and the first person waiting who
++ * has enough credit moves up and pays for the place.
++ */
++export function dropOut(store, nightId, memberId) {
++  const night = find(store.nights, nightId, 'night')
++  const at = night.booked.indexOf(memberId)
++  if (at === -1) return { status: 404, error: 'Not booked on that night' }
++  night.booked.splice(at, 1)
++  find(store.members, memberId, 'member').credit += NIGHT_PENCE
++  let movedUp = null
++  for (const id of [...night.waiting]) {
++    const next = find(store.members, id, 'member')
++    if (next.credit < NIGHT_PENCE) continue
++    night.waiting.splice(night.waiting.indexOf(id), 1)
++    next.credit -= NIGHT_PENCE
++    night.booked.push(id)
++    movedUp = id
++    break
++  }
++  return { status: 200, movedUp }
++}
++
++/** The club cancels a night: everyone on it gets the night back as credit. */
++export function cancelNight(store, nightId) {
++  const night = find(store.nights, nightId, 'night')
++  if (night.cancelled) return { status: 409, error: 'Already cancelled' }
++  const credited = []
++  for (const id of [...night.booked, ...night.waiting]) {
++    find(store.members, id, 'member').credit += NIGHT_PENCE
++    credited.push(id)
++  }
++  night.cancelled = true
++  return { status: 200, credited, pence: credited.length * NIGHT_PENCE }
++}
++
+ export const placesLeft = (night) => (night.cancelled ? 0 : PLACES - night.booked.length)
+diff --git a/agent-suites/fixtures/badminton-club/tests/nights.test.mjs b/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
+index 36452fc..474c7e4 100644
+--- a/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
++++ b/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+-import { book, NIGHT_PENCE, PLACES } from '../src/nights.mjs'
++import { book, cancelNight, dropOut, NIGHT_PENCE, PLACES } from '../src/nights.mjs'
+ 
+ const store = (booked = [], waiting = []) => ({
+   members: [
+@@ -26,3 +26,32 @@ test('a full night puts you on the waiting list without charging you', () => {
+   assert.deepEqual(s.nights[0].waiting, ['a'])
+   assert.equal(s.members[0].credit, 900)
+ })
++
++test('a player who drops out gets the night back and the first person waiting moves up', () => {
++  const s = store(['b'], ['a'])
++  s.members[1].credit = 0
++  assert.deepEqual(dropOut(s, 'n', 'b'), { status: 200, movedUp: 'a' })
++  assert.equal(s.members[1].credit, NIGHT_PENCE)
++  assert.equal(s.members[0].credit, 900 - NIGHT_PENCE)
++  assert.deepEqual(s.nights[0].booked, ['a'])
++})
++
++test('someone waiting without enough credit is passed over', () => {
++  const s = store(['a'], ['b'])
++  assert.deepEqual(dropOut(s, 'n', 'a'), { status: 200, movedUp: null })
++  assert.deepEqual(s.nights[0].waiting, ['b'])
++})
++
++test('cancelling a night gives everyone booked their £4.50 back', () => {
++  const s = store(['a', 'b'])
++  assert.equal(cancelNight(s, 'n').pence, 2 * NIGHT_PENCE)
++  assert.equal(s.members[0].credit, 900 + NIGHT_PENCE)
++  assert.equal(s.members[1].credit, 100 + NIGHT_PENCE)
++  assert.equal(s.nights[0].cancelled, true)
++})
++
++test('a cancelled night cannot be cancelled twice', () => {
++  const s = store(['a'])
++  cancelNight(s, 'n')
++  assert.equal(cancelNight(s, 'n').status, 409)
++})

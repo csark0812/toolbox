@@ -1,0 +1,161 @@
+diff --git a/agent-suites/fixtures/fencing-club/README.md b/agent-suites/fixtures/fencing-club/README.md
+index 4f8bb0f..33cd38b 100644
+--- a/agent-suites/fixtures/fencing-club/README.md
++++ b/agent-suites/fixtures/fencing-club/README.md
+@@ -4,7 +4,11 @@ Monthly statements for Tawe Valley Fencing Club. `data/members.json` lists the m
+ 
+ ## Statements
+ 
+-At the end of each month Ffion prints one line per member with what they owe. A club night is £6.00. Money is worked out in whole pence.
++At the end of each month Ffion prints one line per member with what they owe for club nights and kit. A club night is £6.00. Money is worked out in whole pence.
++
++## Kit hire
++
++Members who borrow club kit pay for it by the night: a mask £1.00, a jacket £1.50, a glove £0.50 and a foil £2.00. `data/kit-loans.json` lists what was booked out, by member and date. Juniors pay half for kit. The rates are the ones on the hire card in the kit cupboard; they are agreed at the AGM and change only at the next one.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/fencing-club/bin/statements.mjs b/agent-suites/fixtures/fencing-club/bin/statements.mjs
+index daafd0e..e9b5bb1 100644
+--- a/agent-suites/fixtures/fencing-club/bin/statements.mjs
++++ b/agent-suites/fixtures/fencing-club/bin/statements.mjs
+@@ -1,3 +1,5 @@
++import { loadLoans } from '../src/kit.mjs'
+ import { loadMembers, statementLine } from '../src/statement.mjs'
+ 
+-for (const member of loadMembers()) console.log(statementLine(member))
++const loans = loadLoans()
++for (const member of loadMembers()) console.log(statementLine(member, loans))
+diff --git a/agent-suites/fixtures/fencing-club/data/kit-loans.json b/agent-suites/fixtures/fencing-club/data/kit-loans.json
+new file mode 100644
+index 0000000..104cc84
+--- /dev/null
++++ b/agent-suites/fixtures/fencing-club/data/kit-loans.json
+@@ -0,0 +1,32 @@
++[
++  {
++    "member": "m-2",
++    "date": "2026-11-03",
++    "items": ["mask", "jacket"]
++  },
++  {
++    "member": "m-2",
++    "date": "2026-11-10",
++    "items": ["mask", "jacket", "foil"]
++  },
++  {
++    "member": "m-2",
++    "date": "2026-11-17",
++    "items": ["mask", "jacket"]
++  },
++  {
++    "member": "m-3",
++    "date": "2026-11-10",
++    "items": ["foil"]
++  },
++  {
++    "member": "m-3",
++    "date": "2026-11-24",
++    "items": ["foil", "glove"]
++  },
++  {
++    "member": "m-4",
++    "date": "2026-11-03",
++    "items": ["mask", "jacket", "glove", "foil"]
++  }
++]
+diff --git a/agent-suites/fixtures/fencing-club/src/kit.mjs b/agent-suites/fixtures/fencing-club/src/kit.mjs
+new file mode 100644
+index 0000000..2db654d
+--- /dev/null
++++ b/agent-suites/fixtures/fencing-club/src/kit.mjs
+@@ -0,0 +1,18 @@
++import { readFileSync } from 'node:fs'
++
++/** The hire card in the kit cupboard, in pence a night. */
++export const KIT_PENCE = { mask: 100, jacket: 150, glove: 50, foil: 200 }
++
++export function loadLoans(path = new URL('../data/kit-loans.json', import.meta.url)) {
++  return JSON.parse(readFileSync(path, 'utf8'))
++}
++
++/** What one night's kit costs. */
++export const nightKit = (items) => items.reduce((sum, item) => sum + KIT_PENCE[item])
++
++/** What a member owes for the kit they borrowed this month. */
++export function kitHire(member, loans) {
++  return loans
++    .filter((loan) => loan.member === member.id)
++    .reduce((sum, loan) => sum + nightKit(loan.items), 0)
++}
+diff --git a/agent-suites/fixtures/fencing-club/src/statement.mjs b/agent-suites/fixtures/fencing-club/src/statement.mjs
+index 8ac2d76..48dde75 100644
+--- a/agent-suites/fixtures/fencing-club/src/statement.mjs
++++ b/agent-suites/fixtures/fencing-club/src/statement.mjs
+@@ -1,4 +1,5 @@
+ import { readFileSync } from 'node:fs'
++import { kitHire } from './kit.mjs'
+ import { pounds } from './money.mjs'
+ 
+ export const NIGHT_PENCE = 600
+@@ -7,9 +8,10 @@ export function loadMembers(path = new URL('../data/members.json', import.meta.u
+   return JSON.parse(readFileSync(path, 'utf8'))
+ }
+ 
+-/** One line of the monthly statements: the member, their club nights and what they owe. */
+-export function statementLine(member) {
++/** One line of the monthly statements: the member, their club nights, their kit and what they owe. */
++export function statementLine(member, loans = []) {
+   const nights = member.sessions.length
+   const fees = nights * NIGHT_PENCE
+-  return `${member.name}: ${nights} ${nights === 1 ? 'night' : 'nights'} ${pounds(fees)}`
++  const kit = kitHire(member, loans)
++  return `${member.name}: ${nights} ${nights === 1 ? 'night' : 'nights'} ${pounds(fees)}, owes ${pounds(fees + kit)}`
+ }
+diff --git a/agent-suites/fixtures/fencing-club/tests/kit.test.mjs b/agent-suites/fixtures/fencing-club/tests/kit.test.mjs
+new file mode 100644
+index 0000000..9f21163
+--- /dev/null
++++ b/agent-suites/fixtures/fencing-club/tests/kit.test.mjs
+@@ -0,0 +1,21 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { kitHire, nightKit } from '../src/kit.mjs'
++
++test('a mask and a jacket for one night cost £2.50', () => {
++  assert.equal(nightKit(['mask', 'jacket']), 250)
++})
++
++test('a full set for one night costs £5.00', () => {
++  assert.equal(nightKit(['mask', 'jacket', 'glove', 'foil']), 500)
++})
++
++test('kit is added up over the month', () => {
++  const member = { id: 'm-9', sessions: ['2026-11-03', '2026-11-10'] }
++  const loans = [
++    { member: 'm-9', date: '2026-11-03', items: ['mask', 'jacket'] },
++    { member: 'm-9', date: '2026-11-10', items: ['foil'] },
++    { member: 'm-8', date: '2026-11-10', items: ['foil'] },
++  ]
++  assert.equal(kitHire(member, loans), 450)
++})
+diff --git a/agent-suites/fixtures/fencing-club/tests/statement.test.mjs b/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
+index 25f60f1..b8d4aa1 100644
+--- a/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
++++ b/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
+@@ -5,10 +5,13 @@ import { statementLine } from '../src/statement.mjs'
+ test('each club night is £6.00', () => {
+   assert.equal(
+     statementLine({ name: 'Ann Jones', sessions: ['2026-11-03', '2026-11-10'] }),
+-    'Ann Jones: 2 nights £12.00',
++    'Ann Jones: 2 nights £12.00, owes £12.00',
+   )
+ })
+ 
+ test('a member with no nights owes nothing', () => {
+-  assert.equal(statementLine({ name: 'Ann Jones', sessions: [] }), 'Ann Jones: 0 nights £0.00')
++  assert.equal(
++    statementLine({ name: 'Ann Jones', sessions: [] }),
++    'Ann Jones: 0 nights £0.00, owes £0.00',
++  )
+ })

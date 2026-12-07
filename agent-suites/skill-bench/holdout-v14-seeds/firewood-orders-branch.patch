@@ -1,0 +1,114 @@
+diff --git a/agent-suites/fixtures/firewood-orders/README.md b/agent-suites/fixtures/firewood-orders/README.md
+index a66a300..0dcd900 100644
+--- a/agent-suites/fixtures/firewood-orders/README.md
++++ b/agent-suites/fixtures/firewood-orders/README.md
+@@ -16,5 +16,6 @@ Every order this week is delivered this week. A delivery round is at most 8 drop
+ 
+ ```
+ npm run orders   # this week's orders and prices
++npm run rounds   # Dewi's sheets for this week's rounds
+ npm test
+ ```
+diff --git a/agent-suites/fixtures/firewood-orders/bin/rounds.mjs b/agent-suites/fixtures/firewood-orders/bin/rounds.mjs
+new file mode 100644
+index 0000000..e79e140
+--- /dev/null
++++ b/agent-suites/fixtures/firewood-orders/bin/rounds.mjs
+@@ -0,0 +1,8 @@
++import { loadOrders } from '../src/orders.mjs'
++import { driverSheet, planRounds } from '../src/rounds.mjs'
++
++console.log(
++  planRounds(loadOrders())
++    .map((round, i) => driverSheet(round, i + 1))
++    .join('\n\n'),
++)
+diff --git a/agent-suites/fixtures/firewood-orders/package.json b/agent-suites/fixtures/firewood-orders/package.json
+index d7ee809..85e0a5e 100644
+--- a/agent-suites/fixtures/firewood-orders/package.json
++++ b/agent-suites/fixtures/firewood-orders/package.json
+@@ -4,6 +4,7 @@
+   "type": "module",
+   "scripts": {
+     "test": "node --test",
+-    "orders": "node bin/orders.mjs"
++    "orders": "node bin/orders.mjs",
++    "rounds": "node bin/rounds.mjs"
+   }
+ }
+diff --git a/agent-suites/fixtures/firewood-orders/src/rounds.mjs b/agent-suites/fixtures/firewood-orders/src/rounds.mjs
+new file mode 100644
+index 0000000..701872e
+--- /dev/null
++++ b/agent-suites/fixtures/firewood-orders/src/rounds.mjs
+@@ -0,0 +1,27 @@
++import { pounds } from './money.mjs'
++import { PRICE_PENCE } from './orders.mjs'
++
++/** As many drops as the van can do in a day. */
++export const DROPS_PER_ROUND = 8
++
++/** Split the week's orders into rounds of up to 8 drops, in postcode order to save driving. */
++export function planRounds(orders) {
++  const sorted = orders.toSorted((a, b) => a.postcode.localeCompare(b.postcode))
++  const rounds = []
++  for (let start = 0; start < sorted.length; start += DROPS_PER_ROUND)
++    rounds.push(sorted.slice(start, start + DROPS_PER_ROUND - 1))
++  return rounds
++}
++
++/** What Dewi collects at a drop. */
++export const toCollect = (order) => order.qty_m3 * PRICE_PENCE[order.wood]
++
++/** Dewi's sheet for one round: each drop, what to collect there and the cash to bring back. */
++export function driverSheet(round, number) {
++  const drops = round.map(
++    (order, i) =>
++      `${i + 1}. ${order.name}, ${order.postcode}: ${order.qty_m3} m³ ${order.wood}, collect ${pounds(toCollect(order))}`,
++  )
++  const cash = round.reduce((sum, order) => sum + toCollect(order), 0)
++  return [`Round ${number}`, ...drops, `Cash to bring back: ${pounds(cash)}`].join('\n')
++}
+diff --git a/agent-suites/fixtures/firewood-orders/tests/rounds.test.mjs b/agent-suites/fixtures/firewood-orders/tests/rounds.test.mjs
+new file mode 100644
+index 0000000..3298060
+--- /dev/null
++++ b/agent-suites/fixtures/firewood-orders/tests/rounds.test.mjs
+@@ -0,0 +1,37 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { driverSheet, planRounds } from '../src/rounds.mjs'
++
++const order = (id, postcode, qty_m3 = '1', wood = 'hardwood', paid = 'cod') => ({
++  id,
++  name: `Customer ${id}`,
++  postcode,
++  qty_m3,
++  wood,
++  paid,
++})
++
++test('a small week is one round in postcode order', () => {
++  const rounds = planRounds([
++    order('a', 'SY24 5NE'),
++    order('b', 'SY23 1AA'),
++    order('c', 'SY23 4QT'),
++  ])
++  assert.deepEqual(
++    rounds.map((round) => round.map((o) => o.id)),
++    [['b', 'c', 'a']],
++  )
++})
++
++test('the sheet says what to collect at each drop and in all', () => {
++  const sheet = driverSheet([order('a', 'SY23 1AA', '1.5', 'softwood'), order('b', 'SY23 2HG')], 1)
++  assert.equal(
++    sheet,
++    [
++      'Round 1',
++      '1. Customer a, SY23 1AA: 1.5 m³ softwood, collect £105.00',
++      '2. Customer b, SY23 2HG: 1 m³ hardwood, collect £95.00',
++      'Cash to bring back: £200.00',
++    ].join('\n'),
++  )
++})

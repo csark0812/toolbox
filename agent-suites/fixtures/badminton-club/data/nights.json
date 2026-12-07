@@ -1,0 +1,23 @@
+[
+  {
+    "id": "n-1",
+    "date": "2026-12-01",
+    "booked": ["m-1", "m-2", "m-3", "m-4", "m-5", "m-6", "m-7", "m-8", "m-9", "m-10", "m-11"],
+    "waiting": [],
+    "cancelled": false
+  },
+  {
+    "id": "n-2",
+    "date": "2026-12-03",
+    "booked": ["m-1", "m-2", "m-3", "m-4"],
+    "waiting": ["m-13", "m-14"],
+    "cancelled": false
+  },
+  {
+    "id": "n-3",
+    "date": "2026-12-08",
+    "booked": ["m-5", "m-6"],
+    "waiting": [],
+    "cancelled": false
+  }
+]

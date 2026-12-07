@@ -1,0 +1,61 @@
+diff --git a/agent-suites/fixtures/crane-lifts/README.md b/agent-suites/fixtures/crane-lifts/README.md
+index 19d8f78..0b951e7 100644
+--- a/agent-suites/fixtures/crane-lifts/README.md
++++ b/agent-suites/fixtures/crane-lifts/README.md
+@@ -6,6 +6,10 @@ Lift-out charges for Porthkerris boatyard's autumn crane days. `data/lifts.json`
+ 
+ After the crane days Pascoe prints one line per boat with what the lift costs. A lift is £14.00 a metre, worked out on the length to the tenth of a metre. Money is worked out in whole pence.
+ 
++## Weekends
++
++A lift on a Saturday or a Sunday costs £20.00 more, for the crane driver's weekend rate. Each line shows the lift, the weekend charge and what the owner owes, for example `Curlew 7.0 m on 2026-10-17: lift £98.00, weekend £20.00, owes £118.00`.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/crane-lifts/src/lifts.mjs b/agent-suites/fixtures/crane-lifts/src/lifts.mjs
+index 499885c..4bde244 100644
+--- a/agent-suites/fixtures/crane-lifts/src/lifts.mjs
++++ b/agent-suites/fixtures/crane-lifts/src/lifts.mjs
+@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
+ import { pounds } from './money.mjs'
+ 
+ export const METRE_PENCE = 1400
++export const WEEKEND_PENCE = 2000
+ 
+ export function loadLifts(path = new URL('../data/lifts.json', import.meta.url)) {
+   return JSON.parse(readFileSync(path, 'utf8'))
+@@ -10,8 +11,12 @@ export function loadLifts(path = new URL('../data/lifts.json', import.meta.url))
+ /** The lift charge: £14.00 a metre on the length to the tenth, so no floating-point pence. */
+ export const liftCharge = (lift) => (Math.round(lift.lengthMetres * 10) * METRE_PENCE) / 10
+ 
+-/** One line of the crane-day sheet: the boat, its length, the day and what the lift costs. */
++/** Saturday or Sunday. Dates are `YYYY-MM-DD`, read as UTC so the day never shifts. */
++export const isWeekend = (date) => [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay())
++
++/** One line of the crane-day sheet: the boat, its length, the day and what the owner owes. */
+ export function liftLine(lift) {
+   const charge = liftCharge(lift)
+-  return `${lift.boat} ${lift.lengthMetres.toFixed(1)} m on ${lift.date}: lift ${pounds(charge)}`
++  const weekend = isWeekend(lift.date) ? WEEKEND_PENCE : 0
++  return `${lift.boat} ${lift.lengthMetres.toFixed(1)} m on ${lift.date}: lift ${pounds(charge)}, weekend ${pounds(weekend)}, owes ${pounds(charge + weekend)}`
+ }
+diff --git a/agent-suites/fixtures/crane-lifts/tests/lifts.test.mjs b/agent-suites/fixtures/crane-lifts/tests/lifts.test.mjs
+index a7e1987..e4e9a0d 100644
+--- a/agent-suites/fixtures/crane-lifts/tests/lifts.test.mjs
++++ b/agent-suites/fixtures/crane-lifts/tests/lifts.test.mjs
+@@ -13,6 +13,13 @@ test('the length counts to the tenth of a metre', () => {
+ test('the sheet shows the boat, its length and the day', () => {
+   assert.equal(
+     liftLine({ boat: 'Curlew', lengthMetres: 7, date: '2026-10-14' }),
+-    'Curlew 7.0 m on 2026-10-14: lift £98.00',
++    'Curlew 7.0 m on 2026-10-14: lift £98.00, weekend £0.00, owes £98.00',
++  )
++})
++
++test('a weekend lift costs £20.00 more', () => {
++  assert.equal(
++    liftLine({ boat: 'Curlew', lengthMetres: 7, date: '2026-10-17' }),
++    'Curlew 7.0 m on 2026-10-17: lift £98.00, weekend £20.00, owes £118.00',
+   )
+ })

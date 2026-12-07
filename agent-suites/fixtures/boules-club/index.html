@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join Aberaeron Boules Club</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#join">Skip to the joining form</a>
+    <header class="site-header">
+      <a class="brand" href="#">Aberaeron Boules Club</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#sessions">Sessions</a>
+        <a href="#join">Join</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--header" href="#join">Join the club</a>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Come and play boules by the harbour</h1>
+        <p>
+          We play on the gravel pitch behind the harbour wall all year round. Beginners are always
+          welcome and we lend boules to anyone who hasn't got their own.
+        </p>
+      </section>
+      <section id="sessions">
+        <h2>Sessions this month</h2>
+        <ul class="sessions">
+          <li><a class="session" href="#tue-3">Tuesday 3rd, 6pm: club night</a></li>
+          <li><a class="session" href="#sat-7">Saturday 7th, 10am: beginners' morning</a></li>
+          <li><a class="session" href="#tue-10">Tuesday 10th, 6pm: club night</a></li>
+          <li><a class="session" href="#sun-15">Sunday 15th, 2pm: doubles cup</a></li>
+        </ul>
+      </section>
+      <section id="join">
+        <h2>Join the club</h2>
+        <form class="join-form">
+          <fieldset class="options">
+            <legend>Membership</legend>
+            <label class="option">
+              <input type="radio" name="membership" value="full" checked />
+              <span class="option__name">Full member</span>
+              <span class="option__price">£30 a year</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="membership" value="junior" />
+              <span class="option__name">Junior (under 16)</span>
+              <span class="option__price">£10 a year</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="membership" value="family" />
+              <span class="option__name">Family</span>
+              <span class="option__price">£50 a year</span>
+            </label>
+          </fieldset>
+          <label class="field-label" for="name">Your name</label>
+          <input class="field" id="name" name="name" type="text" autocomplete="name" />
+          <button class="btn" type="submit">Send my application</button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer" id="contact">
+      <p>
+        Questions? Email Eirlys at
+        <a href="mailto:secretary@aberaeronboules.example">secretary@aberaeronboules.example</a>.
+      </p>
+    </footer>
+  </body>
+</html>
