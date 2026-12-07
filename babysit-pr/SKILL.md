@@ -42,7 +42,7 @@ Adapted from the pstack babysit playbook ([backnotprop/pstack](https://github.co
 - **Pushing.** A failed `git push` is an environment blocker to diagnose, not a stall. Read its error, then try a fix that keeps history intact, such as setting `TMPDIR` to a folder inside the workspace. Report it only after that fails. Before fixing a failing check, reproduce it locally. Add a test for the edge the reviewer or the failure points at.
 - **Stall rule.** Two push waves that fail the same way route to i-need-help when it is installed. Otherwise stop with the same report inline.
 
-**Work lean.** Read each file once, batch independent commands in one call, and keep command output short, for example with a summary reporter or `| tail -20`.
+**Work lean.** Read every file you need in one shell call (`cat a.js b.js`, or `find src -name '*.js' | xargs cat` for a folder), not one Read per file and not a Glob first. Make all the changes to one file in one write: rewrite it whole, or apply every change in one script, not one Edit per change. Batch independent commands in one call, and keep command output short, for example with a summary reporter or `| tail -20`.
 
 ## Workflow
 

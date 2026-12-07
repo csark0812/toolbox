@@ -53,7 +53,7 @@ Extended design vocabulary is available in [codebase-design.md](https://raw.gith
 
 Choose one primary mode from the requested outcome, not repository size. A lens changes the evidence to inspect; it does not create another mode. Read [interaction-modes.md](references/interaction-modes.md).
 
-**Work lean.** Read each file once, batch independent commands, and keep output short (`| tail -20`).
+**Work lean.** Read every file you need in one shell call (`cat a.js b.js`, or `find src -name '*.js' | xargs cat` for a folder), not one Read per file and not a Glob first. Batch independent commands, and keep output short (`| tail -20`).
 
 ## Run the review
 
