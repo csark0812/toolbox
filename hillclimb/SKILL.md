@@ -14,7 +14,7 @@ when_to_use: Requests such as "get p95 latency under 200 ms", "make this page lo
 
 ## Entry gate
 
-1. **Metric and target.** One metric, its unit and direction. No target given: propose one and ask before changing code.
+1. **Metric and target.** One metric, its unit and direction. No target given: propose one and ask before changing code. When the user gives the target for another machine (theirs, CI, production) and says how it compares, such as "about twice as fast", convert the target to this machine first and use the converted number with `--target`. State the conversion in the reply.
 2. **Workload.** The bench must reproduce the complaint. If it does not, stop and say so.
 3. **Branch.** On `main`, `master` or a shared branch, measure and report, then ask before committing. On the user's feature branch, continue.
 
