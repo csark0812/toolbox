@@ -20,6 +20,7 @@ import {
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { chromeCandidates, chromePath } from './lib/bench-render.mjs'
+import { installSkeletonCli, splitArm } from './lib/skeleton-arm.mjs'
 
 const [command = 'run', ...rest] = process.argv.slice(2)
 const option = (name, fallback) => {
@@ -72,7 +73,7 @@ function benchShellEnv(runner) {
   for (const file of ['.zshenv', '.zprofile', '.zshrc'])
     writeFileSync(
       join(zdot, file),
-      `export PATH="${codexBin}:$PATH"\n${file === '.zshenv' ? gitTmp : ''}`,
+      `export PATH="${codexBin}:$PATH"\nexport DO_NOT_TRACK=1\n${file === '.zshenv' ? gitTmp : ''}`,
     )
   const claudeRoot = join(`/private/tmp/claude-${process.getuid()}`, 'toolbox-bench')
   const claudeBin = shims(claudeRoot)
@@ -89,11 +90,13 @@ function benchShellEnv(runner) {
   }
   writeFileSync(
     claudeEnv,
-    `export PATH="${claudeBin}:$PATH"\n${gitTmp}${chrome ? `export CHROME_PATH="${chrome}"\n` : ''}`,
+    // DO_NOT_TRACK keeps `+skeleton` runs out of Skeleton's real-use telemetry; every arm gets it.
+    `export PATH="${claudeBin}:$PATH"\nexport DO_NOT_TRACK=1\n${gitTmp}${chrome ? `export CHROME_PATH="${chrome}"\n` : ''}`,
   )
   return {
     PATH: `${codexBin}:${process.env.PATH}`,
     ZDOTDIR: zdot,
+    DO_NOT_TRACK: '1',
     CLAUDE_ENV_FILE: claudeEnv,
     ...(chrome ? { CHROME_PATH: chrome } : {}),
     // Claude runs go through a wrapper that lets the sandbox open Unix sockets (Linux) and listen on
@@ -126,6 +129,7 @@ function requireBrowserFor(tasks) {
 
 function run({ arms, tasks, repeats, id, runner = option('runner', 'codex'), grep, offset = 0 }) {
   requireBrowserFor(tasks)
+  if (arms.split(',').some((arm) => splitArm(arm).skeleton)) installSkeletonCli()
   step(['--experimental-strip-types', 'scripts/prepare-evaluation-workspace.mjs', '--bench'], {
     SKILL_BENCH_RUNNER: runner,
   })

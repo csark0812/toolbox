@@ -82,6 +82,21 @@ const PACK_WORDS = [
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
+ * Skeleton is the other factor of a factorial bench, so its CLI and files are named neutrally too:
+ * `npx --no-install skeleton context` → `npx --no-install <tool> context`, `skeleton.toml` →
+ * `<tool>.toml`. Ordinary uses of the word (a skeleton loader) survive.
+ */
+export function maskSkeleton(text) {
+  return text
+    .replace(/@csark0812\/skeleton/g, '<tool>')
+    .replace(
+      /(?<![\w-])skeleton(?=\.toml\b|\s+(?:context|review|validate|audit|catalog|route|init|telemetry)\b)/gi,
+      '<tool>',
+    )
+    .replace(/(?<![\w-])\.skeleton(?=\/)/g, '.<tool>')
+}
+
+/**
  * Replace skill identities with `<skill>` so the judge cannot tell which skill set ran.
  * Installed-skill paths and pack words are always masked. Hyphenated names are distinctive
  * enough to mask anywhere, in any case and with `_` for `-` (`TASTE_SKILL_HISTORY`). Plain-word
@@ -92,7 +107,10 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
  * survives, including `how/why`.
  */
 export function maskSkillNames(text, names = []) {
-  let masked = text.replace(/((?:\.claude|\.agents|\.codex|~)\/skills)\/[^\s/'"`)]+/g, '$1/<skill>')
+  let masked = maskSkeleton(text).replace(
+    /((?:\.claude|\.agents|\.codex|~)\/skills)\/[^\s/'"`)]+/g,
+    '$1/<skill>',
+  )
   const hyphenated = names.filter((name) => name.includes('-'))
   const distinctive = [...PACK_WORDS, ...hyphenated]
   for (const name of distinctive.sort((a, b) => b.length - a.length))
@@ -289,12 +307,13 @@ export const runId = (run) => `${run.task}|${run.arm}|${run.repetition}`
  * Cross-arm pairs within each task, as [a, b] run ids sorted for a stable pair id. Full mode pairs
  * every run with every run of the other arm; matched mode (quick signal) pairs equal repetitions only.
  */
-export function planPairs(runs, arms, { matched = false } = {}) {
+export function planPairs(runs, arms, { matched = false, factorial = false } = {}) {
   const pairs = []
   const byTask = Map.groupBy(runs, (run) => run.task)
   for (const [task, list] of byTask)
     for (let i = 0; i < arms.length; i++)
-      for (let j = i + 1; j < arms.length; j++)
+      for (let j = i + 1; j < arms.length; j++) {
+        if (factorial && !oneFactorApart(arms[i], arms[j])) continue
         for (const a of list.filter((run) => run.arm === arms[i]))
           for (const b of list.filter(
             (run) => run.arm === arms[j] && (!matched || run.repetition === a.repetition),
@@ -302,7 +321,20 @@ export function planPairs(runs, arms, { matched = false } = {}) {
             const [first, second] = [runId(a), runId(b)].sort()
             pairs.push({ pairId: `${first}~${second}`, task, a: first, b: second })
           }
+      }
   return pairs
+}
+
+/**
+ * Factorial benches judge only arms that differ in one factor: the skill set (same Skeleton
+ * setting) or Skeleton (same skill set). Diagonal pairs answer no factorial question.
+ */
+export function oneFactorApart(a, b) {
+  const [x, y] = [a, b].map((arm) => ({
+    base: arm.replace(/\+skeleton$/, ''),
+    skeleton: arm.endsWith('+skeleton'),
+  }))
+  return (x.base === y.base) !== (x.skeleton === y.skeleton)
 }
 
 export const JUDGE_RUBRIC = `You compare two versions of an AI coding assistant's work on the same task. Judge the work a

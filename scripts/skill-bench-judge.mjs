@@ -104,7 +104,7 @@ export async function taskBrief(task) {
   return `# Task\n\nThe user asked:\n\n> ${prompt.replaceAll('\n', '\n> ')}\n\n# What matters for this task\n\n${task.criteria.map((criterion) => `- ${criterion}`).join('\n')}\n`
 }
 
-export async function judgeBench(id, { matched = false } = {}) {
+export async function judgeBench(id, { matched = false, factorial = false } = {}) {
   const all = await loadRuns(id)
   const runs = judgeableRuns(all)
   const tasks = new Map((await loadTasks()).map((task) => [task.id, task]))
@@ -124,7 +124,7 @@ export async function judgeBench(id, { matched = false } = {}) {
   const skillNames = await knownSkillNames()
   const random = mulberry32(runs.length * 7919 + JUDGE_VERSION)
   const jobs = []
-  const pairs = planPairs(runs, arms, { matched })
+  const pairs = planPairs(runs, arms, { matched, factorial })
   for (const pair of pairs)
     for (const [first, second] of [
       [pair.a, pair.b],
@@ -279,5 +279,8 @@ export async function askJudge(agent, workspace, prompt) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2)
   const id = args.find((arg) => !arg.startsWith('--')) ?? (await latestBenchId())
-  await judgeBench(id, { matched: args.includes('--matched') })
+  await judgeBench(id, {
+    matched: args.includes('--matched'),
+    factorial: args.includes('--factorial'),
+  })
 }

@@ -2,7 +2,7 @@
 
 <!-- source-of-truth: blinded pairwise benchmark that decides whether a skill beats its baseline -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=scripts/skill-bench*.mjs,scripts/lib/bench-results.mjs,scripts/lib/skill-bench-material.mjs,scripts/lib/pairwise-stats.mjs,scripts/freeze-holdout.mjs,scripts/fetch-pack.mjs,skill-bench.config.ts,scripts/lib/bench-render.mjs,scripts/lib/claude-bench-bin.mjs -->
+<!-- review-deps: paths=scripts/skill-bench*.mjs,scripts/lib/bench-results.mjs,scripts/lib/skill-bench-material.mjs,scripts/lib/pairwise-stats.mjs,scripts/freeze-holdout.mjs,scripts/fetch-pack.mjs,skill-bench.config.ts,scripts/lib/bench-render.mjs,scripts/lib/claude-bench-bin.mjs,scripts/lib/skeleton-arm.mjs,scripts/skill-bench-factorial.mjs -->
 
 A skill ships or stays only if it beats its baseline in this bench. Conformance suites prove that a skill is followed. The bench asks whether following it produces better work.
 
@@ -75,6 +75,15 @@ The report step also writes `agent-suites/skill-bench/results/<id>/`: `report.md
 The weekly run (`bench:skill:weekly`) uses the newest numbered held-out set unless `--taskset` names one. Rerunning a set that skills were tuned after tracks progress; it is not a held-out claim.
 
 Every `npm run bench:skill*` command takes `--workers <n>` (agent runs at once, default 4) and `--judges <n>` (judge calls at once, default 6). Subscription rate limits are the practical ceiling; lower them if runs start failing as infrastructure errors.
+
+## Factorial: skill set × Skeleton
+
+`node scripts/skill-bench-factorial.mjs run --taskset <set> --id <id> [--repeats 4] [--workers 4]` crosses two factors on the Claude runner: the skill set (toolbox `full` or `pack:pstack@poteto-mode`) and [Skeleton](https://github.com/csark0812/skeleton) (off or on). It asks whether Skeleton changes cost or quality, whether that depends on the skill set, and whether toolbox's lead over pstack holds with Skeleton installed.
+
+- **Skeleton arms.** An arm ending in `+skeleton` installs its base arm's skills, and its workspace is a Skeleton-maintained repository before the baseline commit (`scripts/lib/skeleton-arm.mjs`): `skeleton init --no-skills` at the pinned `SKELETON_VERSION` (the context guide in `AGENTS.md`, `skeleton.toml`, scripts), the CLI in `node_modules` so `npx --no-install skeleton` works, and every `projects/*/README.md` annotated as its project's owning document (`source-of-truth` from the README's first sentence, `review-deps` on its code folders) and scanned. No task-set file changes, so a frozen set stays frozen. Hidden checks see the README with those markers removed, as it was frozen, and the markers are put back before the diff is collected. Every arm runs with `DO_NOT_TRACK=1`, so bench runs never reach Skeleton's usage data.
+- **Judging.** Only matched repetitions one factor apart are judged (`--matched --factorial`): Skeleton on vs off within each skill set, and toolbox vs pstack within each Skeleton setting. The judge sees Skeleton's commands and files under a neutral name (`<tool> context`, `<tool>.toml`).
+- **Report.** `node scripts/skill-bench-factorial.mjs report <id> --taskset <set>` writes the usual results folder. Per cell: runs, hidden-check pass rate, median tokens, tool calls and minutes, how many runs called Skeleton, and how many edited a Markdown file. Per effect (each factor within each level of the other, both main effects, and the interaction): token, tool-call and time ratios of geometric means, the hidden-check difference in points, and the judge's win rate and net score (win +1, loss −1, tie 0). Intervals are 95% bootstraps over tasks, then runs or pairs within a task. Only tasks with every cell filled count toward an effect.
+- **Reading it.** The projects are small, with one README each, so Skeleton has little to find that a directory listing would not show. A Skeleton cost here is a fixed overhead estimate for small repositories; it does not measure the documentation-heavy repositories Skeleton is built for.
 
 ## Rules
 

@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir, rm, cp, readdir } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { EXPECTED_SKILLS } from '../../src/expected-skills'
+import { addSkeleton, SKELETON_CLI_DIR } from '../../scripts/lib/skeleton-arm.mjs'
 
 export type Claim = {
   id: string
@@ -46,6 +47,8 @@ export type Claim = {
   fixtureRoot?: string
   /** Files copied over the workspace root after skills are installed (a pack's documented setup). */
   overlayDir?: string
+  /** Make the workspace a Skeleton-maintained repository before the baseline commit (`+skeleton` arms). */
+  skeleton?: boolean
 }
 
 const FIXTURES = 'agent-suites/fixtures/'
@@ -305,6 +308,7 @@ export function prepareClaim(
     for (const slug of EXPECTED_SKILLS)
       if (framing === 'neutral' || !installed.includes(slug))
         await rm(join(workspace.path, slug), { recursive: true, force: true })
+    if (claim.skeleton) addSkeleton(workspace.path, resolve(SKELETON_CLI_DIR))
     execFileSync('git', ['init', '-q'], { cwd: workspace.path })
     // A host may sign commits through a program the agent's sandbox cannot reach; fixture repos
     // never sign, so every arm can commit.
