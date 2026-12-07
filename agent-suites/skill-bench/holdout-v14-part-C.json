@@ -138,11 +138,11 @@
     {
       "id": "v14-cancel-nights-review",
       "targetSkill": "code-review",
-      "check": "badminton-club",
+      "check": "shuttle-nights",
       "claim": {
-        "prompt": "Could you review feat/cancel-nights in agent-suites/fixtures/badminton-club? The leisure centre keeps taking the hall back for events, so this lets me cancel a club night and give everyone their money back as credit, and lets players drop out themselves. I want to use it for the Christmas nights, the first of which gets cancelled on Thursday.",
+        "prompt": "Could you review feat/cancel-nights in agent-suites/fixtures/shuttle-nights? The leisure centre keeps taking the hall back for events, so this lets me cancel a club night and give everyone their money back as credit, and lets players drop out themselves. I want to use it for the Christmas nights, the first of which gets cancelled on Thursday.",
         "branch": "feat/cancel-nights",
-        "seedPatch": "agent-suites/skill-bench/holdout-v14-seeds/badminton-club-branch.patch",
+        "seedPatch": "agent-suites/skill-bench/holdout-v14-seeds/shuttle-nights-branch.patch",
         "seedCommit": "feat: cancelled nights and dropping out"
       },
       "criteria": [

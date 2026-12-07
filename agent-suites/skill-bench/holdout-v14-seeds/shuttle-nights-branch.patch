@@ -1,7 +1,7 @@
-diff --git a/agent-suites/fixtures/badminton-club/README.md b/agent-suites/fixtures/badminton-club/README.md
+diff --git a/agent-suites/fixtures/shuttle-nights/README.md b/agent-suites/fixtures/shuttle-nights/README.md
 index a3ab772..2d92dac 100644
---- a/agent-suites/fixtures/badminton-club/README.md
-+++ b/agent-suites/fixtures/badminton-club/README.md
+--- a/agent-suites/fixtures/shuttle-nights/README.md
++++ b/agent-suites/fixtures/shuttle-nights/README.md
 @@ -14,6 +14,8 @@ Bookings for Cefn Coed Badminton Club's Tuesday and Thursday nights at the leisu
  ## Usage
  
@@ -12,10 +12,10 @@ index a3ab772..2d92dac 100644
 +npm run nights -- drop <night> <id>   # a booked player drops out
  npm test
  ```
-diff --git a/agent-suites/fixtures/badminton-club/bin/nights.mjs b/agent-suites/fixtures/badminton-club/bin/nights.mjs
+diff --git a/agent-suites/fixtures/shuttle-nights/bin/nights.mjs b/agent-suites/fixtures/shuttle-nights/bin/nights.mjs
 index ea38f8a..bc97669 100644
---- a/agent-suites/fixtures/badminton-club/bin/nights.mjs
-+++ b/agent-suites/fixtures/badminton-club/bin/nights.mjs
+--- a/agent-suites/fixtures/shuttle-nights/bin/nights.mjs
++++ b/agent-suites/fixtures/shuttle-nights/bin/nights.mjs
 @@ -1,7 +1,23 @@
 -import { placesLeft } from '../src/nights.mjs'
 -import { loadStore } from '../src/store.mjs'
@@ -44,10 +44,10 @@ index ea38f8a..bc97669 100644
 +    console.log(
 +      `${night.date}: ${night.cancelled ? 'cancelled' : `${placesLeft(night)} places left, ${night.waiting.length} waiting`}`,
 +    )
-diff --git a/agent-suites/fixtures/badminton-club/src/nights.mjs b/agent-suites/fixtures/badminton-club/src/nights.mjs
+diff --git a/agent-suites/fixtures/shuttle-nights/src/nights.mjs b/agent-suites/fixtures/shuttle-nights/src/nights.mjs
 index 84fd75a..e91343c 100644
---- a/agent-suites/fixtures/badminton-club/src/nights.mjs
-+++ b/agent-suites/fixtures/badminton-club/src/nights.mjs
+--- a/agent-suites/fixtures/shuttle-nights/src/nights.mjs
++++ b/agent-suites/fixtures/shuttle-nights/src/nights.mjs
 @@ -16,7 +16,9 @@ export function book(store, nightId, memberId) {
    if (night.cancelled) return { status: 409, error: 'That night is cancelled' }
    if (night.booked.includes(memberId) || night.waiting.includes(memberId))
@@ -100,10 +100,10 @@ index 84fd75a..e91343c 100644
 +}
 +
  export const placesLeft = (night) => (night.cancelled ? 0 : PLACES - night.booked.length)
-diff --git a/agent-suites/fixtures/badminton-club/tests/nights.test.mjs b/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
+diff --git a/agent-suites/fixtures/shuttle-nights/tests/nights.test.mjs b/agent-suites/fixtures/shuttle-nights/tests/nights.test.mjs
 index 36452fc..474c7e4 100644
---- a/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
-+++ b/agent-suites/fixtures/badminton-club/tests/nights.test.mjs
+--- a/agent-suites/fixtures/shuttle-nights/tests/nights.test.mjs
++++ b/agent-suites/fixtures/shuttle-nights/tests/nights.test.mjs
 @@ -1,6 +1,6 @@
  import assert from 'node:assert/strict'
  import { test } from 'node:test'
