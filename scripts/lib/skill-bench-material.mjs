@@ -35,6 +35,7 @@ export const TASK_SETS = [
   'holdout-v11',
   'holdout-v12',
   'holdout-v13',
+  'holdout-v14',
 ]
 export const HELD_OUT_SETS = TASK_SETS.filter((set) => set !== 'tasks')
 
