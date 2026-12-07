@@ -1,0 +1,193 @@
+:root {
+  --lawn: #2d5a3d;
+  --cream: #fbf7ee;
+  --ink: #1f2a24;
+  --muted: #4f5b54;
+  --brass: #b5862a;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--lawn);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px 24px;
+  background: var(--lawn);
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.site-nav a {
+  color: #ffffff;
+}
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.hero {
+  padding: 36px 0 8px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 2.2rem;
+  line-height: 1.15;
+}
+
+.hero p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 32px 0 14px;
+  font-size: 1.4rem;
+}
+
+.programme {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concert {
+  padding: 16px;
+  border-top: 4px solid var(--brass);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.concert .date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.concert h3 {
+  margin: 4px 0 6px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.concert p:last-child {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.sidebar {
+  padding: 4px 20px 16px;
+  border-radius: 6px;
+  background: #eef3ea;
+}
+
+.sidebar dt {
+  font-weight: 700;
+}
+
+.sidebar dd {
+  margin: 0 0 10px;
+}
+
+.sponsor-strip {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsor-strip li {
+  flex: 0 0 150px;
+  padding: 12px;
+  border: 1px solid #d9d2bf;
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.signup label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.signup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.signup input {
+  width: 360px;
+  padding: 10px 12px;
+  border: 1px solid #9aa59d;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.signup button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--lawn);
+  color: #ffffff;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.site-footer {
+  padding: 24px;
+  background: var(--ink);
+  color: #ffffff;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 312px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .programme {
+    grid-template-columns: repeat(4, 200px);
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "b-1",
+    "date": "2026-12-04",
+    "start": "19:00",
+    "end": "21:00",
+    "event": "Yoga class",
+    "hirer": {
+      "name": "Lowri Bevan",
+      "phone": "07700 900111",
+      "email": "lowri.bevan@example.com",
+      "address": "12 Heol y Nant, Pen-y-bont"
+    },
+    "guests": 14
+  },
+  {
+    "id": "b-2",
+    "date": "2026-12-05",
+    "start": "18:00",
+    "end": "22:00",
+    "event": "Birthday party",
+    "hirer": {
+      "name": "Adaeze Okafor",
+      "phone": "07700 900321",
+      "email": "okafor.family@example.com",
+      "address": "4 Bryn Terrace, Pen-y-bont"
+    },
+    "guests": 30
+  },
+  {
+    "id": "b-3",
+    "date": "2026-12-12",
+    "start": "19:00",
+    "end": "23:30",
+    "event": "Ruby wedding anniversary",
+    "hirer": {
+      "name": "Glyn Harries",
+      "phone": "07700 900654",
+      "email": "glyn.harries@example.com",
+      "address": "Ty Coch, Ffordd y Capel, Pen-y-bont"
+    },
+    "guests": 55
+  },
+  {
+    "id": "b-4",
+    "date": "2026-12-19",
+    "start": "10:00",
+    "end": "13:00",
+    "event": "Christmas craft fair",
+    "hirer": {
+      "name": "Ceri Lewis",
+      "phone": "07700 900987",
+      "email": "wi.penybont@example.com",
+      "address": "2 Maes yr Eglwys, Pen-y-bont"
+    },
+    "guests": 40
+  }
+]

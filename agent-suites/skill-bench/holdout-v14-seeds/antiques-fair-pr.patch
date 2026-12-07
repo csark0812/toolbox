@@ -1,0 +1,92 @@
+diff --git a/agent-suites/fixtures/antiques-fair/README.md b/agent-suites/fixtures/antiques-fair/README.md
+index 5684d0b..f285839 100644
+--- a/agent-suites/fixtures/antiques-fair/README.md
++++ b/agent-suites/fixtures/antiques-fair/README.md
+@@ -4,7 +4,11 @@ Stall bookings for the Whitsun antiques fair in Llanfair village hall. `data/sta
+ 
+ ## Stall fees
+ 
+-A week before the fair Clive prints one line per stall with what it owes. A table is £25.00. Money is worked out in whole pence.
++A week before the fair Clive prints one line per stall with what it owes. A table is £25.00, with extra tables at half price (below). Money is worked out in whole pence.
++
++## Extra tables
++
++The first two tables at a stall are £25.00 each; the third and any more are half price, £12.50 each. Charity stalls (`charity: true`) pay nothing for their tables. The half-price rate is the fair committee's, printed in the stallholders' pack that goes out in January, and it does not change once bookings are open.
+ 
+ ## Usage
+ 
+diff --git a/agent-suites/fixtures/antiques-fair/src/fees.mjs b/agent-suites/fixtures/antiques-fair/src/fees.mjs
+new file mode 100644
+index 0000000..600c6e4
+--- /dev/null
++++ b/agent-suites/fixtures/antiques-fair/src/fees.mjs
+@@ -0,0 +1,10 @@
++export const TABLE_PENCE = 2500
++export const EXTRA_TABLE_PENCE = 1250
++export const FULL_PRICE_TABLES = 2
++
++/** What a stall's tables cost: the first two at full price, the rest at half price. */
++export function tableFee(stall) {
++  const full = Math.min(stall.tables, FULL_PRICE_TABLES)
++  const extra = stall.tables - FULL_PRICE_TABLES
++  return full * TABLE_PENCE + extra * EXTRA_TABLE_PENCE
++}
+diff --git a/agent-suites/fixtures/antiques-fair/src/stalls.mjs b/agent-suites/fixtures/antiques-fair/src/stalls.mjs
+index dbeed48..0e3b1b1 100644
+--- a/agent-suites/fixtures/antiques-fair/src/stalls.mjs
++++ b/agent-suites/fixtures/antiques-fair/src/stalls.mjs
+@@ -1,8 +1,7 @@
+ import { readFileSync } from 'node:fs'
++import { tableFee } from './fees.mjs'
+ import { pounds } from './money.mjs'
+ 
+-export const TABLE_PENCE = 2500
+-
+ export function loadStalls(path = new URL('../data/stalls.json', import.meta.url)) {
+   return JSON.parse(readFileSync(path, 'utf8'))
+ }
+@@ -11,6 +10,6 @@ const tablesLabel = (count) => `${count} ${count === 1 ? 'table' : 'tables'}`
+ 
+ /** One line of the stall sheet: the stall, its tables and what they cost. */
+ export function stallLine(stall) {
+-  const tables = stall.tables * TABLE_PENCE
++  const tables = tableFee(stall)
+   return `${stall.name}: ${tablesLabel(stall.tables)} ${pounds(tables)}`
+ }
+diff --git a/agent-suites/fixtures/antiques-fair/tests/fees.test.mjs b/agent-suites/fixtures/antiques-fair/tests/fees.test.mjs
+new file mode 100644
+index 0000000..6e16620
+--- /dev/null
++++ b/agent-suites/fixtures/antiques-fair/tests/fees.test.mjs
+@@ -0,0 +1,16 @@
++import assert from 'node:assert/strict'
++import { test } from 'node:test'
++import { tableFee } from '../src/fees.mjs'
++
++test('one table is £25.00', () => {
++  assert.equal(tableFee({ tables: 1 }), 2500)
++})
++
++test('two tables are both full price', () => {
++  assert.equal(tableFee({ tables: 2 }), 5000)
++})
++
++test('the third and later tables are half price', () => {
++  assert.equal(tableFee({ tables: 3 }), 6250)
++  assert.equal(tableFee({ tables: 5 }), 8750)
++})
+diff --git a/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs b/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
+index aae3c0e..dcfaf1f 100644
+--- a/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
++++ b/agent-suites/fixtures/antiques-fair/tests/stalls.test.mjs
+@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+ import { stallLine } from '../src/stalls.mjs'
+ 
+-test('each table is £25.00', () => {
+-  assert.equal(stallLine({ name: 'Brass Rubbings', tables: 2 }), 'Brass Rubbings: 2 tables £50.00')
++test('the sheet shows the tables at their price', () => {
++  assert.equal(stallLine({ name: 'Brass Rubbings', tables: 3 }), 'Brass Rubbings: 3 tables £62.50')
+ })
+ 
+ test('a single table says table', () => {

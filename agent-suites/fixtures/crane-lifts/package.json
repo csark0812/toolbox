@@ -1,0 +1,9 @@
+{
+  "name": "crane-lifts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lifts": "node bin/lifts.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "antiques-fair",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "stalls": "node bin/stalls.mjs"
+  }
+}

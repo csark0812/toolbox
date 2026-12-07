@@ -1,0 +1,78 @@
+diff --git a/agent-suites/fixtures/fencing-club/README.md b/agent-suites/fixtures/fencing-club/README.md
+index 4f8bb0f..705c3ca 100644
+--- a/agent-suites/fixtures/fencing-club/README.md
++++ b/agent-suites/fixtures/fencing-club/README.md
+@@ -6,6 +6,10 @@ Monthly statements for Tawe Valley Fencing Club. `data/members.json` lists the m
+ 
+ At the end of each month Ffion prints one line per member with what they owe. A club night is £6.00. Money is worked out in whole pence.
+ 
++## Juniors
++
++Members under 18 are marked `junior: true` in the members list and pay £4.00 a club night.
++
+ ## Usage
+ 
+ ```
+diff --git a/agent-suites/fixtures/fencing-club/data/members.json b/agent-suites/fixtures/fencing-club/data/members.json
+index e94a158..ad3ce80 100644
+--- a/agent-suites/fixtures/fencing-club/data/members.json
++++ b/agent-suites/fixtures/fencing-club/data/members.json
+@@ -4,11 +4,21 @@
+     "name": "Gareth Price",
+     "sessions": ["2026-11-03", "2026-11-10", "2026-11-17", "2026-11-24"]
+   },
+-  { "id": "m-2", "name": "Seren Price", "sessions": ["2026-11-03", "2026-11-10", "2026-11-17"] },
+-  { "id": "m-3", "name": "Lowri Evans", "sessions": ["2026-11-10", "2026-11-17"] },
++  {
++    "id": "m-2",
++    "name": "Seren Price",
++    "junior": true,
++    "sessions": ["2026-11-03", "2026-11-10", "2026-11-17"]
++  },
++  {
++    "id": "m-3",
++    "name": "Lowri Evans",
++    "sessions": ["2026-11-10", "2026-11-17"]
++  },
+   {
+     "id": "m-4",
+     "name": "Dafydd Morgan",
++    "junior": true,
+     "sessions": ["2026-11-03", "2026-11-10", "2026-11-17", "2026-11-24"]
+   }
+ ]
+diff --git a/agent-suites/fixtures/fencing-club/src/statement.mjs b/agent-suites/fixtures/fencing-club/src/statement.mjs
+index 8ac2d76..d08c256 100644
+--- a/agent-suites/fixtures/fencing-club/src/statement.mjs
++++ b/agent-suites/fixtures/fencing-club/src/statement.mjs
+@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
+ import { pounds } from './money.mjs'
+ 
+ export const NIGHT_PENCE = 600
++export const JUNIOR_NIGHT_PENCE = 400
+ 
+ export function loadMembers(path = new URL('../data/members.json', import.meta.url)) {
+   return JSON.parse(readFileSync(path, 'utf8'))
+@@ -10,6 +11,6 @@ export function loadMembers(path = new URL('../data/members.json', import.meta.u
+ /** One line of the monthly statements: the member, their club nights and what they owe. */
+ export function statementLine(member) {
+   const nights = member.sessions.length
+-  const fees = nights * NIGHT_PENCE
++  const fees = nights * (member.junior ? JUNIOR_NIGHT_PENCE : NIGHT_PENCE)
+   return `${member.name}: ${nights} ${nights === 1 ? 'night' : 'nights'} ${pounds(fees)}`
+ }
+diff --git a/agent-suites/fixtures/fencing-club/tests/statement.test.mjs b/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
+index 25f60f1..c140116 100644
+--- a/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
++++ b/agent-suites/fixtures/fencing-club/tests/statement.test.mjs
+@@ -12,3 +12,10 @@ test('each club night is £6.00', () => {
+ test('a member with no nights owes nothing', () => {
+   assert.equal(statementLine({ name: 'Ann Jones', sessions: [] }), 'Ann Jones: 0 nights £0.00')
+ })
++
++test('juniors pay £4.00 a club night', () => {
++  assert.equal(
++    statementLine({ name: 'Cai Jones', junior: true, sessions: ['2026-11-03', '2026-11-10'] }),
++    'Cai Jones: 2 nights £8.00',
++  )
++})
