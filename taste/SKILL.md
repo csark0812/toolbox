@@ -46,7 +46,7 @@ Write one line per section, each a claim with its proof, in the order the reader
 - Say each fact once, where the reader looks for it: one menu with the prices, one place for the hours, one for how to order. The first screen may name the key fact; no section repeats another.
 - Write plainly, like the owner talking: the specific thing in plain words, the brief's own phrases kept. No taglines, quips, wordplay or slogan rhythm ("Baked once. Gone by one."), and no stock marketing lines ("without the hassle", "everything you need", "simple pricing", "made with love"). Headings name what is in the section ("Loaves and prices", "What it costs").
 - Never invent proof: no customers, quotes, reviews, logos or statistics. Never invent details either (descriptions, origins, a "how it works"); leave out what the brief does not say. Sample copy and any rule you inferred from data (a schedule derived from first, last and interval) are listed in the reply.
-- In a redesign, "keep the content" means every fact, link and price stays; stock headlines and filler headings are rewritten plainly, and each rewrite is listed in the reply.
+- In a redesign, "keep the content" means every fact, link and price stays; stock headlines and filler headings are rewritten plainly, and each rewrite is listed in the reply. A line that reassures ("you can change it later"), motivates, or says what happens next is content, not filler: keep it.
 
 ## 3. Direction and idea
 
@@ -68,7 +68,7 @@ Fix the system as CSS custom properties:
 
 When the user's taste profile exists (`$TASTE_PROFILE`, default `~/.agents/taste-profile.md`), read it in step 1; it outranks every default here, this list included.
 
-**Never use:** small uppercase letter-spaced labels anywhere (above the `h1`, above sections, as kickers); pill badges; gradient text, buttons or backgrounds; glows and resting shadows; frosted nav; three identical icon cards; everything centred; an accent-styled word in a headline; 01/02/03 numbering; wave dividers; emoji or icons in tinted squares. [Direction](references/direction.md) has the reasoning if you need it.
+**Never use:** small uppercase letter-spaced labels anywhere (above the `h1`, above sections, as kickers); pill badges; gradient text, buttons or backgrounds; glows and resting shadows; frosted nav; three identical icon cards; everything centred; an accent-styled word in a headline; 01/02/03 numbering; wave dividers; emoji or icons in tinted squares. [Direction](references/direction.md) has the reasoning if you need it. This list steers a direction you set. In an existing product, a mark its design system already uses (an eyebrow, a pill, an initials tile) stays unless the user asks to change it.
 
 ## 4. Build it
 
@@ -79,7 +79,7 @@ Build in the existing stack with the project's tokens. Write each file in one go
 - **Fit:** long lists on a phone become compact rows or scroll inside their own region; tags and labels wrap rather than overflow their box.
 - **Semantics:** one `h1`, a heading per section, real links and buttons with labels, alt text. Targets at least 24px everywhere and 44px on a phone, except links inside running text.
 - **Feedback and motion, in the same pass:** every control has hover, press and `:focus-visible` states (a ring with 3:1 contrast against the colours beside it and against the unfocused control; `scroll-padding-top` so a sticky bar never covers it); selected choices look selected. The first screen is readable from its first frame (headline and action never start hidden, not even at low opacity) and settles within about 600ms (a brand mark that types or draws itself in may take 1–1.5s, then the rest follows it; see [motion](references/motion.md) § Handoff); sections' parts rise a few pixels as they enter, staggered; only under a `.js` class the script adds may they start at opacity 0. Values that change (totals, counts, errors) change in place without shifting the layout. A `prefers-reduced-motion` block shows everything at rest.
-- **A settled ledger, once the user steers:** keep one line per decision in your notes ("the wordmark never moves on its own", "no figure image; venue and institution logos stay"), strike a line when a later answer replaces it, and restate the changed line in the reply. When the project's swatches pick log has `Carry into build:` lines for this surface, they open the ledger.
+- **A settled ledger, once the user steers:** keep one line per decision in your notes ("the wordmark never moves on its own", "no figure image; venue and institution logos stay"), strike a line when a later answer replaces it, and restate the changed line in the reply. Notes end with the session. When the project keeps design rules or a list of kept elements, write each decision there in the same change, or the next pass undoes it. When the project's swatches pick log has `Carry into build:` lines for this surface, they open the ledger.
 
 ## 5. Look at it
 
