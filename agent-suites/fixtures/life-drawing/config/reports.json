@@ -1,0 +1,4 @@
+[
+  { "title": "Takings", "module": "members", "fn": "sessionFee", "money": true },
+  { "title": "Member bookings", "module": "members", "fn": "memberBooking" }
+]

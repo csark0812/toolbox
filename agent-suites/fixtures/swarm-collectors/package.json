@@ -1,0 +1,10 @@
+{
+  "name": "swarm-collectors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "assign": "node bin/assign.mjs",
+    "perf": "node perf/measure.mjs"
+  }
+}

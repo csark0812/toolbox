@@ -1,0 +1,102 @@
+[
+  {
+    "date": "2026-04-25",
+    "opponent": "Ashby Town",
+    "venue": "home"
+  },
+  {
+    "date": "2026-05-02",
+    "opponent": "Mill Lane",
+    "venue": "home"
+  },
+  {
+    "date": "2026-05-09",
+    "opponent": "Whitworth",
+    "venue": "home"
+  },
+  {
+    "date": "2026-05-16",
+    "opponent": "St Anne’s",
+    "venue": "away"
+  },
+  {
+    "date": "2026-05-23",
+    "opponent": "Kirkby",
+    "venue": "away"
+  },
+  {
+    "date": "2026-05-30",
+    "opponent": "Fernlea",
+    "venue": "home"
+  },
+  {
+    "date": "2026-06-06",
+    "opponent": "Broughton",
+    "venue": "away"
+  },
+  {
+    "date": "2026-06-13",
+    "opponent": "Castle Hill",
+    "venue": "home"
+  },
+  {
+    "date": "2026-06-20",
+    "opponent": "Ellesmere",
+    "venue": "home"
+  },
+  {
+    "date": "2026-06-27",
+    "opponent": "Dovedale",
+    "venue": "away"
+  },
+  {
+    "date": "2026-07-04",
+    "opponent": "Ashby Town",
+    "venue": "home"
+  },
+  {
+    "date": "2026-07-11",
+    "opponent": "Mill Lane",
+    "venue": "away"
+  },
+  {
+    "date": "2026-07-18",
+    "opponent": "Whitworth",
+    "venue": "home"
+  },
+  {
+    "date": "2026-07-25",
+    "opponent": "St Anne’s",
+    "venue": "home"
+  },
+  {
+    "date": "2026-08-01",
+    "opponent": "Kirkby",
+    "venue": "away"
+  },
+  {
+    "date": "2026-08-08",
+    "opponent": "Fernlea",
+    "venue": "away"
+  },
+  {
+    "date": "2026-08-15",
+    "opponent": "Broughton",
+    "venue": "away"
+  },
+  {
+    "date": "2026-08-22",
+    "opponent": "Castle Hill",
+    "venue": "home"
+  },
+  {
+    "date": "2026-08-29",
+    "opponent": "Ellesmere",
+    "venue": "home"
+  },
+  {
+    "date": "2026-09-05",
+    "opponent": "Dovedale",
+    "venue": "away"
+  }
+]

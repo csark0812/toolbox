@@ -1,0 +1,12 @@
+{
+  "name": "ukulele-loans",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "fines": "node bin/club.mjs fines 2026-11-30",
+    "overdue": "node bin/club.mjs overdue 2026-11-30",
+    "letters": "node bin/club.mjs letters 2026-11-30",
+    "treasurer": "sh scripts/treasurer.sh 2026-11-30"
+  }
+}

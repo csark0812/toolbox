@@ -1,0 +1,12 @@
+[
+  { "id": "Ivy Lane, Brewood", "lat": 52.701, "lon": -2.07, "day": "2026-06-06" },
+  { "id": "Church Street, Shifnal", "lat": 52.664, "lon": -2.373, "day": "2026-06-06" },
+  { "id": "The Green, Weston", "lat": 52.69, "lon": -2.0, "day": "2026-06-06" },
+  { "id": "Mill Road, Gnosall", "lat": 52.78, "lon": -2.1, "day": "2026-06-06" },
+  { "id": "Station Road, Codsall", "lat": 52.676, "lon": -1.985, "day": "2026-06-06" },
+  { "id": "Back Lane, Wheaton Aston", "lat": 52.711, "lon": -2.085, "day": "2026-06-06" },
+  { "id": "Orchard Close, Brewood", "lat": 52.705, "lon": -2.076, "day": "2026-06-06" },
+  { "id": "High Street, Albrighton", "lat": 52.66, "lon": -2.2, "day": "2026-06-07" },
+  { "id": "School Lane, Coven", "lat": 52.685, "lon": -2.0, "day": "2026-06-07" },
+  { "id": "Vicarage Road, Penkridge", "lat": 52.725, "lon": -2.11, "day": "2026-06-07" }
+]

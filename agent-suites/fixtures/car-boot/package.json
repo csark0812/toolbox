@@ -1,0 +1,9 @@
+{
+  "name": "car-boot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "fees": "node bin/fees.mjs"
+  }
+}

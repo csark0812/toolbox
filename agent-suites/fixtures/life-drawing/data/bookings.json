@@ -1,0 +1,11 @@
+[
+  { "name": "Agnes Dowd", "session": "morning", "date": "2026-12-02" },
+  { "name": "Femi Lawal", "session": "evening", "date": "2026-12-02" },
+  { "name": "Pete Rourke", "session": "evening", "date": "2026-12-02" },
+  { "name": "Hattie Crane", "session": "long pose", "date": "2026-12-05" },
+  { "name": "Lin Zhao", "session": "long pose", "date": "2026-12-05" },
+  { "name": "Agnes Dowd", "session": "long pose", "date": "2026-12-05" },
+  { "name": "Femi Lawal", "session": "morning", "date": "2026-12-09" },
+  { "name": "Lin Zhao", "session": "evening", "date": "2026-12-09" },
+  { "name": "Pete Rourke", "session": "morning", "date": "2026-12-12" }
+]

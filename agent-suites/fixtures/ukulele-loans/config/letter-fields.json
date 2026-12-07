@@ -1,0 +1,7 @@
+[
+  { "placeholder": "member", "from": "member" },
+  { "placeholder": "instrument", "from": "instrument" },
+  { "placeholder": "due", "from": "due" },
+  { "placeholder": "daysLate", "fn": "daysLate" },
+  { "placeholder": "fine", "fn": "fine", "money": true }
+]

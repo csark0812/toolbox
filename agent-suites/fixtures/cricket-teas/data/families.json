@@ -1,0 +1,8 @@
+[
+  { "name": "Patel", "cannot": [] },
+  { "name": "Brennan", "cannot": ["2026-06-13"] },
+  { "name": "Halloran", "cannot": [] },
+  { "name": "Kapoor", "cannot": ["2026-08-22"] },
+  { "name": "Moss", "cannot": ["2026-05-16"] },
+  { "name": "Okafor", "cannot": [] }
+]

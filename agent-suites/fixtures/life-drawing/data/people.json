@@ -1,0 +1,7 @@
+[
+  { "name": "Agnes Dowd", "paidUntil": "2027-03-31", "concession": true },
+  { "name": "Femi Lawal", "paidUntil": "2026-11-30", "concession": false },
+  { "name": "Hattie Crane", "paidUntil": null, "concession": true },
+  { "name": "Pete Rourke", "paidUntil": null, "concession": false },
+  { "name": "Lin Zhao", "paidUntil": "2027-01-31", "concession": false }
+]

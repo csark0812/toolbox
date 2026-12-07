@@ -1,0 +1,9 @@
+{
+  "name": "sponsored-walk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "totals": "node bin/totals.mjs"
+  }
+}

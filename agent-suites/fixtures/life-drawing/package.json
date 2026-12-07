@@ -1,0 +1,17 @@
+{
+  "name": "life-drawing",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./pricing": "./src/members.mjs",
+    "./members": "./src/members.mjs",
+    "./fees": "./src/fees.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "card": "node bin/card.mjs",
+    "report": "node bin/report.mjs",
+    "summary": "node bin/summary.mjs",
+    "takings": "sh scripts/takings.sh"
+  }
+}

@@ -1,0 +1,6 @@
+Dear {{member}},
+
+The club's {{instrument}} was due back on {{due}} and is now {{daysLate}} days late.
+The late charge so far is {{fine}}. Please bring it to Thursday's session.
+
+Strummers Ukulele Club

@@ -1,0 +1,8 @@
+[
+  { "id": "Jan Hollis", "lat": 52.712, "lon": -2.081, "range": 8, "perDay": 2 },
+  { "id": "Dev Mistry", "lat": 52.745, "lon": -2.152, "range": 12, "perDay": 1 },
+  { "id": "Sue Pryce", "lat": 52.681, "lon": -1.992, "range": 6, "perDay": 2 },
+  { "id": "Owen Pryce", "lat": 52.681, "lon": -1.992, "range": 10, "perDay": 1 },
+  { "id": "Kath Bayliss", "lat": 52.803, "lon": -2.035, "range": 15, "perDay": 3 },
+  { "id": "Rob Teague", "lat": 52.655, "lon": -2.21, "range": 5, "perDay": 1 }
+]

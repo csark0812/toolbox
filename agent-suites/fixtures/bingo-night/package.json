@@ -1,0 +1,10 @@
+{
+  "name": "bingo-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "game": "node bin/game.mjs",
+    "perf": "node perf/measure.mjs"
+  }
+}

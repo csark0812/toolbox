@@ -1,0 +1,37 @@
+[
+  {
+    "member": "Bev Thornley",
+    "instrument": "Soprano #3",
+    "out": "2026-09-01",
+    "due": "2026-09-29",
+    "returned": "2026-10-08",
+    "fine": 180
+  },
+  {
+    "member": "Gus Adeyemi",
+    "instrument": "Concert #1",
+    "out": "2026-09-15",
+    "due": "2026-10-13",
+    "returned": "2026-10-10"
+  },
+  { "member": "Bev Thornley", "instrument": "Tenor #2", "out": "2026-10-20", "due": "2026-11-17" },
+  {
+    "member": "Marian Pole",
+    "instrument": "Soprano #1",
+    "out": "2026-08-04",
+    "due": "2026-09-01",
+    "returned": "2026-11-02",
+    "fine": 900
+  },
+  { "member": "Ray Clegg", "instrument": "Baritone #1", "out": "2026-07-01", "due": "2026-07-29" },
+  { "member": "Gus Adeyemi", "instrument": "Soprano #2", "out": "2026-11-10", "due": "2026-12-08" },
+  {
+    "member": "Yasmin Karim",
+    "instrument": "Concert #2",
+    "out": "2026-10-01",
+    "due": "2026-10-29",
+    "returned": "2026-11-06",
+    "fine": 150
+  },
+  { "member": "Yasmin Karim", "instrument": "Concert #3", "out": "2026-11-01", "due": "2026-11-22" }
+]

@@ -1,0 +1,10 @@
+{
+  "year": 2025,
+  "pot": 74318,
+  "shares": [
+    { "charity": "Bramley Food Bank", "pence": 31850 },
+    { "charity": "St Oswald's Hospice", "pence": 21233 },
+    { "charity": "Air Ambulance", "pence": 21233 }
+  ],
+  "carried": 2
+}

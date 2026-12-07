@@ -1,0 +1,12 @@
+{
+  "name": "carol-singers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "collection": "node bin/collection.mjs",
+    "receipts": "node bin/receipts.mjs",
+    "bank": "sh scripts/bank.sh",
+    "archive": "node bin/archive.mjs 2026"
+  }
+}
