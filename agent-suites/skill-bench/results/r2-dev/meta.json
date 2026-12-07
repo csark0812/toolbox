@@ -1,0 +1,11 @@
+{
+  "id": "r2-dev",
+  "toolboxCommit": "e63c648",
+  "packs": {
+    "pstack": "dc94ac8e82547383d997359742240076e43cf474"
+  },
+  "tasksets": [
+    "tasks"
+  ],
+  "writtenAt": "2026-12-07T18:59:15.911Z"
+}
