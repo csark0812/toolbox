@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ashworth Juniors//Matches//EN
+X-WR-CALNAME:Ashworth Juniors Under-9 Blues
+BEGIN:VEVENT
+UID:2027-01-16-u9-blues@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270116T093000
+SUMMARY:Ashworth Juniors Under-9 Blues v Redbrook Rangers U9 (home)
+END:VEVENT
+END:VCALENDAR

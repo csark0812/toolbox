@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ashworth Juniors//Matches//EN
+X-WR-CALNAME:Ashworth Juniors Under-11 Blues
+BEGIN:VEVENT
+UID:2027-01-09-u11-blues@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270109T100000
+SUMMARY:Ashworth Juniors Under-11 Blues v Moorside Reds U11 (away)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-u11-blues@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270123T100000
+SUMMARY:Ashworth Juniors Under-11 Blues v Redbrook Rangers U11 (away)
+END:VEVENT
+END:VCALENDAR

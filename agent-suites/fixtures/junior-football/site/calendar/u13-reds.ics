@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ashworth Juniors//Matches//EN
+X-WR-CALNAME:Ashworth Juniors Under-13 Reds
+BEGIN:VEVENT
+UID:2027-01-09-u13-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270109T111500
+SUMMARY:Ashworth Juniors Under-13 Reds v Bacup Borough U13 (away)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-u13-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270116T111500
+SUMMARY:Ashworth Juniors Under-13 Reds v Rossendale Athletic U13 (home)
+END:VEVENT
+END:VCALENDAR

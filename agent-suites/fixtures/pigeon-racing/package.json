@@ -1,0 +1,9 @@
+{
+  "name": "pigeon-racing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "result": "node bin/result.mjs"
+  }
+}

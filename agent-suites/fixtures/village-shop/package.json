@@ -1,0 +1,9 @@
+{
+  "name": "village-shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "cashup": "node bin/cashup.mjs"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-08",
+  "venue": "Ryburn Reservoir",
+  "pegs": [
+    {
+      "peg": 1,
+      "angler": "Dave Rushworth",
+      "weight": "14-10"
+    },
+    {
+      "peg": 2,
+      "angler": "Lee Sunderland",
+      "weight": "9-13"
+    },
+    {
+      "peg": 3,
+      "angler": "Gordon Firth",
+      "weight": "11-01"
+    },
+    {
+      "peg": 4,
+      "angler": "Wayne Bairstow",
+      "weight": "2-03"
+    },
+    {
+      "peg": 5,
+      "angler": "Phil Haigh",
+      "weight": "6-09"
+    },
+    {
+      "peg": 6,
+      "angler": "Steve Copley",
+      "weight": "9-13"
+    }
+  ]
+}

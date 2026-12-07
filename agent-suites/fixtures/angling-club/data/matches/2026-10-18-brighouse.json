@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-18",
+  "venue": "River Calder, Brighouse",
+  "pegs": [
+    {
+      "peg": 1,
+      "angler": "Steve Copley",
+      "weight": "3-11"
+    },
+    {
+      "peg": 2,
+      "angler": "Gordon Firth",
+      "weight": "1-15"
+    },
+    {
+      "peg": 3,
+      "angler": "Lee Sunderland",
+      "weight": "5-06"
+    },
+    {
+      "peg": 4,
+      "angler": "Phil Haigh",
+      "weight": "3-11"
+    },
+    {
+      "peg": 5,
+      "angler": "Wayne Bairstow",
+      "weight": "0-08"
+    },
+    {
+      "peg": 6,
+      "angler": "Dave Rushworth",
+      "weight": "DNW"
+    }
+  ]
+}

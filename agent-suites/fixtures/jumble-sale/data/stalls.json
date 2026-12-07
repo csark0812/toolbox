@@ -1,0 +1,8 @@
+[
+  { "name": "Books", "helpers": ["Pauline", "Derek"] },
+  { "name": "Bric-a-brac", "helpers": ["Jean", "Colin"] },
+  { "name": "Cakes", "helpers": ["Mrs Okafor", "Sheila"] },
+  { "name": "Clothes", "helpers": ["Wendy", "Kath"] },
+  { "name": "Plants", "helpers": ["Roy"] },
+  { "name": "Toys", "helpers": ["the Guides"] }
+]

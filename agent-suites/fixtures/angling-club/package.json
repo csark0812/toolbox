@@ -1,0 +1,12 @@
+{
+  "name": "angling-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "results": "node bin/results.mjs",
+    "league": "node bin/league.mjs",
+    "weigh": "node bin/weigh.mjs",
+    "confirm": "node bin/confirm.mjs"
+  }
+}

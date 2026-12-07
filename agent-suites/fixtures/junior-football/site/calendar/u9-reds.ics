@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ashworth Juniors//Matches//EN
+X-WR-CALNAME:Ashworth Juniors Under-9 Reds
+BEGIN:VEVENT
+UID:2027-01-09-u9-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270109T093000
+SUMMARY:Ashworth Juniors Under-9 Reds v Whitworth Wanderers U9 (home)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-u9-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270130T093000
+SUMMARY:Ashworth Juniors Under-9 Reds v Bacup Borough U9 (away)
+END:VEVENT
+END:VCALENDAR
