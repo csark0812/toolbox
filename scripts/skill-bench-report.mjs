@@ -11,6 +11,7 @@ import {
   verdict,
   winRate,
 } from './lib/pairwise-stats.mjs'
+import { saveResults } from './lib/bench-results.mjs'
 import {
   JUDGE_VERSION,
   benchDir,
@@ -217,14 +218,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const id = process.argv[2] ?? (await latestBenchId())
   const baseline = process.argv[3] ?? 'none'
   const judgments = (await loadLedger(id)).filter((entry) => entry.judgeVersion === JUDGE_VERSION)
-  const report = buildReport({
-    runs: await loadRuns(id),
-    tasks: await loadTasks(),
-    judgments,
-    baseline,
-  })
+  const runs = await loadRuns(id)
+  const tasks = await loadTasks()
+  const report = buildReport({ runs, tasks, judgments, baseline })
   const markdown = renderMarkdown(id, report)
   await writeFile(join(benchDir(id), 'report.json'), JSON.stringify(report, null, 2))
   await writeFile(join(benchDir(id), 'report.md'), markdown)
+  const sets = new Map(tasks.map((task) => [task.id, task.set]))
+  const saved = await saveResults(id, {
+    markdown,
+    report,
+    runs,
+    tasksets: [...new Set(runs.map((run) => sets.get(run.task)).filter(Boolean))],
+  })
   console.log(markdown)
+  console.log(`Results to commit: ${saved}`)
 }

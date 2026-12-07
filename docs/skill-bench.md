@@ -2,7 +2,7 @@
 
 <!-- source-of-truth: blinded pairwise benchmark that decides whether a skill beats its baseline -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=scripts/skill-bench*.mjs,scripts/lib/skill-bench-material.mjs,scripts/lib/pairwise-stats.mjs,scripts/freeze-holdout.mjs,scripts/fetch-pack.mjs,skill-bench.config.ts,scripts/lib/bench-render.mjs,scripts/lib/claude-bench-bin.mjs -->
+<!-- review-deps: paths=scripts/skill-bench*.mjs,scripts/lib/bench-results.mjs,scripts/lib/skill-bench-material.mjs,scripts/lib/pairwise-stats.mjs,scripts/freeze-holdout.mjs,scripts/fetch-pack.mjs,skill-bench.config.ts,scripts/lib/bench-render.mjs,scripts/lib/claude-bench-bin.mjs -->
 
 A skill ships or stays only if it beats its baseline in this bench. Conformance suites prove that a skill is followed. The bench asks whether following it produces better work.
 
@@ -67,7 +67,12 @@ These conditions were written before any held-out v3 run. During that run the us
 | Judge every unjudged pair and control                          | `npm run bench:skill:judge -- <id>`                                                                      |
 | Report verdicts against a baseline arm                         | `npm run bench:skill:report -- <id> none`                                                                |
 | Held-out comparison against pstack, one runner                 | `npm run bench:skill -- --taskset holdout --arms full,pack:pstack@poteto-mode --runner claude --id <id>` |
+| Weekly comparison against pstack: run, fill, judge, report     | `npm run bench:skill:weekly -- [--taskset holdout-v12] [--workers 4]`                                    |
 | Calibrate the win threshold on development runs                | `node scripts/skill-bench-calibrate.mjs <dev-bench-id>...`                                               |
+
+The report step also writes `agent-suites/skill-bench/results/<id>/`: `report.md`, `report.json`, `meta.json` (toolbox commit, pack commits, task sets) and `runs.jsonl`, one line per run with its tokens (total and the input, output and cache split), seconds, tool calls by name, test and build runs, and hard-check result. Commit that folder. Raw runs stay in the gitignored `.agent-test/`, so without it a checkout that ran a bench takes its numbers with it, as happened to held-out v9–v12.
+
+The weekly run (`bench:skill:weekly`) uses the newest numbered held-out set unless `--taskset` names one. Rerunning a set that skills were tuned after tracks progress; it is not a held-out claim.
 
 Every `npm run bench:skill*` command takes `--workers <n>` (agent runs at once, default 4) and `--judges <n>` (judge calls at once, default 6). Subscription rate limits are the practical ceiling; lower them if runs start failing as infrastructure errors.
 
