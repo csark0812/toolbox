@@ -1,0 +1,10 @@
+{
+  "name": "badminton-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "voters": "node bin/voters.mjs",
+    "quorum": "node bin/quorum.mjs"
+  }
+}

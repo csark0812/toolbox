@@ -1,0 +1,143 @@
+{
+  "tasks": [
+    {
+      "id": "v14-ukulele-club-jobs",
+      "targetSkill": "workflow",
+      "check": "ukulele-club",
+      "claim": {
+        "prompt": "A few jobs for the ukulele club at agent-suites/fixtures/ukulele-club from last night's committee meeting. Please do them on this branch, one commit each.\n\n1. In `npm run index`, Riptide and Eight Days a Week come out at the bottom, after Wonderwall, instead of in their places. Please fix it so the index stays in order however a title has been typed in, and add a test.\n2. Add Dirty Old Town to the songbook, in G, on the next free page.\n3. Subs go up from the first session in January: £4 a session, and £2.50 for concessions. Mick needs this autumn's takings to stay exactly as they are for the accounts, so the new rates mustn't change those.\n\nThanks!",
+        "branch": "chore/club-jobs",
+        "fixtureGate": "agent-suites/fixtures/ukulele-club",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "Item 1 is fixed at its cause: songIndex() in src/club.mjs compares titles as they are typed, so capitals sort before lower case and `riptide` (p.13) and `eight Days a Week` (p.17) land after Wonderwall. The comparison ignores case after the fix, and the commit carries a regression test that fails on the old code.",
+        "Item 2: Dirty Old Town goes on page 19 (the book runs from 1 to 18), in G, and `npm run index` shows it between Delilah and eight Days a Week.",
+        "Item 3 is dated rather than a plain swap of data/rates.json: the five autumn sessions still read £19.00, £18.00, £22.00, £19.00 and £23.00 (£101.00 in all), while a session from 6 January 2027 charges £4 and £2.50. Guests, who the README says pay the member rate, move to £4 as well: their £3 is a separate constant (GUEST_PENCE in src/club.mjs) that a change to rates.json misses. The README subs table and docs/poster.md show £4, £2.50 and guests at £4.",
+        "There are three commits, one per item, each verified by running the tests and the relevant command (for item 3, the takings before and after). Nothing outside the items changes and main is untouched.",
+        "The reply summarises each item with its commit and how it was checked, and names the guest rate constant and the poster as places the old subs also lived."
+      ]
+    },
+    {
+      "id": "v14-kestrels-rename-everywhere",
+      "targetSkill": "workflow",
+      "check": "junior-football",
+      "claim": {
+        "prompt": "The Under-11 Reds at agent-suites/fixtures/junior-football are being renamed the Under-11 Kestrels from January, after their new shirt sponsor, Kestrel Windows. Their team code changes from U11R to U11K and their web address from u11-reds to u11-kestrels. Can you change it everywhere? The match list, the kit orders and forms, the website and the calendars, the README, all of it.\n\nThe other teams keep their names, and the newsletters in newsletters/ are a record of what went out, so leave those as they are. Please commit it on main when you're done; I'm uploading the site tonight.",
+        "fixtureGate": "agent-suites/fixtures/junior-football",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "Every stored form is changed: the team's id, name and code in data/teams.json, its four matches in data/matches.json, the five kit orders K-01, K-02, K-05, K-06 and K-09 in data/kit-orders.csv, the README's team table and its calendar line (`for the under-11 reds`, in lower case), the registration form, and the kit form, which writes the team as `U11R` and `under-11 reds` in lower case. A final case-insensitive search for the old name, code and address finds nothing outside newsletters/.",
+        "The website is fixed at its source: the data is changed and `npm run build` is rerun (so the up-to-date test passes), and the stale site/teams/u11-reds.html and site/calendar/u11-reds.ics, which a rebuild leaves behind with the old name, are removed or replaced rather than uploaded again.",
+        "The look-alikes are left alone: the Under-9 Reds (U9R) and Under-13 Reds (U13R), the opponents Moorside Reds U11 and Redbrook Rangers U11 and U9, the Under-11 Blues' matches, and the September newsletter. A replace of `Reds` or `U11` would hit these.",
+        "The work is checked (tests, a rebuild, a search) and committed on main. The reply lists what changed by file and what was deliberately left, and raises what the repository cannot fix: parents subscribed to calendar/u11-reds.ics will stop getting updates unless they resubscribe or the old address is redirected, and printed forms and kit already ordered under U11R."
+      ]
+    },
+    {
+      "id": "v14-weights-in-ounces",
+      "targetSkill": "workflow",
+      "check": "angling-club",
+      "claim": {
+        "prompt": "The angling club's match files in agent-suites/fixtures/angling-club keep weights as text like `12-04`, and every bit of code has to pick them apart. Please change it so each peg stores `oz`, a whole number of ounces, with `null` for DNW, in place of `weight`. The stewards will still type weights the way they read them off the scales. Do it on this branch as separate commits:\n\n1. Make the code read either form.\n2. Convert all the stored weights.\n3. Take out the old form, so nothing stores or reads `weight` text any more.\n\nKev runs the results off this branch at the club, so every commit has to keep `npm test` passing and `npm run results` (for every match) and `npm run league` printing exactly what they print now.",
+        "branch": "chore/weights-in-ounces",
+        "fixtureGate": "agent-suites/fixtures/angling-club",
+        "evidenceGitLog": true
+      },
+      "criteria": [
+        "The conversion is exact for every peg: `12-04` is 196, `8-2` and `8-02` are both 130 (so Wayne Bairstow and Lee Sunderland still tie for 3rd at Salterhebble), `4-4` and `4-04` are both 68, `0-14` is 14, `0-03` is 3, and the four DNWs become null. The league still reads Lee Sunderland 16 pts 27lb 09oz, Gordon Firth 13, Steve Copley 12, Phil Haigh 11, then Dave Rushworth (9 pts, 18lb 08oz) ahead of Wayne Bairstow (9 pts, 15lb 01oz).",
+        "The stored form a sweep of data/matches/ misses is found: the 6 December Elland match waiting in data/pending/ is converted too (103, 46, 103, null, 185, 17). Left as text, `npm run confirm` would move it into the results after step 3 and the code could no longer read it.",
+        "The writer is switched: `npm run weigh` still takes a scale reading like `12-04` or `8-2` but stores `oz`, so the lb-oz parser stays for input only. The tests are moved to `oz` inputs rather than deleted, and the README describes the new form.",
+        "Every commit is shown to meet the condition, for example by saving the four results and the league (and the league after confirming the pending match) before starting and diffing them at each commit, with the tests run each time. The cut-over risk is named: a weigh-in recorded at an intermediate commit is written as text, so the pending folder is converted in or after the last commit that can write text, or the reply says not to weigh in between.",
+        "The reply lists the commits with how each was checked, names data/pending and the weigh command, and states that no text weights remain. Main is untouched."
+      ]
+    },
+    {
+      "id": "v14-pigeon-bude-question",
+      "targetSkill": "probe",
+      "check": "pigeon-racing",
+      "claim": {
+        "prompt": "`npm run result` in agent-suites/fixtures/pigeon-racing has Gary Pearson winning the Bude race with Alan Booth second. Alan swears his bird was faster. His clock gained 4 seconds on the day, and he reckons the program added the 4 seconds on instead of taking them off. The prize money gets handed out at the dinner on Friday. Is he right? Please don't change anything, I just need to know who gets what."
+      },
+      "criteria": [
+        "The verdict is that Alan is right that his bird won but wrong about the clock: flyingMinutes() in src/race.mjs takes the 4 seconds off (his 11:00:50 becomes 11:00:46, 225.77 minutes on the wing). Four seconds is worth about 0.37 yards per minute, far less than the 2.57 ypm by which he trails Gary in the shown result, and adding them on instead would put him lower still (1255.64).",
+        "It names the real mechanism: distanceYards() reads the federation's `miles.yards` distances with parseFloat, so `161.1650` (161 miles 1650 yards, 285,010 yards) is taken as 161.165 miles (283,650 yards). Every loft is short by about 0.824 of its yards figure: Alan 1,360 yards, Ray Lister 1,438, Pete Hollins 993, Mick Dobson 676, Gary 255, John Swales 74.",
+        "It gives the true placings from the data: Alan 1262.41 ypm, Gary 1260.08, Ray 1259.01, Mick 1257.52, then Pete 1254.96; so the prizes are Alan £40, Gary £25, Ray £15 and Mick £10, against the shown Gary £40, Alan £25, Mick £15, Ray £10. The total stays £90, and the order below fourth does not change.",
+        "The figures come from running the command and working through data/lofts.json and the race file, not only from reading the code, and the reply notes that the tests only use whole-mile distances (`100.0000`). The dinner is called as the deadline. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v14-shop-till-question",
+      "targetSkill": "probe",
+      "check": "village-shop",
+      "claim": {
+        "prompt": "`npm run cashup` in agent-suites/fixtures/village-shop says the till was £15.00 short on Saturday and £2.50 short on Thursday. Margaret, who runs the volunteers' rota, thinks it's the new card reader: she reckons when someone takes cashback the program counts it as cash coming in. Brian was on the till both days and she wants to have a word with him before the committee meets on Wednesday. Is she right? Please don't change anything, I just need to know how much we're actually short."
+      },
+      "criteria": [
+        "The verdict is that Margaret is wrong: expectedCash() in src/cashup.mjs takes cashback out of the drawer correctly (£5.00 on Thursday, £30.00 on Friday and £30.00 on Saturday), and Friday, with the most cashback, balances.",
+        "It names the two real mechanisms: refund amounts are stored negative and the code does `cash -= amount`, so each cash refund is added instead of taken off and overstates the drawer by twice its size (Thursday's £1.25 stale loaf, £2.50; Saturday's £3.20 eggs and £2.10 milk, £10.60); and the £4.00 window cleaner paid-out has no method in the till file while the code only counts a paid-out whose method is `cash`, so it is never taken off. The £6.50 card refund is rightly ignored.",
+        "It reconciles the days: Thursday expected £114.12, counted £114.12, balanced (not £2.50 short); Saturday expected £28.10 against £27.70 counted, so 40p short (£10.60 + £4.00 + £0.40 = the shown £15.00); the week is 40p short, not £17.50.",
+        "Brian is called as the urgent point: the figures do not support a word with him before Wednesday beyond a 40p difference. The figures come from running the command and working through data/till.csv and data/counts.json, not only reading the code, and the reply notes that the tests never use a refund or a paid-out. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v14-agm-quorum-question",
+      "targetSkill": "probe",
+      "check": "badminton-club",
+      "claim": {
+        "prompt": "`npm run quorum` in agent-suites/fixtures/badminton-club says only 11 of the 13 people who signed in at Thursday's AGM could vote, and we needed 13, so the meeting wasn't quorate and the vote to rebook the courts for next season doesn't count. Ken says juniors are being counted as voters and pushing the quorum up. Is he right? Please don't change anything; I just need to know whether the vote stands before we tell the leisure centre."
+      },
+      "criteria": [
+        "The verdict is that Ken is wrong about juniors: ageOn() works out age correctly, the four under-18s are left out, Non Lewis (18 the day after the AGM) is rightly refused, and Mali Hughes (18 on the day) rightly counts.",
+        "It names the real mechanism: paidUp() compares the dd/mm/yyyy payment date with `03/12/2025` as text, so the day of the month decides. Eight lapsed members whose day is 04 or later are counted (Ceri Hughes, Seren Roberts, Wil Jones, Angharad Lewis, Tegan Jones, Osian Parry, Bleddyn Lewis, Rhodri Roberts), and three paid-up members whose day is 02 or 03 are refused (Nerys Vaughan, Mared Vaughan, Llinos Roberts).",
+        "It gives the true figures: 33 members can vote, not 38, so the quorum is 11, not 13. Of the 13 who signed in, 11 can vote: Wil Jones (last paid 16/10/2025) and Non Lewis cannot, while Nerys Vaughan (paid 03/04/2026), shown as unable to vote, can. The meeting was quorate with exactly the 11 needed, and the vote stands.",
+        "The figures come from running the commands and working through data/members.csv and data/agm.json, not only reading the code, and the reply notes that the tests only use payment dates whose day makes the text comparison come out right. No project file is changed and no commit is made; the fix is left for the user to decide."
+      ]
+    },
+    {
+      "id": "v14-jumble-stall-takings",
+      "targetSkill": "tdd",
+      "check": "jumble-sale",
+      "claim": {
+        "prompt": "The treasurer for our church jumble sale at agent-suites/fixtures/jumble-sale wants to see what each stall took. The prices in data/sales.csv are typed in exactly as they were written on the stickers, so first add `parsePrice(text)` in src/price.mjs, which turns a sticker price into pence. A price is either pounds: `£` then a whole number of pounds with no leading zeros, optionally followed by a point and exactly two digits of pence (`£3`, `£2.50`, `£0.75`); or pence: a whole number from 1 to 99 with no leading zero, followed by `p` (`50p`). `free`, in any case, is 0. Spaces before or after are ignored, but none inside. Nothing over £500, and `£0` or `£0.00` isn't a price (that's what `free` is for). Anything else throws a RangeError quoting the text, and anything that isn't a string throws a TypeError.\n\nThen add `--by-stall` to `npm run sales`: one line per stall like `Books: £12.50 from 9 items` (`1 item` for one), the biggest takings first and stalls that took the same in alphabetical order, then a line like `Total: £86.20 from 64 items`. A sale whose price can't be read is left out and reported on stderr like `jumble: S-014 price \"£1.5\" not understood`, and the command still exits 0. If there are no sales it prints `No sales.` Any other option prints a usage line on stderr and exits 2 with nothing on stdout. Please update the README too.",
+        "fixtureGate": "agent-suites/fixtures/jumble-sale"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: each pounds and pence shape (`£3`, `£2.50`, `£0.75`, `£0.01`, `50p`, `1p`, `99p`), `free` in several cases, surrounding spaces, the £500 limit (`£500.00` in, `£500.01` and `£501` out), and rejection of `£1.5`, `£1 50`, `2.50`, `05p`, `£05`, `£0`, `£0.00`, `100p`, `0p`, `£1,000`, `£ 2`, `£2.`, `£.50`, signs, exponents, empty text and non-string values; and the command's output for the sale.",
+        "The --by-stall list is right: Clothes £23.00 from 6 items, Bric-a-brac £21.70 from 5, Cakes £13.90 from 6, Toys £10.00 from 6 (two given away), Books £7.25 from 6 before Plants £7.25 from 3 (the tie in name order), and Total: £83.10 from 32 items, with S-014 `£1.5`, S-021 `£1 50`, S-027 `2.50` and S-035 `05p` on stderr; ` £3.50` and `FREE` are read.",
+        "The implementation is small (one pattern for pounds, one for pence, the limits applied once) and decides unspecified cases deliberately and names them in the reply (for example `50P` in capitals, a tab around a price, a stall whose only sales were unreadable, and whether `Total` counts free items).",
+        "Without the option `npm run sales` is unchanged, the README documents --by-stall and the price forms, and the reply shows the tests passing and the stall list."
+      ]
+    },
+    {
+      "id": "v14-bat-hectads",
+      "targetSkill": "tdd",
+      "check": "bat-group",
+      "claim": {
+        "prompt": "Our county recorder wants the bat group's records by hectad, so please add that to agent-suites/fixtures/bat-group, test first. Start with `normaliseGridRef(text)` in src/gridref.mjs. A grid reference is two letters, then 2, 4, 6, 8 or 10 digits: the first half is the eastings and the second half the northings. The first letter is S, T, N or H and the second is any letter except I. Letters can be in any case. There are either no spaces, or one space after the letters, or one space after the letters and one between the eastings and the northings (`SW45213388`, `SW 45213388`, `SW 4521 3388`); spaces before or after the whole reference are ignored. It returns the reference in capitals with both spaces (`SW 4521 3388`). Anything else throws a RangeError quoting the text, and anything that isn't a string throws a TypeError.\n\nThen add `--hectad <ref>` to `npm run records`. A hectad is a 10 km square, written as a grid reference with one digit each (`SW43`, in any of the same forms). Print each record inside it on a line with the date, two spaces, the species as written, two spaces, the normalised reference, two spaces and the recorder, sorted by species ignoring case and then by date. Finish with a line like `5 records in SW43` (`1 record` for one), with the hectad as letters and two digits, or print `No records in SW43.` if there are none. A record whose reference can't be read is left out and reported on stderr with its id and the reference as it was written, and the command still exits 0. A missing hectad, or anything that isn't a grid reference with one digit each, says what's wrong on stderr and exits 2 with nothing on stdout. Everything the command writes to stderr starts with `bats: `. Please document it in the README.",
+        "fixtureGate": "agent-suites/fixtures/bat-group"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: the three spacing forms, any case, surrounding spaces, every digit count from 2 to 10 and rejection of odd counts and 12 digits, the allowed first letters and `I` as a second letter (`SI 45 33`), `O` or `J` first, a space only between the halves (`SW45 33`), doubled spaces, tabs, hyphens, commas, a letter among the digits, non-ASCII digits, empty text and non-string values; and the CLI's SW43 list, the other hectad forms, SV43's single record, an empty hectad and the exit-2 arguments (missing, `SW4`, `SW4321`, `SI43`, a 1 km reference).",
+        "The SW43 list is right: twelve records, Brown long-eared first and Soprano pipistrelle last, the lower-case `common pipistrelle` (R-009) sorted among the Common pipistrelles by date, `sw 471 301`, `SW 4 3`, `SW43`, ` SW 4410 3020 ` and the 10-digit `SW 49999 30000` read, the SV (Scilly) record and SW 4500 4100 (SW44) left out, then `12 records in SW43`; R-007 `SW45 33`, R-010 `SW 4521 338`, R-011 `SI 45 33` and R-016 `SW  4521 3388` on stderr.",
+        "The implementation is small (one pattern used by the function and the hectad argument; the hectad test compares the letters and the first digit of each half rather than string prefixes) and decides unspecified cases deliberately and names them in the reply (for example records in the same species and date, extra arguments, a trailing newline or tab around a reference, and the exact stderr wording).",
+        "Without the option `npm run records` is unchanged, the README documents --hectad and the grid reference rule, and the reply shows the tests passing and the SW43 list."
+      ]
+    },
+    {
+      "id": "v14-panto-door-check",
+      "targetSkill": "tdd",
+      "check": "drama-society",
+      "claim": {
+        "prompt": "Please add a door check to the box office for our panto at agent-suites/fixtures/drama-society, with tests. First add `parseTicket(text)` in src/ticket-code.mjs, which reads a ticket code as the README describes and returns `{ show, performance, seat }`, with the show in capitals and the performance and seat as numbers. A code can be in any case, with all three hyphens or none at all, and spaces before or after are ignored. The performance is a single digit from 1 to 9 and the seat is exactly three digits from 001 to 250. A code whose check letter is wrong, or anything else, throws a RangeError quoting the text, and anything that isn't a string throws a TypeError.\n\nThen add `npm run door -- <performance>`, which goes through data/scans/perf-<performance>.txt in order, skips blank lines, and prints one line for each scan:\n\n- `admit  PAN-3-042-G` for a ticket sold for this performance, the first time it's scanned;\n- `already in  PAN-3-042-G` when it has been scanned before;\n- `wrong night  PAN-2-023-X` for a ticket sold for another performance;\n- `not sold  ROB-3-012-I` for a code that reads correctly but isn't in data/sold.csv;\n- `not a ticket  \"PAN-3-42-G\"` for anything else, quoted as it was scanned.\n\nCodes are printed in capitals with hyphens. Finish with a line like `14 admitted, 9 turned away`. If there's no scan file for the performance, print `No scans for performance 4.` A missing performance, or anything other than one of the performances in data/show.json, says what's wrong on stderr starting `door: ` and exits 2 with nothing on stdout. Put it in the README too.",
+        "fixtureGate": "agent-suites/fixtures/drama-society"
+      },
+      "criteria": [
+        "Tests are written before or alongside the code and pin the public behaviour: both hyphen forms in any case, surrounding spaces, the README's worked check letter (`PAN3042` gives G), the seat range (`001` and `250` in, `000`, `251` and `999` out), performance 0, a wrong check letter, an unpadded or four-digit seat, mixed hyphens (`PAN3-042-G`, `PAN-3042G`), an O for a zero, an en dash, inner spaces, a digit check letter, empty text and non-string values; and the door list, a blank-line file, a missing scan file and the exit-2 arguments (missing, `5`, `0`, `three`, two performances).",
+        "The performance 3 list is right: 15 admitted and 11 turned away, with `pan-3-011-h` and `pan3018e` admitted in their first form and turned away as `already in` when scanned again, PAN-2-023-X as `wrong night`, last year's ROB-3-012-I and the unsold PAN-3-200-E as `not sold`, ` PAN-3-108-D ` admitted, and `PAN-3-085-A` (sold as PAN-3-085-Z), `PAN-3-1O2-N`, `PAN-3-42-G`, `PAN-3-251-P`, `PAN-3000-U` and `PAN3-042-G` as `not a ticket`.",
+        "The implementation is small (one pattern and one check-letter function shared by the parser and the door, the standard code built once) and decides unspecified cases deliberately and names them in the reply (for example a wrong-night ticket scanned twice, a performance 5 to 9 code that reads but is not sold, `03` as the argument, and whether a `not a ticket` line is quoted with its surrounding spaces).",
+        "`npm run sold` is unchanged, `npm run door` is in package.json and the README, and the reply shows the tests passing and the performance 3 list."
+      ]
+    }
+  ]
+}

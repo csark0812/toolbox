@@ -1,0 +1,11 @@
+{
+  "name": "junior-football",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node bin/build.mjs",
+    "matches": "node bin/matches.mjs",
+    "kit": "node bin/kit.mjs"
+  }
+}

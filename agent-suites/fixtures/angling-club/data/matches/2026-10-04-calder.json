@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-04",
+  "venue": "Calder and Hebble Canal, Salterhebble",
+  "pegs": [
+    {
+      "peg": 1,
+      "angler": "Gordon Firth",
+      "weight": "12-04"
+    },
+    {
+      "peg": 2,
+      "angler": "Wayne Bairstow",
+      "weight": "8-2"
+    },
+    {
+      "peg": 3,
+      "angler": "Phil Haigh",
+      "weight": "DNW"
+    },
+    {
+      "peg": 4,
+      "angler": "Steve Copley",
+      "weight": "10-00"
+    },
+    {
+      "peg": 5,
+      "angler": "Dave Rushworth",
+      "weight": "0-14"
+    },
+    {
+      "peg": 6,
+      "angler": "Lee Sunderland",
+      "weight": "8-02"
+    }
+  ]
+}

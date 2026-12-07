@@ -1,0 +1,9 @@
+{
+  "name": "drama-society",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sold": "node bin/sold.mjs"
+  }
+}

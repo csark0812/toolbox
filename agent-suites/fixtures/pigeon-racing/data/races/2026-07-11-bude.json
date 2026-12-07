@@ -1,0 +1,75 @@
+{
+  "racepoint": "Bude",
+  "liberated": "2026-07-11T07:15:00",
+  "prizesPence": [4000, 2500, 1500, 1000],
+  "clockVariationSeconds": {
+    "Gary Pearson": 0,
+    "Alan Booth": 4,
+    "Mick Dobson": -3,
+    "Pete Hollins": 0,
+    "Ray Lister": 0,
+    "John Swales": 0
+  },
+  "birds": [
+    {
+      "ring": "GB26E03390",
+      "member": "Gary Pearson",
+      "clocked": "11:01:31"
+    },
+    {
+      "ring": "GB25E10456",
+      "member": "Alan Booth",
+      "clocked": "11:04:55"
+    },
+    {
+      "ring": "GB25E08345",
+      "member": "Pete Hollins",
+      "clocked": "11:05:40"
+    },
+    {
+      "ring": "GB26E04117",
+      "member": "Alan Booth",
+      "clocked": "11:00:50"
+    },
+    {
+      "ring": "GB26E06031",
+      "member": "John Swales",
+      "clocked": "11:02:07"
+    },
+    {
+      "ring": "GB26E06049",
+      "member": "John Swales",
+      "clocked": "11:09:15"
+    },
+    {
+      "ring": "GB26E04760",
+      "member": "Pete Hollins",
+      "clocked": "11:00:21"
+    },
+    {
+      "ring": "GB25E09902",
+      "member": "Gary Pearson",
+      "clocked": "11:03:21"
+    },
+    {
+      "ring": "GB26E05522",
+      "member": "Ray Lister",
+      "clocked": "11:02:51"
+    },
+    {
+      "ring": "GB26E05530",
+      "member": "Ray Lister",
+      "clocked": "11:07:05"
+    },
+    {
+      "ring": "GB26E07214",
+      "member": "Mick Dobson",
+      "clocked": "11:08:51"
+    },
+    {
+      "ring": "GB25E11873",
+      "member": "Mick Dobson",
+      "clocked": "11:03:44"
+    }
+  ]
+}

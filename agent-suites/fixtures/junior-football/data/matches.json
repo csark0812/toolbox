@@ -1,0 +1,79 @@
+[
+  {
+    "date": "2027-01-09",
+    "kickoff": "10:00",
+    "team": "u11-reds",
+    "opponent": "Redbrook Rangers U11",
+    "home": true
+  },
+  {
+    "date": "2027-01-09",
+    "kickoff": "10:00",
+    "team": "u11-blues",
+    "opponent": "Moorside Reds U11",
+    "home": false
+  },
+  {
+    "date": "2027-01-09",
+    "kickoff": "09:30",
+    "team": "u9-reds",
+    "opponent": "Whitworth Wanderers U9",
+    "home": true
+  },
+  {
+    "date": "2027-01-09",
+    "kickoff": "11:15",
+    "team": "u13-reds",
+    "opponent": "Bacup Borough U13",
+    "home": false
+  },
+  {
+    "date": "2027-01-16",
+    "kickoff": "10:00",
+    "team": "u11-reds",
+    "opponent": "Haslingden St Mary's U11",
+    "home": false
+  },
+  {
+    "date": "2027-01-16",
+    "kickoff": "09:30",
+    "team": "u9-blues",
+    "opponent": "Redbrook Rangers U9",
+    "home": true
+  },
+  {
+    "date": "2027-01-16",
+    "kickoff": "11:15",
+    "team": "u13-reds",
+    "opponent": "Rossendale Athletic U13",
+    "home": true
+  },
+  {
+    "date": "2027-01-23",
+    "kickoff": "10:00",
+    "team": "u11-reds",
+    "opponent": "Moorside Reds U11",
+    "home": true
+  },
+  {
+    "date": "2027-01-23",
+    "kickoff": "10:00",
+    "team": "u11-blues",
+    "opponent": "Redbrook Rangers U11",
+    "home": false
+  },
+  {
+    "date": "2027-01-30",
+    "kickoff": "10:30",
+    "team": "u11-reds",
+    "opponent": "Whitworth Wanderers U11",
+    "home": false
+  },
+  {
+    "date": "2027-01-30",
+    "kickoff": "09:30",
+    "team": "u9-reds",
+    "opponent": "Bacup Borough U9",
+    "home": false
+  }
+]

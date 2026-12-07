@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-22",
+  "venue": "Sowerby Bridge basin",
+  "pegs": [
+    {
+      "peg": 1,
+      "angler": "Wayne Bairstow",
+      "weight": "4-04"
+    },
+    {
+      "peg": 2,
+      "angler": "Steve Copley",
+      "weight": "DNW"
+    },
+    {
+      "peg": 3,
+      "angler": "Phil Haigh",
+      "weight": "7-12"
+    },
+    {
+      "peg": 4,
+      "angler": "Gordon Firth",
+      "weight": "0-03"
+    },
+    {
+      "peg": 5,
+      "angler": "Lee Sunderland",
+      "weight": "4-4"
+    },
+    {
+      "peg": 6,
+      "angler": "Dave Rushworth",
+      "weight": "3-00"
+    }
+  ]
+}

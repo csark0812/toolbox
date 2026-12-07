@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "venue": "Calder and Hebble Canal, Elland",
+  "pegs": [
+    {
+      "peg": 1,
+      "angler": "Phil Haigh",
+      "weight": "6-07"
+    },
+    {
+      "peg": 2,
+      "angler": "Gordon Firth",
+      "weight": "2-14"
+    },
+    {
+      "peg": 3,
+      "angler": "Dave Rushworth",
+      "weight": "6-07"
+    },
+    {
+      "peg": 4,
+      "angler": "Lee Sunderland",
+      "weight": "DNW"
+    },
+    {
+      "peg": 5,
+      "angler": "Steve Copley",
+      "weight": "11-09"
+    },
+    {
+      "peg": 6,
+      "angler": "Wayne Bairstow",
+      "weight": "1-01"
+    }
+  ]
+}

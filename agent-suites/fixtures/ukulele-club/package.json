@@ -1,0 +1,11 @@
+{
+  "name": "ukulele-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "index": "node bin/index.mjs",
+    "takings": "node bin/takings.mjs",
+    "members": "node bin/members.mjs"
+  }
+}

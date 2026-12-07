@@ -1,0 +1,10 @@
+{
+  "name": "bat-group",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "records": "node bin/records.mjs",
+    "species": "node bin/species.mjs"
+  }
+}

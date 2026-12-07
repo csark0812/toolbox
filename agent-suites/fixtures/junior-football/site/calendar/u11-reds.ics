@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ashworth Juniors//Matches//EN
+X-WR-CALNAME:Ashworth Juniors Under-11 Reds
+BEGIN:VEVENT
+UID:2027-01-09-u11-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270109T100000
+SUMMARY:Ashworth Juniors Under-11 Reds v Redbrook Rangers U11 (home)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-u11-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270116T100000
+SUMMARY:Ashworth Juniors Under-11 Reds v Haslingden St Mary's U11 (away)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-u11-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270123T100000
+SUMMARY:Ashworth Juniors Under-11 Reds v Moorside Reds U11 (home)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-u11-reds@ashworthjuniors.org.uk
+DTSTART;TZID=Europe/London:20270130T103000
+SUMMARY:Ashworth Juniors Under-11 Reds v Whitworth Wanderers U11 (away)
+END:VEVENT
+END:VCALENDAR

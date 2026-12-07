@@ -1,0 +1,10 @@
+{
+  "name": "jumble-sale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sales": "node bin/sales.mjs",
+    "stalls": "node bin/stalls.mjs"
+  }
+}

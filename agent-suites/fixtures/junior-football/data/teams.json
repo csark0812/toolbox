@@ -1,0 +1,7 @@
+[
+  { "id": "u9-reds", "name": "Under-9 Reds", "code": "U9R", "manager": "Dean Whittaker" },
+  { "id": "u9-blues", "name": "Under-9 Blues", "code": "U9B", "manager": "Sarah Nuttall" },
+  { "id": "u11-reds", "name": "Under-11 Reds", "code": "U11R", "manager": "Tony Ashworth" },
+  { "id": "u11-blues", "name": "Under-11 Blues", "code": "U11B", "manager": "Kerry Pilling" },
+  { "id": "u13-reds", "name": "Under-13 Reds", "code": "U13R", "manager": "Mark Holden" }
+]
