@@ -20,6 +20,7 @@ import {
   withoutPaths,
 } from '../../scripts/lib/skill-bench-material.mjs'
 import { captureFrames, captureScreens } from '../../scripts/lib/bench-render.mjs'
+import { setMarkersAside, splitArm } from '../../scripts/lib/skeleton-arm.mjs'
 
 const BENCH_ROOT = 'projects'
 // --taskset picks a frozen held-out set (holdout, holdout-v2); the default is the development tasks.
@@ -64,8 +65,10 @@ function taskScenario(task: BenchTask) {
   return { defaults: suite.defaults, scenario: suite.scenarios[(task.scenario ?? 1) - 1] }
 }
 
-export function benchClaim(task: BenchTask, arm: string) {
+export function benchClaim(task: BenchTask, armWithFactor: string) {
   const { defaults, scenario } = taskScenario(task)
+  // `+skeleton` is a second factor: the same skills, in a Skeleton-maintained workspace.
+  const { base: arm, skeleton } = splitArm(armWithFactor)
   const claim: Claim = {
     ...scenario,
     id: `bench:${task.id}`,
@@ -84,6 +87,7 @@ export function benchClaim(task: BenchTask, arm: string) {
       (task.prompt ?? scenario.prompt).replaceAll('agent-suites/fixtures/', `${BENCH_ROOT}/`),
     rubric: {},
     fixtureRoot: BENCH_ROOT,
+    skeleton,
   }
   const leaks = blindingLeaks(framePrompt(claim, 'neutral'))
   if (leaks.length) throw new Error(`Bench prompt for ${task.id} reveals measurement: ${leaks}`)
@@ -94,7 +98,8 @@ export function benchClaim(task: BenchTask, arm: string) {
  * A pack's documented entry on Claude Code is the user typing `/<entry>`: an explicit-only skill
  * (disable-model-invocation) cannot be loaded by the model from a prompt that only names it.
  */
-function entryPrompt(arm: string, prompt: string) {
+function entryPrompt(armWithFactor: string, prompt: string) {
+  const arm = splitArm(armWithFactor).base
   return RUNNER === 'claude' && packEntry(arm) ? `/${packEntry(arm)} ${prompt}` : prompt
 }
 
@@ -172,6 +177,11 @@ for (const task of tasks.filter((task: { id: string }) => !selected || selected.
           return
         }
         let hardCheck = { passed: true, failure: null as string | null }
+        // Checks were frozen against the plain README; a `+skeleton` run's owner markers are set
+        // aside while they run and put back before the diff is collected.
+        const restoreMarkers = claim.skeleton
+          ? setMarkersAside(holdoutDir(run.workspace.root, task))
+          : () => {}
         try {
           await runHardChecks(run, claim)
           // The acceptance check lives outside the workspace, so the agent never sees it.
@@ -184,6 +194,8 @@ for (const task of tasks.filter((task: { id: string }) => !selected || selected.
         } catch (error) {
           const detail = (error as { stderr?: Buffer }).stderr?.toString() || String(error)
           hardCheck = { passed: false, failure: detail.slice(0, 600) }
+        } finally {
+          restoreMarkers()
         }
         // A visual task's page is photographed outside the run, so the judge sees it as a visitor would.
         let screenshots: { file: string; viewport: string; screen: number }[] = []
