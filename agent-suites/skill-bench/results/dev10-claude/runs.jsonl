@@ -1,0 +1,4 @@
+{"task":"pr-to-green","arm":"full","runner":"claude","repetition":0,"tokens":285083,"usage":null,"seconds":126,"toolCalls":11,"tools":{"Skill":1,"Bash":8,"Edit":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"pr-to-green","arm":"full","runner":"claude","repetition":1,"tokens":396652,"usage":null,"seconds":146,"toolCalls":15,"tools":{"Skill":1,"Bash":12,"Edit":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"pr-to-green","arm":"pack:pstack@poteto-mode","runner":"claude","repetition":0,"tokens":556795,"usage":null,"seconds":144,"toolCalls":14,"tools":{"Bash":12,"Edit":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"pr-to-green","arm":"pack:pstack@poteto-mode","runner":"claude","repetition":1,"tokens":474074,"usage":null,"seconds":121,"toolCalls":13,"tools":{"Bash":9,"Edit":2,"Grep":1,"Read":1},"verifyRuns":3,"hardCheckPassed":true}

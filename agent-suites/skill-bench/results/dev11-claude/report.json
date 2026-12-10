@@ -1,0 +1,347 @@
+{
+  "rows": [
+    {
+      "skill": "evidence-based-debugging",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 2,
+      "losses": 0,
+      "ties": 0,
+      "decisive": 2,
+      "rate": 1,
+      "lower": 1,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 224039,
+          "other": 182481
+        },
+        "seconds": {
+          "focus": 58.806,
+          "other": 39.8455
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "hillclimb",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "rate": null,
+      "lower": null,
+      "upper": null,
+      "repeats": 0,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": null,
+          "other": null
+        },
+        "seconds": {
+          "focus": null,
+          "other": null
+        }
+      },
+      "verdict": "missing"
+    },
+    {
+      "skill": "babysit-pr",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 2,
+      "losses": 0,
+      "ties": 0,
+      "decisive": 2,
+      "rate": 1,
+      "lower": 1,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 350918,
+          "other": 577874
+        },
+        "seconds": {
+          "focus": 156.408,
+          "other": 169.7565
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "tdd",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 0,
+      "losses": 2,
+      "ties": 0,
+      "decisive": 2,
+      "rate": 0,
+      "lower": 0,
+      "upper": 0,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 512495.5,
+          "other": 616991.5
+        },
+        "seconds": {
+          "focus": 387.8395,
+          "other": 213.1105
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "probe",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "rate": null,
+      "lower": null,
+      "upper": null,
+      "repeats": 0,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": null,
+          "other": null
+        },
+        "seconds": {
+          "focus": null,
+          "other": null
+        }
+      },
+      "verdict": "missing"
+    },
+    {
+      "skill": "workflow",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 1,
+      "losses": 0,
+      "ties": 1,
+      "decisive": 1,
+      "rate": 1,
+      "lower": 1,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 321228,
+          "other": 345873
+        },
+        "seconds": {
+          "focus": 112.1205,
+          "other": 93.6015
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "refactor-companion",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 2,
+      "losses": 0,
+      "ties": 0,
+      "decisive": 2,
+      "rate": 1,
+      "lower": 1,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 241570,
+          "other": 358302.5
+        },
+        "seconds": {
+          "focus": 118.2445,
+          "other": 147.913
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "css-craft",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 1,
+      "losses": 1,
+      "ties": 0,
+      "decisive": 2,
+      "rate": 0.5,
+      "lower": 0,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 135894,
+          "other": 453604.5
+        },
+        "seconds": {
+          "focus": 62.6785,
+          "other": 125.771
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    },
+    {
+      "skill": "taste",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "rate": null,
+      "lower": null,
+      "upper": null,
+      "repeats": 0,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": null,
+          "other": null
+        },
+        "seconds": {
+          "focus": null,
+          "other": null
+        }
+      },
+      "verdict": "missing"
+    },
+    {
+      "skill": "code-review",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "rate": null,
+      "lower": null,
+      "upper": null,
+      "repeats": 0,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": null,
+          "other": null
+        },
+        "seconds": {
+          "focus": null,
+          "other": null
+        }
+      },
+      "verdict": "missing"
+    },
+    {
+      "skill": "all tasks",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 8,
+      "losses": 3,
+      "ties": 1,
+      "decisive": 11,
+      "rate": 0.7272727272727273,
+      "lower": 0.2857142857142857,
+      "upper": 1,
+      "repeats": 2,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 277578,
+          "other": 396462.5
+        },
+        "seconds": {
+          "focus": 113.712,
+          "other": 125.771
+        }
+      },
+      "verdict": "signal only (2 runs per arm)"
+    }
+  ],
+  "health": {
+    "checks": [
+      {
+        "name": "position bias",
+        "value": 0.5416666666666666,
+        "ok": true,
+        "expect": "first-shown wins 40–60% of decisive calls"
+      },
+      {
+        "name": "identical-pair noise",
+        "value": 0,
+        "ok": true,
+        "expect": "≤ 20% non-tie on identical pairs"
+      },
+      {
+        "name": "known-gap accuracy",
+        "value": 1,
+        "ok": true,
+        "expect": "≥ 80% (4/5) intact side wins"
+      },
+      {
+        "name": "test–retest agreement",
+        "value": null,
+        "ok": true,
+        "expect": "≥ 70% same result on re-judge (from 5 re-tests)"
+      },
+      {
+        "name": "decisive rate",
+        "value": 0.9166666666666666,
+        "ok": true,
+        "expect": "≥ 25% of pairs decided"
+      }
+    ],
+    "healthy": true
+  },
+  "excluded": 0,
+  "judges": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "r2-v14",
+  "toolboxCommit": "562d449",
+  "packs": {
+    "pstack": "dc94ac8e82547383d997359742240076e43cf474"
+  },
+  "tasksets": [
+    "holdout-v14"
+  ],
+  "writtenAt": "2026-12-10T09:08:29.673Z"
+}
