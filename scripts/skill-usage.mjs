@@ -9,8 +9,9 @@
 //   node scripts/skill-usage.mjs event --hook   (Claude Code hook: log one skill event from stdin)
 //
 // Data lives in ~/.toolbox/skill-analytics (TOOLBOX_ANALYTICS_DIR overrides it), never in the repo.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   analyticsDir,
   archiveAll,
@@ -169,10 +170,24 @@ export async function runReport(args, { dir = analyticsDir() } = {}) {
   return report
 }
 
+/**
+ * True when Node was started on this file. Compares real paths: a naive `file://${argv[1]}` check
+ * fails when the path has a space (URL-encoded as %20, as in Claude Desktop's
+ * "~/Library/Application Support/..." plugin copies) or runs through a symlink (macOS /tmp,
+ * Cursor's local plugin link), and then the hook silently does nothing.
+ */
+export function invokedDirectly(argv1, moduleUrl) {
+  try {
+    return Boolean(argv1) && realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl))
+  } catch {
+    return false
+  }
+}
+
 const COMMANDS = { archive: runArchive, judge: runJudge, report: runReport }
 const EXTRA = { event: runEvent }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (invokedDirectly(process.argv[1], import.meta.url)) {
   const [command = 'all', ...args] = process.argv.slice(2)
   const steps = command === 'all' ? Object.keys(COMMANDS) : [command]
   for (const step of steps) {

@@ -1,5 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { eventFromHook } from '../scripts/lib/skill-usage/events.mjs'
@@ -53,5 +62,29 @@ describe('toolbox as a Claude Code plugin', () => {
     expect(toolboxVersion(cache)).toBe('a1b2c3d')
     expect(installKind({ CLAUDE_PLUGIN_ROOT: cache })).toBe('plugin')
     expect(installKind({})).toBe('clone')
+  })
+
+  // Claude Desktop runs account-synced plugins from "~/Library/Application Support/...": a space,
+  // which import.meta.url encodes as %20. The hook must still run there, and through a symlink.
+  it('logs a hook event when the plugin path has a space or runs through a symlink', () => {
+    const base = tmp()
+    const plugin = join(base, 'Application Support', 'toolbox')
+    mkdirSync(join(plugin, 'scripts'), { recursive: true })
+    cpSync(join(import.meta.dirname, '..', 'scripts'), join(plugin, 'scripts'), { recursive: true })
+    symlinkSync(plugin, join(base, 'linked'))
+    for (const root of [plugin, join(base, 'linked')]) {
+      const analytics = join(base, `analytics-${root === plugin ? 'space' : 'link'}`)
+      execFileSync('node', [join(root, 'scripts', 'skill-usage.mjs'), 'event', '--hook'], {
+        input: JSON.stringify(hook('main-skill-pre')),
+        env: {
+          ...process.env,
+          CLAUDE_PLUGIN_ROOT: root,
+          TOOLBOX_ANALYTICS_DIR: analytics,
+          TOOLBOX_TELEMETRY: '0',
+        },
+      })
+      const logged = readFileSync(join(analytics, 'events.jsonl'), 'utf8').trim().split('\n')
+      expect(logged.map((line) => JSON.parse(line).kind)).toEqual(['skill-start'])
+    }
   })
 })

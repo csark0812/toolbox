@@ -10,10 +10,11 @@
  * Same off switches as the Skeleton CLI. Node built-ins only: the plugin has no node_modules.
  */
 import { createHash, randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
+import { fileURLToPath } from 'node:url'
 
 const DEFAULT_KEY = 'phc_BSMicLC6je6vkuZdcNyTEm9ZkSJ8KsdDXLtFW8bfcsDJ' // gitleaks:allow
 const DEFAULT_HOST = 'https://us.i.posthog.com'
@@ -180,7 +181,21 @@ export async function main({
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/**
+ * True when Node was started on this file. Compares real paths: a naive `file://${argv[1]}` check
+ * fails when the path has a space (URL-encoded as %20, as in Claude Desktop's
+ * "~/Library/Application Support/..." plugin copies) or runs through a symlink (macOS /tmp,
+ * Cursor's local plugin link), and then the hook silently does nothing.
+ */
+function invokedDirectly(argv1, moduleUrl) {
+  try {
+    return Boolean(argv1) && realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl))
+  } catch {
+    return false
+  }
+}
+
+if (invokedDirectly(process.argv[1], import.meta.url)) {
   await main()
   process.stdout.write('{}\n') // Cursor reads a hook's stdout as JSON; an empty object changes nothing.
 }
