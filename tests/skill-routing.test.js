@@ -1,0 +1,35 @@
+import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { INDEX_PATH, routingOutput } from '../scripts/skill-routing.mjs'
+
+const root = join(import.meta.dirname, '..')
+// Skills that run only when named; the index is for automatic routing.
+const EXPLICIT_ONLY = new Set(['orchestrate', 'pq-crypto-audit', 'retro', 'strict-english'])
+const index = readFileSync(INDEX_PATH, 'utf8')
+const indexed = [...index.matchAll(/^- ([a-z-]+): /gm)].map((m) => m[1])
+
+describe('skill routing index', () => {
+  it('names every automatic plugin skill once, and only real skills', () => {
+    const skills = readdirSync(root).filter((name) => existsSync(join(root, name, 'SKILL.md')))
+    const automatic = skills.filter((slug) => !EXPLICIT_ONLY.has(slug)).sort()
+    expect([...indexed].sort()).toEqual(automatic)
+  })
+
+  it('stays small: under 2,200 characters', () => {
+    expect(index.length).toBeLessThan(2200)
+  })
+
+  it('is sent as SessionStart context, and not when turned off', () => {
+    expect(routingOutput({}).hookSpecificOutput).toMatchObject({
+      hookEventName: 'SessionStart',
+      additionalContext: index.trim(),
+    })
+    expect(routingOutput({ TOOLBOX_SKILL_ROUTING: '0' })).toBeNull()
+  })
+
+  it('is registered as a plugin SessionStart hook', () => {
+    const hooks = JSON.parse(readFileSync(join(root, 'hooks', 'hooks.json'), 'utf8')).hooks
+    expect(hooks.SessionStart[0].hooks[0].command).toContain('scripts/skill-routing.mjs')
+  })
+})

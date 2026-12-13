@@ -8,7 +8,7 @@ A skill ships or stays only if it beats its baseline in this bench. Conformance 
 
 ## How it works
 
-1. **Arms and runners.** Each run installs one skill set: `none`, `full`, `only:<slug>`, `without:<slug>`, or `pack:<name>[@<entry>]` for a comparison pack such as pstack. Everything else is identical. `--runner codex|claude` picks the agent host for every arm.
+1. **Arms and runners.** Each run installs one skill set: `none`, `full`, `only:<slug>`, `without:<slug>`, or `pack:<name>[@<entry>]` for a comparison pack such as pstack. Append `+routing` to a skill arm (`full+routing`) to add the plugin's [skill-routing](claude-plugin.md#skill-routing) `SessionStart` hook as a project hook. Everything else is identical. `--runner codex|claude` picks the agent host for every arm.
    - A pack arm gets the setup its own docs call for. `node scripts/fetch-pack.mjs pstack` fetches pstack at a pinned commit, places its per-runner model settings file and (on Claude) its subagents in the workspace, and the entry skill starts the way pstack documents: as the slash command `/poteto-mode` on Claude, and named in the prompt on Codex.
 2. **Blinding.**
    - Runs use `_agent/bench-workspace-<runner>`, where fixtures live under `projects/` and the workspace instructions carry no testing words.

@@ -2,15 +2,15 @@
 
 <!-- source-of-truth: how toolbox ships as a Claude Code plugin, where it works, and how to move to it from hand-added hooks. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs -->
+<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs,scripts/skill-routing.mjs,hooks/skill-routing.md -->
 
 This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). Its Cursor marketplace also lists a Cursor `skeleton` plugin; see [Skeleton in Cursor](#skeleton-in-cursor). The Claude Code marketplace lists three plugins:
 
-| Plugin     | Source                                 | What it installs                                                                                                                        |
-| ---------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, and the [skill-usage](skill-usage.md) hooks                                                    |
-| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                  |
-| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md` |
+| Plugin     | Source                                 | What it installs                                                                                                                            |
+| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, the [skill-usage](skill-usage.md) hooks, and a [skill-routing](#skill-routing) `SessionStart` hook |
+| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                      |
+| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md`     |
 
 ```bash
 claude plugin marketplace add csark0812/toolbox
@@ -20,6 +20,10 @@ claude plugin install skeleton@csark0812   # optional, Skeleton session telemetr
 ```
 
 The `toolbox` entry has no `version`, so each install follows the commits on `main`. Turn on auto-update for the marketplace under **Marketplaces** in `/plugin`, or run `claude plugin marketplace update csark0812`. The public repository needs no credentials. For `personal`, run `gh auth login` and then `gh auth setup-git`, so the clone can use a stored credential without a prompt. On a machine with no GitHub SSH key, also set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+
+## Skill routing
+
+Claude Code's skill list has a fixed size and cuts plugin skills' descriptions first when it is full. A `SessionStart` hook (`scripts/skill-routing.mjs`) adds [hooks/skill-routing.md](../hooks/skill-routing.md), a one-line-per-skill index of when each automatic toolbox skill applies, so routing does not depend on the list's room. It runs on startup, resume, `/clear` and after compaction, and adds under 2,200 characters. Set `TOOLBOX_SKILL_ROUTING=0` to turn it off. When you add or rename an automatic skill, add its line; `tests/skill-routing.test.js` fails until you do.
 
 ## Where it works
 
