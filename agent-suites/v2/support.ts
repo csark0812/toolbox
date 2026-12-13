@@ -2,6 +2,7 @@ import { expect, type AgentFixture, type JudgeFixture } from '@post-print/agent-
 import type { TestInfo } from '@playwright/test'
 import { readFile, writeFile, mkdir, rm, cp, readdir } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { EXPECTED_SKILLS } from '../../src/expected-skills'
 
@@ -264,8 +265,11 @@ export const packName = (arm: string) => arm.slice('pack:'.length).split('@')[0]
 /** The entry skill an arm's prompt names (`pack:pstack@poteto-mode`, `full@workflow`), if any. */
 export const packEntry = (arm: string) => arm.split('@')[1]
 
+/** `full+routing`: the arm also gets the plugin's skill-routing SessionStart hook. */
+export const withRouting = (arm: string) => arm.split('@')[0].endsWith('+routing')
+
 export function installedSkills(armWithEntry: string): string[] {
-  const arm = armWithEntry.split('@')[0]
+  const arm = armWithEntry.split('@')[0].replace(/\+routing$/, '')
   if (arm === 'none' || arm.startsWith('pack:')) return []
   if (arm === 'full') return [...EXPECTED_SKILLS]
   const [mode, slug] = arm.split(':')
@@ -274,6 +278,34 @@ export function installedSkills(armWithEntry: string): string[] {
   if (mode === 'only') return [slug]
   if (mode === 'without') return EXPECTED_SKILLS.filter((candidate) => candidate !== slug)
   throw new Error(`Unknown skill arm ${arm}`)
+}
+
+/**
+ * The toolbox plugin's SessionStart routing hook, as a project hook: the bench host loads project
+ * settings only, so the plugin itself is not installed.
+ */
+async function installRoutingHook(root: string) {
+  const dir = join(root, '.claude', 'hooks')
+  await mkdir(dir, { recursive: true })
+  await cp(resolve('scripts/skill-routing.mjs'), join(dir, 'skill-routing.mjs'))
+  // The script reads ../hooks/skill-routing.md from its own folder: .claude/hooks/ here.
+  await cp(resolve('hooks/skill-routing.md'), join(dir, 'skill-routing.md'))
+  const settingsPath = join(root, '.claude', 'settings.json')
+  const settings = existsSync(settingsPath) ? JSON.parse(readFileSync(settingsPath, 'utf8')) : {}
+  settings.hooks = {
+    ...settings.hooks,
+    SessionStart: [
+      {
+        hooks: [
+          {
+            type: 'command',
+            command: 'node "$CLAUDE_PROJECT_DIR/.claude/hooks/skill-routing.mjs"',
+          },
+        ],
+      },
+    ],
+  }
+  await writeFile(settingsPath, `${JSON.stringify(settings, null, 2)}\n`)
 }
 
 /**
@@ -302,6 +334,7 @@ export function prepareClaim(
           })
     }
     if (claim.overlayDir) await cp(claim.overlayDir, workspace.path, { recursive: true })
+    if (withRouting(arm)) await installRoutingHook(workspace.path)
     for (const slug of EXPECTED_SKILLS)
       if (framing === 'neutral' || !installed.includes(slug))
         await rm(join(workspace.path, slug), { recursive: true, force: true })
