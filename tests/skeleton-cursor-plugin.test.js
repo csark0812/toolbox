@@ -1,5 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { main, statePath } from '../plugins/skeleton/scripts/session.mjs'
@@ -76,5 +85,27 @@ describe('Skeleton Cursor plugin', () => {
     expect(manifest.name).toBe('skeleton')
     const hooks = json(join('plugins/skeleton', manifest.hooks)).hooks
     expect(Object.keys(hooks).sort()).toEqual(['afterShellExecution', 'preCompact', 'sessionEnd'])
+  })
+
+  // Cursor runs the plugin through the ~/.cursor/plugins/local/skeleton symlink, and Claude
+  // Desktop-style paths contain spaces; the hook must still run (and answer {}) from both.
+  it('runs its hook through a symlinked path with a space', () => {
+    const real = join(dir, 'Application Support', 'skeleton')
+    mkdirSync(join(real, 'scripts'), { recursive: true })
+    writeFileSync(
+      join(real, 'scripts', 'session.mjs'),
+      readFileSync(join(root, 'plugins/skeleton/scripts/session.mjs')),
+    )
+    symlinkSync(real, join(dir, 'local skeleton'))
+    const out = execFileSync(
+      'node',
+      [join(dir, 'local skeleton', 'scripts', 'session.mjs'), 'shell'],
+      {
+        input: JSON.stringify({ conversation_id: 'conv-link', command: 'ls' }),
+        env: { ...process.env, ...env },
+        encoding: 'utf8',
+      },
+    )
+    expect(out).toBe('{}\n')
   })
 })

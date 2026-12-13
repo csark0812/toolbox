@@ -80,7 +80,9 @@ describe('skill usage hook events', () => {
     const sent = []
     const options = {
       dir,
-      env: { TOOLBOX_TELEMETRY: '0' },
+      // A config dir with no settings.json, so the machine's own enabled toolbox plugin does not
+      // make this clone-style call step aside.
+      env: { TOOLBOX_TELEMETRY: '0', CLAUDE_CONFIG_DIR: dir },
       fetchImpl: async (...args) => sent.push(args),
     }
     const stdin = () => JSON.stringify(hook('main-skill-pre'))
@@ -104,8 +106,13 @@ describe('skill usage hook events', () => {
       return { ok: true }
     }
     const stdin = () => JSON.stringify(hook('subagent-skill-pre'))
-    await runEvent(['--hook'], { dir, stdin, env: {}, fetchImpl })
-    await runEvent(['--hook'], { dir, stdin, env: { DO_NOT_TRACK: '1' }, fetchImpl })
+    await runEvent(['--hook'], { dir, stdin, env: { CLAUDE_CONFIG_DIR: dir }, fetchImpl })
+    await runEvent(['--hook'], {
+      dir,
+      stdin,
+      env: { DO_NOT_TRACK: '1', CLAUDE_CONFIG_DIR: dir },
+      fetchImpl,
+    })
     expect(sent).toHaveLength(1)
     expect(sent[0].url).toMatch(/\/i\/v0\/e\/$/)
     expect(sent[0].body).toMatchObject({
