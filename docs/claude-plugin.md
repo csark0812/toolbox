@@ -2,7 +2,7 @@
 
 <!-- source-of-truth: how toolbox ships as a Claude Code plugin, where it works, and how to move to it from hand-added hooks. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs -->
+<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs,scripts/skill-routing.mjs,hooks/skill-routing.md -->
 
 This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). Its Cursor marketplace also lists a Cursor `skeleton` plugin; see [Skeleton in Cursor](#skeleton-in-cursor). The Claude Code marketplace lists three plugins:
 
