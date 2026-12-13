@@ -14,7 +14,7 @@ when_to_use: Requests such as "get p95 latency under 200 ms", "make this page lo
 
 ## Entry gate
 
-1. **Metric and target.** One metric, its unit and direction. No target given: propose one and ask before changing code.
+1. **Metric and target.** One metric, its unit and direction. No target given: propose one and ask before changing code. When the user gives the target for another machine (theirs, CI, production) and says how it compares, such as "about twice as fast", convert the target to this machine first and use the converted number with `--target`. State the conversion in the reply.
 2. **Workload.** The bench must reproduce the complaint. If it does not, stop and say so.
 3. **Branch.** On `main`, `master` or a shared branch, measure and report, then ask before committing. On the user's feature branch, continue.
 
@@ -23,7 +23,7 @@ when_to_use: Requests such as "get p95 latency under 200 ms", "make this page lo
 - **Stop rule.** Stop when the kept code meets the target with margin in the last A/B: every run under it and the median at or below 0.6× it, or one stalled run and the median at or below 0.4× (`--target` checks it). Then change nothing more; `ab.mjs` reverts any later change. At most 5 attempts. Two attempts in a row with no gain: change the kind of hypothesis, or stop and report (through i-need-help when installed). Never relax the target.
 - **Frozen harness.** After the baseline, never edit the bench, its workload, its data or its run count.
 - **Equivalence test.** Before attempt 1, commit a test that compares the code with a frozen copy of the original over generated inputs with edge cases and mixed types, strictly or by a hash of the full output. The frozen copy lives with the tests, never as a source module. Keep it under 1 s. Show it failing once on a deliberately broken version (break, run, restore in one command).
-- **One hypothesis per attempt**, naming its mechanism, cheapest first: avoid the work, avoid repeating it, do less, do it cheaper. A memo table lives inside one call; a cache that outlives the call flatters repeated runs and is not a win.
+- **One hypothesis per attempt**, naming its mechanism and the profile line that points at it, cheapest first. Two optimisations are two attempts, each with its own `ab.mjs` run and commit, never one combined change. Order: avoid the work, avoid repeating it, do less, do it cheaper. A memo table lives inside one call; a cache that outlives the call flatters repeated runs and is not a win.
 - **Keep or revert in full.** Keep only on a keep verdict (gain beyond the spread, no errors, same work, gate passing). `ab.mjs --change "<paths>" --commit "<message>"` does either: one commit per kept attempt, explicit paths only, measured delta in the subject. Commit nothing beyond the test and the kept changes. Never `git add -A` or `.`; never commit `.hillclimb/`.
 - **Measure only with `ab.mjs`; profile at baseline only** (orient does it), again only when a kept attempt misses the target.
 
