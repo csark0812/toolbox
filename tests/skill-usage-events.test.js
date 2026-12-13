@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { archiveAll, listTranscripts, loadArchived } from '../scripts/lib/skill-usage/archive.mjs'
-import { listedSkillNames } from '../scripts/lib/skill-usage/claude-transcript.mjs'
+import { listedSkillNames, skillListing } from '../scripts/lib/skill-usage/claude-transcript.mjs'
 import { eventFromHook, loadEvents, summarizeEvents } from '../scripts/lib/skill-usage/events.mjs'
 import {
   distinctId,
@@ -293,6 +293,61 @@ describe('skill listing', () => {
         '- taste: Load before writing markup.\n- session-start-hook (startup-hook-skill): Hooks.\n- anthropic-skills:pdf: PDFs.\nnot a line',
       ),
     ).toEqual(['taste', 'session-start-hook', 'anthropic-skills:pdf'])
+  })
+
+  it('reads a name-only line, a cut description and a plugin prefix', () => {
+    const listing = skillListing(
+      '- toolbox:grill\n- toolbox:probe: Load first, before…\n- tdd: Tests.\n- init',
+    )
+    expect([...listing.listed]).toEqual(
+      expect.arrayContaining(['toolbox:grill', 'grill', 'probe', 'tdd', 'init']),
+    )
+    expect([...listing.shortened].sort()).toEqual(
+      ['grill', 'init', 'probe', 'toolbox:grill', 'toolbox:probe'].sort(),
+    )
+  })
+
+  it('marks a candidate shown only by name, and counts a plugin-prefixed skill as listed', () => {
+    tmp()
+    const project = join(dir, 'projects', '-work-shop')
+    mkdirSync(project, { recursive: true })
+    const line = (fields) =>
+      JSON.stringify({ sessionId: 's', cwd: '/work/shop', isSidechain: false, ...fields })
+    writeFileSync(
+      join(project, 's.jsonl'),
+      [
+        line({
+          type: 'attachment',
+          attachment: {
+            type: 'skill_listing',
+            content: '- toolbox:evidence-based-debugging\n- toolbox:tdd: Tests.',
+          },
+        }),
+        line({
+          type: 'user',
+          uuid: 'u1',
+          message: { content: 'The export is broken, fix the bug' },
+        }),
+        line({
+          type: 'assistant',
+          message: {
+            id: 'm1',
+            content: [
+              { type: 'tool_use', id: 't1', name: 'Edit', input: { file_path: 'src/export.js' } },
+            ],
+          },
+        }),
+      ].join('\n'),
+    )
+    archiveAll({
+      projectsDir: join(dir, 'projects'),
+      dir: join(dir, 'out'),
+      skills: new Set(['evidence-based-debugging', 'tdd']),
+    })
+    const [candidate] = loadArchived(join(dir, 'out'), 'candidates')
+    expect(candidate.candidates).toContain('evidence-based-debugging')
+    expect(candidate.unlisted).toEqual([])
+    expect(candidate.shortened).toEqual(['evidence-based-debugging'])
   })
 
   it('marks a candidate whose skill the model was never shown', () => {

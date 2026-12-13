@@ -183,6 +183,8 @@ A missed trigger leaves no record, so the tool finds candidates first. Each turn
 
 Each candidate also records `unlisted`: the candidate skills that were missing from the skill list Claude Code showed the model in that session (its `skill_listing` attachment). A miss on an unlisted skill is an install or listing problem, not a description problem, and the report counts these apart as "Not listed". The value is null for transcripts without a listing.
 
+It also records `shortened`: the candidate skills the listing showed by name only or with a description cut short (ending in …). Claude Code caps the listing and cuts plugin skills first when it is over budget, so the model may never have seen the trigger words. The report counts these as "Description cut"; front-loaded, shorter descriptions or a smaller listing can fix them. A plugin skill such as `toolbox:grill` counts as listed under its bare name too.
+
 Two free signals need no judge. A user typing `/skill` right after the agent worked without it is the clearest miss. The report also names the non-toolbox skills that ran in candidate tasks. Only some compete: a design plugin such as `taste-skill:*` does, a browser helper does not.
 
 ## Limits

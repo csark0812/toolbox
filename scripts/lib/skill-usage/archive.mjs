@@ -81,7 +81,7 @@ const readJson = (path, fallback) =>
  * @returns {{ episodes: number, candidates: number, skipped: string | null, unparsable: number, oversized: number }}
  */
 export function archiveTranscript(path, { dir, skills, refresh = false }) {
-  const { records, unparsable, oversized, listed } = readTranscript(path)
+  const { records, unparsable, oversized, listed, shortened } = readTranscript(path)
   // Judge by where the session started: a real session may later cd into a bench folder.
   if (isBenchPath(records.find((record) => record.cwd)?.cwd))
     return { episodes: 0, candidates: 0, skipped: 'bench', unparsable, oversized }
@@ -117,6 +117,8 @@ export function archiveTranscript(path, { dir, skills, refresh = false }) {
           competitor,
           // Was each candidate skill in the listing the model saw? null: the transcript has none.
           unlisted: listed && matched.filter((skill) => !listed.has(skill)),
+          // Shown, but by name only or with its description cut: the trigger words may be gone.
+          shortened: shortened && matched.filter((skill) => shortened.has(skill)),
         },
         null,
         2,

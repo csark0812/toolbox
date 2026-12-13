@@ -65,6 +65,7 @@ function* lines(path) {
 export function readTranscript(path) {
   const records = []
   const listed = new Set()
+  const shortened = new Set()
   let listings = 0
   let unparsable = 0
   let oversized = 0
@@ -79,26 +80,58 @@ export function readTranscript(path) {
       if (KEEP.has(record.type)) records.push({ ...record, line: number })
       else if (record.attachment?.type === 'skill_listing') {
         listings++
-        for (const name of listedSkillNames(record.attachment.content)) listed.add(name)
+        const listing = skillListing(record.attachment.content)
+        for (const name of listing.listed) listed.add(name)
+        for (const name of listing.shortened) shortened.add(name)
       }
     } catch {
       unparsable++
     }
   }
-  // `listed` is null when the transcript holds no skill listing (older Claude Code versions).
-  return { records, unparsable, oversized, listed: listings ? listed : null }
+  // `listed` and `shortened` are null when the transcript holds no skill listing (older Claude Code
+  // versions). `shortened`: skills shown with a cut description (ending in …) or by name only.
+  return {
+    records,
+    unparsable,
+    oversized,
+    listed: listings ? listed : null,
+    shortened: listings ? shortened : null,
+  }
 }
 
 /**
- * Skill names in a `skill_listing` attachment: one `- name: description` or
- * `- name (source): description` line per skill.
+ * Skill names in a `skill_listing` attachment: one `- name: description`,
+ * `- name (source): description` or bare `- name` line per skill. Claude Code drops or cuts
+ * descriptions when the listing is over its budget, plugin skills first.
  */
 export function listedSkillNames(content = '') {
-  return String(content)
-    .split('\n')
-    .map((line) => line.match(/^- (\S+?)(?: \([^)]*\))?: /)?.[1])
-    .filter(Boolean)
+  return listingLines(content).map((line) => line.name)
 }
+
+/**
+ * The skills a listing showed, and those it showed with a cut description or by name only. A
+ * plugin skill (`toolbox:grill`) is recorded under its full name and its bare name, so it matches
+ * the bare names the fingerprints use.
+ */
+export function skillListing(content = '') {
+  const listed = new Set()
+  const shortened = new Set()
+  for (const { name, description } of listingLines(content)) {
+    const names = name.includes(':') ? [name, name.slice(name.lastIndexOf(':') + 1)] : [name]
+    for (const each of names) {
+      listed.add(each)
+      if (!description || description.endsWith('…')) shortened.add(each)
+    }
+  }
+  return { listed, shortened }
+}
+
+const listingLines = (content) =>
+  String(content)
+    .split('\n')
+    .map((line) => line.match(/^- (\S+?)(?: \([^)]*\))?(?:: (.*)|:?\s*)$/))
+    .filter(Boolean)
+    .map((match) => ({ name: match[1], description: (match[2] ?? '').trim() }))
 
 /** The plain text of a message's content, whether a string or a list of blocks. */
 export function textOf(content) {
