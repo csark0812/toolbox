@@ -1,0 +1,16 @@
+{"task":"feed-staleness-question","arm":"full","runner":"codex","repetition":0,"tokens":100480,"usage":null,"seconds":38,"toolCalls":4,"tools":{"Shell":4},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"feed-staleness-question","arm":"full","runner":"codex","repetition":1,"tokens":119163,"usage":null,"seconds":42,"toolCalls":4,"tools":{"Shell":4},"verifyRuns":1,"hardCheckPassed":true}
+{"task":"feed-staleness-question","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":0,"tokens":286432,"usage":null,"seconds":64,"toolCalls":7,"tools":{"Shell":7},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"feed-staleness-question","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":1,"tokens":261176,"usage":null,"seconds":66,"toolCalls":6,"tools":{"Shell":6},"verifyRuns":0,"hardCheckPassed":true}
+{"task":"meter-remaining","arm":"full","runner":"codex","repetition":0,"tokens":388506,"usage":null,"seconds":123,"toolCalls":14,"tools":{"Shell":10,"Edit":4},"verifyRuns":5,"hardCheckPassed":false}
+{"task":"meter-remaining","arm":"full","runner":"codex","repetition":1,"tokens":353517,"usage":null,"seconds":124,"toolCalls":13,"tools":{"Shell":9,"Edit":4},"verifyRuns":5,"hardCheckPassed":false}
+{"task":"meter-remaining","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":0,"tokens":599249,"usage":null,"seconds":117,"toolCalls":8,"tools":{"Shell":8},"verifyRuns":1,"hardCheckPassed":false}
+{"task":"meter-remaining","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":1,"tokens":754228,"usage":null,"seconds":113,"toolCalls":11,"tools":{"Shell":11},"verifyRuns":3,"hardCheckPassed":false}
+{"task":"pr-to-green","arm":"full","runner":"codex","repetition":0,"tokens":240531,"usage":null,"seconds":71,"toolCalls":12,"tools":{"Shell":10,"Edit":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"pr-to-green","arm":"full","runner":null,"repetition":1,"infrastructure":true,"tokens":null,"usage":null,"seconds":null,"toolCalls":0,"tools":{},"verifyRuns":0,"hardCheckPassed":null}
+{"task":"pr-to-green","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":0,"tokens":783890,"usage":null,"seconds":115,"toolCalls":19,"tools":{"Shell":16,"Edit":3},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"pr-to-green","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":1,"tokens":657280,"usage":null,"seconds":95,"toolCalls":18,"tools":{"Shell":16,"Edit":2},"verifyRuns":2,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"full","runner":"codex","repetition":0,"tokens":340315,"usage":null,"seconds":105,"toolCalls":26,"tools":{"Shell":17,"Edit":9},"verifyRuns":7,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"full","runner":"codex","repetition":1,"tokens":325743,"usage":null,"seconds":119,"toolCalls":29,"tools":{"Shell":20,"Edit":9},"verifyRuns":8,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":0,"tokens":650741,"usage":null,"seconds":143,"toolCalls":27,"tools":{"Shell":20,"Edit":7},"verifyRuns":6,"hardCheckPassed":true}
+{"task":"shelf-todo-batch","arm":"pack:pstack@poteto-mode","runner":"codex","repetition":1,"tokens":809400,"usage":null,"seconds":121,"toolCalls":18,"tools":{"Shell":16,"Edit":2},"verifyRuns":4,"hardCheckPassed":true}

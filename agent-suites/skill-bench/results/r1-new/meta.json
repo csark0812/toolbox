@@ -1,0 +1,11 @@
+{
+  "id": "r1-new",
+  "toolboxCommit": "3be3d3e",
+  "packs": {
+    "pstack": "dc94ac8e82547383d997359742240076e43cf474"
+  },
+  "tasksets": [
+    "tasks"
+  ],
+  "writtenAt": "2026-12-05T09:22:57.199Z"
+}

@@ -1,0 +1,323 @@
+{
+  "rows": [
+    {
+      "skill": "evidence-based-debugging",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 18,
+      "losses": 22,
+      "ties": 8,
+      "decisive": 40,
+      "rate": 0.45,
+      "lower": 0,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 231771,
+          "other": 319621.5
+        },
+        "seconds": {
+          "focus": 57.181,
+          "other": 74.744
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "hillclimb",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 33,
+      "losses": 8,
+      "ties": 7,
+      "decisive": 41,
+      "rate": 0.8048780487804879,
+      "lower": 0.47368421052631576,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 1,
+        "other": 2
+      },
+      "cost": {
+        "tokens": {
+          "focus": 828637,
+          "other": 804360.5
+        },
+        "seconds": {
+          "focus": 297.0275,
+          "other": 227.738
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "refactor-companion",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 21,
+      "losses": 12,
+      "ties": 15,
+      "decisive": 33,
+      "rate": 0.6363636363636364,
+      "lower": 0.13513513513513514,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 255173.5,
+          "other": 349873
+        },
+        "seconds": {
+          "focus": 104.141,
+          "other": 112.357
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "tdd",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 23,
+      "losses": 9,
+      "ties": 16,
+      "decisive": 32,
+      "rate": 0.71875,
+      "lower": 0.3,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 4,
+        "other": 4
+      },
+      "cost": {
+        "tokens": {
+          "focus": 628911,
+          "other": 732004.5
+        },
+        "seconds": {
+          "focus": 272.4995,
+          "other": 298.9875
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "workflow",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 25,
+      "losses": 8,
+      "ties": 15,
+      "decisive": 33,
+      "rate": 0.7575757575757576,
+      "lower": 0.34210526315789475,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 366809.5,
+          "other": 499224.5
+        },
+        "seconds": {
+          "focus": 93.8635,
+          "other": 108.6195
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "babysit-pr",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 43,
+      "losses": 2,
+      "ties": 3,
+      "decisive": 45,
+      "rate": 0.9555555555555556,
+      "lower": 0.7804878048780488,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 12,
+        "other": 12
+      },
+      "cost": {
+        "tokens": {
+          "focus": 494361.5,
+          "other": 766107.5
+        },
+        "seconds": {
+          "focus": 184.3975,
+          "other": 192.9785
+        }
+      },
+      "verdict": "better"
+    },
+    {
+      "skill": "probe",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 27,
+      "losses": 11,
+      "ties": 10,
+      "decisive": 38,
+      "rate": 0.7105263157894737,
+      "lower": 0.4146341463414634,
+      "upper": 0.9473684210526315,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 117940,
+          "other": 150391
+        },
+        "seconds": {
+          "focus": 37.685,
+          "other": 40.4155
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "css-craft",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 18,
+      "losses": 11,
+      "ties": 19,
+      "decisive": 29,
+      "rate": 0.6206896551724138,
+      "lower": 0.2222222222222222,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 292898.5,
+          "other": 377905.5
+        },
+        "seconds": {
+          "focus": 85.7185,
+          "other": 102.56
+        }
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "skill": "code-review",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 32,
+      "losses": 7,
+      "ties": 9,
+      "decisive": 39,
+      "rate": 0.8205128205128205,
+      "lower": 0.5365853658536586,
+      "upper": 1,
+      "repeats": 4,
+      "defects": {
+        "focus": 0,
+        "other": 0
+      },
+      "cost": {
+        "tokens": {
+          "focus": 138730,
+          "other": 167953.5
+        },
+        "seconds": {
+          "focus": 50.88,
+          "other": 57.9805
+        }
+      },
+      "verdict": "better"
+    },
+    {
+      "skill": "all tasks",
+      "focus": "full",
+      "baseline": "pack:pstack@poteto-mode",
+      "wins": 240,
+      "losses": 90,
+      "ties": 102,
+      "decisive": 330,
+      "rate": 0.7272727272727273,
+      "lower": 0.5916398713826366,
+      "upper": 0.847457627118644,
+      "repeats": 4,
+      "defects": {
+        "focus": 17,
+        "other": 18
+      },
+      "cost": {
+        "tokens": {
+          "focus": 300758,
+          "other": 386052
+        },
+        "seconds": {
+          "focus": 95.9065,
+          "other": 107.4505
+        }
+      },
+      "verdict": "better"
+    }
+  ],
+  "health": {
+    "checks": [
+      {
+        "name": "position bias",
+        "value": 0.5189125295508275,
+        "ok": true,
+        "expect": "first-shown wins 40–60% of decisive calls"
+      },
+      {
+        "name": "identical-pair noise",
+        "value": 0,
+        "ok": true,
+        "expect": "≤ 20% non-tie on identical pairs"
+      },
+      {
+        "name": "known-gap accuracy",
+        "value": 1,
+        "ok": true,
+        "expect": "≥ 80% (4/5) intact side wins"
+      },
+      {
+        "name": "test–retest agreement",
+        "value": 0.9090909090909091,
+        "ok": true,
+        "expect": "≥ 70% same result on re-judge (from 5 re-tests)"
+      },
+      {
+        "name": "decisive rate",
+        "value": 0.7638888888888888,
+        "ok": true,
+        "expect": "≥ 25% of pairs decided"
+      }
+    ],
+    "healthy": true
+  },
+  "excluded": 10,
+  "judges": [
+    "claude-opus-5-5"
+  ]
+}
