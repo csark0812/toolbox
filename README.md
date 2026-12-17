@@ -91,7 +91,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Group        | Slug                     | Purpose                                                                                         |
 | ------------ | ------------------------ | ----------------------------------------------------------------------------------------------- |
 | Orchestrator | council                  | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
-| Orchestrator | handoff                  | A2A cross-session — channel + pack + goal; pointers not bodies                                  |
+| Orchestrator | handoff                  | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
 | Orchestrator | workflow                 | Route engineering work, run step playbooks, and coordinate ownership sessions                   |
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | code-review              | Choose a task-shaped review mode and file only evidence-backed findings                         |

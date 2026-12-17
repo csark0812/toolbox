@@ -2,11 +2,50 @@
 
 <!-- doc-meta: owner=eng -->
 
-Use this minimal shape for a **prompt** or an **artifact**. Omit empty sections.
+Use these minimal shapes for a **brief**, a **prompt**, or an **artifact**. Omit empty sections.
+
+Every shape carries a `Skill:` line right after `Goal:` when a skill fits the receiver's job. Write it as one imperative sentence that names the skill, such as ``Skill: Load the `toolbox:tdd` skill before reading code.`` Leave the line out when no skill fits.
 
 Write all receiving-agent content in clear English. Use short sentences, active voice, and one instruction per sentence.
 
 Channel and pack values are producer controls. Do not put them in the receiving prompt or handoff artifact.
+
+## Brief output
+
+For `channel:brief`, pass this as the prompt or message of the tool that starts the receiver (a subagent Task, a new thread, a message to a peer session). Do not write a file.
+
+```text
+Goal: [one descriptive sentence]
+Skill: Load the `[skill]` skill before anything else.
+
+## The ask
+
+> [the user's own words, quoted, when the job came from a person]
+
+## Context
+
+- [complete sentence: decision, state, or what is already ruled out]
+
+## Files and links
+
+| Type | Path or URL |
+| --- | --- |
+| Repository | `/abs/path` or owner/repo |
+
+## Limits
+
+- [what not to do, budgets, steps that need the user's OK]
+
+## Done when
+
+- [observable result]
+
+## Report back
+
+- [what to return and where]
+```
+
+A subagent gets a brief, not your transcript. Put in only what its job needs. For half-done work, add `## Current state`, `## Blockers`, and `## Failed attempts` from the prompt shape below.
 
 ## Prompt output
 
@@ -18,6 +57,7 @@ Open workspace: <absolute path>
 Continue this task.
 
 Goal: [one descriptive sentence]
+Skill: Load the `[skill]` skill before anything else.
 Start with: [one imperative sentence]
 
 ## Current state
@@ -56,6 +96,7 @@ For `channel:artifact`, write the following body to the handoff file. Start the 
 
 ```markdown
 Goal: [one descriptive sentence]
+Skill: Load the `[skill]` skill before anything else.
 Start with: [one imperative sentence]
 
 ## Current state
@@ -100,6 +141,7 @@ Open workspace: <absolute path>
 Read @_agent/handoffs/<filename>.md and continue.
 
 Goal: <one descriptive sentence>
+Skill: Load the `<skill>` skill before anything else.
 Start with: <one imperative sentence>
 ```
 
@@ -121,6 +163,7 @@ Open workspace: /abs/target/workspace
 Continue this task.
 
 Goal: implement the next slice
+Skill: Load the `evidence-based-debugging` skill before anything else.
 Start with: Fix the auth race in the data layer.
 
 ## Current state
