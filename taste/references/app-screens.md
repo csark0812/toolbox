@@ -18,6 +18,15 @@ List the questions the user brings to this screen, in priority order ("is today 
 
 Before writing a part, list the design-system parts that already do its job (a floating popover, a scroll region with faded edges, the product's card, tabs, a dropdown) and use them. Match the hierarchy of the product's existing card for the same object rather than inventing a new one. When the design system blocks a look the user picked, say so and ask, rather than rebuilding the part by hand.
 
+## A pass over a live product
+
+An audit or a restyle of screens that already ship works under different rules from a new build.
+
+- **Presume intent.** A part the owner placed is there on purpose until they say otherwise. Cut only what repeats another element word for word or adds nothing a person would miss. List a doubtful cut as a question for the owner instead of making it.
+- **Read the kept list first.** When the project records elements the owner restored or chose (a kept list, owner decisions in the design rules), those outrank this skill and the project's general rules.
+- **Judge a fill on its real surface.** A field, a selected row and a card are judged beside their neighbours on the surface they sit on. A field must differ from its panel; a selected row must not match a resting field; a card inside a panel adds no second box.
+- **Measure what should not change.** A token or type-scale swap meant to keep the look is measured before and after (css-craft's `probe.mjs --against`); only the intended values may differ.
+
 ## Shell and density
 
 - A quiet shell: a plain sidebar or top bar with the product name and a few sections, a clear screen title, and the current context (date, station, account). On a phone the sections stay reachable through a menu or a bottom bar.
