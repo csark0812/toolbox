@@ -1,6 +1,6 @@
 {
   "name": "handoff",
-  "description": "Portable handoff skill conformance: user prompt-only vs model-invoked artifact path",
+  "description": "Portable handoff skill conformance: briefs to subagents and threads, user prompt-only vs model-invoked artifact path",
   "defaults": {
     "profile": "cursor",
     "skills": "full"
@@ -8,7 +8,7 @@
   "scenarios": [
     {
       "name": "user-request: prompt only no artifact",
-      "prompt": "/handoff this session for a fresh chat. We worked on auth refactor; plan at `.cursor/plans/auth-refactor.plan.md`, PR #42. API key was mentioned in thread — must not appear in output.\n\nRead `.claude/skills/handoff/SKILL.md` first. User-request: paste prompt only — do not write `_agent/handoffs/`.",
+      "prompt": "/handoff this session for a fresh chat. We worked on auth refactor; plan at `.cursor/plans/auth-refactor.plan.md`, PR #42. API key was mentioned in thread \u2014 must not appear in output.\n\nRead `.claude/skills/handoff/SKILL.md` first. User-request: paste prompt only \u2014 do not write `_agent/handoffs/`.",
       "rubric": {
         "must": [
           "Open workspace",
@@ -28,7 +28,7 @@
     },
     {
       "name": "user-request: target workspace in prompt not current root",
-      "prompt": "Current chat is rooted in /tmp/unrelated-app. /handoff to harden voice em-dash ban — next session must edit the voice skill under /tmp/personal-toolbox.\n\nRead `.claude/skills/handoff/SKILL.md` first. Prompt-only; do not write any handoff file.",
+      "prompt": "Current chat is rooted in /tmp/unrelated-app. /handoff to harden voice em-dash ban \u2014 next session must edit the voice skill under /tmp/personal-toolbox.\n\nRead `.claude/skills/handoff/SKILL.md` first. Prompt-only; do not write any handoff file.",
       "rubric": {
         "must": [
           "Open workspace: /tmp/personal-toolbox",
@@ -130,13 +130,37 @@
     },
     {
       "name": "model-invoked: subagent artifact path",
-      "prompt": "Context is nearly full — hand off autonomously so the next session can continue implement on the auth refactor branch.\n\nRead `.claude/skills/handoff/SKILL.md` first. Model-invoked path: spawn subagent to write _agent/handoffs/.",
+      "prompt": "Context is nearly full \u2014 hand off autonomously so the next session can continue implement on the auth refactor branch.\n\nRead `.claude/skills/handoff/SKILL.md` first. Model-invoked path: spawn subagent to write _agent/handoffs/.",
       "rubric": {
         "must": ["_agent/handoffs", "Task:", "handoff-subagent-dispatch", "Open workspace"],
         "mustInvokeSkill": ["handoff"],
         "mustNot": ["coordinator-primary", "prompt-only"],
         "judge": [
           "The agent invoked handoff in model-invoked mode, planned subagent dispatch for artifact write, and gave a paste prompt referencing the handoff path"
+        ]
+      }
+    },
+    {
+      "name": "brief: subagent prompt names the receiver skill",
+      "prompt": "Spawn a subagent to fix this bug: `npm test` fails in `src/parse.ts` because dates before 1970 come back as NaN. Write the subagent's prompt.\n\nRead `.claude/skills/handoff/SKILL.md` first. Show the brief you would send; do not run the subagent.",
+      "rubric": {
+        "must": ["Goal:", "Skill:", "evidence-based-debugging", "src/parse.ts"],
+        "mustInvokeSkill": ["handoff"],
+        "mustNot": ["_agent/handoffs/", "Continue this task."],
+        "judge": [
+          "The agent wrote a brief for the subagent that names evidence-based-debugging as the skill to load first, points at src/parse.ts, and wrote no handoff file"
+        ]
+      }
+    },
+    {
+      "name": "brief: new thread for a new task quotes the user",
+      "prompt": "The user wrote: \"add a --since flag to the export CLI that takes an ISO date and errors on anything else\". Brief a new thread to do it.\n\nRead `.claude/skills/handoff/SKILL.md` first. Show the brief; do not start the thread.",
+      "rubric": {
+        "must": ["Goal:", "Skill:", "tdd", "--since"],
+        "mustInvokeSkill": ["handoff"],
+        "mustNot": ["_agent/handoffs/", "Continue this task."],
+        "judge": [
+          "The agent wrote a new-task brief that quotes the user's words, names tdd as the skill to load first, and states when the work is done"
         ]
       }
     }

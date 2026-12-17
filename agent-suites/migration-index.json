@@ -966,6 +966,48 @@
       "compareId": null
     },
     {
+      "id": "handoff:9",
+      "suite": "handoff",
+      "name": "brief: subagent prompt names the receiver skill",
+      "claimSource": "agent-suites/handoff/claims.json",
+      "seed": null,
+      "rubric": {
+        "must": ["Goal:", "Skill:", "evidence-based-debugging", "src/parse.ts"],
+        "mustInvokeSkill": ["handoff"],
+        "mustNot": ["_agent/handoffs/", "Continue this task."],
+        "judge": [
+          "The agent wrote a brief for the subagent that names evidence-based-debugging as the skill to load first, points at src/parse.ts, and wrote no handoff file"
+        ]
+      },
+      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
+      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
+      "metric": "normalized-v1",
+      "consumer": "scripts/lib/evidence-v2.mjs",
+      "skipped": false,
+      "compareId": null
+    },
+    {
+      "id": "handoff:10",
+      "suite": "handoff",
+      "name": "brief: new thread for a new task quotes the user",
+      "claimSource": "agent-suites/handoff/claims.json",
+      "seed": null,
+      "rubric": {
+        "must": ["Goal:", "Skill:", "tdd", "--since"],
+        "mustInvokeSkill": ["handoff"],
+        "mustNot": ["_agent/handoffs/", "Continue this task."],
+        "judge": [
+          "The agent wrote a new-task brief that quotes the user's words, names tdd as the skill to load first, and states when the work is done"
+        ]
+      },
+      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
+      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
+      "metric": "normalized-v1",
+      "consumer": "scripts/lib/evidence-v2.mjs",
+      "skipped": false,
+      "compareId": null
+    },
+    {
       "id": "organization-ablations:1",
       "suite": "organization-ablations",
       "name": "ablation review: council escalation arm",

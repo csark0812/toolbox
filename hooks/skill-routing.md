@@ -21,5 +21,5 @@ Toolbox skills are installed (names may show as `toolbox:<name>`). The skill lis
 - verification: create or run a repo's verification recipe
 - technical-writing: write or revise a technical document
 - domain-model: record a settled term or decision (glossary, ADR)
-- handoff: work continues in a fresh chat or another agent
+- handoff: you brief another agent (subagent, thread, fresh chat), new or half-done work
 - i-need-help: two attempts at the same blocker failed

@@ -4,7 +4,7 @@
 
 How to **choose what to include** and **how to deliver** it. Compact procedure → [output.md](output.md). Member write rules → [handoff-subagent-dispatch.md](handoff-subagent-dispatch.md).
 
-**Channel** = delivery to the next session. **Pack** = how much context to include. **Goal** = what the next session must do.
+**Channel** = delivery to the receiving agent. **Pack** = how much context to include. **Goal** = what the receiver must do. **Skill** = what the receiver loads first.
 
 Shared composition rules → [process-skill-composition.md](https://raw.githubusercontent.com/csark0812/toolbox/main/references/v2/process-skill-composition.md).
 
@@ -14,10 +14,11 @@ Channel and pack values are producer controls. Do not add them to the receiving 
 
 ## Channel (delivery)
 
-| Channel      | When                                     | Output                                                            |
-| ------------ | ---------------------------------------- | ----------------------------------------------------------------- |
-| **prompt**   | User `/handoff` or explicit hand-off ask | Fenced paste block only — **no disk**                             |
-| **artifact** | Model-invoked (context pressure)         | Subagent writes `<workspace>/_agent/handoffs/` + short paste stub |
+| Channel      | When                                                         | Output                                                            |
+| ------------ | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| **brief**    | You start another agent on a job: subagent, new thread, peer | Task brief passed as that tool's prompt or message — **no disk**  |
+| **prompt**   | User `/handoff` or explicit hand-off ask                     | Fenced paste block only — **no disk**                             |
+| **artifact** | Model-invoked (context pressure)                             | Subagent writes `<workspace>/_agent/handoffs/` + short paste stub |
 
 Same-root rule: `@_agent/handoffs/...` resolves against the **next chat's workspace**. Write under that root, not the unrelated current root.
 
@@ -31,6 +32,23 @@ Same-root rule: `@_agent/handoffs/...` resolves against the **next chat's worksp
 | **full**     | Default long session                         | Current state, files and links, and other non-empty sections         |
 
 **Token rule:** pointers not bodies — plans, PRDs, diffs, review synthesis stay at paths/URLs. Redact secrets before write or paste (`[REDACTED]`).
+
+## Skill (receiver's first load)
+
+Match the receiver's job to one skill it has, and name it in the brief. Use the receiver's skill list, or the toolbox routing index when the receiver has toolbox:
+
+| Receiver's job                                         | Skill                      |
+| ------------------------------------------------------ | -------------------------- |
+| Bug, error, failing test, wrong output to fix          | `evidence-based-debugging` |
+| Is a claim right, or why does something happen; no fix | `probe`                    |
+| Add or change behaviour with rules                     | `tdd`                      |
+| Rename, move, migrate with output unchanged            | `refactor-companion`       |
+| Two or more separate jobs, or resuming work            | `workflow`                 |
+| Review a branch, PR or diff                            | `code-review`              |
+| Get an open PR green                                   | `babysit-pr`               |
+| Shape a fuzzy idea before building                     | `grill`                    |
+
+The full list is in [hooks/skill-routing.md](https://raw.githubusercontent.com/csark0812/toolbox/main/hooks/skill-routing.md). Name the skill for the receiver's job, which can differ from yours: a coordinator triaging a bug report sends `evidence-based-debugging`, not `handoff`. Omit the line when nothing fits.
 
 ## Goal (next-session lens)
 
@@ -64,6 +82,10 @@ Use this map when the ask names a target client or API.
 | GitHub Copilot Chat                      | `prompt`                                                | Provide prompt payload to the new IDE chat thread                                         | Avoid claiming workspace automation unless plugin confirms it              |
 | Model-invoked automation / subagent host | `artifact` when supported                               | Write handoff file in `_agent/handoffs`; return stub                                      | Same-root resolution uses target workspace                                 |
 | Unknown or unsupported interface         | `prompt`                                                | Emit strict prompt block only                                                             | Add note in `Current state` when degrading to prompt                       |
+
+### Codex API branch
+
+Use this when the ask explicitly targets Codex API execution. For `channel:prompt`, start a fresh chat with the prompt block, or use `create_thread` for a new Codex task and then `send_message_to_thread` with the block. For `channel:artifact`, spawn the subagent writer path and emit only the stub. If a required API is unavailable, fall back to `channel:prompt`; never fabricate tool calls.
 
 ### Client execution checklist
 
