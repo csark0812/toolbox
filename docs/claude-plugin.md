@@ -2,15 +2,15 @@
 
 <!-- source-of-truth: how toolbox ships as a Claude Code plugin, where it works, and how to move to it from hand-added hooks. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs,scripts/skill-routing.mjs,hooks/skill-routing.md -->
+<!-- review-deps: paths=.claude-plugin/plugin.json,.claude-plugin/marketplace.json,.cursor-plugin/plugin.json,.cursor-plugin/marketplace.json,hooks/hooks.json,plugins/skeleton/.cursor-plugin/plugin.json,plugins/skeleton/hooks/hooks.json,plugins/skeleton/scripts/session.mjs,scripts/skill-routing.mjs,hooks/skill-routing.md,scripts/bash-output-cap.mjs -->
 
 This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). Its Cursor marketplace also lists a Cursor `skeleton` plugin; see [Skeleton in Cursor](#skeleton-in-cursor). The Claude Code marketplace lists three plugins:
 
-| Plugin     | Source                                 | What it installs                                                                                                                            |
-| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, the [skill-usage](skill-usage.md) hooks, and a [skill-routing](#skill-routing) `SessionStart` hook |
-| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                      |
-| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md`     |
+| Plugin     | Source                                 | What it installs                                                                                                                                                                   |
+| ---------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `toolbox`  | This repository                        | All 27 flat skills as `toolbox:<skill>`, the [skill-usage](skill-usage.md) hooks, a [skill-routing](#skill-routing) `SessionStart` hook, and a [Bash output cap](#bash-output-cap) |
+| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                                                             |
+| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md`                                            |
 
 ```bash
 claude plugin marketplace add csark0812/toolbox
@@ -24,6 +24,10 @@ The `toolbox` entry has no `version`, so each install follows the commits on `ma
 ## Skill routing
 
 Claude Code's skill list has a fixed size and cuts plugin skills' descriptions first when it is full. A `SessionStart` hook (`scripts/skill-routing.mjs`) adds [hooks/skill-routing.md](../hooks/skill-routing.md), a one-line-per-skill index of when each automatic toolbox skill applies, so routing does not depend on the list's room. It runs on startup, resume, `/clear` and after compaction, and adds under 2,200 characters. It also tells a session that briefs another agent or thread, such as a project coordinator, to open the brief with `Load toolbox:<skill> first`: receivers follow their brief over their own skill list. Set `TOOLBOX_SKILL_ROUTING=0` to turn it off. When you add or rename an automatic skill, add its line; `tests/skill-routing.test.js` fails until you do.
+
+## Bash output cap
+
+Every tool result stays in context and is re-read on each later model call until the conversation compacts. A `PostToolUse` hook on `Bash` (`scripts/bash-output-cap.mjs`) cuts long output before Claude sees it. Searches and diffs (`rg`, `grep`, `find`, `ls`, `git diff`/`log`/`show`/`grep`/`blame`) keep their first 4,000 characters. Other commands keep 8,000: the head and the tail, so a test summary at the end survives. Stderr keeps 2,000. The full output is saved under the system temp folder (`toolbox-output/<tool-use-id>.txt`), and the cut result says where, so Claude can read a range of it or narrow the command. Set `TOOLBOX_OUTPUT_CAP=0` to turn it off, or change the limits with `TOOLBOX_OUTPUT_CAP_SEARCH` and `TOOLBOX_OUTPUT_CAP_OTHER` (characters). On a week of Mac transcripts (Dec 2026), these limits would have removed about 2.6% of all context tokens.
 
 ## Where it works
 
