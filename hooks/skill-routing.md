@@ -1,5 +1,7 @@
 Toolbox skills are installed (names may show as `toolbox:<name>`). The skill list can cut their descriptions, so this index restates when each applies. Before starting work on a request, including one inside a relay, wake or task brief, check it: if a line fits, call the Skill tool with that skill first. Short follow-ups ("yes", "merge it") need no skill.
 
+When you brief another agent or thread, make the brief's first line `Load toolbox:<skill> first`, naming the line below that fits its task, if one does.
+
 - evidence-based-debugging: a bug, error, crash, failing test or wrong output to fix
 - probe: is a claim, number or output right, or why something happens; explain, no fix
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)

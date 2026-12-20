@@ -16,6 +16,10 @@ describe('skill routing index', () => {
     expect([...indexed].sort()).toEqual(automatic)
   })
 
+  it("tells a session that briefs another agent to name the skill on the brief's first line", () => {
+    expect(index).toMatch(/brief[^\n]*first line[^\n]*`Load toolbox:<skill> first`/i)
+  })
+
   it('stays small: under 2,200 characters', () => {
     expect(index.length).toBeLessThan(2200)
   })

@@ -23,7 +23,7 @@ The `toolbox` entry has no `version`, so each install follows the commits on `ma
 
 ## Skill routing
 
-Claude Code's skill list has a fixed size and cuts plugin skills' descriptions first when it is full. A `SessionStart` hook (`scripts/skill-routing.mjs`) adds [hooks/skill-routing.md](../hooks/skill-routing.md), a one-line-per-skill index of when each automatic toolbox skill applies, so routing does not depend on the list's room. It runs on startup, resume, `/clear` and after compaction, and adds under 2,200 characters. Set `TOOLBOX_SKILL_ROUTING=0` to turn it off. When you add or rename an automatic skill, add its line; `tests/skill-routing.test.js` fails until you do.
+Claude Code's skill list has a fixed size and cuts plugin skills' descriptions first when it is full. A `SessionStart` hook (`scripts/skill-routing.mjs`) adds [hooks/skill-routing.md](../hooks/skill-routing.md), a one-line-per-skill index of when each automatic toolbox skill applies, so routing does not depend on the list's room. It runs on startup, resume, `/clear` and after compaction, and adds under 2,200 characters. It also tells a session that briefs another agent or thread, such as a project coordinator, to open the brief with `Load toolbox:<skill> first`: receivers follow their brief over their own skill list. Set `TOOLBOX_SKILL_ROUTING=0` to turn it off. When you add or rename an automatic skill, add its line; `tests/skill-routing.test.js` fails until you do.
 
 ## Where it works
 
