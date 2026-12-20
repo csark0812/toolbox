@@ -24,6 +24,15 @@
     ],
     "PostToolUse": [
       {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/bash-output-cap.mjs\""
+          }
+        ]
+      },
+      {
         "matcher": "Skill",
         "hooks": [
           {
