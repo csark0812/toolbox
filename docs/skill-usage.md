@@ -40,7 +40,7 @@ Run `usage:archive` at least every few weeks. Claude Code deletes transcripts af
 
 ## Claude Code plugin
 
-This repository is also a Claude Code plugin (`.claude-plugin/plugin.json`). The plugin carries every toolbox skill and the hooks below (`hooks/hooks.json`), so one install replaces both the `npx skills add` copy and hand-added hooks. This repository also holds the `csark0812` marketplace (`.claude-plugin/marketplace.json`). See [claude-plugin.md](claude-plugin.md) for other agents, work computers and moving from hand-added hooks:
+This repository is also a Claude Code plugin (`.claude-plugin/plugin.json`). The plugin carries every toolbox skill and the hooks below (`hooks/hooks.json`, which also holds the skill-routing and Bash output-cap hooks that [claude-plugin.md](claude-plugin.md) describes), so one install replaces both the `npx skills add` copy and hand-added hooks. This repository also holds the `csark0812` marketplace (`.claude-plugin/marketplace.json`). See [claude-plugin.md](claude-plugin.md) for other agents, work computers and moving from hand-added hooks:
 
 ```bash
 claude plugin marketplace add csark0812/toolbox
