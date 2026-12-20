@@ -178,8 +178,24 @@ const browser = spawn(
     ...(proxy ? [`--proxy-server=${proxy}`, '--proxy-bypass-list=127.0.0.1;localhost'] : []),
     'about:blank',
   ],
-  { stdio: ['ignore', 'ignore', 'pipe'] },
+  // Its own process group, so stopChrome() ends Chrome's helper processes with it.
+  { stdio: ['ignore', 'ignore', 'pipe'], detached: process.platform !== 'win32' },
 )
+// Killing only the main process leaves helpers that keep writing into the profile.
+const stopChrome = () => {
+  try {
+    if (process.platform === 'win32') browser.kill('SIGKILL')
+    else process.kill(-browser.pid, 'SIGKILL')
+  } catch {
+    // already gone
+  }
+}
+// Outside the terminal's process group, Chrome no longer gets Ctrl-C itself.
+for (const signal of ['SIGINT', 'SIGTERM'])
+  process.on(signal, () => {
+    stopChrome()
+    process.exit(130)
+  })
 const endpoint = await new Promise((done, fail) => {
   let log = ''
   const timer = setTimeout(
@@ -197,7 +213,7 @@ const endpoint = await new Promise((done, fail) => {
   browser.on('exit', (code) => fail(new Error(`Chrome exited (${code}):\n${log.slice(-500)}`)))
 })
 const finish = (code) => {
-  browser.kill('SIGKILL')
+  stopChrome()
   if (server.listening) server.close()
   // Chrome may still be writing its profile as it dies; a leftover profile is harmless.
   try {

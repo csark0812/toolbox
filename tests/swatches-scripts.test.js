@@ -32,6 +32,12 @@ const git = (cwd, ...args) =>
 const run = (script, args, cwd) =>
   spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8', env })
 const add = (cwd, ...args) => run(record, ['add', ...args], cwd)
+// Chrome processes still running on a round's profile; they keep writing into it after sheet.mjs exits.
+const survivors = (round) =>
+  spawnSync('pgrep', ['-f', join(round, 'shots', 'chrome-profile')], { encoding: 'utf8' })
+    .stdout.trim()
+    .split('\n')
+    .filter(Boolean)
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'swatches-'))
@@ -271,6 +277,7 @@ describe('swatches sheet.mjs', () => {
       }
       const result = run(sheet, [join(dir, '.swatches', 'r1'), '--widths', '600'], dir)
       expect(result.status, result.stderr).toBe(0)
+      expect(survivors(join(dir, '.swatches', 'r1'))).toEqual([])
       expect(result.stdout).toMatch(/4 options in 2 sets at 600px/)
       expect(result.stdout).toMatch(
         /WARN set-1\/b at 600px: fonts that are not the project's: IBM Plex Mono/,
@@ -295,6 +302,7 @@ describe('swatches sheet.mjs', () => {
       option(join(round, 'b.html'), 'B', '', 'serif')
       const result = run(sheet, [round, '--live', '--widths', '600'], dir)
       expect(result.status, result.stderr).toBe(0)
+      expect(survivors(round)).toEqual([])
       const index = readFileSync(join(round, 'index.html'), 'utf8')
       expect(index).toContain('<iframe src="a.html"')
       expect(index).not.toContain('data:image/png')
