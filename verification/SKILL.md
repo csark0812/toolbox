@@ -1,6 +1,7 @@
 ---
 name: verification
 description: Use to create or update a repo's executable verification recipe and run its user workflows, separating product regressions from harness failures.
+disable-model-invocation: true
 ---
 
 # Verification

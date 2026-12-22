@@ -1,6 +1,7 @@
 ---
 name: technical-writing
 description: Use to write or revise a technical document around the reader's task, keeping facts, terms and uncertainty.
+disable-model-invocation: true
 ---
 
 # Technical writing

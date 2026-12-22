@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 Use this only for an explicit program request. Native /goal continues work only when requested; reuse a matching goal and preserve unrelated goals. Without it, retain resumable records without promising automatic continuation.
 
-Discover host capabilities, existing workers and installed required code-review; verification and council are optional. Inherit model settings. Use at most three workers, bounded by actual capacity and user permission. No model/billing substitution.
+Discover host capabilities, existing workers and installed required code-review; council is optional. Inherit model settings. Use at most three workers, bounded by actual capacity and user permission. No model/billing substitution.
 
 Read [program.md](references/program.md) before initializing a program. Run the owning helper `node <installed-skill>/scripts/run.mjs --help` for durable records. It manages records only; host tools dispatch, observe and stop agents. Read commands are non-mutating.
 

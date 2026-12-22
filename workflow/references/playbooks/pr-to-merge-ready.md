@@ -5,7 +5,7 @@
 
 **You own** the change from a dirty checkout to a merge-ready PR. Merging stays with the user.
 
-1. Group and commit ready work with create-bounded-commits. Leave unrelated work untouched.
+1. Group ready work into coherent commits, staging explicit paths after the checks pass. Leave unrelated work untouched.
 2. Review the commits with code-review before publishing.
 3. Push and open the PR only when the user's git rules allow it for this branch. Otherwise ask.
 4. Drive the PR with babysit-pr until its verdict is `READY` or `BLOCKED`.

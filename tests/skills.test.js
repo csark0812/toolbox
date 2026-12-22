@@ -104,6 +104,14 @@ describe('toolbox skill SSOT', () => {
     expect(modes).toMatch(/Do not ask about a fact the repository can answer/)
   })
 
+  it('debugging and probe stop after two failed tries', () => {
+    for (const slug of ['evidence-based-debugging', 'probe']) {
+      const body = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
+      expect(body).toMatch(/Stop after two failed tries/)
+      expect(body).toMatch(/i-need-help/)
+    }
+  })
+
   it('explicit skills have matching host policies', () => {
     for (const metadata of SKILLS) {
       const body = readFileSync(join(root, metadata.slug, 'SKILL.md'), 'utf8')
@@ -124,7 +132,6 @@ describe('toolbox skill SSOT', () => {
       'probe',
       'evidence-based-debugging',
       'review-walkthrough',
-      'second-opinion',
       'branch-status',
       'retro',
     ]) {
@@ -243,7 +250,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('soft-default recipes stay out of skill trees (canonical + templates only)', () => {
-    const planningSkills = ['grill', 'handoff', 'second-opinion']
+    const planningSkills = ['grill', 'handoff', 'council']
     for (const slug of planningSkills) {
       expect(existsSync(join(root, slug, 'references/planning/soft-default'))).toBe(false)
     }
@@ -548,26 +555,25 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).toMatch(/\*\*council\*\*/)
     expect(tiers).toMatch(/\*\*handoff\*\*/)
     expect(tiers).toMatch(/\*\*code-review\*\*/)
-    expect(tiers).toMatch(/\*\*second-opinion\*\*/)
     expect(tiers).not.toMatch(/Typical chains/)
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
 
-  it('second-opinion stays thin under optional orchestration', () => {
-    const so = readFileSync(join(root, 'second-opinion/SKILL.md'), 'utf8')
-    const planReview = readFileSync(join(root, 'second-opinion/references/plan-review.md'), 'utf8')
+  it('council runs one critic for a written artifact, and grill owns prototypes and records', () => {
+    const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
+    const critic = readFileSync(join(root, 'council/references/single-critic.md'), 'utf8')
     const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
+    const prototype = readFileSync(join(root, 'grill/references/prototype.md'), 'utf8')
+    const record = readFileSync(join(root, 'grill/references/record-decision.md'), 'utf8')
 
-    expect(so).toMatch(/\*\*Process skill\*\*/)
-    expect(so).toMatch(/Invent lenses first/)
-    expect(so).toMatch(/Coordinator-only by default/)
-    expect(so).toMatch(/multi-agent orchestration/)
-    expect(so).not.toMatch(/second-opinion-dispatch/)
-    expect(so).not.toMatch(/adversarial-debate\.md/)
-    expect(existsSync(join(root, 'second-opinion/references/adversarial-debate.md'))).toBe(false)
-    expect(existsSync(join(root, 'council/references/second-opinion-dispatch.md'))).toBe(false)
-    expect(planReview).toMatch(/Do not own multi-agent orchestration/)
-    expect(planReview).toMatch(/active orchestration layer/)
+    expect(council).toMatch(/single-critic\.md/)
+    expect(critic).toMatch(/Invent lenses from the ask/)
+    expect(critic).toMatch(/Do not spawn members/)
+    expect(critic).toMatch(/Bottom line:/)
+    expect(grill).toMatch(/prototype\.md/)
+    expect(grill).toMatch(/record-decision\.md/)
+    expect(prototype).toMatch(/question and mode before any code/)
+    expect(record).toMatch(/If alternatives are still open, do not write/)
 
     expect(grill).toMatch(/Shape intent/)
     expect(grill).toMatch(/Pressure-test design/)
@@ -621,14 +627,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of [
-      'grill',
-      'tdd',
-      'second-opinion',
-      'probe',
-      'evidence-based-debugging',
-      'code-review',
-    ]) {
+    for (const slug of ['grill', 'tdd', 'probe', 'evidence-based-debugging', 'code-review']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)

@@ -11,7 +11,7 @@ when_to_use: Several changes in one request, such as "three requests from the co
 
 ## Route
 
-Discover installed companions by slug from the host catalog. Required: review-walkthrough, refactor-companion, code-review, probe, evidence-based-debugging, grill, prototype. Optional: council, orchestrate, verification, tdd, i-need-help, hillclimb, babysit-pr, create-bounded-commits, handoff. Check only the selected route's dependencies. Missing companions are a capability boundary, never evidence that a process ran. If i-need-help is unavailable on its route, stop using the same contract inline and disclose the missing skill.
+Discover installed companions by slug from the host catalog. Required: review-walkthrough, refactor-companion, code-review, probe, evidence-based-debugging, grill. Optional: council, orchestrate, tdd, i-need-help, hillclimb, babysit-pr, handoff. Check only the selected route's dependencies. Missing companions are a capability boundary, never evidence that a process ran. If i-need-help is unavailable on its route, stop using the same contract inline and disclose the missing skill.
 
 | Intended result                | Route                                                                 |
 | ------------------------------ | --------------------------------------------------------------------- |
@@ -20,11 +20,11 @@ Discover installed companions by slug from the host catalog. Required: review-wa
 | Hunch or claim                 | probe: test the explanation against primary evidence                  |
 | Reported failure               | evidence-based-debugging: investigate and verify an authorized repair |
 | Product/design decision        | grill after discovering repository facts                              |
-| Empirical alternatives         | prototype with one discriminating question                            |
+| Empirical alternatives         | grill: a throwaway prototype for one discriminating question          |
 | Agreed structural change       | refactor-companion                                                    |
 | Independent assessment         | code-review                                                           |
 | Explicit program               | orchestrate, subject to host permission                               |
-| App proof                      | verification or the discovered consumer recipe                        |
+| App proof                      | the discovered consumer verification recipe                           |
 | Repeated work without progress | i-need-help: stop, preserve the evidence, and ask the current owner   |
 | Metric to a target             | hillclimb                                                             |
 | Open PR to merge-ready         | babysit-pr                                                            |

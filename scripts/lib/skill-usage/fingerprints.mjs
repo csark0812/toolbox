@@ -63,9 +63,6 @@ export const FINGERPRINTS = {
     /\b(?:ci (?:is )?(?:red|failing)|fix (?:the )?ci|review comments|mergeable|ready to merge|checks? (?:are )?failing)\b/i.test(
       task.prompt,
     ),
-  'create-bounded-commits': (task) =>
-    /\bcommit\b/i.test(task.prompt) &&
-    commands(task).filter((command) => /\bgit commit\b/.test(command)).length >= 2,
 }
 
 /** Skills whose fingerprint matches a task. */

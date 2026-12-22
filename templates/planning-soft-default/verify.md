@@ -4,7 +4,7 @@
 
 Completeness check on an existing plan, PRD, or issue set. Does not rewrite — flags gaps and suggests specific additions.
 
-Plan type and axis weighting — see [README.md](README.md) (Completeness axes). This file is the **axis checklist body** loaded when second-opinion invents a readiness/gaps-shaped **`completeness`** lens. For readiness review, suggest asking for a **council** + second-opinion that invents `premises` + `completeness` — not a fixed cast inside the skill.
+Plan type and axis weighting — see [README.md](README.md) (Completeness axes). This file is the **axis checklist body** loaded when a council critic invents a readiness/gaps-shaped **`completeness`** lens. For readiness review, suggest asking for a **council** that invents `premises` + `completeness` — not a fixed cast inside the skill.
 
 ## Step 1: Locate the Artifact
 
@@ -101,7 +101,7 @@ Work through each axis. For each finding, state the specific gap and a concrete 
 
 After the report:
 
-- Gaps in assumptions → "Want a **grill** pass on the assumptions, or a **second-opinion** on the plan text?"
+- Gaps in assumptions → "Want a **grill** pass on the assumptions, or a **council** critique of the plan text?"
 - Significant scope gaps → "Want to run [build.md](build.md) to fill these in?"
 - Ready to build → "Want to kick off your tracker / issue-workflow skill to start work?"
 - Before commit → **code-review** staged (includes AI drift hygiene)

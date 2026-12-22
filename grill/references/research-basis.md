@@ -14,3 +14,8 @@ Read this file only when making a research claim about Grill's method.
 These findings support selective checks for material choices. They do not support a mandatory alternate frame, formal decision tree, or falsifier for every question.
 
 Source: Lord, C. G., Lepper, M. R., & Preston, E. (1984), “Considering the opposite: A corrective strategy for social judgment,” _Journal of Personality and Social Psychology_.
+
+## Prototypes and decision records
+
+- A prototype answers a falsifiable design question. Declaring the question and mode first prevents silent graduation to production.
+- An ADR documents a decision, not an open question. A rejected alternative shows that a choice was made. See [MADR](https://adr.github.io/madr/).

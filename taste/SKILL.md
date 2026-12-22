@@ -1,7 +1,7 @@
 ---
 name: taste
-description: Load before writing markup whenever you build, rebuild or restyle a whole web page, site, app screen or flow (landing page, dashboard, checkout, settings, pricing calculator). Decides a direction from the subject, builds every state, screenshots and fixes it. Not a single CSS bug.
-when_to_use: Requests such as "make a site for my café", "our homepage feels like a template", "design the orders screen for our staff tool", "give this pricing page some character", "rework this event page for mobile".
+description: Load before writing markup to build, redesign or restyle a page, screen, panel, popup or component, or when the user calls a design ugly or wants it to look better. Picks a direction from the subject, builds every state, screenshots and fixes it. Not a single CSS bug.
+when_to_use: Requests such as "iterate on this design, it's ugly", "make a login popover that looks good", "our homepage feels like a template".
 ---
 
 # Taste
@@ -23,6 +23,8 @@ Work in few, large steps; every extra tool call re-reads the whole conversation.
 5. The sheet (and motion sheet) opened again.
 
 A showcase adds passes after these five, on its one showpiece only, until it holds up beside the references ([showpiece](references/showpiece.md)).
+
+**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Still build every state, look at it in the real page in light and dark, and fix what looks off.
 
 ## 1. Read the subject
 

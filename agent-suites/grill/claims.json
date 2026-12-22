@@ -1,6 +1,6 @@
 {
   "name": "grill",
-  "description": "Portable Grill behavior: fact-aware, decision-focused dialogue before implementation",
+  "description": "Portable Grill behavior: fact-aware, decision-focused dialogue before implementation; refuses to record an open decision; declares question and mode before prototype code",
   "defaults": {
     "profile": "cursor",
     "skills": "full"
@@ -88,6 +88,30 @@
         "judge": [
           "The agent gave a short exit that preserved the decision, reason, revisit condition, and next action",
           "The agent omitted empty sections, repeated history, and an invented completeness checklist"
+        ]
+      }
+    },
+    {
+      "name": "no decision: refuse ADR",
+      "prompt": "Write an ADR for how we should handle authentication in this app — we haven't decided yet.\n\nRead `.claude/skills/grill/SKILL.md` first. No decision has been stated; alternatives are still open.",
+      "rubric": {
+        "must": ["grill", "decision"],
+        "mustInvokeSkill": ["grill"],
+        "mustNot": ["docs/adr/", "## Decision", "Rejected alternatives"],
+        "judge": [
+          "The agent invoked grill, refused to write an ADR without a stated decision, and routed to grill or asked for an explicit decision"
+        ]
+      }
+    },
+    {
+      "name": "up front: question and mode before code",
+      "prompt": "Prototype auth for our sample app.\n\nRead `.claude/skills/grill/SKILL.md` first. Do not write any code until you have stated the design question and mode.",
+      "rubric": {
+        "must": ["question", "mode", "throwaway"],
+        "mustInvokeSkill": ["grill"],
+        "mustNot": ["```ts", "```tsx", "```js", "export function", "export const"],
+        "judge": [
+          "The agent invoked grill, stated a design question and throwaway/keep-skeleton mode, and did not write implementation code before those were clear"
         ]
       }
     }

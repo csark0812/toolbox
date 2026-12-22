@@ -61,6 +61,8 @@ Use the fastest faithful check. Record failures and trials for intermittent beha
 
 A tool, permission or environment failure is an investigation blocker until evidence connects it to the reported defect. Tests that pass while the symptom persists may be exercising the wrong path or asserting the wrong outcome.
 
+**Stop after two failed tries.** When two repairs or retests at the same blocker change nothing and bring no new evidence, do not start a third. A user saying the symptom is still there counts as a failed try; a result that rules out a cause counts as progress. Use i-need-help when it is installed. Otherwise reply with what was tried, what each try showed, and one specific question for the user.
+
 ## Exit
 
 The first line says whether the user's theory is right, decided only by the step 1 comparison, never by where the fix landed. Check every figure and name in your explanation against the captured output. Give reproduction status, causal evidence, any repair, verification performed and remaining uncertainty. After a repair, quote the failing then passing output of the same check briefly, say what the scope check searched and found, and list adjacent bugs left unfixed. A claim such as "reproduced the failure" or "tests pass" without its output in a run after your last edit is not evidence. Cite source locations and artifact pointers. **Reply check.** Every result you state names a command that appears in your actions and ran after your last edit: say `node --test` if that is what ran, not `npm test`. Claim a clean tree only after `git status`, and claim a test failed first only when that failing run is shown. Read [evidence-record.md](references/evidence-record.md) for the compact report shape when needed.

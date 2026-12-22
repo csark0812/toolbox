@@ -89,7 +89,7 @@ After the first question batch, evaluate whether a mode shift helps:
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Idea is still vague or contradictory                                | "This can benefit from a quick **grill** intent-phase pass — want to shift there?" |
 | Assumptions in the description are questionable                     | "Some of these assumptions are worth a **grill** pass — want to run that?"         |
-| Plan looks nearly complete. You want a review of the _written_ plan | "Want a **second-opinion** pass on the plan before I finalize?"                    |
+| Plan looks nearly complete. You want a review of the _written_ plan | "Want a **council** critique on the plan before I finalize?"                       |
 | Specific doubt about a code path or structure                       | Optional: "Want **probe** to test that hunch with evidence first?"                 |
 
 Never shift without offering. User decides.

@@ -1,6 +1,6 @@
 ---
 name: review-walkthrough
-description: Use when the user asks what changed in a diff, commit, branch or PR, or whether it contains unrelated work; explains it as a causal story. Read-only. Not a formal review.
+description: Use when the user asks what a diff, commit, branch or PR changed or adds, why it needs a part such as a migration, or whether it contains unrelated work; explains it as a causal story. Read-only. Not a formal review.
 ---
 
 # Review walkthrough

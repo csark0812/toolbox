@@ -50,7 +50,7 @@ flowchart LR
 | Implement the fix, repro, make tests pass       | A separately authorized debugging or implementation process, using the consumer’s available tools and verification recipe.         |
 | User explicitly asks to fix / repro / implement | **Exit find-only** — carry evidence and authority to the requested implementation process; do not repair within this verdict pass. |
 | Still fuzzy on intent                           | Return to focused intent clarification                                                                                             |
-| Written plan to critique                        | **second-opinion**                                                                                                                 |
+| Written plan to critique                        | **council**                                                                                                                        |
 | Pressure-test design before build               | **grill**                                                                                                                          |
 
 ## Anti-patterns
