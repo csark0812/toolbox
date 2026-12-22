@@ -20,4 +20,13 @@ describe('plugin manifests', () => {
     for (const path of ['.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json'])
       expect(json(path).plugins.map((plugin) => plugin.name)).toContain('toolbox')
   })
+
+  it('pins the skeleton plugin to a commit the pin workflow can move', () => {
+    const { plugins } = json('.claude-plugin/marketplace.json')
+    const pins = plugins.map((plugin) => plugin.source.sha).filter(Boolean)
+    expect(pins).toHaveLength(1)
+    expect(plugins.find((plugin) => plugin.name === 'skeleton').source.sha).toMatch(
+      /^[0-9a-f]{40}$/,
+    )
+  })
 })
