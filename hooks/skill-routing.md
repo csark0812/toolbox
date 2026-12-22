@@ -7,21 +7,15 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)
 - refactor-companion: rename, move, merge, tidy, replace or migrate with output unchanged
 - css-craft: something on a page looks wrong and CSS fixes it
-- taste: build or restyle a whole page, screen or flow
+- taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
 - swatches: show 2-4 options for how something looks, moves or reads
 - code-review: review a branch, PR or diff before merge
-- review-walkthrough: explain what changed in a diff, commit, branch or PR
-- babysit-pr: get an open PR green, handle its review comments, is it ready to merge
+- review-walkthrough: explain what a diff, commit, branch or PR changed or adds, and why
+- babysit-pr: fix a PR's conflicts, failing checks or review comments; automerge; is it ready to merge
 - branch-status: which branches or PRs are open, stacked or stale
-- create-bounded-commits: commit or organize a dirty checkout into clean commits
 - workflow: one message with two or more separate jobs, or resuming work
-- grill: shape a fuzzy idea or pressure-test a design before building
-- second-opinion: adversarial critique of a written plan, spec or doc
-- council: several independent expert views on a concrete task
-- prototype: throwaway artifact to answer one design question
-- hillclimb: move a number to a target (faster, smaller, fewer tokens)
-- verification: create or run a repo's verification recipe
-- technical-writing: write or revise a technical document
-- domain-model: record a settled term or decision (glossary, ADR)
+- grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
+- council: several independent expert views, or a second opinion on a written plan, spec or doc
+- hillclimb: move a number to a target (faster builds, smaller, fewer tokens)
 - handoff: you brief another agent (subagent, thread, fresh chat), new or half-done work
 - i-need-help: two attempts at the same blocker failed

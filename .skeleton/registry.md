@@ -32,12 +32,9 @@
 | review-walkthrough       | [review-walkthrough/SKILL.md](../review-walkthrough/SKILL.md)             |
 | grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
 | css-craft                | [css-craft/SKILL.md](../css-craft/SKILL.md)                               |
-| second-opinion           | [second-opinion/SKILL.md](../second-opinion/SKILL.md)                     |
 | evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |
 | probe                    | [probe/SKILL.md](../probe/SKILL.md)                                       |
 | tdd                      | [tdd/SKILL.md](../tdd/SKILL.md)                                           |
-| prototype                | [prototype/SKILL.md](../prototype/SKILL.md)                               |
-| domain-model             | [domain-model/SKILL.md](../domain-model/SKILL.md)                         |
 | handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |
 | refactor-companion       | [refactor-companion/SKILL.md](../refactor-companion/SKILL.md)             |
 | branch-status            | [branch-status/SKILL.md](../branch-status/SKILL.md)                       |

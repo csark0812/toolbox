@@ -1,6 +1,7 @@
 ---
 name: create-bounded-commits
 description: Use when the user asks to commit or organize a dirty checkout into coherent, validated commits while keeping unfinished work out. Not committing your own fix as you make it.
+disable-model-invocation: true
 ---
 
 # Create bounded commits

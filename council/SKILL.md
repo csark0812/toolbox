@@ -1,6 +1,6 @@
 ---
 name: council
-description: Use when the user names council or asks for several independent expert perspectives on a concrete task; runs real members and synthesizes one answer. Not single-pass critique.
+description: Use when the user names council, asks for several independent expert perspectives on a concrete task, or wants a second opinion or adversarial critique of a written plan, spec or doc. Real members for a panel; one pass for a critique.
 ---
 
 # Council
@@ -16,6 +16,8 @@ Read [interaction-patterns.md](references/interaction-patterns.md) when the task
 
 - The user attaches or names **council** for a concrete task where independent views can change the answer.
 - If fewer than two useful personas remain after deduplication, use one coordinator pass. State the reason in plain language.
+
+- If the user wants a second opinion or critique of a written artifact and names neither council nor several views, run one critic: follow [single-critic.md](references/single-critic.md) and skip the member steps below.
 
 ## Non-negotiables
 

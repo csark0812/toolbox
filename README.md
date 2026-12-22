@@ -96,7 +96,6 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | code-review              | Choose a task-shaped review mode and file only evidence-backed findings                         |
 | Process      | review-walkthrough       | Explain a bounded change through the smallest useful causal story                               |
-| Process      | second-opinion           | Adversarial critique of a written artifact — invent lenses; layer council for multi-agent depth |
 | Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
 | Process      | css-craft                | Focused CSS diagnosis, technique choice, and browser-aware proof                                |
 | Process      | taste                    | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
@@ -104,17 +103,15 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Process      | evidence-based-debugging | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
 | Process      | probe                    | Cited verdict on a specific hunch or claim                                                      |
 | Process      | tdd                      | Test-first build at agreed public seams                                                         |
-| Process      | prototype                | Throwaway artifact for one design question                                                      |
-| Process      | domain-model             | Persist glossary + ADRs when decisions are ready                                                |
 | Process      | refactor-companion       | Preserve a target design through evidence-led, proven refactor slices                           |
 | Process      | branch-status            | Map unique-ahead branches, stacks, and stale work                                               |
 | Process      | i-need-help              | Stop when repeated work makes no progress; ask the current owner for specific help              |
-| Process      | create-bounded-commits   | Coordinate ownership, group changes, validate, and create bounded local commits                 |
+| Process      | create-bounded-commits   | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
 | Process      | retro                    | Explicit session retrospective with prioritized recommendations for the agent's environment     |
 | Process      | babysit-pr               | Drive one open PR to merge-ready: fix CI, resolve conflicts, address threads; never merge       |
 | Process      | hillclimb                | Move one measured number to a target through a frozen harness and logged keep-or-revert commits |
-| Process      | verification             | Create or maintain an executable repo verification recipe                                       |
-| Process      | technical-writing        | Write or revise technical documents around the reader task                                      |
+| Process      | verification             | Typed only: create or maintain an executable repo verification recipe                           |
+| Process      | technical-writing        | Typed only: write or revise technical documents around the reader task                          |
 | Process      | strict-english           | Explicit constrained plain-English rewrite                                                      |
 | Process      | pq-crypto-audit          | Inventory quantum-vulnerable crypto, rank it, then migrate in small PRs after approval          |
 

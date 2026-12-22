@@ -33,6 +33,8 @@ For a code or behavior verdict, state the level its load-bearing fact reached on
 
 **Settle it in full.** Read and run the existing tests for the code in question, and say whether they cover the case and why they did not catch it. Search the data with a script for every other record the same mechanism affects, including cases the claim did not mention. Then name each group of records that bypasses the mechanism, such as another status, channel or period, and confirm with the script it comes out right. **Every figure in the reply appears in printed script output:** each amount, count, date and total. The script prints each breakdown with its sum, the total it should equal, and `parts sum to total: yes`. Cut any figure no output shows. When the user has to pass the answer on, end with two or three sentences they can use, built only from figures already in the reply.
 
+**Stop after two failed tries.** When two checks at the same blocker change nothing and bring no new evidence, do not start a third. A user saying the symptom is still there counts as a failed try; a result that rules out a cause counts as progress. Use i-need-help when it is installed. Otherwise reply with what was tried, what each try showed, and one specific question for the user.
+
 ### Evidence stance
 
 - Full loop → [framework.md](references/framework.md)

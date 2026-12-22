@@ -38,3 +38,8 @@ Multi-agent debate can help on some tasks. Broad comparisons do not show reliabl
 - Results depend on task shape, evidence quality, member capability, and synthesis quality.
 - Delphi and Socratic methods come from human facilitation contexts. Treat them as task-specific patterns, not universal agent protocols.
 - A council result is not ground truth. Primary evidence and direct tests remain stronger than agreement.
+
+## Critique of a written artifact
+
+- Claim anchoring keeps critique tied to the artifact. Unconstrained debate can drift from it and reward persuasion over truth.
+- Staged attack and defense is optional. Another round needs a named conflict or evidence gap that can change the result.

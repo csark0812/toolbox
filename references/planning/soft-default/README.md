@@ -6,15 +6,15 @@ Execution planning and **completeness verify** live here as **reference docs**, 
 
 ## Files
 
-| File                                 | Purpose                                                                                                     | Usual entry                                                                                 |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [build.md](build.md)                 | Guided planning from scratch → CreatePlan / PRD / Linear issues                                             | **grill** after focused intent or design dialogue, or directly when intent is already clear |
-| [verify.md](verify.md)               | Three-axis completeness checklist (loaded when second-opinion invents a readiness/gaps `completeness` lens) | **second-opinion** (layer **council** when multi-perspective depth is wanted)               |
-| [plan-format.md](plan-format.md)     | CreatePlan template + self-check                                                                            | After `build.md` when output is todos                                                       |
-| [prd-format.md](prd-format.md)       | PRD template for `docs/prds/`                                                                               | After `build.md` when output is a PRD                                                       |
-| [issues-format.md](issues-format.md) | Vertical-slice Linear issues                                                                                | After `build.md` when output is issues                                                      |
+| File                                 | Purpose                                                                                                       | Usual entry                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [build.md](build.md)                 | Guided planning from scratch → CreatePlan / PRD / Linear issues                                               | **grill** after focused intent or design dialogue, or directly when intent is already clear |
+| [verify.md](verify.md)               | Three-axis completeness checklist (loaded when a council critic invents a readiness/gaps `completeness` lens) | **council** (one critic, or members when multi-perspective depth is wanted)                 |
+| [plan-format.md](plan-format.md)     | CreatePlan template + self-check                                                                              | After `build.md` when output is todos                                                       |
+| [prd-format.md](prd-format.md)       | PRD template for `docs/prds/`                                                                                 | After `build.md` when output is a PRD                                                       |
+| [issues-format.md](issues-format.md) | Vertical-slice Linear issues                                                                                  | After `build.md` when output is issues                                                      |
 
-**Written plan review** → **second-opinion** skill ([plan-review.md](https://github.com/csark0812/toolbox/blob/main/second-opinion/references/plan-review.md)). For readiness-shaped asks, suggest wording that invents `premises` + `completeness` lenses (layer **council** for multi-perspective depth) — not a skill default.
+**Written plan review** → **council** skill ([single-critic.md](https://github.com/csark0812/toolbox/blob/main/council/references/single-critic.md)). For readiness-shaped asks, suggest wording that invents `premises` + `completeness` lenses (ask **council** for members when you want multi-perspective depth) — not a skill default.
 
 ## Completeness axes
 
@@ -37,13 +37,12 @@ By plan type:
 
 Planning orchestrates work; it does **not** replace other skills:
 
-| Skill                      | When                                                                                                                                                 |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill**                  | When intent or assumptions are still fuzzy (`build.md` Step 5) — clarify the outcome, then pressure-test material choices.                           |
-| **second-opinion**         | Written artifact review (path or paste) — invent lenses; single-pass by default; layer **council** for multi-perspective depth                       |
-| **probe**                  | One concrete code-path hunch → evidence (`build.md` Step 5).                                                                                         |
-| **council**                | Multi-agent depth — invent perspectives and spawn; use with [parallel-explore.md](parallel-explore.md) (`build.md` Step 3) or layered second-opinion |
-| **Optional tracker skill** | Branch, draft PR, Closes / issue-tracker state **after** a plan exists and you’re starting work (`verify.md` Step 5), if the consumer ships one.     |
-| **code-review**            | Holistic PR / implementation review **after** code exists; AI drift / hygiene on staged/unstaged (consumer AI-drift doc / project docs).             |
+| Skill                      | When                                                                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **grill**                  | When intent or assumptions are still fuzzy (`build.md` Step 5) — clarify the outcome, then pressure-test material choices.                                      |
+| **probe**                  | One concrete code-path hunch → evidence (`build.md` Step 5).                                                                                                    |
+| **council**                | Multi-agent depth — invent perspectives and spawn; use with [parallel-explore.md](parallel-explore.md) (`build.md` Step 3) or one critic for a written artifact |
+| **Optional tracker skill** | Branch, draft PR, Closes / issue-tracker state **after** a plan exists and you’re starting work (`verify.md` Step 5), if the consumer ships one.                |
+| **code-review**            | Holistic PR / implementation review **after** code exists; AI drift / hygiene on staged/unstaged (consumer AI-drift doc / project docs).                        |
 
-Structural checks in plans → **second-opinion** ([plan-review.md](https://github.com/csark0812/toolbox/blob/main/second-opinion/references/plan-review.md)).
+Structural checks in plans → **council** ([single-critic.md](https://github.com/csark0812/toolbox/blob/main/council/references/single-critic.md)).

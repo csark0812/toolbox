@@ -15,12 +15,12 @@ Every toolbox skill is either an **orchestrator** (agent-to-agent plumbing) or a
 
 Define **how agents and sessions connect**: task-persona councils, purposeful interaction, and cross-session channels. Process skills stay atoms. Multi-agent depth requires attaching **council**.
 
-| Slug            | A2A role                                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize |
-| **handoff**     | Any A2A transfer — `channel` + `Pack` + `Goal` + `Skill`; pointers not bodies                           |
-| **workflow**    | Route by intended result to declared companions, run step playbooks, and coordinate ownership sessions  |
-| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                              |
+| Slug            | A2A role                                                                                                                                      |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize; or one critic for a written artifact |
+| **handoff**     | Any A2A transfer — `channel` + `Pack` + `Goal` + `Skill`; pointers not bodies                                                                 |
+| **workflow**    | Route by intended result to declared companions, run step playbooks, and coordinate ownership sessions                                        |
+| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                    |
 
 Persona, interaction, and pack references live under orchestrator trees. Process skills keep their own craft and final output contracts.
 
@@ -28,31 +28,28 @@ Persona, interaction, and pack references live under orchestrator trees. Process
 
 Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
-| Slug                         | Atom (natural language)                                                                                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **code-review**              | Choose a focused check, standard review, closure check, or strict merge gate; file only evidence-backed findings. Consumer-local standards add project rules. |
-| **review-walkthrough**       | Explain a bound code change through the smallest useful causal story; stay read-only and separate formal review.                                              |
-| **second-opinion**           | Adversarial critique of a written artifact — invent lenses; single-pass by default; layer **council** for multi-perspective depth                             |
-| **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                   |
-| **css-craft**                | Focused CSS diagnosis, browser-aware technique choice, and rendered verification                                                                              |
-| **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                |
-| **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                            |
-| **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                         |
-| **probe**                    | Primary-evidence verdict on a specific hunch or claim                                                                                                         |
-| **tdd**                      | Test-first build at agreed public seams — red-green on a **Slice**                                                                                            |
-| **prototype**                | Throwaway spike for one design question                                                                                                                       |
-| **domain-model**             | Persist glossary + ADRs when a decision is ready                                                                                                              |
-| **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                               |
-| **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                              |
-| **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                       |
-| **create-bounded-commits**   | Coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits.          |
-| **retro**                    | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                               |
-| **babysit-pr**               | Drive one PR to merge-ready: classify CI, merge base on conflict, address threads, push; never merge                                                          |
-| **hillclimb**                | Target-driven metric loop: frozen harness, stop predicate, one hypothesis per attempt, keep or revert in full                                                 |
-| **verification**             | Create or maintain an executable consumer verification recipe and run it                                                                                      |
-| **technical-writing**        | Write or revise technical documents around the reader task                                                                                                    |
-| **strict-english**           | Explicit constrained plain-English rewrite that preserves meaning and uncertainty                                                                             |
-| **pq-crypto-audit**          | Inventory public-key crypto, rank harvest-now and long-lived-key exposure, and migrate to ML-KEM and ML-DSA in small PRs after approval                       |
+| Slug                         | Atom (natural language)                                                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **code-review**              | Choose a focused check, standard review, closure check, or strict merge gate; file only evidence-backed findings. Consumer-local standards add project rules.    |
+| **review-walkthrough**       | Explain a bound code change through the smallest useful causal story; stay read-only and separate formal review.                                                 |
+| **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
+| **css-craft**                | Focused CSS diagnosis, browser-aware technique choice, and rendered verification                                                                                 |
+| **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
+| **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
+| **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
+| **probe**                    | Primary-evidence verdict on a specific hunch or claim                                                                                                            |
+| **tdd**                      | Test-first build at agreed public seams — red-green on a **Slice**                                                                                               |
+| **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                                  |
+| **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
+| **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                          |
+| **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
+| **retro**                    | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                                  |
+| **babysit-pr**               | Drive one PR to merge-ready: classify CI, merge base on conflict, address threads, push; never merge                                                             |
+| **hillclimb**                | Target-driven metric loop: frozen harness, stop predicate, one hypothesis per attempt, keep or revert in full                                                    |
+| **verification**             | Typed only: create or maintain an executable consumer verification recipe and run it                                                                             |
+| **technical-writing**        | Typed only: write or revise technical documents around the reader task                                                                                           |
+| **strict-english**           | Explicit constrained plain-English rewrite that preserves meaning and uncertainty                                                                                |
+| **pq-crypto-audit**          | Inventory public-key crypto, rank harvest-now and long-lived-key exposure, and migrate to ML-KEM and ML-DSA in small PRs after approval                          |
 
 ## Process SSOT (`toolbox/`)
 
@@ -107,7 +104,9 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
-**Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. **Second-opinion** is single-pass by default; multi-perspective depth only when the user also attaches **council**. Cross-session transfer stays **handoff**.
+**Fewer listed skills (2026-12):** Retired **second-opinion** (now council's single-critic mode), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+
+**Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
 

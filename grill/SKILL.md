@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Use when the user wants to shape a fuzzy idea or pressure-test design tradeoffs through dialogue before building, or says grill. Not critique of a written document or implementation.
+description: Use to shape a fuzzy idea or pressure-test design tradeoffs through dialogue before building, answer one design question with a throwaway prototype, record a settled term or decision (glossary, ADR), or when the user says grill. Not critique of a written document.
 ---
 
 # Grill
@@ -41,6 +41,11 @@ Use clear English for all user-facing text. Internal analysis can remain technic
 
 Move from intent shaping to design pressure-testing only when the problem is clear enough. Do not force both modes when one is sufficient.
 
+Two smaller jobs belong here too, each with its own short procedure:
+
+- **One question needs something to run or look at:** build a throwaway answer with [prototype.md](references/prototype.md).
+- **A term or decision is settled and the user wants it recorded:** write it with [record-decision.md](references/record-decision.md). Skip the dialogue when it is already settled.
+
 ## Dialogue loop
 
 1. Briefly reflect the current understanding.
@@ -56,7 +61,7 @@ Do not close fuzzy intent after one prompt while material uncertainty remains. D
 
 Stop when the intent and implementation-shaping choices are clear enough for the next safe action, or when the user explicitly skips the remaining dialogue.
 
-Summarize proportionally using [output-format.md](references/output-format.md). Omit empty sections. Grill does not implement the result.
+Summarize proportionally using [output-format.md](references/output-format.md). Omit empty sections. Grill does not implement the result; a throwaway prototype is not an implementation.
 
 ## Consumer bindings
 

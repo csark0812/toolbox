@@ -1,11 +1,14 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { SKILLS } from '../src/expected-skills.ts'
 import { INDEX_PATH, routingOutput } from '../scripts/skill-routing.mjs'
 
 const root = join(import.meta.dirname, '..')
 // Skills that run only when named; the index is for automatic routing.
-const EXPLICIT_ONLY = new Set(['orchestrate', 'pq-crypto-audit', 'retro', 'strict-english'])
+const EXPLICIT_ONLY = new Set(
+  SKILLS.filter((skill) => skill.invocation === 'explicit').map((skill) => skill.slug),
+)
 const index = readFileSync(INDEX_PATH, 'utf8')
 const indexed = [...index.matchAll(/^- ([a-z-]+): /gm)].map((m) => m[1])
 
