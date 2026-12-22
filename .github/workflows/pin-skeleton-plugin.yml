@@ -1,0 +1,32 @@
+name: pin-skeleton-plugin
+
+# The claude.ai account's plugin copies refresh when this repository changes, not when
+# csark0812/skeleton does. Moving the pin is that change; see docs/claude-plugin.md.
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pin the latest commit that changed skeleton's plugin folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api 'repos/csark0812/skeleton/commits?sha=main&path=plugin&per_page=1' --jq '.[0].sha')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "Unexpected commit: $sha"; exit 1; }
+          sed -i -E "s/(\"sha\": \")[0-9a-f]{40}/\1$sha/" .claude-plugin/marketplace.json
+          grep -q "$sha" .claude-plugin/marketplace.json
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -am "plugin: pin skeleton plugin at ${sha:0:7}"
+          git push origin HEAD:main
