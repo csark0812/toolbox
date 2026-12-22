@@ -19,3 +19,9 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - hillclimb: move a number to a target (faster builds, smaller, fewer tokens)
 - handoff: you brief another agent (subagent, thread, fresh chat), new or half-done work
 - i-need-help: two attempts at the same blocker failed
+
+On every request, with or without a skill:
+
+- What the user names is an example of a goal. Find the shared cause, fix it once in the code that owns it, and check every place it shows. List unrelated problems; leave them alone.
+- Before writing a helper, component or constant, search for one that already does the job. Reuse it, or move it somewhere shared; never add a copy.
+- Check the user's claim or proposed fix against the code before acting on it. If it is wrong, say so first, with the evidence and a better option. If it is right, just do it.

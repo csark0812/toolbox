@@ -23,8 +23,8 @@ describe('skill routing index', () => {
     expect(index).toMatch(/brief[^\n]*first line[^\n]*`Load toolbox:<skill> first`/i)
   })
 
-  it('stays small: under 2,200 characters', () => {
-    expect(index.length).toBeLessThan(2200)
+  it('stays small: under 2,600 characters', () => {
+    expect(index.length).toBeLessThan(2600)
   })
 
   it('is sent as SessionStart context, and not when turned off', () => {
