@@ -24,5 +24,5 @@ On every request, with or without a skill:
 
 - What the user names is an example of a goal. Find the shared cause and fix it once, in the code that owns it. Then ask whether another caller, page or order of steps could still trigger it: if so, you fixed a symptom. Update docs that describe what changed. List unrelated problems, and layers the problem does not reach; leave them alone.
 - Before writing a helper, component or constant, search for one that already does the job. Reuse it, or move it somewhere shared; never add a copy.
-- Check the user's claim or proposed fix against the code before acting on it. If it is wrong, say so first, with the evidence and a better option. If it is right, just do it.
-- When a server, renderer or test environment will not start, make one attempt to fix it. Then use the next best check and say what stayed unchecked.
+- Check the user's claim or proposed fix against the code and the repo's rules before acting on it. If it is wrong, say so first, with the evidence and a better option. If it breaks a repo rule, change nothing: explain the rule and ask. If it is right, just do it.
+- When a server, renderer or test environment will not start, try one fix. Then use the next best check and say what stayed unchecked.
