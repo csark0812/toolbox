@@ -21,7 +21,7 @@ claude plugin install skeleton@csark0812   # optional, Skeleton session telemetr
 
 The `toolbox` entry has no `version`, so each install follows the commits on `main`. Turn on auto-update for the marketplace under **Marketplaces** in `/plugin`, or run `claude plugin marketplace update csark0812`. The public repository needs no credentials. For `personal`, run `gh auth login` and then `gh auth setup-git`, so the clone can use a stored credential without a prompt. On a machine with no GitHub SSH key, also set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 
-The `skeleton` entry pins a commit (`sha`). The claude.ai account's copies, which Claude Desktop and cloud sessions run, refresh when this repository changes and not when `csark0812/skeleton` does, so without a pin a Skeleton release could wait there unseen. The daily `pin-skeleton-plugin` workflow moves the pin to the latest commit that changed Skeleton's `plugin/` folder. Run it by hand from the Actions tab to ship one sooner.
+The `skeleton` entry pins a commit (`sha`). The claude.ai account's copies, which Claude Desktop and cloud sessions run, refresh when this repository changes and not when `csark0812/skeleton` does, so without a pin a Skeleton release could wait there unseen. The daily `pin-skeleton-plugin` workflow moves the pin to the latest commit that changed Skeleton's `plugin/` folder. It runs the `test` workflow on its commit and pushes to `main` only when that passes, because `main` requires that check. Run it by hand from the Actions tab to ship one sooner.
 
 ## Skill routing
 

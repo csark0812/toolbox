@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # pin-skeleton-plugin.yml runs these checks on its commit before pushing it to main.
+  workflow_dispatch:
 
 jobs:
   test:

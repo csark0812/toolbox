@@ -8,11 +8,13 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 jobs:
   pin:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,4 +31,17 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git commit -am "plugin: pin skeleton plugin at ${sha:0:7}"
-          git push origin HEAD:main
+          # `main` accepts only commits whose `test` check passed, so run it on this one first.
+          branch=automation/pin-skeleton-plugin
+          commit=$(git rev-parse HEAD)
+          git push --force origin "HEAD:refs/heads/$branch"
+          gh workflow run test.yml --ref "$branch"
+          for _ in $(seq 1 12); do
+            sleep 5
+            run=$(gh run list --workflow test.yml --commit "$commit" --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run" ] && break
+          done
+          [ -n "$run" ] || { echo "The test run did not start"; exit 1; }
+          gh run watch "$run" --exit-status --interval 15
+          git push origin "$commit:refs/heads/main"
+          git push origin --delete "$branch"
