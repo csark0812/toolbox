@@ -14,7 +14,7 @@ Fix the observed styling problem with the smallest technique that preserves the 
 
 ## Diagnose
 
-Inspect the affected markup, CSS origin and layer, computed styles, container geometry, responsive states, target browsers, and interaction state. Name the actual conflict or missing behavior before editing. For a direct visual bug, start at the earliest causal integration point. Preserve unrelated work and existing design tokens and component APIs.
+Inspect the affected markup, CSS origin and layer, computed styles, container geometry, responsive states, target browsers, and interaction state. Name the actual conflict or missing behavior before editing. For a direct visual bug, start at the earliest causal integration point. Preserve unrelated work and existing design tokens and component APIs. A layout rule the project writes down (a README, comment or test that says a bar is fixed, a column is 240px) is a requirement: fix the defect around it, never by changing it.
 
 ## Choose
 
@@ -35,7 +35,7 @@ node <skill>/scripts/probe.mjs index.html --select '.notice, .notice a' --themes
 node <skill>/scripts/probe.mjs --markup '<nav class=nav><a href=#>A</a></nav>' --css nav.css --select '.nav a' --states rest,hover,focus,focus-visible --against HEAD
 ```
 
-`--props` picks the properties (`box` adds size, right edge and clipping), `--widths` sets the reading widths (default 390,1280), and a theme joins an OS scheme and root attributes with `+`. Every run also sweeps widths from 320px up and prints each range where the page scrolls sideways, naming the elements past the edge. It runs from the folder served as the site root. Run it on every fix: when the project has no page, pass `--markup` with the elements the selectors need. Without Chrome, write a small script that resolves the cascade and computes the numbers.
+`--props` picks the properties (`box` adds size, right edge and clipping), `--widths` sets the reading widths (default 390,1280), and a theme joins an OS scheme and root attributes with `+`. Every run also sweeps widths from 320px up and prints each range where the page scrolls sideways, naming the elements past the edge. It runs from the folder served as the site root. Run it on every fix: when the project has no page, pass `--markup` with the elements the selectors need. If Chrome will not start, try another installed engine once (Playwright's WebKit or Firefox). Failing that, write a small script that resolves the cascade and computes the numbers.
 
 **Sideways scroll** often has several causes that break at different widths. Fix every range the sweep names.
 
