@@ -483,7 +483,8 @@ describe('motion and interaction frames', async () => {
       expect(frames.map((frame) => frame.step)).toEqual(FRAME_PLAN.map((frame) => frame.step))
       for (const frame of frames) expect(existsSync(frame.file)).toBe(true)
     },
-    60000,
+    // Real browser captures took 11-56 s in passing CI runs, and 60 s was not always enough.
+    180000,
   )
 })
 
