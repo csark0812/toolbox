@@ -26,7 +26,7 @@ This repository holds only the page. Pairs, keys and picks can show private code
 }
 ```
 
-A design pair has `"kind": "design"` and `"shots": ["shots/1a-desktop.jpg"]` on each side, with the pictures published beside the page. With `"diff": true`, each line of `code` starts with `+`, `-` or a space.
+A design pair has `"kind": "design"` and `"shots": ["shots/1a-desktop.jpg"]` on each side, with the pictures published beside the page. End each name in `-desktop`, `-phone` or `-desktop-dark`: the page shows one view at a time. With `"diff": true`, each line of `code` starts with `+`, `-` or a space.
 
 ## Read the picks
 

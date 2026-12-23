@@ -199,6 +199,9 @@
         display: block;
         width: 100%;
       }
+      .pair.narrow {
+        grid-template-columns: repeat(2, minmax(0, 390px));
+      }
       dialog {
         border: 0;
         padding: 0;
@@ -321,6 +324,11 @@
           padding-top: 14px;
         }
       }
+      @media (max-width: 760px) {
+        .pair.narrow {
+          gap: 10px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -437,10 +445,44 @@
           )
         }
 
+        // Pictures are named <pair><side>-<view>.jpg, and one view shows at a time so both sides stay close.
+        const VIEWS = { desktop: 'Desktop', phone: 'Phone', 'desktop-dark': 'Dark' }
+        const viewOf = (shot) => shot.match(/-(desktop-dark|desktop|phone)\.\w+$/)?.[1] ?? 'desktop'
+        let view = innerWidth < 760 ? 'phone' : 'desktop'
+
+        /** Both sides, under buttons for the views that the pair has pictures of. */
+        function sides(pair) {
+          const box = el('div', { className: 'pair' })
+          const draw = () => {
+            box.classList.toggle('narrow', view === 'phone' && pair.kind === 'design')
+            box.replaceChildren(side('A', pair.a), side('B', pair.b))
+          }
+          const has = Object.keys(VIEWS).filter((name) =>
+            [...(pair.a.shots ?? []), ...(pair.b.shots ?? [])].some(
+              (shot) => viewOf(shot) === name,
+            ),
+          )
+          if (has.length && !has.includes(view)) view = has[0]
+          draw()
+          if (has.length < 2) return [box]
+          const bar = el('div', { className: 'chips' })
+          for (const name of has) {
+            const button = el('button', { textContent: VIEWS[name] })
+            button.setAttribute('aria-pressed', name === view)
+            button.addEventListener('click', () => {
+              view = name
+              for (const other of bar.children) other.setAttribute('aria-pressed', other === button)
+              draw()
+            })
+            bar.append(button)
+          }
+          return [bar, box]
+        }
+
         function side(letter, content) {
           const box = el('section', { className: 'side' }, el('h2', { textContent: letter }))
           for (const file of content.files ?? []) box.append(codeBlock(file))
-          for (const src of content.shots ?? []) {
+          for (const src of (content.shots ?? []).filter((shot) => viewOf(shot) === view)) {
             const button = el(
               'button',
               { className: 'shot' },
@@ -481,7 +523,7 @@
           $('view').replaceChildren(
             el('h1', { textContent: pair.task }),
             el('p', { className: 'about', textContent: pair.about ?? '' }),
-            el('div', { className: 'pair' }, side('A', pair.a), side('B', pair.b)),
+            ...sides(pair),
             el(
               'div',
               { className: 'why' },
@@ -497,7 +539,7 @@
         }
 
         const answer = () => ({
-          reasons: [...document.querySelectorAll('.chips [aria-pressed="true"]')].map(
+          reasons: [...document.querySelectorAll('.why .chips [aria-pressed="true"]')].map(
             (chip) => chip.textContent,
           ),
           note: $('note')?.value.trim() ?? '',
