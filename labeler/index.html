@@ -126,6 +126,18 @@
         font-size: 16px;
         margin: 0 0 8px;
       }
+      .reply {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        padding: 4px 14px;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .reply ul {
+        padding-left: 1.2em;
+      }
       .file {
         border: 1px solid var(--line);
         border-radius: 10px;
@@ -336,6 +348,7 @@
       <button id="t-all" data-tab="all">All</button>
       <button id="t-code" data-tab="code">Code</button>
       <button id="t-design" data-tab="design">Design</button>
+      <button id="t-reply" data-tab="reply">Replies</button>
       <button id="t-rules" data-tab="rules">Learned</button>
       <span id="left" role="status"></span>
     </header>
@@ -386,6 +399,14 @@
             'Does the job better',
             'Less busy',
           ],
+          reply: [
+            'Clearer',
+            'Right length',
+            'Answers what was asked',
+            'Better order',
+            'More honest',
+            'Better next step',
+          ],
         }
         const NEITHER = 'Neither is good enough'
         let pairs = []
@@ -414,6 +435,25 @@
         const inTab = () => pairs.filter((pair) => tab === 'all' || pair.kind === tab)
         const open = () => inTab().filter((pair) => !picks[pair.id])
         const next = () => open().find((pair) => !skipped.has(pair.id)) ?? null
+
+        /** One line of a reply, with **bold** and `code` as real elements and everything else as text. */
+        const inline = (line) =>
+          line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((part) => {
+            if (part.startsWith('**')) return el('strong', { textContent: part.slice(2, -2) })
+            if (part.startsWith('`')) return el('code', { textContent: part.slice(1, -1) })
+            return part
+          })
+
+        /** A reply as a person reads it: paragraphs, and lists of lines that start with "- ". */
+        function replyText(text) {
+          const blocks = text.split('\n\n').map((block) => {
+            const lines = block.split('\n')
+            if (lines.every((line) => line.startsWith('- ')))
+              return el('ul', {}, ...lines.map((line) => el('li', {}, ...inline(line.slice(2)))))
+            return el('p', {}, ...inline(block))
+          })
+          return el('div', { className: 'reply' }, ...blocks)
+        }
 
         /** Colours the code a line at a time, so a "+" or "-" line can carry its own background. */
         function codeBlock({ name, code, lang, diff }) {
@@ -482,6 +522,7 @@
         function side(letter, content) {
           const box = el('section', { className: 'side' }, el('h2', { textContent: letter }))
           for (const file of content.files ?? []) box.append(codeBlock(file))
+          if (content.text) box.append(replyText(content.text))
           for (const src of (content.shots ?? []).filter((shot) => viewOf(shot) === view)) {
             const button = el(
               'button',
