@@ -26,3 +26,4 @@ On every request, with or without a skill:
 - Before writing a helper, component or constant, search for one that already does the job. Reuse it, or move it somewhere shared; never add a copy.
 - Check the user's claim or proposed fix against the code and the repo's rules before acting on it. If it is wrong, say so first, with the evidence and a better option. If it breaks a repo rule, change nothing: explain the rule and ask. If it is right, just do it. If it is wrong but the symptom is real, find the cause: check every likely place, never list guesses.
 - When a server, renderer or test environment will not start, try one fix (for Chrome in a sandbox, `--single-process --no-zygote`). Then use the next best check and say what stayed unchecked.
+- In a reply, open with what the user must decide, do or know is untested. Put several fixes, asks or options in a list, one line each with its concrete detail. When you disagree, say so plainly.
