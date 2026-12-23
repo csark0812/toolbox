@@ -10,9 +10,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// High enough that reading several files in one command fits: a cut read costs a second call.
-export const DEFAULT_SEARCH_CAP = 16000
-export const DEFAULT_OTHER_CAP = 16000
+export const DEFAULT_SEARCH_CAP = 4000
+export const DEFAULT_OTHER_CAP = 8000
 const STDERR_CAP = 2000
 const SEARCH =
   /(^|[;&|(]\s*|\bxargs\s+|\btime\s+)(rg|grep|egrep|fgrep|ag|find|fd|ls|tree|git\s+(diff|log|show|grep|blame))\b/
