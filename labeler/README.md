@@ -1,0 +1,41 @@
+# Taste labeler
+
+<!-- source-of-truth: the page a person uses to pick between two versions of code or a screen, and how its picks reach the skills. -->
+<!-- doc-meta: owner=eng -->
+
+One private Claude artifact holds a queue of pairs. The person picks the better side, clearly or slightly, taps a reason if they like, and the pick saves itself. New pairs can be added at any time without changing the page.
+
+This repository holds only the page. Pairs, keys and picks can show private code, so they stay in the artifact's database and in a private repository, never here.
+
+## Set it up
+
+1. Publish `index.html` as a private artifact and declare the capability `{ "db": {} }`.
+2. Write one document per pair to `pairs/<id>`. The id and the text must not say what the pair tests or where a side came from; keep that in a key file outside the artifact.
+
+```json
+{
+  "kind": "code",
+  "set": "code1",
+  "order": 100,
+  "task": "Show a member's initials when they have no photo",
+  "about": "Two other files already work out initials their own way.",
+  "a": {
+    "files": [{ "name": "utils/initials.ts", "lang": "typescript", "code": "…", "diff": false }]
+  },
+  "b": { "files": [] }
+}
+```
+
+A design pair has `"kind": "design"` and `"shots": ["shots/1a-desktop.jpg"]` on each side, with the pictures published beside the page. With `"diff": true`, each line of `code` starts with `+`, `-` or a space.
+
+## Read the picks
+
+`picks/<id>` holds `choice` (`A` or `B` clearly, `a` or `b` slightly, `=` the same), `neither` (true when neither is good enough), `reasons`, `note` and `at`.
+
+## From picks to skills
+
+1. A clear pick with a reason is a lead. Test the same choice in a second pair with different code before writing a rule.
+2. When two or more picks agree and none disagrees clearly, write the rule in the skill that owns it, and add it to `rules/<id>` with `text`, `evidence` and `status`, so it shows under Learned.
+3. Check the rule on pairs the person has not seen. A rule that a later pick contradicts comes out.
+
+Slight picks and ties say the choice matters little: leave it out of the skills rather than spend tokens on it.
