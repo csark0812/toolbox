@@ -1,7 +1,6 @@
 ---
 name: code-review
-description: Use when the user asks to review a branch, PR, diff or change before merging, or for a focused risk or quality check. Read-only unless fixes are asked for. Not hunch settlement or document critique.
-when_to_use: Requests such as "can you look over this PR", "check this diff for bugs", "is this change safe to ship", "give me a code review".
+description: Use to review a branch, PR, diff or change before merging. Read-only unless fixes are asked for.
 ---
 
 # Code review

@@ -1,7 +1,6 @@
 ---
 name: tdd
-description: Load first, before reading code, to add or change behaviour (a function, parser, CLI option or API field with rules, limits, formats or exit codes), even when tests are never mentioned. Pins each rule at the public interface before code, then runs the real command. Not bug reports, refactors, styling or several separate jobs.
-when_to_use: Requests such as "add parseX(text) and a --since flag", "accept 3-7, exit 2 otherwise".
+description: Load first, before reading code, to add or change behaviour with rules, limits or formats, even when tests are never mentioned. Not bugs, refactors or styling.
 ---
 
 # Test-Driven Development

@@ -1,7 +1,6 @@
 ---
 name: css-craft
-description: Load first, before reading code, for any problem with how a page looks that CSS fixes, even a simple one, or several - wrong colour, hard to read in dark mode, invisible focus, sideways scroll on phones, a column out of line, content under a fixed bar - or a CSS technique question. Keeps the project's tokens. Not full-page design.
-when_to_use: Any visual or stylesheet defect, such as "this button is the wrong colour here", "unreadable in dark mode", "focus isn't visible", "which CSS approach should I use".
+description: Load first, before reading code, when something on a page looks wrong and CSS fixes it, such as colour, contrast, focus, overflow or alignment. Not full-page design.
 ---
 
 # CSS Craft

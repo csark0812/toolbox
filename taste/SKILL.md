@@ -1,7 +1,6 @@
 ---
 name: taste
-description: Load before writing markup to build, redesign or restyle a page, screen, panel, popup or component, or when the user calls a design ugly or wants it to look better. Picks a direction from the subject, builds every state, screenshots and fixes it. Not a single CSS bug.
-when_to_use: Requests such as "iterate on this design, it's ugly", "make a login popover that looks good", "our homepage feels like a template".
+description: Load before writing markup to build, redesign or restyle a page, screen, panel, popup or component, or when the user calls a design ugly. Not a single CSS bug.
 ---
 
 # Taste

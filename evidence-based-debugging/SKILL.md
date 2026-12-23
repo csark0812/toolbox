@@ -1,7 +1,6 @@
 ---
 name: evidence-based-debugging
-description: Load first, before reading code, whenever the user reports wrong output, someone charged, counted or placed wrongly, a bug, error, failing test or crash and wants it sorted, even when it looks simple or they already suspect a cause. Tests their theory, proves the real cause, fixes it, and shows the check failing then passing. Not claim-only questions.
-when_to_use: Any reported defect, such as "every order shows up twice in the export", "my guess is a stale cache, please repair it", "the total is wrong".
+description: Load first, before reading code, for any bug, error, crash, failing test or wrong output the user wants fixed, even a simple one. Proves the cause, fixes it, shows the check pass.
 ---
 
 # Evidence-based debugging

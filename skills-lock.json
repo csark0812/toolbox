@@ -11,7 +11,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "code-review/SKILL.md",
-      "computedHash": "fc378c05d799f56089ec7fd222cf228d0bcb415310f20fcc62c9b9f79853ef2c"
+      "computedHash": "4ec5fcd7ecec6a061d78534ac3e7b28759654d5ba5ff8014b0409cc918f2a8fb"
     },
     "council": {
       "source": "csark0812/toolbox",
@@ -29,7 +29,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "evidence-based-debugging/SKILL.md",
-      "computedHash": "67a744a286e3cc93685fd8b2b11fa7ccdf6e6bafa6284d62fc14de997e98b648"
+      "computedHash": "1234b010387b351ee806fd644905a0f312902da02cf467a64ca24c540058f40b"
     },
     "grill": {
       "source": "csark0812/toolbox",
@@ -59,13 +59,13 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "probe/SKILL.md",
-      "computedHash": "114e1eb582c25e912cac70e7f5f94132f39ef19283b3e31559fbeba13d4294af"
+      "computedHash": "57e64276c327e7b552785de0490a6260e89271a035bbaa6d129407fe261979a2"
     },
     "refactor-companion": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "refactor-companion/SKILL.md",
-      "computedHash": "ef067ef9a2717be97cf22ae48f6943f70b3086ccabc8bfff730fa2c5fe1cf0aa"
+      "computedHash": "89625ff336eeedeba86d639bc18dbfa66a8c1ffaa0b1e8a2281a981fc13dd1da"
     },
     "retro": {
       "source": "csark0812/toolbox",
@@ -89,7 +89,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "tdd/SKILL.md",
-      "computedHash": "c4552a33cd16b66c46707edd99a78f7eb36e4482114d3a89d3600468d4445640"
+      "computedHash": "cf12618dc6fa2445541cb0101a0f10ddcc087d73735d04d7772eafdabc72ee3b"
     },
     "technical-writing": {
       "source": "csark0812/toolbox",
@@ -107,31 +107,31 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "workflow/SKILL.md",
-      "computedHash": "9c5d69f8a6dc28917c3e2b21ba40229309d5788c9983888831a384982d405e0d"
+      "computedHash": "92d72563c2205a8898ce2140a5e1dd0d2668d1866fd14d0e125b8221e5907805"
     },
     "css-craft": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "css-craft/SKILL.md",
-      "computedHash": "e15d4deb6dd864b0930b603624732d52a251a7bb9379f06a8387562a252d2f8f"
+      "computedHash": "15a5fb6ff0bbb7db13de690954eda0744b242e13cc7a85f8504c717500e4d238"
     },
     "hillclimb": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "hillclimb/SKILL.md",
-      "computedHash": "f01e857dbaa7edfa9ef209484646d541ab886702d1e4c61dda653619454743d4"
+      "computedHash": "94bde2aea7aacbba67347fab4f4bc0a3082d1037d8a53b926d6447004b539160"
     },
     "babysit-pr": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "babysit-pr/SKILL.md",
-      "computedHash": "fb3108226fcb8a932892cb82e44ba4a2272bc6d43c775eb2045ebc8f9b5f8f9b"
+      "computedHash": "9e4308c6eeac52508c22a7610404e799d63ab360b4121f3c5a64cc54bf500d6c"
     },
     "taste": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "taste/SKILL.md",
-      "computedHash": "723ccba91d7039fb10acfbcb334fbd26ff62f049594b7389bccf4dbef6d90fd8"
+      "computedHash": "00dd9a2c0a048c02288f5fdfd2b50b7935442667457d4507932ffd0dd396f7d1"
     },
     "swatches": {
       "source": "csark0812/toolbox",

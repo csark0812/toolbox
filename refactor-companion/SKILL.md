@@ -1,7 +1,6 @@
 ---
 name: refactor-companion
-description: Load first, before reading code, whenever the user asks to rename, move, merge, tidy up, replace or migrate existing code, files, fields or an API while output stays the same, even a one-word rename. Finds hidden uses of old names, migrates every caller and proves output unchanged. Not new features or read-only review.
-when_to_use: Requests such as "rename this module and update its callers", "replace these booleans with one enum", "consolidate these two APIs", "migrate X to Y without changing behavior".
+description: Load first, before reading code, to rename, move, merge, tidy, replace or migrate existing code while output stays the same, even a one-word rename.
 ---
 
 # Refactor companion

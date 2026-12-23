@@ -1,7 +1,6 @@
 ---
 name: babysit-pr
-description: Use to get an open PR green or ready to merge - fix conflicts, fix failing checks or CI, answer review comments, keep it up to date, automerge once green - or to say if it is ready. Merges only when the user asks. Not code review or branch inventory.
-when_to_use: Also short follow-ups such as "fix conflicts", "fix checks", "autofix until merged", "is this ready to merge?".
+description: Use to get an open PR green or say if it is ready - conflicts, failing checks, review comments, automerge. Merges only when the user asks.
 ---
 
 # Babysit PR

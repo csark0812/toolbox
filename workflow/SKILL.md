@@ -1,7 +1,6 @@
 ---
 name: workflow
-description: Load first, before reading code, when one message asks for two or more separate jobs or fixes (a list, a TODO file or several requests in a paragraph), even small ones; also resuming work. Routes each to its playbook; reports every record a fix changed. Not one feature or fix already aimed at a skill.
-when_to_use: Several changes in one request, such as "three requests from the committee, commit each separately", "can you also change X and add Y", "pick up where the last session left off".
+description: Load first when one message holds two or more separate jobs, or to resume unfinished work. Keeps a list so nothing is dropped.
 ---
 
 # Workflow
