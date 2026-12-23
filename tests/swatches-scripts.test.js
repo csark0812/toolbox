@@ -129,6 +129,49 @@ describe('swatches record.mjs', () => {
     expect(run(record, ['status'], dir).stdout).not.toMatch(/STOP/)
   })
 
+  const pick = (cwd, round, picked, ...extra) =>
+    add(cwd, '--round', round, '--mode', 'directions', '--asked', 'x', '--picked', picked, ...extra)
+
+  it('does not ban traits that lost to a slight pick, but keeps them in the log', () => {
+    git(dir, 'init', '-q')
+    pick(dir, 'r1', 'A', '--drop', 'glow', '--strength', 'clear')
+    pick(dir, 'r2', 'B', '--drop', 'serif headline', '--strength', 'slight')
+    pick(dir, 'r3', 'B', '--drop', 'tabs')
+    expect(run(record, ['status'], dir).stdout).toMatch(/^dropped traits: glow, tabs$/m)
+    const log = readFileSync(join(dir, '.git', 'swatches', 'picks.md'), 'utf8')
+    expect(log).toMatch(/^Strength: slight\n(?:.*\n)*?Drop: serif headline$/m)
+    expect(log.match(/^Strength:/gm)).toHaveLength(2)
+  })
+
+  it('bans a slightly lost trait once a later clear answer drops it', () => {
+    git(dir, 'init', '-q')
+    pick(dir, 'r1', 'B', '--drop', 'glow', '--strength', 'slight')
+    pick(dir, 'r2', 'B', '--drop', 'glow', '--strength', 'clear')
+    expect(run(record, ['status'], dir).stdout).toMatch(/^dropped traits: glow$/m)
+  })
+
+  it('rejects a strength other than slight or clear and records nothing', () => {
+    git(dir, 'init', '-q')
+    for (const bad of ['strong', 'Slight', '']) {
+      const result = pick(dir, 'r1', 'B', '--strength', bad)
+      expect(result.status).toBe(2)
+      expect(result.stderr).toBe('record.mjs add: --strength takes slight or clear\n')
+    }
+    expect(pick(dir, 'r1', 'B', '--strength').status).toBe(2)
+    expect(existsSync(join(dir, '.git', 'swatches', 'picks.md'))).toBe(false)
+  })
+
+  it('never offers a trait from a slight pick for the taste profile', () => {
+    for (const name of ['one', 'two', 'three']) {
+      mkdirSync(join(dir, name))
+      git(join(dir, name), 'init', '-q')
+    }
+    pick(join(dir, 'one'), 'r', 'A', '--drop', 'glow', '--strength', 'slight')
+    expect(pick(join(dir, 'two'), 'r', 'B', '--drop', 'glow').stdout).not.toMatch(/PROFILE\?/)
+    const slight = pick(join(dir, 'three'), 'r', 'B', '--drop', 'glow', '--strength', 'slight')
+    expect(slight.stdout).not.toMatch(/PROFILE\?/)
+  })
+
   it('asks for a retro after rounds, and feeds its Next-time rules to the next session', () => {
     const project = join(dir, 'shop')
     mkdirSync(project)
@@ -288,6 +331,50 @@ describe('swatches sheet.mjs', () => {
       expect(readFileSync(join(dir, '.swatches', 'r1', 'set-1', 'index.html'), 'utf8')).toContain(
         'data: fake: 12 rows',
       )
+    },
+    120000,
+  )
+
+  it.skipIf(!chrome)(
+    'warns when an option caught an error and drew a message instead',
+    () => {
+      git(dir, 'init', '-q')
+      const round = join(dir, '.swatches', 'r1')
+      mkdirSync(round, { recursive: true })
+      const page = (script) =>
+        `<!doctype html><meta name="viewport" content="width=device-width"><h1>Same</h1><script>${script}</script>`
+      writeFileSync(join(round, 'a.html'), page('console.error("a plain message")'))
+      writeFileSync(
+        join(round, 'b.html'),
+        page(
+          'try { null.rows } catch (error) { console.error("in PaperList", error); document.body.append("Something went wrong") }',
+        ),
+      )
+      const result = run(sheet, [round, '--widths', '600'], dir)
+      expect(result.status, result.stderr).toBe(0)
+      expect(result.stdout.match(/^WARN .*/gm)).toEqual([
+        "WARN b at 600px: caught error, so part of it may be missing: TypeError: Cannot read properties of null (reading 'rows')",
+      ])
+    },
+    120000,
+  )
+
+  it.skipIf(!chrome)(
+    'stacks the photographs on a phone without sideways scroll',
+    () => {
+      git(dir, 'init', '-q')
+      const round = join(dir, '.swatches', 'r1')
+      mkdirSync(round, { recursive: true })
+      for (const id of ['a', 'b', 'c']) option(join(round, `${id}.html`), id, '', 'serif')
+      expect(run(sheet, [round], dir).status).toBe(0)
+      // The round's own index.html, photographed as an option at phone width: no overflow WARN.
+      const check = join(dir, '.swatches', 'r2')
+      mkdirSync(check)
+      for (const id of ['a', 'b'])
+        writeFileSync(join(check, `${id}.html`), readFileSync(join(round, 'index.html')))
+      const result = run(sheet, [check, '--widths', '390'], dir)
+      expect(result.status, result.stderr).toBe(0)
+      expect(result.stdout).not.toMatch(/past the right edge/)
     },
     120000,
   )
