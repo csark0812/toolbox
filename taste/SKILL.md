@@ -9,7 +9,7 @@ description: Load before writing markup to build, redesign or restyle a page, sc
 <!-- doc-meta: owner=eng -->
 <!-- review-deps: paths=taste/scripts/** -->
 
-A model's default page is the average of every page it has seen. This skill swaps each default for a choice drawn from the subject, builds them in full, and looks at the result in a real browser. User instructions, the project's brand and its design system outrank everything here.
+A model's default page is the average of every page it has seen. This skill swaps each default for a choice drawn from the subject, builds them in full, and looks at the result in a real browser. User instructions, the project's brand and its design system outrank everything here. When the repository has its own design or component skill, load that as well before writing markup: it knows the parts this one can only guess at.
 
 **Utility comes first.** A page that does not do its job has failed, however it looks: the reader finds what they came for, the action works, the content is complete, and it loads fast and reads on a phone. Every choice below, wow included, serves that job and never costs it.
 

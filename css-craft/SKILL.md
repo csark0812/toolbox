@@ -11,6 +11,8 @@ description: Load first, before reading code, when something on a page looks wro
 
 Fix the observed styling problem with the smallest technique that preserves the project's design contract and supported browser behavior. Prefer a concrete rendered cause over a speculative rewrite. User instructions and project rules outrank external examples.
 
+List every complaint in the request before editing, and check each one in the final picture: "it sits too far down and looks like an error" is two, and fixing the position alone leaves half the job. When the repository has its own design or component skill, load that as well, so the fix uses its parts. When the complaint is how a whole page or an empty, error or signed-out state looks, use the taste skill instead.
+
 ## Diagnose
 
 Inspect the affected markup, CSS origin and layer, computed styles, container geometry, responsive states, target browsers, and interaction state. Name the actual conflict or missing behavior before editing. For a direct visual bug, start at the earliest causal integration point. Preserve unrelated work and existing design tokens and component APIs. A layout rule the project writes down (a README, comment or test that says a bar is fixed, a column is 240px) is a requirement: fix the defect around it, never by changing it.
