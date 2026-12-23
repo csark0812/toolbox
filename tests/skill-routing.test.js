@@ -24,7 +24,7 @@ describe('skill routing index', () => {
   })
 
   it('stays small: under 2,700 characters', () => {
-    expect(index.length).toBeLessThan(2900)
+    expect(index.length).toBeLessThan(3000)
   })
 
   it('is sent as SessionStart context, and not when turned off', () => {

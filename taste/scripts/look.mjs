@@ -174,6 +174,7 @@ const browser = spawn(
     '--force-color-profile=srgb',
     ...(devHost ? ['--ignore-certificate-errors'] : []),
     ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+    ...(process.env.CHROME_ARGS?.split(' ').filter(Boolean) ?? []),
     // Web fonts load the way a visitor sees them when this machine reaches the web through a proxy.
     ...(proxy ? [`--proxy-server=${proxy}`, '--proxy-bypass-list=127.0.0.1;localhost'] : []),
     'about:blank',
@@ -210,7 +211,13 @@ const endpoint = await new Promise((done, fail) => {
       done(match[1])
     }
   })
-  browser.on('exit', (code) => fail(new Error(`Chrome exited (${code}):\n${log.slice(-500)}`)))
+  browser.on('exit', (code) =>
+    fail(
+      new Error(
+        `Chrome exited (${code}). In a sandbox, run this again with CHROME_ARGS="--single-process --no-zygote".\n${log.slice(-500)}`,
+      ),
+    ),
+  )
 })
 const finish = (code) => {
   stopChrome()

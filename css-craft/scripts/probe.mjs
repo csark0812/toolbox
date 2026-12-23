@@ -148,6 +148,7 @@ const browser = spawn(
     '--hide-scrollbars',
     '--force-color-profile=srgb',
     ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+    ...(process.env.CHROME_ARGS?.split(' ').filter(Boolean) ?? []),
     'about:blank',
   ],
   // Its own process group, so stopChrome() ends Chrome's helper processes with it.
@@ -189,7 +190,13 @@ const endpoint = await new Promise((done, fail) => {
       done(match[1])
     }
   })
-  browser.on('exit', (code) => fail(new Error(`Chrome exited (${code}): ${log.slice(-300)}`)))
+  browser.on('exit', (code) =>
+    fail(
+      new Error(
+        `Chrome exited (${code}). In a sandbox, run this again with CHROME_ARGS="--single-process --no-zygote". ${log.slice(-300)}`,
+      ),
+    ),
+  )
 }).catch((error) => {
   console.error(error.message)
   finish(2)
