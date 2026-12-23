@@ -41,6 +41,8 @@ Composition boundaries → [process-skill-composition.md](https://raw.githubuser
 10. Use clear English for previews, questions, progress, and reports.
 11. Cite every repository-backed claim in user-facing output as `file:line`.
 
+**Code style.** Write less code: short names, early returns, one function with options or one generic helper over near-twins, names and constants over comments, the platform or a few lines of your own over a new dependency. Skip checks the types already make, but check data from outside. A general helper goes in the shared utils with every caller using it; one that only fits this feature stays beside its user until a second place needs it. The repository's own rules and the developer's target shape win.
+
 ## Refactor card
 
 Keep this record internal and current:

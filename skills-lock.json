@@ -29,7 +29,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "evidence-based-debugging/SKILL.md",
-      "computedHash": "b6f89cc9f08306269182171b43cf9285fe7aac7651fb20840380fe60287173ba"
+      "computedHash": "c61d8533cc70dddd1d1ca10d81a09d22ec2854ce7b71f8645d90724b207abdc7"
     },
     "grill": {
       "source": "csark0812/toolbox",
@@ -65,7 +65,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "refactor-companion/SKILL.md",
-      "computedHash": "89625ff336eeedeba86d639bc18dbfa66a8c1ffaa0b1e8a2281a981fc13dd1da"
+      "computedHash": "5b9bd89a548ad58fa961faa17f20cd190d1e7b87faabb07367c3d6df0b97f302"
     },
     "retro": {
       "source": "csark0812/toolbox",
@@ -89,7 +89,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "tdd/SKILL.md",
-      "computedHash": "cf12618dc6fa2445541cb0101a0f10ddcc087d73735d04d7772eafdabc72ee3b"
+      "computedHash": "b8f32fc6474de265c8898de951173e1aab6b07d4f7ac684e0e0114f961b8901c"
     },
     "technical-writing": {
       "source": "csark0812/toolbox",
