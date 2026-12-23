@@ -13,6 +13,16 @@ A model's default page is the average of every page it has seen. This skill swap
 
 **Utility comes first.** A page that does not do its job has failed, however it looks: the reader finds what they came for, the action works, the content is complete, and it loads fast and reads on a phone. Every choice below, wow included, serves that job and never costs it.
 
+**Show designs before you build one.** Two honest tries at the same screen differ as much as two styles do, and only the user can say which is right. So when the job is a whole page or screen, or a new panel or popup, and its layout is still open, draw first and build second:
+
+1. After reading the project, draw two or three first screens in the product's own fonts, colours and components, with real content, and photograph them at both widths. Load the `swatches` skill for this when it is installed: its Directions mode, or In app when the surface exists. Without it, write one HTML file each and run the camera on them.
+2. Make them differ in what comes first and how the content is laid out, never only in colour or font. One stays close to the screen as it is.
+3. Draw the first screen only: no extra states and no code in the product yet. Fix what is broken, not what is a matter of taste.
+4. Show them side by side, one line each on what it puts first and what it gives up, and ask which one, or what mix. End the turn there.
+5. Build only the pick, with the steps below, and keep every part the user named.
+
+Skip this when the user already described or picked the layout, asked you to just build it, or wants one part changed. When nobody can answer (a scheduled or headless run), choose one yourself, build it, and say in the reply which others you considered.
+
 Work in few, large steps; every extra tool call re-reads the whole conversation. After loading this skill, the whole job is five turns and the reply:
 
 1. One command that lists the project and prints its source files, each capped, for example `cd <project> && ls -R && for f in README* *.html *.css *.js; do echo "== $f"; head -c 6000 "$f"; done && head -n 5 data/*`: list data files and show their first lines, never the whole file. **Unless the job is a small surface (below), add `<skill>/references/page.md`: its steps are the job.** Also add `<skill>/references/app-screens.md` and `<skill>/references/good-screens.md` for a whole app screen, `<skill>/references/ux.md` for anything with a form, flow, calculator, filters or settings, `<skill>/references/motion.md` only for a flow or custom motion beyond the rules below, `<skill>/references/range.md` for a person's site, a brief that asks for character, or several directions to compare, and `<skill>/references/showpiece.md` for a showcase (a portfolio, a launch, a brand page, or a request to wow). No separate look-around first, and never print or open those files again afterwards: raise the cap in this one command if a file matters in full.

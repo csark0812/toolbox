@@ -1,6 +1,6 @@
 # Taste labeler
 
-<!-- source-of-truth: the page a person uses to pick between two versions of code or a screen, and how its picks reach the skills. -->
+<!-- source-of-truth: the page a person uses to pick between two versions of code, a screen or a reply, and how its picks reach the skills. -->
 <!-- doc-meta: owner=eng -->
 
 One private Claude artifact holds a queue of pairs. The person picks the better side, clearly or slightly, taps a reason if they like, and the pick saves itself. New pairs can be added at any time without changing the page.
@@ -27,6 +27,10 @@ This repository holds only the page. Pairs, keys and picks can show private code
 ```
 
 A design pair has `"kind": "design"` and `"shots": ["shots/1a-desktop.jpg"]` on each side, with the pictures published beside the page. End each name in `-desktop`, `-phone` or `-desktop-dark`: the page shows one view at a time. With `"diff": true`, each line of `code` starts with `+`, `-` or a space.
+
+To let the person choose what gets built, add `"pick": true` to a design pair. It takes an optional third side `"c"`, and each side can carry `"idea"`, one line on what the design puts first. The buttons are then `A`, `B`, `C` and `None`, and `choice` holds that letter or `none`.
+
+A pair about how Claude writes to the person has `"kind": "reply"` and `"text"` on each side. The text may use paragraphs, lines that start with `- `, `**bold**` and `` `code` ``.
 
 ## Read the picks
 

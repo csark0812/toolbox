@@ -118,13 +118,29 @@
       }
       .pair {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--sides, 2), minmax(0, 1fr));
         gap: 18px;
         align-items: start;
       }
       .side h2 {
         font-size: 16px;
         margin: 0 0 8px;
+      }
+      .idea {
+        margin: 0 0 10px;
+        color: var(--dim);
+      }
+      .reply {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        padding: 4px 14px;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .reply ul {
+        padding-left: 1.2em;
       }
       .file {
         border: 1px solid var(--line);
@@ -200,7 +216,7 @@
         width: 100%;
       }
       .pair.narrow {
-        grid-template-columns: repeat(2, minmax(0, 390px));
+        grid-template-columns: repeat(var(--sides, 2), minmax(0, 390px));
       }
       dialog {
         border: 0;
@@ -258,7 +274,8 @@
       }
       .picks {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
         gap: 8px;
         max-width: 860px;
         margin: 0 auto;
@@ -328,6 +345,15 @@
         .pair.narrow {
           gap: 10px;
         }
+        /* Three phone pictures abreast are too small to judge: swipe between them. */
+        .pair.narrow.three {
+          grid-template-columns: repeat(3, 72vw);
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+        }
+        .three .side {
+          scroll-snap-align: start;
+        }
       }
     </style>
   </head>
@@ -336,6 +362,7 @@
       <button id="t-all" data-tab="all">All</button>
       <button id="t-code" data-tab="code">Code</button>
       <button id="t-design" data-tab="design">Design</button>
+      <button id="t-reply" data-tab="reply">Replies</button>
       <button id="t-rules" data-tab="rules">Learned</button>
       <span id="left" role="status"></span>
     </header>
@@ -346,13 +373,7 @@
       </div>
     </main>
     <footer id="foot" hidden>
-      <div class="picks" id="picks">
-        <button data-c="A">A, clearly</button>
-        <button data-c="a">A, slightly</button>
-        <button data-c="=">Same</button>
-        <button data-c="b">B, slightly</button>
-        <button data-c="B">B, clearly</button>
-      </div>
+      <div class="picks" id="picks"></div>
       <div class="nav">
         <button id="back">Back</button>
         <button id="skip">Skip for now</button>
@@ -386,8 +407,32 @@
             'Does the job better',
             'Less busy',
           ],
+          reply: [
+            'Clearer',
+            'Right length',
+            'Answers what was asked',
+            'Better order',
+            'More honest',
+            'Better next step',
+          ],
         }
         const NEITHER = 'Neither is good enough'
+        const COMPARE = [
+          ['A', 'A, clearly'],
+          ['a', 'A, slightly'],
+          ['=', 'Same'],
+          ['b', 'B, slightly'],
+          ['B', 'B, clearly'],
+        ]
+        // With `pick`, the designs are options for one screen: choose the one to build.
+        const sidesOf = (pair) => ['a', 'b', 'c'].filter((key) => pair[key])
+        const choicesOf = (pair) =>
+          pair.pick
+            ? [
+                ...sidesOf(pair).map((key) => [key.toUpperCase(), key.toUpperCase()]),
+                ['none', 'None'],
+              ]
+            : COMPARE
         let pairs = []
         let picks = {}
         let rules = []
@@ -414,6 +459,25 @@
         const inTab = () => pairs.filter((pair) => tab === 'all' || pair.kind === tab)
         const open = () => inTab().filter((pair) => !picks[pair.id])
         const next = () => open().find((pair) => !skipped.has(pair.id)) ?? null
+
+        /** One line of a reply, with **bold** and `code` as real elements and everything else as text. */
+        const inline = (line) =>
+          line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((part) => {
+            if (part.startsWith('**')) return el('strong', { textContent: part.slice(2, -2) })
+            if (part.startsWith('`')) return el('code', { textContent: part.slice(1, -1) })
+            return part
+          })
+
+        /** A reply as a person reads it: paragraphs, and lists of lines that start with "- ". */
+        function replyText(text) {
+          const blocks = text.split('\n\n').map((block) => {
+            const lines = block.split('\n')
+            if (lines.every((line) => line.startsWith('- ')))
+              return el('ul', {}, ...lines.map((line) => el('li', {}, ...inline(line.slice(2)))))
+            return el('p', {}, ...inline(block))
+          })
+          return el('div', { className: 'reply' }, ...blocks)
+        }
 
         /** Colours the code a line at a time, so a "+" or "-" line can carry its own background. */
         function codeBlock({ name, code, lang, diff }) {
@@ -453,13 +517,15 @@
         /** Both sides, under buttons for the views that the pair has pictures of. */
         function sides(pair) {
           const box = el('div', { className: 'pair' })
+          box.style.setProperty('--sides', sidesOf(pair).length)
+          box.classList.toggle('three', sidesOf(pair).length === 3)
           const draw = () => {
             box.classList.toggle('narrow', view === 'phone' && pair.kind === 'design')
-            box.replaceChildren(side('A', pair.a), side('B', pair.b))
+            box.replaceChildren(...sidesOf(pair).map((key) => side(key.toUpperCase(), pair[key])))
           }
           const has = Object.keys(VIEWS).filter((name) =>
-            [...(pair.a.shots ?? []), ...(pair.b.shots ?? [])].some(
-              (shot) => viewOf(shot) === name,
+            sidesOf(pair).some((key) =>
+              (pair[key].shots ?? []).some((shot) => viewOf(shot) === name),
             ),
           )
           if (has.length && !has.includes(view)) view = has[0]
@@ -481,7 +547,9 @@
 
         function side(letter, content) {
           const box = el('section', { className: 'side' }, el('h2', { textContent: letter }))
+          if (content.idea) box.append(el('p', { className: 'idea', textContent: content.idea }))
           for (const file of content.files ?? []) box.append(codeBlock(file))
+          if (content.text) box.append(replyText(content.text))
           for (const src of (content.shots ?? []).filter((shot) => viewOf(shot) === view)) {
             const button = el(
               'button',
@@ -503,7 +571,7 @@
           shown = pair.id
           const draft = draftOf(pair.id)
           const chips = el('div', { className: 'chips' })
-          for (const reason of [...REASONS[pair.kind], NEITHER]) {
+          for (const reason of pair.pick ? [] : [...REASONS[pair.kind], NEITHER]) {
             const on = (draft.reasons ?? []).includes(reason)
             const chip = el('button', { textContent: reason })
             chip.setAttribute('aria-pressed', on)
@@ -515,7 +583,9 @@
           }
           const note = el('textarea', {
             id: 'note',
-            placeholder: 'Anything else? A few words is plenty.',
+            placeholder: pair.pick
+              ? 'For example: A, but with the list from C.'
+              : 'Anything else? A few words is plenty.',
             value: draft.note ?? '',
           })
           note.setAttribute('aria-label', 'Note')
@@ -527,13 +597,23 @@
             el(
               'div',
               { className: 'why' },
-              el('p', { textContent: 'Why? Optional. Tap any before you pick.' }),
+              el('p', {
+                textContent: pair.pick
+                  ? 'Anything to change or mix in? Optional. Write it before you pick.'
+                  : 'Why? Optional. Tap any before you pick.',
+              }),
               chips,
               note,
             ),
           )
-          for (const button of $('picks').children)
-            button.setAttribute('aria-pressed', picks[pair.id]?.choice === button.dataset.c)
+          $('picks').replaceChildren(
+            ...choicesOf(pair).map(([choice, textContent]) => {
+              const button = el('button', { textContent })
+              button.dataset.c = choice
+              button.setAttribute('aria-pressed', picks[pair.id]?.choice === choice)
+              return button
+            }),
+          )
           $('foot').hidden = false
           $('main').scrollTop = 0
         }
@@ -647,7 +727,7 @@
         addEventListener('keydown', (event) => {
           if (event.target.matches?.('textarea') || event.metaKey || event.ctrlKey || event.altKey)
             return
-          const choice = { 1: 'A', 2: 'a', 3: '=', 4: 'b', 5: 'B' }[event.key]
+          const choice = $('picks').children[event.key - 1]?.dataset.c
           if (choice && shown) pick(choice)
         })
 
