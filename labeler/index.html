@@ -345,6 +345,15 @@
         .pair.narrow {
           gap: 10px;
         }
+        /* Three phone pictures abreast are too small to judge: swipe between them. */
+        .pair.narrow.three {
+          grid-template-columns: repeat(3, 72vw);
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+        }
+        .three .side {
+          scroll-snap-align: start;
+        }
       }
     </style>
   </head>
@@ -509,6 +518,7 @@
         function sides(pair) {
           const box = el('div', { className: 'pair' })
           box.style.setProperty('--sides', sidesOf(pair).length)
+          box.classList.toggle('three', sidesOf(pair).length === 3)
           const draw = () => {
             box.classList.toggle('narrow', view === 'phone' && pair.kind === 'design')
             box.replaceChildren(...sidesOf(pair).map((key) => side(key.toUpperCase(), pair[key])))
