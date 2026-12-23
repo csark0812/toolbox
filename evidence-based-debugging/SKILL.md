@@ -24,7 +24,7 @@ Use this for an observed failure: wrong output, a crash, a failed build, a timin
 
 1. **Define the failure.** Name the expected result, the actual result and the trigger. Read code and artifacts before asking. The user's explanation is a hypothesis: work out what it would produce on their input and compare that with what happened. Save the output of the user's command before any edit.
 2. **Reproduce.** Use the smallest check that reaches the reported path and shows the actual symptom. When it cannot run here, use captured logs, traces or inputs. Read [experiments.md](references/experiments.md) for an intermittent, performance, UI/native or production-only failure, and [evidence-record.md](references/evidence-record.md) for a long investigation or a handoff.
-3. **Prove the cause.** Say what each explanation predicts, and run the check that best separates them. Follow the path across components; do not stop at the first suspicious line. A failing test proves a symptom, not its cause. Call the cause demonstrated, supported or unresolved.
+3. **Prove the cause.** Say what each explanation predicts, and run the check that best separates them. Follow the path across components; do not stop at the first suspicious line. When the cause the user named is wrong, search every place that shows the same symptom, and open each one. Never end with a list of possible causes that you could have checked; name only what needs access or facts you lack. A failing test proves a symptom, not its cause. Call the cause demonstrated, supported or unresolved.
 
 ## Repair
 

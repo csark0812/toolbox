@@ -23,7 +23,7 @@ Work in few, large steps; every extra tool call re-reads the whole conversation.
 
 A showcase adds passes after these five, on its one showpiece only, until it holds up beside the references ([showpiece](references/showpiece.md)).
 
-**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Still build every state, look at it in the real page in light and dark, and fix what looks off; a small harness that renders the component with sample data will do when the app cannot run. Never hand over a screen you have not seen without trying the sandbox flags in [step 5](#5-look-at-it).
+**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Before laying out, open the best-looking existing screen that does a similar job, and copy its structure: card padding, row height, header and where its labels and buttons sit. Say in the reply which screen you followed. Still build every state, look at it in the real page in light and dark, and fix what looks off; a small harness that renders the component with sample data will do when the app cannot run. Never hand over a screen you have not seen without trying the sandbox flags in [step 5](#5-look-at-it).
 
 One misplaced element sinks a whole screen. Lay out by these rules while writing the markup, and check them again in every picture, phone included:
 
