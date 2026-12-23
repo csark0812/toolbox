@@ -23,7 +23,7 @@ Work in few, large steps; every extra tool call re-reads the whole conversation.
 
 A showcase adds passes after these five, on its one showpiece only, until it holds up beside the references ([showpiece](references/showpiece.md)).
 
-**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Before laying out, open the best-looking existing screen that does a similar job, and copy its structure: card padding, row height, header and where its labels and buttons sit. Say in the reply which screen you followed. Still build every state, look at it in the real page in light and dark, and fix what looks off; a small harness that renders the component with sample data will do when the app cannot run. Never hand over a screen you have not seen without trying the sandbox flags in [step 5](#5-look-at-it).
+**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Still build every state, look at it in the real page in light and dark, and fix what looks off; a small harness that renders the component with sample data will do when the app cannot run. Never hand over a screen you have not seen without trying the sandbox flags in [step 5](#5-look-at-it).
 
 One misplaced element sinks a whole screen. Lay out by these rules while writing the markup, and check them again in every picture, phone included:
 
@@ -32,8 +32,9 @@ One misplaced element sinks a whole screen. Lay out by these rules while writing
 - **The main button ends the form it submits**, under the last field and in the same column, not under a preview or across the page. It is the widest and strongest button there.
 - **On a phone the list or form comes first and is never cut off.** A preview goes below it or away; a sticky footer never covers content.
 - **In a list, the strongest text is what differs between rows,** not the phrase they share. Unread rows are plainly heavier than read ones.
-- **A preview shows an example of the real thing,** not a list of its features.
-- **Nothing is clipped,** such as initials in overlapping avatars.
+- **A preview shows an example of the real thing,** filled with what the user typed or plainly marked sample text: never grey loading blocks, never a list of features.
+- **Nothing is clipped:** initials in overlapping avatars, titles on a phone, a preview behind a button bar.
+- **A second action is quieter than the main button,** never wider or heavier, in the product's usual link or outline style and never red unless it destroys something. No box inside a box.
 
 ## 1. Read the subject
 
