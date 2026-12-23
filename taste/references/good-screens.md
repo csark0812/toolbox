@@ -21,8 +21,9 @@ What Linear, the Claude app and Notion do on the screens people build most. Take
 
 ## Notification list
 
-- An unread dot in the left gutter, the avatar, then one sentence: who and what in medium weight, the verb in regular ("**Ryan** commented in **Marketing goals**"). Under it, in grey, the place and a short time ("12h", "6d").
-- Quote the comment itself when there is one. Read rows lose the dot and the weight, and keep their place.
+- Three short lines beside the avatar, so the eye can run down the middle one. First, small: who and what they did ("**Ryan** commented"). Second, the largest and heaviest: the thing itself, on its own line, in the face the product uses for that kind of title. Third, small and grey: the place and a short time ("Marketing goals · 12h").
+- An unread dot in the left gutter. Read rows lose the dot and some weight, and keep their place. Time stays with its row's text, not far off at the right edge.
+- Quote the comment itself when there is one. Day headings ("Today", "Yesterday") help a long list, and must agree with the times under them.
 
 ## List of items
 
