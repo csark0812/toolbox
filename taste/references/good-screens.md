@@ -21,7 +21,7 @@ What Linear, the Claude app and Notion do on the screens people build most. Take
 
 ## Notification list
 
-- An unread dot in the left gutter, the avatar, then one sentence: who and what in medium weight, the verb in regular ("**Ryan** commented in **Marketing goals**"). Under it, in grey, the place and time.
+- An unread dot in the left gutter, the avatar, then one sentence: who and what in medium weight, the verb in regular ("**Ryan** commented in **Marketing goals**"). Under it, in grey, the place and a short time ("12h", "6d").
 - Quote the comment itself when there is one. Read rows lose the dot and the weight, and keep their place.
 
 ## List of items

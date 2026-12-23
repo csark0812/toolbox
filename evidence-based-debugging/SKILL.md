@@ -30,8 +30,8 @@ Use this for an observed failure: wrong output, a crash, a failed build, a timin
 
 Repair only a demonstrated cause. If it is only supported, report the uncertainty and the next check instead of guessing. If the original failure cannot be reproduced, prove the mechanism with a targeted check, and leave the original environment as a separate, pending claim.
 
-- Make the smallest change in the code every caller uses, not in the callers. When wrong data gets into shared state, a file or a table, guard the place that writes it: a diff that only changes callers fixes a symptom. Search for every other caller, page or order of steps that reaches that place, and check that none can still trigger the failure.
-- A defect in the same path that gives the user a wrong result is in scope. Report a bug elsewhere with its location, and leave it. Do not extend the fix to another layer or service unless the failure is reachable there.
+- Make the smallest change in the code every caller uses, not in the callers. When wrong data gets into shared state, a file or a table, guard the place that writes it: a diff that only changes callers fixes a symptom. With one search, list the other callers, pages and orders of steps that reach that place, and open only those that could still trigger the failure.
+- A defect in the same path that gives the user a wrong result is in scope. Report a bug elsewhere with its location, and leave it. When another layer or service has the same gap but did not cause this failure, name it in the reply and leave it.
 - Keep required behavior and documented meanings. Accept readable forms the real data contains. Never edit user data to make code pass. When a silent fallback hid the bug, fail loudly only for input that cannot be read.
 - If the fix changes other behavior, test it and offer it as a decision.
 
