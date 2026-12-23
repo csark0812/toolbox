@@ -4,7 +4,7 @@
 //   node <skill>/scripts/record.mjs status                   none-streak, Drop traits, STOP line
 //   node <skill>/scripts/record.mjs add --round <name> --mode <directions|variables|in-app|question>
 //        --asked "..." [--options "..."] --picked "<letter, mix or none>" [--reason "..."]
-//        [--keep "..."] [--drop "..."] [--open "..."] [--reference "..."] [--carry "..."]
+//        [--strength slight|clear] [--keep "..."] [--drop "..."] [--open "..."] [--reference "..."] [--carry "..."]
 //        [--components "..."] [--data "..."] [--exceptions "..."] [--tokens "..."]
 //   node <skill>/scripts/record.mjs retro --asked "..." --outcome "..." --worked "..." --missed "..."
 //        --process "..." --next "<rule> · <rule>" [--quotes "..."] [--rounds "<first>..<last>"]
@@ -16,6 +16,8 @@
 // --project <dir> picks the project (default: the current folder); --log <file> overrides the path.
 // After `add`, a Keep or Drop trait that also appears in another project's log is offered for the
 // private taste profile ($TASTE_PROFILE, default ~/.agents/taste-profile.md); nothing is written there.
+// A slight pick (--strength slight) stays in the log, but its Drop traits ban nothing: they only lost a
+// close call. They are left out of `status`, of the sheet's dropped-trait check and of profile offers.
 // Node 22+, no dependencies.
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -82,9 +84,13 @@ export function noneStreak(entries) {
   return streak
 }
 
-/** Every Drop trait in the log. */
+/** Every Drop trait in the log, except those that only lost a slight pick. */
 export const droppedTraits = (entries) => [
-  ...new Set(entries.flatMap((entry) => traits(entry.fields.drop))),
+  ...new Set(
+    entries
+      .filter((entry) => entry.fields.strength !== 'slight')
+      .flatMap((entry) => traits(entry.fields.drop)),
+  ),
 ]
 
 /** The option traits that repeat something the user dropped. */
@@ -168,6 +174,7 @@ export function status(log, project) {
 const FIELDS = [
   ['asked', 'Asked'],
   ['options', 'Options'],
+  ['strength', 'Strength'],
   ['keep', 'Keep'],
   ['drop', 'Drop'],
   ['open', 'Open'],
@@ -328,6 +335,10 @@ function main() {
   if (command === 'add') {
     const missing = ['round', 'mode', 'asked'].filter((key) => !values[key])
     if (values.mode !== 'question' && !values.picked) missing.push('picked')
+    if ('strength' in values && !['slight', 'clear'].includes(values.strength)) {
+      console.error('record.mjs add: --strength takes slight or clear')
+      process.exit(2)
+    }
     if (missing.length) {
       console.error(`record.mjs add: missing --${missing.join(', --')}`)
       process.exit(2)
@@ -338,11 +349,12 @@ function main() {
     const state = status(log, project)
     console.log(`recorded in ${log} (${state.entries} entries, none in a row: ${state.streak})`)
     if (state.stop) console.log(state.stop)
-    for (const line of profileCandidates(values, log)) console.log(line)
+    if (values.strength !== 'slight')
+      for (const line of profileCandidates(values, log)) console.log(line)
     return
   }
   console.error(
-    'Usage: node record.mjs path | status | retro --asked "..." --outcome "..." --worked "..." --missed "..." --process "..." --next "..." | add --round <name> --mode <mode> --asked "..." --picked "..." [--keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
+    'Usage: node record.mjs path | status | retro --asked "..." --outcome "..." --worked "..." --missed "..." --process "..." --next "..." | add --round <name> --mode <mode> --asked "..." --picked "..." [--strength slight|clear, --keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
   )
   process.exit(2)
 }
