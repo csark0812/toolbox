@@ -25,7 +25,7 @@
         "source": "git-subdir",
         "url": "csark0812/skeleton",
         "path": "plugin",
-        "sha": "ed4e48ba3868ddce1ffe08e23651e7587887b183"
+        "sha": "fd6eb57ba5b0b25278a318992d02adcf2e8c0afe"
       },
       "description": "Skeleton session telemetry: token totals and Skeleton CLI use per Claude Code session (skeleton_session)."
     }

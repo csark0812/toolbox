@@ -10,6 +10,7 @@ on:
 permissions:
   actions: write
   contents: write
+  statuses: write
 
 jobs:
   pin:
@@ -43,5 +44,10 @@ jobs:
           done
           [ -n "$run" ] || { echo "The test run did not start"; exit 1; }
           gh run watch "$run" --exit-status --interval 15
+          # GitHub does not count a workflow_dispatch run's checks toward a required check, but it does
+          # count a commit status. `set -e` stops the job above unless the run passed.
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$commit" -f state=success -f context=test \
+            -f description='Passed in the linked run' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
           git push origin "$commit:refs/heads/main"
           git push origin --delete "$branch"
