@@ -15,7 +15,8 @@ What Linear, the Claude app and Notion do on the screens people build most. Take
 
 ## Settings
 
-- Each group: a heading, one grey sentence if it needs one, then a card or plain rows. Four to six rows a group.
+- Each group: a heading, one grey sentence if it needs one, then its own card a step lighter than the ground, never fields loose on the page. Four to six rows a group.
+- Keep related things in one place: every link field in one group, and the account you are signed in as ("Signed in as", avatar, name, address) on one card with Log out.
 - Each row: what it is, a short line on what changes, and one control: a switch, a small menu, or a plain text button.
 - **Notifications:** group by kind and keep every switch on the one page. With two channels, use two narrow switch columns, their names on the line of the group's grey sentence, centred over them. A channel's own row says its state in words ("All notifications", "Off").
 
