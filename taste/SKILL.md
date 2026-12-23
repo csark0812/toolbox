@@ -24,7 +24,14 @@ Work in few, large steps; every extra tool call re-reads the whole conversation.
 
 A showcase adds passes after these five, on its one showpiece only, until it holds up beside the references ([showpiece](references/showpiece.md)).
 
-**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Still build every state, look at it in the real page in light and dark, and fix what looks off.
+**Small surface in an existing product.** For one panel, popup, dialog or component, keep the product's design system and scale the work down: read the component and its nearest siblings instead of the whole project, reuse their tokens, spacing and radii, and skip the showpiece. Still build every state, look at it in the real page in light and dark, and fix what looks off. One misplaced element sinks the whole screen, so check each picture, phone included, for these:
+
+- Labels that head a box or a set of columns sit outside it, and each control lines up under its label.
+- Controls of one kind are one size.
+- Nothing is clipped, covered or cut off: initials, the last row, content behind a sticky footer.
+- The main button sits next to the form it submits.
+- In a list, the strongest text is what differs between rows, not the phrase they share.
+- A preview shows an example of the real thing, not a list of its features.
 
 ## 1. Read the subject
 
