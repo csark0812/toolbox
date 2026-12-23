@@ -32,21 +32,22 @@ The short rules in the skill, with the reasoning behind them. A project's brand 
 - Use the project's own pictures large and with intent.
 - With none, draw from the subject in CSS or SVG in one consistent flat language using the palette's real colours: the route of the ferry, the street plan, the loaf's scoring pattern, a ticket, a label. For software, build a real, working fragment of its interface with real-looking data that adds up.
 - A found or drawn picture never pretends to be the client's own product, room, dish or team.
-- No stock-illustration people, gradient blobs, decorative shapes, emoji as icons, or decorative icons in tinted squares.
+- No stock-illustration people, gradient blobs, decorative shapes, emoji as icons, or icons in tinted squares.
 
 ## Generic tells to remove
 
 Each of these marks a page as unconsidered. Remove it and put a decision in its place.
 
-| Tell                                                           | Instead                                                     |
-| -------------------------------------------------------------- | ----------------------------------------------------------- |
-| Small uppercase letter-spaced label ("eyebrow") over a heading | Fold it into the heading text, or remove it                 |
-| Pill badge or "New ·" chip above the headline                  | The news in the headline or the first sentence              |
-| Gradient text, gradient buttons, gradient backgrounds          | Flat colour; a real picture                                 |
-| Glow and soft drop shadows on things at rest                   | A step in surface tone; shadows only on what floats         |
-| Frosted-glass sticky nav                                       | A plain bar: name, a few links, one action                  |
-| Three identical icon-topped cards                              | The section's own form: a list, a table, a menu, a sequence |
-| Everything centred                                             | Left-aligned text on a grid; centre only the rare statement |
-| Styled accent word in the headline (italic, colour)            | The words carry the emphasis                                |
-| 01 / 02 / 03 index numbers, thin divider rules everywhere      | Order by position and size; space and tone between sections |
-| Invented testimonials, logos, user counts                      | Real proof, or none                                         |
+| Tell                                                                             | Instead                                                              |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| A slogan over a blurred gradient, with an app window rising from the bottom edge | The product doing its one job, whole and readable, with real content |
+| Small uppercase letter-spaced label ("eyebrow") over a heading                   | Fold it into the heading text, or remove it                          |
+| Pill badge or "New ·" chip above the headline                                    | The news in the headline or the first sentence                       |
+| Gradient text, gradient buttons, gradient backgrounds                            | Flat colour; a real picture                                          |
+| Glow and soft drop shadows on things at rest                                     | A step in surface tone; shadows only on what floats                  |
+| Frosted-glass sticky nav                                                         | A plain bar: name, a few links, one action                           |
+| Three identical icon-topped cards                                                | The section's own form: a list, a table, a menu, a sequence          |
+| Everything centred                                                               | Left-aligned text on a grid; centre only the rare statement          |
+| Styled accent word in the headline (italic, colour)                              | The words carry the emphasis                                         |
+| 01 / 02 / 03 index numbers, thin divider rules everywhere                        | Order by position and size; space and tone between sections          |
+| Invented testimonials, logos, user counts                                        | Real proof, or none                                                  |

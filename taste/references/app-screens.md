@@ -37,4 +37,4 @@ The navigation folds away; regions stack in question order; wide tables become l
 
 ## Tells to remove
 
-Decorative icons in tinted squares, gradient or glowing cards, rainbow chart series, vanity metric tiles with invented percentages, placeholder names ("John Doe"), fake sparklines, and dumped JSON.
+Icons in tinted squares, gradient or glowing cards, rainbow chart series, vanity metric tiles with invented percentages, placeholder names ("John Doe"), fake sparklines, and dumped JSON.

@@ -13,7 +13,7 @@ Show the user a few real, rendered options next to each other and let them choos
 
 ## Entry gate
 
-Use this when the user wants a say in how something looks and the choice is still open: a whole direction for a page or screen, or one variable of a settled one (type, colour, spacing, layout of a section). Not for a choice the user has already made, a fix with one right answer, or building the full page; once a pick exists, building it is the job of whatever was building before.
+Use this when the user wants a say in how something looks and the choice is still open: a whole direction for a page or screen, or one variable of a settled one (type, colour, spacing, layout of a section). The `taste` skill also starts here for a new or redesigned screen whose layout is open. Not for a choice the user has already made, a fix with one right answer, or building the full page; once a pick exists, building it is the job of whatever was building before.
 
 ## 1. Pick the mode and the material
 
