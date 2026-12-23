@@ -27,8 +27,9 @@ What Linear, the Claude app and Notion do on the screens people build most. Take
 
 ## List of items
 
-- Group headers are a soft band with a name and a count. Rows are one line, or a title and one grey line, all the same height.
+- Group headers are a soft band with a name and a count. A row is a title and one grey line, plus one line of what is inside when a person wrote it: the latest note, comment or message, cut to one line. A bare title with a count does not say why to open it.
 - The title is the strongest thing. Dates, counts and people sit right, in grey. More than one coloured tag a row turns a list into noise.
+- **Search results:** one column, the kinds stacked under their headings, never side by side. When two results share a name, add the line that tells them apart, such as the place or the latest work.
 
 ## Form or dialog
 
