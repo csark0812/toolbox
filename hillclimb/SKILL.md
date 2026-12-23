@@ -1,7 +1,6 @@
 ---
 name: hillclimb
-description: Use to move a number to a target - faster builds, pages or tests, smaller bundle, less memory. Freezes the measurement, tries one change at a time, keeps or reverts, commits each win. Not diagnosing one slow path.
-when_to_use: Requests such as "get builds to be faster", "p95 latency under 200 ms".
+description: Use to move a number to a target - faster builds, pages or tests, smaller bundle, less memory. Not diagnosing one slow path.
 ---
 
 # Hillclimb

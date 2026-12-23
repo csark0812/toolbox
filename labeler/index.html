@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Taste labeler</title>
+    <meta
+      name="claude:search"
+      content="A queue of pairs, two versions of the same code or the same screen shown side by side without saying which is which. The person picks the better one, clearly or slightly, can say why, and each pick saves itself. A second view lists the rules learned from the picks. Also called a blind A/B test or preference labeling tool."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #161615);
+        --card: light-dark(#f7f7f5, #1f1f1d);
+        --line: light-dark(#e4e4e0, #32322f);
+        --ink: light-dark(#1b1b19, #eeeeea);
+        --dim: light-dark(#66665f, #a3a39b);
+        --on: light-dark(#1b1b19, #eeeeea);
+        --on-ink: light-dark(#fff, #161615);
+        --key: light-dark(#8a2f9c, #d7a0e4);
+        --str: light-dark(#1c6b45, #8fd0a8);
+        --num: light-dark(#a34a06, #efb07a);
+        --add: light-dark(#e2f4e6, #1d3526);
+        --cut: light-dark(#fbe6e3, #40231f);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        overflow-x: clip;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+      }
+      button:hover {
+        background: var(--card);
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      header button {
+        color: var(--dim);
+        padding: 0 11px;
+      }
+      header button[aria-pressed='true'] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      #left {
+        margin-left: auto;
+        color: var(--dim);
+        font-size: 14px;
+        white-space: nowrap;
+        padding-right: 6px;
+      }
+      main {
+        flex: 1;
+        overflow: auto;
+        padding: 20px max(16px, 3vw) 28px;
+      }
+      .wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin: 0 0 4px;
+        text-wrap: balance;
+      }
+      .about {
+        color: var(--dim);
+        margin: 0 0 18px;
+        max-width: 72ch;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+      .side h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .file {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .file p {
+        margin: 0;
+        padding: 7px 12px;
+        font-size: 13px;
+        color: var(--dim);
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      pre {
+        margin: 0;
+        padding: 10px 0;
+        overflow-x: auto;
+        font:
+          13px/1.6 ui-monospace,
+          'SF Mono',
+          Menlo,
+          Consolas,
+          monospace;
+        tab-size: 2;
+      }
+      pre code {
+        display: inline-block;
+        min-width: 100%;
+      }
+      pre span.l {
+        display: block;
+        padding: 0 12px;
+        min-height: 1.6em;
+        white-space: pre;
+      }
+      .l.add {
+        background: var(--add);
+      }
+      .l.cut {
+        background: var(--cut);
+      }
+      .hljs-keyword,
+      .hljs-literal,
+      .hljs-built_in,
+      .hljs-type {
+        color: var(--key);
+      }
+      .hljs-string,
+      .hljs-regexp {
+        color: var(--str);
+      }
+      .hljs-number {
+        color: var(--num);
+      }
+      .hljs-comment {
+        color: var(--dim);
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 10px;
+        cursor: zoom-in;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+      }
+      .pair.narrow {
+        grid-template-columns: repeat(2, minmax(0, 390px));
+      }
+      dialog {
+        border: 0;
+        padding: 0;
+        max-width: 100vw;
+        max-height: 100dvh;
+        width: 100vw;
+        height: 100dvh;
+        background: var(--bg);
+        overflow: auto;
+      }
+      dialog img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+      }
+      .why {
+        margin-top: 14px;
+        max-width: 760px;
+      }
+      .why > p {
+        margin: 0 0 8px;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .chips button {
+        border: 1px solid var(--line);
+        min-height: 44px;
+        font-size: 14px;
+      }
+      .chips button[aria-pressed='true'] {
+        background: var(--on);
+        color: var(--on-ink);
+        border-color: var(--on);
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        resize: vertical;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 10px max(12px, 3vw) max(10px, env(safe-area-inset-bottom));
+      }
+      .picks {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .picks button {
+        border: 1px solid var(--line);
+        min-height: 52px;
+        padding: 4px;
+        line-height: 1.2;
+      }
+      .picks button[aria-pressed='true'] {
+        background: var(--on);
+        color: var(--on-ink);
+        border-color: var(--on);
+      }
+      .nav {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .nav button {
+        color: var(--dim);
+      }
+      .empty {
+        max-width: 56ch;
+        margin: 12vh auto 0;
+        text-align: center;
+      }
+      .empty p {
+        color: var(--dim);
+      }
+      .rule {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        max-width: 760px;
+      }
+      .rule b {
+        display: block;
+      }
+      .rule span {
+        color: var(--dim);
+      }
+      #error {
+        margin: 0;
+        padding: 10px 16px;
+        background: var(--cut);
+      }
+      @media (max-width: 760px) {
+        pre {
+          font-size: 12px;
+        }
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .picks {
+          gap: 5px;
+        }
+        .picks button {
+          font-size: 14px;
+        }
+        main {
+          padding-top: 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        .pair.narrow {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="t-all" data-tab="all">All</button>
+      <button id="t-code" data-tab="code">Code</button>
+      <button id="t-design" data-tab="design">Design</button>
+      <button id="t-rules" data-tab="rules">Learned</button>
+      <span id="left" role="status"></span>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <main id="main">
+      <div class="wrap" id="view">
+        <div class="empty"><p>Loading your pairs…</p></div>
+      </div>
+    </main>
+    <footer id="foot" hidden>
+      <div class="picks" id="picks">
+        <button data-c="A">A, clearly</button>
+        <button data-c="a">A, slightly</button>
+        <button data-c="=">Same</button>
+        <button data-c="b">B, slightly</button>
+        <button data-c="B">B, clearly</button>
+      </div>
+      <div class="nav">
+        <button id="back">Back</button>
+        <button id="skip">Skip for now</button>
+      </div>
+    </footer>
+    <dialog id="zoom" aria-label="Full-size picture"><img alt="" /></dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id)
+        const el = (tag, props = {}, ...kids) => {
+          const node = Object.assign(document.createElement(tag), props)
+          node.append(...kids)
+          return node
+        }
+        const REASONS = {
+          code: [
+            'Easier to read',
+            'Less code',
+            'In the right place',
+            'Reusable',
+            'Fixes the real cause',
+            'Safer',
+            'Fits how I write',
+          ],
+          design: [
+            'Clearer',
+            'Better layout',
+            'Better spacing',
+            'More character',
+            'Does the job better',
+            'Less busy',
+          ],
+        }
+        const NEITHER = 'Neither is good enough'
+        let pairs = []
+        let picks = {}
+        let rules = []
+        let db = null
+        let tab = 'all'
+        let shown = null
+        let skipped = new Set()
+        const seen = []
+        let ready = { pairs: false, picks: false }
+
+        const store = (key, value) => {
+          try {
+            if (value === undefined) return JSON.parse(localStorage.getItem(key) ?? 'null')
+            localStorage.setItem(key, JSON.stringify(value))
+          } catch {
+            return null
+          }
+        }
+        const fail = (text) => {
+          $('error').textContent = text
+          $('error').hidden = !text
+        }
+
+        const inTab = () => pairs.filter((pair) => tab === 'all' || pair.kind === tab)
+        const open = () => inTab().filter((pair) => !picks[pair.id])
+        const next = () => open().find((pair) => !skipped.has(pair.id)) ?? null
+
+        /** Colours the code a line at a time, so a "+" or "-" line can carry its own background. */
+        function codeBlock({ name, code, lang, diff }) {
+          const lines = code.replace(/\n$/, '').split('\n')
+          const body = el('code')
+          for (const raw of lines) {
+            const mark = diff ? raw[0] : ' '
+            const line = el('span', {
+              className: `l${mark === '+' ? ' add' : mark === '-' ? ' cut' : ''}`,
+            })
+            const text = diff ? raw.slice(1) : raw
+            if (diff) line.append(`${mark || ' '} `)
+            const paint = el('span')
+            // highlight() escapes the code itself; without the library the text goes in as text.
+            if (window.hljs?.getLanguage(lang ?? 'typescript'))
+              paint.innerHTML = window.hljs.highlight(text, {
+                language: lang ?? 'typescript',
+                ignoreIllegals: true,
+              }).value
+            else paint.textContent = text
+            line.append(paint)
+            body.append(line)
+          }
+          return el(
+            'div',
+            { className: 'file' },
+            el('p', { textContent: name }),
+            el('pre', { tabIndex: 0 }, body),
+          )
+        }
+
+        // Pictures are named <pair><side>-<view>.jpg, and one view shows at a time so both sides stay close.
+        const VIEWS = { desktop: 'Desktop', phone: 'Phone', 'desktop-dark': 'Dark' }
+        const viewOf = (shot) => shot.match(/-(desktop-dark|desktop|phone)\.\w+$/)?.[1] ?? 'desktop'
+        let view = innerWidth < 760 ? 'phone' : 'desktop'
+
+        /** Both sides, under buttons for the views that the pair has pictures of. */
+        function sides(pair) {
+          const box = el('div', { className: 'pair' })
+          const draw = () => {
+            box.classList.toggle('narrow', view === 'phone' && pair.kind === 'design')
+            box.replaceChildren(side('A', pair.a), side('B', pair.b))
+          }
+          const has = Object.keys(VIEWS).filter((name) =>
+            [...(pair.a.shots ?? []), ...(pair.b.shots ?? [])].some(
+              (shot) => viewOf(shot) === name,
+            ),
+          )
+          if (has.length && !has.includes(view)) view = has[0]
+          draw()
+          if (has.length < 2) return [box]
+          const bar = el('div', { className: 'chips' })
+          for (const name of has) {
+            const button = el('button', { textContent: VIEWS[name] })
+            button.setAttribute('aria-pressed', name === view)
+            button.addEventListener('click', () => {
+              view = name
+              for (const other of bar.children) other.setAttribute('aria-pressed', other === button)
+              draw()
+            })
+            bar.append(button)
+          }
+          return [bar, box]
+        }
+
+        function side(letter, content) {
+          const box = el('section', { className: 'side' }, el('h2', { textContent: letter }))
+          for (const file of content.files ?? []) box.append(codeBlock(file))
+          for (const src of (content.shots ?? []).filter((shot) => viewOf(shot) === view)) {
+            const button = el(
+              'button',
+              { className: 'shot' },
+              el('img', { src, alt: `Version ${letter}` }),
+            )
+            button.addEventListener('click', () => {
+              $('zoom').firstElementChild.src = src
+              $('zoom').showModal()
+            })
+            box.append(button)
+          }
+          return box
+        }
+
+        const draftOf = (id) => picks[id] ?? store(`draft-${id}`) ?? {}
+
+        function showPair(pair) {
+          shown = pair.id
+          const draft = draftOf(pair.id)
+          const chips = el('div', { className: 'chips' })
+          for (const reason of [...REASONS[pair.kind], NEITHER]) {
+            const on = (draft.reasons ?? []).includes(reason)
+            const chip = el('button', { textContent: reason })
+            chip.setAttribute('aria-pressed', on)
+            chip.addEventListener('click', () => {
+              chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true')
+              keep()
+            })
+            chips.append(chip)
+          }
+          const note = el('textarea', {
+            id: 'note',
+            placeholder: 'Anything else? A few words is plenty.',
+            value: draft.note ?? '',
+          })
+          note.setAttribute('aria-label', 'Note')
+          note.addEventListener('input', keep)
+          $('view').replaceChildren(
+            el('h1', { textContent: pair.task }),
+            el('p', { className: 'about', textContent: pair.about ?? '' }),
+            ...sides(pair),
+            el(
+              'div',
+              { className: 'why' },
+              el('p', { textContent: 'Why? Optional. Tap any before you pick.' }),
+              chips,
+              note,
+            ),
+          )
+          for (const button of $('picks').children)
+            button.setAttribute('aria-pressed', picks[pair.id]?.choice === button.dataset.c)
+          $('foot').hidden = false
+          $('main').scrollTop = 0
+        }
+
+        const answer = () => ({
+          reasons: [...document.querySelectorAll('.why .chips [aria-pressed="true"]')].map(
+            (chip) => chip.textContent,
+          ),
+          note: $('note')?.value.trim() ?? '',
+        })
+        const keep = () => shown && store(`draft-${shown}`, answer())
+
+        function showEmpty(title, text) {
+          shown = null
+          $('foot').hidden = true
+          $('view').replaceChildren(
+            el(
+              'div',
+              { className: 'empty' },
+              el('h1', { textContent: title }),
+              el('p', { textContent: text }),
+            ),
+          )
+        }
+
+        function showRules() {
+          shown = null
+          $('foot').hidden = true
+          if (!rules.length)
+            return showEmpty(
+              'Nothing learned yet',
+              'When several of your picks agree, the rule they point to shows up here with the picks behind it.',
+            )
+          $('view').replaceChildren(
+            ...rules.map((rule) =>
+              el(
+                'div',
+                { className: 'rule' },
+                el('b', { textContent: rule.text }),
+                el('span', { textContent: [rule.evidence, rule.status].filter(Boolean).join(' ') }),
+              ),
+            ),
+          )
+        }
+
+        function render() {
+          for (const button of document.querySelectorAll('[data-tab]'))
+            button.setAttribute('aria-pressed', button.dataset.tab === tab)
+          if (!ready.pairs || !ready.picks) return
+          const left = open().length
+          $('left').textContent = tab === 'rules' ? '' : `${left} left`
+          $('back').disabled = !seen.length
+          if (tab === 'rules') return showRules()
+          const pair = next()
+          if (pair) return showPair(pair)
+          if (left) {
+            skipped = new Set()
+            return render()
+          }
+          showEmpty('All caught up', 'New pairs appear here on their own. Your picks are saved.')
+        }
+
+        async function pick(choice) {
+          const id = shown
+          if (!id || !db) return
+          const { reasons, note } = answer()
+          const pick = {
+            pair: id,
+            choice,
+            neither: reasons.includes(NEITHER),
+            reasons,
+            note,
+            at: new Date().toISOString(),
+          }
+          const before = picks[id]
+          picks[id] = pick
+          seen.push(id)
+          render()
+          try {
+            await db.doc(`picks/${id}`).set(pick)
+            fail('')
+          } catch {
+            if (before) picks[id] = before
+            else delete picks[id]
+            store(`draft-${id}`, { reasons, note })
+            fail('That pick did not save. Check your connection and pick again.')
+            render()
+          }
+        }
+
+        for (const button of document.querySelectorAll('[data-tab]'))
+          button.addEventListener('click', () => {
+            tab = button.dataset.tab
+            render()
+          })
+        $('picks').addEventListener(
+          'click',
+          (event) => event.target.dataset.c && pick(event.target.dataset.c),
+        )
+        $('skip').addEventListener('click', () => {
+          skipped.add(shown)
+          render()
+        })
+        $('back').addEventListener('click', () => {
+          const pair = pairs.find(({ id }) => id === seen.at(-1))
+          seen.pop()
+          $('back').disabled = !seen.length
+          if (pair) showPair(pair)
+        })
+        $('zoom').addEventListener('click', () => $('zoom').close())
+        addEventListener('keydown', (event) => {
+          if (event.target.matches?.('textarea') || event.metaKey || event.ctrlKey || event.altKey)
+            return
+          const choice = { 1: 'A', 2: 'a', 3: '=', 4: 'b', 5: 'B' }[event.key]
+          if (choice && shown) pick(choice)
+        })
+
+        const rows = (snap) => snap.docs.map((doc) => ({ ...doc.data(), id: doc.id }))
+        async function start() {
+          const slow = setTimeout(
+            () => fail('Still loading. If this stays, open the page again while signed in.'),
+            10000,
+          )
+          db = await window.claude?.use('db')
+          if (!db) {
+            clearTimeout(slow)
+            return showEmpty(
+              'Sign in to label',
+              'Your pairs and picks load once you open this page signed in to Claude.',
+            )
+          }
+          const listen = (name, use) =>
+            db.collection(name).onSnapshot(
+              (snap) => {
+                use(rows(snap))
+                if (ready.pairs && ready.picks) {
+                  clearTimeout(slow)
+                  fail('')
+                }
+              },
+              () => fail('Could not load your pairs. Open the page again to retry.'),
+            )
+          listen('pairs', (list) => {
+            pairs = list.toSorted((a, b) => a.order - b.order)
+            ready.pairs = true
+            // Never swap a pair out from under someone who is reading it.
+            if (shown && pairs.some(({ id }) => id === shown))
+              $('left').textContent = `${open().length} left`
+            else render()
+          })
+          listen('picks', (list) => {
+            const first = !ready.picks
+            picks = Object.fromEntries(list.map((row) => [row.id, row]))
+            ready.picks = true
+            if (first) render()
+            else if (tab !== 'rules') $('left').textContent = `${open().length} left`
+          })
+          listen('rules', (list) => {
+            rules = list
+            if (tab === 'rules') render()
+          })
+        }
+        start()
+      }
+    </script>
+  </body>
+</html>

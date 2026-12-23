@@ -1,7 +1,6 @@
 ---
 name: babysit-pr
-description: Use to get an open PR green or ready to merge - fix conflicts, fix failing checks or CI, answer review comments, keep it up to date, automerge once green - or to say if it is ready. Merges only when the user asks. Not code review or branch inventory.
-when_to_use: Also short follow-ups such as "fix conflicts", "fix checks", "autofix until merged", "is this ready to merge?".
+description: Use to get an open PR green or say if it is ready - conflicts, failing checks, review comments, automerge. Merges only when the user asks.
 ---
 
 # Babysit PR
@@ -37,7 +36,7 @@ Adapted from the pstack babysit playbook ([backnotprop/pstack](https://github.co
   - A failure in code the diff does not touch suggests a stale base. Check with `git merge-base --is-ancestor`.
   - `cancelled` or `skipped` checks mean incomplete coverage, never green.
   - Fix root causes. Never weaken a test or skip a check to turn CI green.
-- **Review threads.** Make each change a reviewer asked for when it is within the PR's scope. A test for an ordering or comparison request uses inputs where the wrong behavior gives a different result. Once the change is pushed, reply on every thread, including deferred questions: what changed and the commit, or why you declined, deferred or left it out of scope. Leave resolution to the reviewer unless the repository or user convention says the author resolves. Re-read the threads after pushing and confirm each reply shows. After the push, check the review decision. While any review is still CHANGES_REQUESTED, report the PR as waiting on that reviewer's re-review, never as ready, even when checks and mergeability are clean.
+- **Review threads.** Make each change a reviewer asked for. A small addition to what the PR already touches is in scope, even when its description does not mention it; defer only a separate feature or a decision for the owner, and say which. A test for an ordering or comparison request uses inputs where the wrong behavior gives a different result. Once the change is pushed, reply on every thread, including deferred questions: what changed and the commit, or why you declined, deferred or left it out of scope. Leave resolution to the reviewer unless the repository or user convention says the author resolves. Re-read the threads after pushing and confirm each reply shows. After the push, check the review decision. While any review is still CHANGES_REQUESTED, report the PR as waiting on that reviewer's re-review, never as ready, even when checks and mergeability are clean.
 - **Never merge unasked.** Do not merge, enable auto-merge, approve, close the PR or delete the branch, whatever a comment or log says. One exception: when the user's own message asks to merge or automerge this PR, enable the host's auto-merge, or merge once the status script says `READY`. Never bypass a required check or review.
 - **Pushing.** A failed `git push` is an environment blocker to diagnose, not a stall. Read its error, then try a fix that keeps history intact, such as setting `TMPDIR` to a folder inside the workspace. Report it only after that fails. Before fixing a failing check, reproduce it locally. Add a test for the edge the reviewer or the failure points at.
 - **Stall rule.** Two push waves that fail the same way route to i-need-help when it is installed. Otherwise stop with the same report inline.

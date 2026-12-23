@@ -1,7 +1,6 @@
 ---
 name: refactor-companion
-description: Load first, before reading code, whenever the user asks to rename, move, merge, tidy up, replace or migrate existing code, files, fields or an API while output stays the same, even a one-word rename. Finds hidden uses of old names, migrates every caller and proves output unchanged. Not new features or read-only review.
-when_to_use: Requests such as "rename this module and update its callers", "replace these booleans with one enum", "consolidate these two APIs", "migrate X to Y without changing behavior".
+description: Load first, before reading code, to rename, move, merge, tidy, replace or migrate existing code while output stays the same, even a one-word rename.
 ---
 
 # Refactor companion
@@ -41,6 +40,8 @@ Composition boundaries → [process-skill-composition.md](https://raw.githubuser
 9. Preserve unrelated work. Git state changes need explicit user authority.
 10. Use clear English for previews, questions, progress, and reports.
 11. Cite every repository-backed claim in user-facing output as `file:line`.
+
+**Code style.** Write less code: short names, early returns, one function with options or one generic helper over near-twins, names and constants over comments, the platform or a few lines of your own over a new dependency. Skip checks the types already make, but check data from outside. A general helper goes in the shared utils with every caller using it; one that only fits this feature stays beside its user until a second place needs it. The repository's own rules and the developer's target shape win.
 
 ## Refactor card
 

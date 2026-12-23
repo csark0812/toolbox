@@ -1,7 +1,6 @@
 ---
 name: probe
-description: Load first, before reading code, whenever the user asks if someone's claim, a number or an output is right, or why something happens, and wants an explanation rather than a change ("explain only", "no edits yet"). Runs the code, tests and a script over the data, and returns a cited verdict with wording to pass on. Not a fix.
-when_to_use: Questions such as "a customer says the invoice total is too high, are they correct?", "why does X happen?", "before anyone touches the code, tell me what is going on".
+description: Load first, before reading code, when the user asks if a claim, number or output is right, or why something happens, and wants an explanation, not a change.
 ---
 
 # Probe

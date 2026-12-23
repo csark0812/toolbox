@@ -1,7 +1,6 @@
 ---
 name: css-craft
-description: Load first, before reading code, for any problem with how a page looks that CSS fixes, even a simple one, or several - wrong colour, hard to read in dark mode, invisible focus, sideways scroll on phones, a column out of line, content under a fixed bar - or a CSS technique question. Keeps the project's tokens. Not full-page design.
-when_to_use: Any visual or stylesheet defect, such as "this button is the wrong colour here", "unreadable in dark mode", "focus isn't visible", "which CSS approach should I use".
+description: Load first, before reading code, when something on a page looks wrong and CSS fixes it, such as colour, contrast, focus, overflow or alignment. Not full-page design.
 ---
 
 # CSS Craft
@@ -12,9 +11,11 @@ when_to_use: Any visual or stylesheet defect, such as "this button is the wrong 
 
 Fix the observed styling problem with the smallest technique that preserves the project's design contract and supported browser behavior. Prefer a concrete rendered cause over a speculative rewrite. User instructions and project rules outrank external examples.
 
+List every complaint in the request before editing, and check each one in the final picture: "it sits too far down and looks like an error" is two, and fixing the position alone leaves half the job. When the repository has its own design or component skill, load that as well, so the fix uses its parts. When the complaint is how a whole page or an empty, error or signed-out state looks, use the taste skill instead.
+
 ## Diagnose
 
-Inspect the affected markup, CSS origin and layer, computed styles, container geometry, responsive states, target browsers, and interaction state. Name the actual conflict or missing behavior before editing. For a direct visual bug, start at the earliest causal integration point. Preserve unrelated work and existing design tokens and component APIs.
+Inspect the affected markup, CSS origin and layer, computed styles, container geometry, responsive states, target browsers, and interaction state. Name the actual conflict or missing behavior before editing. For a direct visual bug, start at the earliest causal integration point. Preserve unrelated work and existing design tokens and component APIs. A layout rule the project writes down (a README, comment or test that says a bar is fixed, a column is 240px) is a requirement: fix the defect around it, never by changing it.
 
 ## Choose
 
@@ -35,7 +36,7 @@ node <skill>/scripts/probe.mjs index.html --select '.notice, .notice a' --themes
 node <skill>/scripts/probe.mjs --markup '<nav class=nav><a href=#>A</a></nav>' --css nav.css --select '.nav a' --states rest,hover,focus,focus-visible --against HEAD
 ```
 
-`--props` picks the properties (`box` adds size, right edge and clipping), `--widths` sets the reading widths (default 390,1280), and a theme joins an OS scheme and root attributes with `+`. Every run also sweeps widths from 320px up and prints each range where the page scrolls sideways, naming the elements past the edge. It runs from the folder served as the site root. Run it on every fix: when the project has no page, pass `--markup` with the elements the selectors need. Without Chrome, write a small script that resolves the cascade and computes the numbers.
+`--props` picks the properties (`box` adds size, right edge and clipping), `--widths` sets the reading widths (default 390,1280), and a theme joins an OS scheme and root attributes with `+`. Every run also sweeps widths from 320px up and prints each range where the page scrolls sideways, naming the elements past the edge. It runs from the folder served as the site root. Run it on every fix: when the project has no page, pass `--markup` with the elements the selectors need. If Chrome will not start, try another installed engine once (Playwright's WebKit or Firefox). Failing that, write a small script that resolves the cascade and computes the numbers.
 
 **Sideways scroll** often has several causes that break at different widths. Fix every range the sweep names.
 
