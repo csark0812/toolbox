@@ -8,7 +8,7 @@
 // Each is opened in headless Chrome or Chromium (CHROME_PATH, or a usual install path) and photographed
 // at every width. The script writes <round>/index.html for the user (the photographs embedded, or live
 // frames with --live) and <round>/sheet.png for the agent, and prints a WARN line for anything that
-// makes a comparison unfair: a script error, a web font that did not load, a font that is not the
+// makes a comparison unfair: a script error, an error the page caught and logged, a web font that did not load, a font that is not the
 // project's, text past the right edge, different headlines, a trait the user dropped.
 //   --motion  also films each option as it loads (100ms to 3s, then a hover) into <round>/motion.png,
 //             one row per option, so the options can be compared at the same moment.
@@ -326,10 +326,18 @@ const evaluate = async (expression) =>
   (await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result
     .value
 let errors = []
+let caught = []
 listeners.push((message) => {
   if (message.sessionId !== sessionId) return
   if (message.method === 'Runtime.exceptionThrown')
     errors.push(message.params.exceptionDetails.exception?.description ?? 'script error')
+  // An error boundary draws a message in place of the part that crashed and logs the error itself.
+  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error')
+    caught.push(
+      ...message.params.args
+        .filter((arg) => arg.subtype === 'error')
+        .map((arg) => arg.description ?? 'error'),
+    )
 })
 await call('Page.enable')
 await call('Runtime.enable')
@@ -402,11 +410,14 @@ async function photographSet(set) {
     for (const preset of presets)
       for (const width of widths) {
         errors = []
+        caught = []
         await navigate(urlOf(opt, preset), width)
         const found = await evaluate(CHECK)
         await photo(join(shots, shotName(set, opt.id, width, preset)))
         const where = `${label}${opt.id} at ${width}px${preset ? ` (${preset} data)` : ''}`
         if (errors.length) warn(`${where}: script error: ${errors[0].split('\n')[0]}`)
+        if (caught.length)
+          warn(`${where}: caught error, so part of it may be missing: ${caught[0].split('\n')[0]}`)
         if (found.failed.length) warn(`${where}: web font did not load: ${found.failed.join(', ')}`)
         if (found.wide.length) warn(`${where}: past the right edge: ${found.wide.join(', ')}`)
         if (!found.h1) warn(`${where}: no h1, so the options may not be showing the same content`)
@@ -494,11 +505,12 @@ function page(set, src, title = 'Swatches') {
           })
           .join('')}</div>`,
       )
-  return `<!doctype html><meta charset="utf-8"><title>${escape(title)}</title>
+  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title>
 <style>body{margin:0;padding:24px;background:#e9e9e6;color:#1d1d1b;font:15px/1.4 system-ui,sans-serif}
 .row{display:flex;gap:24px;align-items:flex-start;margin-bottom:32px}figure{margin:0}h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .frame{overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0002}.frame>*{transform-origin:0 0;border:0;display:block}
-figcaption{margin-top:8px;max-width:${column(set, widths[0])}px}b{font-size:18px;margin-right:6px}small{color:#555}</style>
+figcaption{margin-top:8px;max-width:${column(set, widths[0])}px}b{font-size:18px;margin-right:6px}small{color:#555}
+@media (max-width:600px){body{padding:16px}.row{flex-direction:column}figure{width:100%}.frame:has(>img){width:auto!important;height:auto!important}.frame>img{width:100%;height:auto;transform:none!important}}</style>
 ${rows.join('\n')}`
 }
 function motionPage(set) {
