@@ -31,6 +31,12 @@
       "skillPath": "evidence-based-debugging/SKILL.md",
       "computedHash": "2b748632accff739d002cb2254d2e42a5ec258b00908666f5a259ffebb9349a7"
     },
+    "feedback": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "feedback/SKILL.md",
+      "computedHash": "e63ede9640a8da7337b58b4cd9a2d96708c7482ed421e64f0ad2f25b28a855cf"
+    },
     "grill": {
       "source": "csark0812/toolbox",
       "sourceType": "github",

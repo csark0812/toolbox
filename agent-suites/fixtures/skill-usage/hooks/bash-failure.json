@@ -1,0 +1,14 @@
+{
+  "session_id": "3ad11f15-080b-4370-97b8-72e61a2c5282",
+  "transcript_path": "/home/me/.claude/projects/-work-shop/3ad11f15-080b-4370-97b8-72e61a2c5282.jsonl",
+  "cwd": "/work/shop",
+  "prompt_id": "e4fc7d7b-235b-484c-81cb-f1fef67e266a",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "Bash",
+  "tool_input": { "command": "echo hello; echo bad >&2; exit 3", "description": "x" },
+  "tool_use_id": "toolu_1",
+  "error": "Exit code 3\nhello\nbad",
+  "is_interrupt": false,
+  "duration_ms": 19
+}

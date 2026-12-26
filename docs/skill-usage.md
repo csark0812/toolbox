@@ -143,7 +143,7 @@ The `event --hook` command also sends each toolbox skill call to the shared "AI 
 | `session_hash`                                     | First 16 hex characters of sha256 of the session id, as Skeleton hashes it |
 | `$geoip_disable`, `$process_person_profile`, `$ip` | `true`, `false`, `null`: no location, no person profile, no IP             |
 
-Nothing else leaves the machine: no prompts, args, paths, repository names or replies. The distinct id is the shared `~/.config/ai-tooling/install-id` when a tool created it after an opt-in, and otherwise a fresh id per event. The project key in `scripts/lib/skill-usage/posthog.mjs` can only write. Each send has a 1.5-second limit and fails silently. Turn it off with `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0`; `TOOLBOX_POSTHOG_HOST` points it elsewhere. The local `events.jsonl` is written either way.
+The plugin also sends `toolbox_feedback` events; [feedback.md](feedback.md#what-is-stored-and-sent) says what they hold. Nothing else about skill use leaves the machine: no prompts, args, paths, repository names or replies. The distinct id is the shared `~/.config/ai-tooling/install-id` when a tool created it after an opt-in, and otherwise a fresh id per event. The project key in `scripts/lib/skill-usage/posthog.mjs` can only write. Each send has a 1.5-second limit and fails silently. Turn it off with `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0`; `TOOLBOX_POSTHOG_HOST` points it elsewhere. The local `events.jsonl` is written either way.
 
 ## Where the data lives
 

@@ -43,6 +43,7 @@
 | hillclimb                | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                               |
 | babysit-pr               | [babysit-pr/SKILL.md](../babysit-pr/SKILL.md)                             |
 | retro                    | [retro/SKILL.md](../retro/SKILL.md)                                       |
+| feedback                 | [feedback/SKILL.md](../feedback/SKILL.md)                                 |
 | taste                    | [taste/SKILL.md](../taste/SKILL.md)                                       |
 | swatches                 | [swatches/SKILL.md](../swatches/SKILL.md)                                 |
 | pq-crypto-audit          | [pq-crypto-audit/SKILL.md](../pq-crypto-audit/SKILL.md)                   |
