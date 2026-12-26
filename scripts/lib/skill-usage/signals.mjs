@@ -3,7 +3,7 @@
 
 const TEST_COMMAND =
   /\b(?:npm (?:run )?test|npm run check|npx vitest|vitest|jest|pytest|go test|cargo test|pnpm test|yarn test|bun test|xcodebuild test|swift test)\b/
-const CORRECTION =
+export const CORRECTION =
   /^(?:no\b|nope\b|wrong\b|that'?s (?:not|wrong)|actually\b|instead\b|you (?:didn'?t|forgot|missed|broke)|why did you|stop\b|don'?t\b|do not\b|revert\b|undo\b|still\b)|\b(?:not what i|that'?s wrong|is still (?:broken|wrong)|are still)\b/i
 const ACCEPT =
   /^(?:ok(?:ay)?\b|yes\b|yep\b|yeah\b|great\b|thanks?\b|thank you|perfect\b|nice\b|good\b|lgtm\b|ship it|commit\b|merge\b|go ahead|do it|continue\b|proceed\b|looks good)/i
@@ -12,7 +12,7 @@ const DENIAL = /doesn't want to proceed|permission (?:denied|to use)|was (?:reje
 const words = (text = '') => new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])
 
 /** Share of the smaller word set found in the other: rewording the same request scores high. */
-function overlap(a, b) {
+export function overlap(a, b) {
   const [left, right] = [words(a), words(b)]
   if (!left.size || !right.size) return 0
   let shared = 0

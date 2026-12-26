@@ -1,7 +1,7 @@
-// Sends toolbox skill calls from the hook event log to the shared "AI Tooling" PostHog project,
-// so skill use can be charted across machines next to Skeleton's own events.
+// Sends toolbox events to the shared "AI Tooling" PostHog project, so skill use can be charted
+// across machines next to Skeleton's own events. Feedback events are built in ../feedback/store.mjs.
 //
-// What leaves the machine: the toolbox skill name, how it was called (main session, subagent or
+// What leaves the machine for a skill call: the toolbox skill name, how it was called (main session, subagent or
 // typed), the subagent type, the toolbox commit and a hashed session id. Never prompts, args,
 // paths, repository names or skills that are not toolbox skills. Events are personless, IP and
 // GeoIP are dropped. Off with DO_NOT_TRACK=1 or TOOLBOX_TELEMETRY=0.
@@ -90,9 +90,24 @@ export function deferToPlugin(
 export function posthogEvent(event, { skills, distinctId, version, install = 'clone' }) {
   const kind = KINDS[event?.kind]
   if (!kind || !skills.has(event.skill)) return null
+  return captureBody('toolbox_skill_call', event, {
+    distinctId,
+    version,
+    install,
+    properties: {
+      skill: event.skill,
+      kind,
+      origin: kind === 'slash' ? 'slash' : event.agentId ? 'subagent' : 'main',
+      agent_type: event.agentType ?? null,
+    },
+  })
+}
+
+/** A capture body with the properties every toolbox event shares: personless, no IP, no location. */
+export function captureBody(name, event, { distinctId, version, install = 'clone', properties }) {
   return {
     api_key: POSTHOG_KEY,
-    event: 'toolbox_skill_call',
+    event: name,
     distinct_id: distinctId,
     timestamp: event.at,
     properties: {
@@ -100,10 +115,7 @@ export function posthogEvent(event, { skills, distinctId, version, install = 'cl
       tool_version: version,
       client: 'claude-code',
       install,
-      skill: event.skill,
-      kind,
-      origin: kind === 'slash' ? 'slash' : event.agentId ? 'subagent' : 'main',
-      agent_type: event.agentType ?? null,
+      ...properties,
       session_hash: event.session ? hash(event.session) : null,
       $geoip_disable: true,
       $process_person_profile: false,
