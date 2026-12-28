@@ -45,7 +45,8 @@ No prompt, reply, command, path or project name is sent. On this machine, `~/.to
 - `Stop` and `SessionEnd` read the transcript from the last two tasks on, so a long session costs little.
 - `SessionStart` makes the `kept` checks.
 - In a cloud session, the agent can run outside the container that runs the hooks, and there is no transcript. There, each prompt and tool call is recorded from its hook into `task-sessions/` and read the same way. These rows have `source: hooks` and no tokens, model or skill versions. The recording holds prompts, commands, and the output of test runs and failed calls. It stays in the container and is deleted after a month.
-- `node scripts/skill-usage.mjs tasks --all` goes through every transcript still on the machine, once. A task that several transcripts hold, because a session was forked or resumed, is sent once, from the fullest copy.
+- `node scripts/skill-usage.mjs tasks --all` goes through every transcript still on the machine, once.
+- A forked or resumed session holds copies of earlier tasks, some cut short. A copy that holds less than the logged one is dropped, and `--all` sends one row per task.
 
 ## Limits
 

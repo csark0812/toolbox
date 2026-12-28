@@ -363,28 +363,10 @@ const keptFile = (dir) => join(dir, 'tasks-kept.jsonl')
 const append = (path, rows) =>
   rows.length && appendFileSync(path, rows.map((row) => `${JSON.stringify(row)}\n`).join(''))
 
-/** The newest row of every task on this machine. */
-export const loadTasks = (dir) => [
-  ...new Map(load(rowsFile(dir)).map((row) => [row.task, row])).values(),
-]
+const newest = (rows) => new Map(rows.map((row) => [row.task, row]))
 
-/** Log the tasks of one transcript that are new or changed since the last call, and return them. */
-export function saveTasks(dir, path, { toolbox }) {
-  const states = join(dir, 'task-sessions')
-  mkdirSync(states, { recursive: true })
-  const file = join(states, `${sha(path)}.json`)
-  const before = existsSync(file) ? (parse(readFileSync(file, 'utf8'))[0] ?? null) : null
-  const { rows, state } = readTasks(path, { toolbox, state: before })
-  if (!state) return []
-  const print = (row) => sha(JSON.stringify(row))
-  const changed = rows.filter((row) => before?.saved?.[row.task] !== print(row))
-  append(rowsFile(dir), changed)
-  const saved = Object.fromEntries(rows.slice(-REREAD).map((row) => [row.task, print(row)]))
-  const temporary = `${file}.${process.pid}`
-  writeFileSync(temporary, JSON.stringify({ ...state, saved }))
-  renameSync(temporary, file)
-  return changed
-}
+/** The newest row of every task on this machine. */
+export const loadTasks = (dir) => [...newest(load(rowsFile(dir))).values()]
 
 /** Orders copies of a task by how much of it they hold: work done, then the reply to it. */
 const fuller = (a, b) =>
@@ -393,22 +375,38 @@ const fuller = (a, b) =>
   Number(a.reaction !== 'none') - Number(b.reaction !== 'none')
 
 /**
- * `saveTasks` for many transcripts at once. A forked or resumed session holds copies of earlier
- * tasks, some cut short, so this returns one row per task, the fullest, and logs it as the newest.
+ * Log the tasks of one transcript that are new or changed since the last call, and return them. A
+ * forked or resumed session holds copies of earlier tasks, some cut short: a copy that holds less
+ * than the logged one is dropped. `known` has the logged rows by task, for a caller with many
+ * transcripts.
  */
+export function saveTasks(dir, path, { toolbox, known }) {
+  const states = join(dir, 'task-sessions')
+  mkdirSync(states, { recursive: true })
+  const file = join(states, `${sha(path)}.json`)
+  const before = existsSync(file) ? (parse(readFileSync(file, 'utf8'))[0] ?? null) : null
+  const { rows, state } = readTasks(path, { toolbox, state: before })
+  if (!state) return []
+  const print = (row) => sha(JSON.stringify(row))
+  const fresh = rows.filter((row) => before?.saved?.[row.task] !== print(row))
+  const logged = known ?? (fresh.length ? newest(loadTasks(dir)) : new Map())
+  const changed = fresh.filter((row) => {
+    const other = logged.get(row.task)
+    return !other || fuller(row, other) >= 0
+  })
+  append(rowsFile(dir), changed)
+  for (const row of changed) logged.set(row.task, row)
+  const saved = Object.fromEntries(rows.slice(-REREAD).map((row) => [row.task, print(row)]))
+  const temporary = `${file}.${process.pid}`
+  writeFileSync(temporary, JSON.stringify({ ...state, saved }))
+  renameSync(temporary, file)
+  return changed
+}
+
+/** `saveTasks` for many transcripts, returning one row per task: the last one logged, the fullest. */
 export function saveAllTasks(dir, paths, { toolbox }) {
-  const rows = paths.flatMap((path) => saveTasks(dir, path, { toolbox }))
-  const best = new Map()
-  for (const row of rows) {
-    const other = best.get(row.task)
-    if (!other || fuller(row, other) >= 0) best.set(row.task, row)
-  }
-  const last = new Map(rows.map((row) => [row.task, row]))
-  append(
-    rowsFile(dir),
-    [...best.values()].filter((row) => last.get(row.task) !== row),
-  )
-  return [...best.values()]
+  const known = newest(loadTasks(dir))
+  return [...newest(paths.flatMap((path) => saveTasks(dir, path, { toolbox, known }))).values()]
 }
 
 /** Look for the code of earlier tasks on the default branch, 7 and 30 days on. */

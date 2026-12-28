@@ -357,6 +357,25 @@ describe('logging and sending', () => {
     expect(props()).toMatchObject([full])
     expect(loadTasks(dir)).toMatchObject([full])
   })
+
+  it('never replaces a logged task with a copy that was cut short', async () => {
+    says('one')
+    answers()
+    const early = readFileSync(transcript, 'utf8')
+    uses('Edit', { file_path: '/work/shop/a.js' })
+    answers()
+    await stop()
+    const fork = (name) => {
+      transcript = join(dir, 'projects', '-work-shop', name)
+      writeFileSync(transcript, early)
+    }
+    fork('s2.jsonl')
+    await stop()
+    fork('s3.jsonl')
+    await run(['--all'])
+    expect(props()).toMatchObject([{ files_edited: 1 }])
+    expect(loadTasks(dir)).toMatchObject([{ files_edited: 1 }])
+  })
 })
 
 describe('a cloud session with no transcript', () => {
