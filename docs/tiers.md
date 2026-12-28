@@ -36,7 +36,6 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
 | **tdd**                      | Test-first build that leaves tests able to catch a later break in any rule the change added                                                                      |
-| **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                                  |
 | **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
 | **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                          |
 | **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
@@ -104,7 +103,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Fewer listed skills (2026-12):** Retired **second-opinion** (now council's single-critic mode), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
 
-**Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim, evidence-based-debugging and refactor-companion cover it. Claude answers a plain "is this right?" question without a skill.
+**Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim and evidence-based-debugging cover it. Claude answers a plain "is this right?" question without a skill.
 
 **Shorter evidence-based-debugging (2026-12):** Cut from 861 words to about half. On 18 bugs, Opus fixed the reported bug every time with the old text and without the skill. The old text changed two habits: fixing a second documented fault in the same code (6 of 6 against 1 of 6) and showing the new tests fail first (13 of 14 against 8 of 14). The short text keeps those, the repair gate and the two-try stop.
 
@@ -115,6 +114,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
 
 **Code-review (2026-12):** Retired. In 24 blind-graded Opus reviews of six merged pull requests, reviews with the skill found as many serious problems as reviews without it (53% and 52%), fewer minor ones (34% and 45%), and took about 20% longer. A second independent review helped more: two reviews without the skill found 64% of the serious problems. Skeleton owns the pull request review flow.
+
+**Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse, and the workflow refactor playbook keeps the steps for a structural change.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 

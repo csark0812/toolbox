@@ -50,7 +50,13 @@ const run = (overrides = {}) => ({
 })
 
 /** Task sets keep the tasks written for a skill after it is retired. */
-const BENCHED_SKILLS = [...EXPECTED_SKILLS, 'probe', 'code-review', 'css-craft']
+const BENCHED_SKILLS = [
+  ...EXPECTED_SKILLS,
+  'probe',
+  'code-review',
+  'css-craft',
+  'refactor-companion',
+]
 
 describe('skill bench wording variants', () => {
   const variants = tasks.filter((task) => task.variant)
