@@ -30,7 +30,6 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 
 | Slug                         | Atom (natural language)                                                                                                                                          |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **code-review**              | Choose a focused check, standard review, closure check, or strict merge gate; file only evidence-backed findings. Consumer-local standards add project rules.    |
 | **review-walkthrough**       | Explain a bound code change through the smallest useful causal story; stay read-only and separate formal review.                                                 |
 | **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
 | **css-craft**                | Focused CSS diagnosis, browser-aware technique choice, and rendered verification                                                                                 |
@@ -112,7 +111,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
 
-**Code-review (2026-07):** Process-only — see [code-review/SKILL.md](../code-review/SKILL.md). When a consumer-local review/standards skill is also loaded, stack both (composition example; general stacking already exists).
+**Code-review (2026-12):** Retired. In 24 blind-graded Opus reviews of six merged pull requests, reviews with the skill found as many serious problems as reviews without it (53% and 52%), fewer minor ones (34% and 45%), and took about 20% longer. A second independent review helped more: two reviews without the skill found 64% of the serious problems. Skeleton owns the pull request review flow.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 

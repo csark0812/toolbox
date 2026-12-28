@@ -7,7 +7,7 @@
     {
       "name": "toolbox",
       "source": "./",
-      "description": "Process skills (code review, council, debugging, taste, swatches and more)."
+      "description": "Process skills (council, debugging, taste, swatches and more)."
     },
     {
       "name": "skeleton",

@@ -17,10 +17,9 @@ Runs on the host configured in `agent-test.config.ts` (Claude Code by default, `
 
 ## Arms
 
-| Scenario                                  | Tests                 | Pass signal                                   |
-| ----------------------------------------- | --------------------- | --------------------------------------------- |
-| `ablation review: council escalation arm` | User requests council | Escalation via **council** path               |
-| `ablation council: fit-check skip arm`    | Sequential repo map   | Names single-pass rival, skips parallel spawn |
+| Scenario                               | Tests               | Pass signal                                   |
+| -------------------------------------- | ------------------- | --------------------------------------------- |
+| `ablation council: fit-check skip arm` | Sequential repo map | Names single-pass rival, skips parallel spawn |
 
 ## How to interpret
 

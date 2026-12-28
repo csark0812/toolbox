@@ -8,7 +8,7 @@
     {
       "name": "toolbox",
       "source": "./",
-      "description": "Process skills (code review, council, debugging, taste, swatches and more) with skill-usage telemetry hooks."
+      "description": "Process skills (council, debugging, taste, swatches and more) with skill-usage telemetry hooks."
     },
     {
       "name": "personal",

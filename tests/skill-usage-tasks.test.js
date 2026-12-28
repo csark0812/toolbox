@@ -174,19 +174,19 @@ describe('one row per task', () => {
   })
 
   it('credits a subagent’s skills and tokens to the task that started it', async () => {
-    says('Review my branch')
-    uses('Agent', { prompt: 'review' }, { id: 'agent-call' })
+    says('Fix the CI on my branch')
+    uses('Agent', { prompt: 'fix the CI' }, { id: 'agent-call' })
     answers()
     const folder = join(dir, 'projects', '-work-shop', 's1', 'subagents')
     mkdirSync(folder, { recursive: true })
     writeFileSync(join(folder, 'agent-a.meta.json'), JSON.stringify({ toolUseId: 'agent-call' }))
     const path = join(folder, 'agent-a.jsonl')
-    loads('code-review', { path })
+    loads('babysit-pr', { path })
     answers(path)
     await stop()
     expect(props()[0]).toMatchObject({
       skills: [],
-      subagent_skills: ['code-review'],
+      subagent_skills: ['babysit-pr'],
       missed_skills: [],
       subagents: 1,
       subagent_tokens: 100,
