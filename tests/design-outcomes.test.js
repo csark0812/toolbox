@@ -194,6 +194,13 @@ describe('rounds and answers', () => {
     expect(readFileSync(join(dir, 'design.jsonl'), 'utf8')).not.toContain('secret')
   })
 
+  it('takes the first message after options as the reply, even when the camera ran in between', async () => {
+    await script('shown', 'swatches', { options: 3 })
+    await script('looked', 'taste', { fails: 0 })
+    expect(await say('B')).toContain('--outcome')
+    expect(sent.at(-1).stage).toBe('replied')
+  })
+
   it('ignores messages that a person did not write', async () => {
     await script('shown', 'swatches', { options: 3 })
     expect(await say('<task-notification>done</task-notification>')).toBeNull()

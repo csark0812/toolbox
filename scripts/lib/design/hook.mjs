@@ -31,7 +31,8 @@ function onPrompt(input, { save, work, record }) {
   const text = typedText(input.prompt)
   const latest = work.at(-1)
   if (!text || !latest) return null
-  if (latest.stage === 'shown')
+  const round = work.findLast(({ stage }) => ['shown', 'replied', 'answered'].includes(stage))
+  if (round?.stage === 'shown')
     return {
       events: [save({ stage: 'replied', skill: 'swatches' })],
       note: answerNote(record),
