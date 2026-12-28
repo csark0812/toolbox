@@ -43,7 +43,8 @@ const NOT_CODE =
   /\.(?:md|json|ya?ml|lock|txt|snap|svg|csv)$|(?:^|\/)(?:dist|build|generated|vendor)\//i
 const TEMP = /^(?:\/private)?\/(?:tmp|var\/folders)\//
 const FAILED = /\b[1-9]\d* (?:tests? )?fail(?:ed|ures?|ing)?\b|^FAIL\b|^# fail [1-9]/im
-const REVERT = /\bgit\b[^;&|\n]*\b(?:revert\b|restore\s|reset\s+--hard\b|checkout\s+--\s)/
+const REVERT =
+  /\bgit\b[^;&|\n]*\s(?:revert\b|restore\s(?!--staged)|reset\s+--hard\b(?!\s+(?:origin|upstream)\/)|checkout\s+--\s)/
 
 /** Bench runs, and scripts that start Claude in a temp folder, are not real work. */
 const synthetic = (cwd = '') => isBenchPath(cwd) || TEMP.test(cwd)
@@ -68,16 +69,32 @@ export function opening(record) {
   if (kind !== 'prompt') return null
   const raw = withoutReminders(textOf(record.message?.content))
   const text = typedText(raw)
-  if (text) return { from: 'human', text }
+  // A hook sees a typed command as `/name args`, without the tags a transcript has.
+  const slash = record.recorded && text.match(/^\/([\w:-]+)(?=\s|$)/)?.[1]
+  if (text) return { from: 'human', text, ...(slash ? { slash } : {}) }
   if (/^\s*<pasted_content\b/.test(raw)) return { from: 'human', text: '' }
   return /<(?:coordinator-relay|relay)\b/.test(raw) ? { from: 'agent', text: '' } : null
 }
 
 const answered = (task) => task.records.some((record) => record.type === 'assistant')
 
-function split(records) {
+/**
+ * The tasks of a session. A subagent recorded from hooks belongs to the task it was first seen in,
+ * however long it runs; one of the `earlier` ones belongs to a task before these records.
+ */
+function split(records, earlier = []) {
   const tasks = []
+  const owners = new Map()
   for (const record of records) {
+    if (record.isSidechain) continue
+    if (record.helper) {
+      if (!owners.has(record.helper) && !earlier.includes(record.helper))
+        owners.set(record.helper, tasks.at(-1))
+      owners.get(record.helper)?.records.push(record)
+      continue
+    }
+    // Hooks that ran at once can each have noted the same unseen request.
+    if (record.unseen && tasks.some((task) => task.start.uuid === record.uuid)) continue
     const opened = opening(record)
     if (opened) tasks.push({ ...opened, start: record, records: [] })
     else tasks.at(-1)?.records.push(record)
@@ -133,7 +150,7 @@ function commitsOf(actions, cwd, start, end) {
   const folders = unique(
     actions
       .filter((action) => action.name === 'Bash' && GIT_COMMIT.test(action.args.command))
-      .map((action) => commitFolder(action.args.command, cwd)),
+      .map((action) => commitFolder(action.args.command, action.cwd ?? cwd)),
   )
   return folders
     .map((folder) => commitsBetween(folder, start, end, (path) => !NOT_CODE.test(path)))
@@ -165,7 +182,9 @@ function rowOf(task, { index, next, toolbox, listed, agents }) {
   const helpers = recorded
     ? helpersIn(task.records)
     : agents.filter(({ parent }) => actions.some((action) => action.id === parent))
-  const everyAction = [...actions, ...helpers.flatMap((agent) => agent.actions)]
+  const everyAction = [...actions, ...helpers.flatMap((agent) => agent.actions)].sort(
+    (a, b) => Date.parse(a.at) - Date.parse(b.at),
+  )
 
   const used = skillsIn(actions, toolbox)
   const typed = task.slash && toolbox.has(skillSlug(task.slash)) ? skillSlug(task.slash) : null
@@ -174,12 +193,12 @@ function rowOf(task, { index, next, toolbox, listed, agents }) {
     helpers.flatMap((agent) => agent.actions),
     toolbox,
   )
-  const firstSkill = actions.findIndex((action) => isSkill(action) && !action.isError)
+  const firstSkill = actions.findIndex((action) => skillsIn([action], toolbox).loaded.length)
 
   const builds = commitsOf(everyAction, cwd, Date.parse(at), end)
   const paths = unique([
     ...editedPaths(everyAction),
-    ...builds.flatMap((build) => build.paths.map((path) => join(cwd, path))),
+    ...builds.flatMap((build) => build.paths.map((path) => join(build.root, path))),
   ])
   // Agents often edit with Bash, so the files a commit touched count as edits here too.
   const matched = candidateSkills({
@@ -223,7 +242,7 @@ function rowOf(task, { index, next, toolbox, listed, agents }) {
     edits_before_skill:
       typed || firstSkill === -1 ? null : editedPaths(actions.slice(0, firstSkill)).length,
 
-    tool_calls: actions.length,
+    tool_calls: everyAction.length,
     tool_errors: toolErrors,
     denials: permissionDenials,
     subagents: helpers.length,
@@ -238,7 +257,7 @@ function rowOf(task, { index, next, toolbox, listed, agents }) {
     last_test_passed: tests.length ? !testFailed(tests.at(-1)) : null,
     commits: builds.reduce((sum, build) => sum + build.commits, 0) || commits,
     reverts: everyAction.filter(
-      (action) => action.name === 'Bash' && REVERT.test(action.args.command),
+      (action) => action.name === 'Bash' && !action.isError && REVERT.test(action.args.command),
     ).length,
     pr_created: prCreated,
     interrupted: records.some(
@@ -257,6 +276,12 @@ function rowOf(task, { index, next, toolbox, listed, agents }) {
       .map(({ repo, files }) => ({ repo, files }))
       .sort((a, b) => countOf(b.files) - countOf(a.files)),
   }
+}
+
+/** The person's message right after a task. One that follows another agent's brief judges that. */
+function replyTo(task, opened) {
+  const next = opened[opened.indexOf(task) + 1]
+  return next?.from === 'human' ? next : null
 }
 
 function asked(next, toolbox, skills) {
@@ -282,11 +307,19 @@ const agentsOf = (path, since) =>
  * state to pass next time so a long session is not read again from the top.
  */
 export function readTasks(path, { toolbox, state = null }) {
+  if (state?.skip) return { rows: [], state }
   const from = state && state.offset <= statSync(path).size ? state.offset : 0
   const { records, listed: names } = readTranscript(path, { from })
-  if (synthetic(records.find((record) => record.cwd)?.cwd)) return { rows: [], state: null }
-  const listed = names ? [...toolbox].filter((skill) => names.has(skill)) : (state?.listed ?? null)
-  const opened = split(records)
+  // Judged by where the session started: a real one may later work in a temp folder.
+  if (!from && synthetic(records.find((record) => record.cwd)?.cwd))
+    return { rows: [], state: { skip: true } }
+  const before = from ? state : null
+  const listed =
+    names || before?.listed
+      ? [...toolbox].filter((skill) => names?.has(skill) || before?.listed?.includes(skill))
+      : null
+  const helpers = before?.helpers ?? []
+  const opened = split(records, helpers)
   const tasks = opened.filter(answered)
   if (!tasks.length) return { rows: [], state }
   const agents = agentsOf(path, Date.parse(tasks[0].start.timestamp) || 0)
@@ -294,14 +327,26 @@ export function readTasks(path, { toolbox, state = null }) {
   const rows = tasks.map((task, i) =>
     rowOf(task, {
       index: first + i,
-      next: opened.slice(opened.indexOf(task) + 1).find((later) => later.from === 'human'),
+      next: replyTo(task, opened),
       toolbox,
       listed,
       agents,
     }),
   )
   const reread = rows.at(-REREAD) ?? rows[0]
-  return { rows, state: { offset: reread.offset, index: reread.index, listed } }
+  // Subagents of the tasks that will not be read again.
+  const past = records
+    .filter((record) => record.helper && record.offset < reread.offset)
+    .map((record) => record.helper)
+  return {
+    rows,
+    state: {
+      offset: reread.offset,
+      index: reread.index,
+      listed,
+      helpers: unique([...helpers, ...past]),
+    },
+  }
 }
 
 const parse = (text) => {

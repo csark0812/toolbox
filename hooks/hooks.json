@@ -179,6 +179,15 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_CODE_REMOTE\" ] || node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
+          }
+        ]
       }
     ],
     "SessionEnd": [

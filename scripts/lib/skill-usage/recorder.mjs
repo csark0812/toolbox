@@ -1,9 +1,11 @@
 // Cloud project threads run the agent outside the container that runs the hooks, so there is no
 // transcript to read. This writes a small one from the hook inputs, in the same format, so tasks
-// are read one way everywhere. It has no replies and no token counts.
+// are read one way everywhere. It has no replies and no token counts, and keeps output only from
+// test runs and failed calls.
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha } from './episodes.mjs'
+import { isTest } from './signals.mjs'
 
 const RESULT = 2000
 /** The tool inputs a task row needs; file contents and the rest are dropped. */
@@ -30,7 +32,8 @@ function toolRecords(input) {
     type: 'tool_result',
     tool_use_id: id,
     is_error: failed,
-    content: resultText(input).slice(-RESULT),
+    content:
+      failed || isTest({ name: input.tool_name, args }) ? resultText(input).slice(-RESULT) : '',
   }
   return [
     {
@@ -52,6 +55,7 @@ function recordsOf(input) {
       },
     ]
   if (event === 'PostToolUse' || event === 'PostToolUseFailure') return toolRecords(input)
+  if (event === 'SubagentStart') return [{ type: 'subagent-start' }]
   return event === 'Stop' ? [{ type: 'assistant', message: { content: [] } }] : []
 }
 
@@ -73,13 +77,15 @@ export function recordHook(dir, input, now = Date.now()) {
       type: 'user',
       uuid: input.session_id,
       unseen: true,
+      helper: undefined,
       message: { content: '' },
     })
   mkdirSync(folder, { recursive: true })
   if (records.length)
     appendFileSync(
       path,
-      records.map((record) => `${JSON.stringify({ ...record, ...shared })}\n`).join(''),
+      records.map((record) => `${JSON.stringify({ ...shared, ...record })}\n`).join(''),
+      { mode: 0o600 },
     )
   return path
 }

@@ -10,7 +10,6 @@ const INTERFACE = /\.(?:css|scss|sass|less|html?|tsx|jsx|vue|svelte|astro|swift|
 const NOT_INTERFACE =
   /(?:^|\/)(?:tests?|__tests__|\.swatches|\.taste)\/|\.(?:test|spec|gen|d)\.\w+$/i
 const MAX_LINES = 3000
-const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
 /** A commit older than this was not made by the command that just ran. */
 const FRESH_MS = 2 * 60_000
 /** Days after a build when it is looked for on the default branch. */
@@ -82,40 +81,55 @@ function addedLines(patch, keep) {
   return changed.length ? Object.fromEntries(changed) : null
 }
 
+/** Commits HEAD made between two times, newest first, without merges and those later amended. */
+function madeBetween(folder, start, end) {
+  const entries = (git(folder, 'log', '-g', '--format=%H %ct %gs', 'HEAD') ?? '')
+    .split('\n')
+    .map((line) => line.match(/^(\w+) (\d+) commit\b(?: \((\w+)\))?/))
+    .filter(Boolean)
+    .map(([, commit, time, kind]) => ({ commit, time: Number(time), kind }))
+  return entries
+    .filter((_, i) => entries[i - 1]?.kind !== 'amend')
+    .filter(({ time, kind }) => kind !== 'merge' && time >= Math.floor(start / 1000))
+    .filter(({ time }) => time <= Math.ceil(end / 1000))
+    .map(({ commit }) => commit)
+}
+
 /**
- * The commits made in `folder` between two times, read from the reflog of its HEAD, which each
- * worktree has to itself: `{ commits, repo, files, paths }`, or null when it made none. `files` holds
- * hashes of the lines they added to the files `keep` accepts, together, up to a limit.
+ * What was committed in `folder` between two times: `{ commits, root, repo, files, paths }`, or null
+ * for nothing. Read from the reflog of its HEAD, which each worktree has to itself. `files` holds
+ * hashes of the lines added to the files `keep` accepts and still there after the newest commit to
+ * each file; `paths` are relative to `root`.
  */
 export function commitsBetween(folder, start, end, keep) {
   if (!existsSync(folder)) return null
-  const made = (git(folder, 'log', '-g', '--format=%H %ct %gs', 'HEAD') ?? '')
-    .split('\n')
-    .map((line) => line.match(/^(\w+) (\d+) commit\b/))
-    .filter((match) => match && Number(match[2]) >= Math.floor(start / 1000))
-    .filter((match) => Number(match[2]) <= Math.ceil(end / 1000))
-    .map(([, commit]) => commit)
+  const made = madeBetween(folder, start, end)
   if (!made.length) return null
-  const [last, first] = [made[0], made.at(-1)]
-  const from = git(folder, 'rev-parse', '--verify', '--quiet', `${first}^`)?.trim() || EMPTY_TREE
-  const plain = ['-c', 'core.quotePath=false', 'diff', '--no-ext-diff', '--no-color']
-  const paths = git(folder, ...plain, '--name-only', from, last)
-  const patch = git(
-    folder,
-    ...plain,
-    ...['--unified=0', '--src-prefix=a/', '--dst-prefix=b/', from, last],
-  )
-  let room = MAX_LINES
   const files = {}
-  for (const [path, lines] of Object.entries(addedLines(patch, keep) ?? {})) {
-    if (room) files[path] = [...new Set(lines)].slice(0, room)
-    room -= files[path]?.length ?? 0
+  const newest = new Map()
+  for (const commit of made) {
+    const show = ['-c', 'core.quotePath=false', 'show', '--format=', '--no-ext-diff', '--no-color']
+    const names = git(folder, ...show, '--name-only', commit) ?? ''
+    for (const path of names.split('\n').filter(Boolean))
+      if (!newest.has(path)) newest.set(path, commit)
+    const format = ['--unified=0', '--src-prefix=a/', '--dst-prefix=b/']
+    const added = addedLines(git(folder, ...show, ...format, commit), keep) ?? {}
+    for (const [path, lines] of Object.entries(added))
+      files[path] = [...(files[path] ?? []), ...lines]
+  }
+  let room = MAX_LINES
+  for (const [path, lines] of Object.entries(files)) {
+    const present = hashes(git(folder, 'show', `${newest.get(path)}:${path}`) ?? '')
+    files[path] = [...new Set(lines)].filter((line) => present.has(line)).slice(0, room)
+    room -= files[path].length
+    if (!files[path].length) delete files[path]
   }
   return {
     commits: made.length,
+    root: git(folder, 'rev-parse', '--show-toplevel')?.trim() ?? folder,
     repo: git(folder, 'rev-parse', '--path-format=absolute', '--git-common-dir')?.trim() ?? null,
     files,
-    paths: (paths ?? '').split('\n').filter(Boolean),
+    paths: [...newest.keys()],
   }
 }
 

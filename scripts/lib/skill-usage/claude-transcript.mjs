@@ -3,7 +3,10 @@
 // anything unrecognised is counted, never fatal.
 import { closeSync, openSync, readSync } from 'node:fs'
 
-/** Bench, judge and harness sessions: synthetic work that must never count as real use. */
+/**
+ * Bench, judge and harness sessions: synthetic work that must never count as real use. The hillclimb
+ * runs use `~/.cache/work/<hash>`, a name that does not tell the agent it is being tested.
+ */
 const BENCH_PATH =
   /agent-harness-(?:seal|claude|openai)-|skill-bench-judge-|bench-workspace-|\.agent-test\/executions\/|agent-test-executions|toolbox-bench|\/\.cache\/work\/[0-9a-f]{6,}/
 
@@ -18,7 +21,7 @@ export const skillSlug = (name) => (typeof name === 'string' ? name.replace(/^to
 const CHUNK = 8 << 20
 /** Lines this long are API request dumps, not conversation; they are skipped unparsed. */
 export const MAX_LINE = 16 << 20
-const KEEP = new Set(['user', 'assistant'])
+const KEEP = new Set(['user', 'assistant', 'subagent-start'])
 
 /**
  * Each line of a file as a Buffer with its 1-based number and where it starts, read in chunks (files

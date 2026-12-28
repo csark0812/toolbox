@@ -6,7 +6,7 @@
 
 [Skill usage](skill-usage.md) counts skill calls. This log ties each call to the task it was part of and to how that task ended, and it keeps the tasks that used no skill, because a success rate means nothing without them.
 
-A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`.
+A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`. Bench runs, and sessions that start in a temp folder, are left out.
 
 ## Questions it answers
 
@@ -36,7 +36,7 @@ Sent as `toolbox_task`, with the common properties of the [shared PostHog projec
 | Effort  | `tool_calls`, `tool_errors`, `denials`, `subagents`, `minutes`, `output_tokens`, `total_tokens`, `subagent_tokens`, `files_edited`                                                                     |
 | Outcome | `tests_run`, `tests_failed`, `last_test_passed`, `commits`, `reverts`, `pr_created`, `interrupted`, `compacted`, `reaction` (`correction`, `repeat`, `accept`, `new-topic` or `none`), `reply_minutes` |
 
-`toolbox_task_kept` follows 7 and 30 days after a task with commits: `task_id`, `day`, `kept_share` and `result` (`kept` at 80% or more of its code lines on the default branch, `changed`, or `gone` under 20%).
+`toolbox_task_kept` follows 7 and 30 days after a task with commits: `task_id`, `skills`, `matched_skills`, `day`, `kept_share` and `result` (`kept` at 80% or more of its code lines on the default branch, `changed`, or `gone` under 20%).
 
 No prompt, reply, command, path or project name is sent. On this machine, `~/.toolbox/skill-analytics/tasks.jsonl` also holds the working directory and hashes of committed lines. `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0` stops all sending and keeps the local file.
 
@@ -44,7 +44,7 @@ No prompt, reply, command, path or project name is sent. On this machine, `~/.to
 
 - `Stop` and `SessionEnd` read the transcript from the last two tasks on, so a long session costs little.
 - `SessionStart` makes the `kept` checks.
-- In a cloud session, the agent can run outside the container that runs the hooks, and there is no transcript. There, each prompt and tool call is recorded from its hook into `task-sessions/` and read the same way. These rows have `source: hooks` and no tokens, model or skill versions. The recording holds prompts and commands, stays in the container, and is deleted after a month.
+- In a cloud session, the agent can run outside the container that runs the hooks, and there is no transcript. There, each prompt and tool call is recorded from its hook into `task-sessions/` and read the same way. These rows have `source: hooks` and no tokens, model or skill versions. The recording holds prompts, commands, and the output of test runs and failed calls. It stays in the container and is deleted after a month.
 - `node scripts/skill-usage.mjs tasks --all` goes through every transcript still on the machine, once.
 
 ## Limits
@@ -52,5 +52,8 @@ No prompt, reply, command, path or project name is sent. On this machine, `~/.to
 - `reaction` is a keyword guess. Most replies are `new-topic`, including requests for small changes to the work, so read it with the other outcomes.
 - `matched_skills` uses the same keyword [fingerprints](skill-usage.md#missed-triggers), which cover eight skills. The others have no comparison group.
 - A test run hidden by a pipe counts as failed only when its last lines say so.
+- `reaction` judges the task right before the reply. When an agent's brief came in between, it judges that.
+- Commits come from the folder's own git log, so a commit someone else makes in the same checkout during a task counts as the task's.
+- A send that fails is not repeated until the row changes. `--all` tries each row twice.
 - `kept` needs the clone that made the commit, so a cloud session has none.
 - A cloud call that fails as `Unknown skill` fires no hook, so it is not in `failed_skills` there.

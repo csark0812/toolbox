@@ -182,19 +182,23 @@ export async function runTasks(
   if (hook && deferToPlugin(env)) return null
   const toolbox = toolboxSkills(root)
   const context = {
-    distinctId: distinctId(),
     version: toolboxVersion(root),
     install: installKind(env),
     backfilled: !hook,
     now,
   }
+  const post = (body) => sendToPosthog(body, { fetchImpl })
+  // A backfill sends each row once ever, so it tries twice.
+  const deliver = async (body) => (await post(body)) || (!hook && (await post(body)))
   const send = async (rows, body) => {
     if (!telemetryEnabled(env)) return 0
     let sent = 0
     // A few at a time: a backfill has thousands.
     for (let i = 0; i < rows.length; i += 20) {
-      const bodies = rows.slice(i, i + 20).map((row) => body(row, context))
-      const results = await Promise.all(bodies.map((each) => sendToPosthog(each, { fetchImpl })))
+      const bodies = rows
+        .slice(i, i + 20)
+        .map((row) => body(row, { ...context, distinctId: distinctId() }))
+      const results = await Promise.all(bodies.map(deliver))
       sent += results.filter(Boolean).length
     }
     return sent
@@ -216,8 +220,9 @@ export async function runTasks(
       return kept
     }
     const transcript = existsSync(input.transcript_path ?? '')
+    if (!transcript && !env.CLAUDE_CODE_REMOTE) return null
     const path = transcript ? input.transcript_path : recordHook(dir, input, now)
-    if (/^PostToolUse/.test(input.hook_event_name)) return []
+    if (/^(?:PostToolUse|SubagentStart)/.test(input.hook_event_name)) return []
     const rows = saveTasks(dir, path, { toolbox })
     await send(rows, taskBody)
     return rows

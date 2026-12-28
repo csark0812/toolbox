@@ -3,7 +3,9 @@
 
 const TEST_COMMAND =
   /\b(?:npm (?:run )?test|npm run check|npx vitest|vitest|jest|pytest|go test|cargo test|(?:pnpm|yarn|bun) (?:run )?test|node --test|xcodebuild test|swift test)\b/
-export const GIT_COMMIT = /\bgit\b[^;&|\n]*\bcommit\b/
+/** `git commit`, with any options git takes before the subcommand (`-C <dir>`, `-c a.b="c d"`). */
+export const GIT_COMMIT =
+  /\bgit(?:\s+(?:-[cC]\s+)?(?:-[\w-]+(?:=\S+)?|(?<=-[cC]\s+)(?:[^\s"']|"[^"]*"|'[^']*')+))*\s+commit(?![\w-])/
 export const CORRECTION =
   /^(?:no\b|nope\b|wrong\b|that'?s (?:not|wrong)|actually\b|instead\b|you (?:didn'?t|forgot|missed|broke)|why did you|stop\b|don'?t\b|do not\b|revert\b|undo\b|still\b)|\b(?:not what i|that'?s wrong|is still (?:broken|wrong)|are still)\b/i
 const ACCEPT =

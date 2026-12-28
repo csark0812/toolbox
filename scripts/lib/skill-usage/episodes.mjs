@@ -48,7 +48,8 @@ export function splitTurns(records, { sidechain = false } = {}) {
 
 /**
  * Tool calls in order, each with whether its result was an error and a short result. `whole` keeps
- * arguments uncut and the end of the result, where a test run says how it went.
+ * arguments uncut and the end of the result, where a test run says how it went, and adds the time
+ * and folder of each call.
  */
 export function actionsOf(records, { whole = false } = {}) {
   const results = new Map()
@@ -70,6 +71,7 @@ export function actionsOf(records, { whole = false } = {}) {
             isError: Boolean(result?.is_error),
             result: whole ? resultText.slice(-2000) : clip(resultText, CLIP.result),
             line: record.line,
+            ...(whole ? { at: record.timestamp, cwd: record.cwd } : {}),
           })
         }
   return actions
