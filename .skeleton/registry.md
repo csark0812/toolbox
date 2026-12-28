@@ -31,7 +31,6 @@
 | code-review              | [code-review/SKILL.md](../code-review/SKILL.md)                           |
 | review-walkthrough       | [review-walkthrough/SKILL.md](../review-walkthrough/SKILL.md)             |
 | grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
-| css-craft                | [css-craft/SKILL.md](../css-craft/SKILL.md)                               |
 | evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |
 | tdd                      | [tdd/SKILL.md](../tdd/SKILL.md)                                           |
 | handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |

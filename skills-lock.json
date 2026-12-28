@@ -109,12 +109,6 @@
       "skillPath": "workflow/SKILL.md",
       "computedHash": "92d72563c2205a8898ce2140a5e1dd0d2668d1866fd14d0e125b8221e5907805"
     },
-    "css-craft": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "css-craft/SKILL.md",
-      "computedHash": "2ed514e0b4682eda72ac727a0ace5ec62f5bc0bdac8cf01f675b32cc12e6ac95"
-    },
     "hillclimb": {
       "source": "csark0812/toolbox",
       "sourceType": "github",

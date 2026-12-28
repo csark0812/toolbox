@@ -28,11 +28,6 @@ export const FINGERPRINTS = {
       )
     return ui.length >= 3 || (words && ui.length >= 1) || ui.some((file) => PAGE_FILE.test(file))
   },
-  'css-craft': (task) =>
-    edits(task).some((file) => /\.(?:css|scss)$/.test(file)) &&
-    /\b(?:colou?r|dark mode|contrast|focus|overflow|sideways|scroll|align|spacing|padding|margin|unreadable|hidden behind|z-index|css)\b/i.test(
-      task.prompt,
-    ),
   'evidence-based-debugging': (task) =>
     sourceEdits(task).length > 0 &&
     /\b(?:bug|broken|wrong|error|crash(?:es|ed)?|fail(?:s|ing|ed)?|doesn'?t work|not working|regression|exception|twice|duplicate)\b/i.test(

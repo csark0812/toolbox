@@ -173,11 +173,11 @@ describe('skill usage judge filter', () => {
     const { forSkill } = await import('../scripts/skill-usage.mjs')
     const data = {
       episodes: [{ skill: 'taste' }, { skill: 'grill' }],
-      candidates: [{ candidates: ['taste', 'css-craft'] }, { candidates: ['tdd'] }],
+      candidates: [{ candidates: ['taste', 'swatches'] }, { candidates: ['tdd'] }],
     }
     expect(forSkill(data, 'taste')).toEqual({
       episodes: [{ skill: 'taste' }],
-      candidates: [{ candidates: ['taste', 'css-craft'] }],
+      candidates: [{ candidates: ['taste', 'swatches'] }],
     })
     expect(forSkill(data, null)).toEqual(data)
   })

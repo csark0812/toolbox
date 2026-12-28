@@ -141,11 +141,11 @@ describe('one row per task', () => {
   it('counts a typed skill, and one typed right after a task that went without it', async () => {
     says('Tidy the header')
     answers()
-    says('<command-name>/toolbox:css-craft</command-name><command-args>the header</command-args>')
+    says('<command-name>/toolbox:taste</command-name><command-args>the header</command-args>')
     answers()
     await stop()
-    expect(props()[0]).toMatchObject({ skills: [], asked_after: 'css-craft' })
-    expect(props()[1]).toMatchObject({ skills: ['css-craft'], typed_skill: 'css-craft' })
+    expect(props()[0]).toMatchObject({ skills: [], asked_after: 'taste' })
+    expect(props()[1]).toMatchObject({ skills: ['taste'], typed_skill: 'taste' })
   })
 
   it('keeps notifications and CI events inside the task, and starts one at a brief', async () => {
@@ -430,11 +430,11 @@ describe('a cloud session with no transcript', () => {
   it('knows a typed skill, and the task before that went without it', async () => {
     await cloud('UserPromptSubmit', { prompt: 'Tidy the header', prompt_id: 'p1' })
     await cloud('Stop')
-    await cloud('UserPromptSubmit', { prompt: '/toolbox:css-craft the header', prompt_id: 'p2' })
+    await cloud('UserPromptSubmit', { prompt: '/toolbox:taste the header', prompt_id: 'p2' })
     await cloud('Stop')
     expect(newest()).toMatchObject([
-      { asked_after: 'css-craft' },
-      { skills: ['css-craft'], typed_skill: 'css-craft' },
+      { asked_after: 'taste' },
+      { skills: ['taste'], typed_skill: 'taste' },
     ])
   })
 

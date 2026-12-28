@@ -10,7 +10,6 @@ export const SKILLS = [
     optional: [],
   },
   { slug: 'grill', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'css-craft', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'taste', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'swatches', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
