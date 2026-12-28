@@ -358,6 +358,22 @@ describe('logging and sending', () => {
     expect(loadTasks(dir)).toMatchObject([full])
   })
 
+  it('marks a request a script made, and leaves out its calls that use no tool', async () => {
+    const asks = (content) =>
+      line({ type: 'user', entrypoint: 'sdk-cli', message: { content } }, transcript)
+    asks('Write a title for this change')
+    answers()
+    await stop()
+    expect(sent).toEqual([])
+    asks('The page crashes with an error, fix the failing test')
+    uses('Edit', { file_path: '/work/shop/a.js' })
+    answers()
+    await stop()
+    expect(props()).toMatchObject([
+      { from: 'script', task_index: 1, files_edited: 1, matched_skills: [], missed_skills: [] },
+    ])
+  })
+
   it('never replaces a logged task with a copy that was cut short', async () => {
     says('one')
     answers()

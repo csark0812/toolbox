@@ -50,8 +50,9 @@ const REVERT =
 const synthetic = (cwd = '') => isBenchPath(cwd) || TEMP.test(cwd)
 
 /**
- * `{ from, text }` when a record opens a task, else null. `from` is `human`, `agent`, or `unknown`
- * when the request came before the hooks did.
+ * `{ from, text }` when a record opens a task, else null. `from` is `human`, `agent`, `script` for a
+ * program that ran `claude -p`, or `unknown` when the request came before the hooks did. A program
+ * wraps the request in its own instructions, so its words say nothing about which skills fit.
  */
 export function opening(record) {
   if (record.type !== 'user' || record.isSidechain) return null
@@ -67,6 +68,7 @@ export function opening(record) {
     }
   }
   if (kind !== 'prompt') return null
+  if (record.entrypoint === 'sdk-cli') return { from: 'script', text: '' }
   const raw = withoutReminders(textOf(record.message?.content))
   const text = typedText(raw)
   // A hook sees a typed command as `/name args`, without the tags a transcript has.
@@ -339,7 +341,8 @@ export function readTasks(path, { toolbox, state = null }) {
     .filter((record) => record.helper && record.offset < reread.offset)
     .map((record) => record.helper)
   return {
-    rows,
+    // A script's request that used no tool is a helper call, such as one that writes a title.
+    rows: rows.filter((row) => row.from !== 'script' || row.tool_calls),
     state: {
       offset: reread.offset,
       index: reread.index,

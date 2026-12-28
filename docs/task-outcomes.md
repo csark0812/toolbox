@@ -6,7 +6,7 @@
 
 [Skill usage](skill-usage.md) counts skill calls. This log ties each call to the task it was part of and to how that task ended, and it keeps the tasks that used no skill, because a success rate means nothing without them.
 
-A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`. Bench runs, and sessions that start in a temp folder, are left out.
+A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`. So does a request from a program that runs `claude -p`, such as the PostPrint dock, marked `from: script`. Its text mixes the request with the program's own instructions, so it is not matched against skills, and a call that used no tool is left out. Bench runs, and sessions that start in a temp folder, are left out.
 
 ## Questions it answers
 
