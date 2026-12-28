@@ -37,7 +37,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
-| **probe**                    | Primary-evidence verdict on a specific hunch or claim                                                                                                            |
+| **probe**                    | Tests a stated reason or claim before acting on it                                                                                                               |
 | **tdd**                      | Test-first build at agreed public seams — red-green on a **Slice**                                                                                               |
 | **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                                  |
 | **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |

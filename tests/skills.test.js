@@ -441,7 +441,7 @@ describe('toolbox skill SSOT', () => {
     const walkthrough = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
     const refactor = readFileSync(join(root, 'refactor-companion/SKILL.md'), 'utf8')
 
-    expect(probe).toMatch(/Otherwise perform the same reads serially/)
+    expect(probe).toMatch(/otherwise say what was tried and ask one specific question/)
     expect(walkthrough).toMatch(/Source rules → \[source-binding\.md\]/)
     expect(walkthrough).not.toMatch(/code-review surface adapters/)
     expect(refactor).toMatch(/core workflow remains complete without companion skills/)

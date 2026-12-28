@@ -101,7 +101,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Process      | taste                    | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
 | Process      | swatches                 | Choose a look from 2-4 rendered options side by side; records each pick                         |
 | Process      | evidence-based-debugging | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
-| Process      | probe                    | Cited verdict on a specific hunch or claim                                                      |
+| Process      | probe                    | Tests a stated reason or claim before acting                                                    |
 | Process      | tdd                      | Test-first build at agreed public seams                                                         |
 | Process      | refactor-companion       | Preserve a target design through evidence-led, proven refactor slices                           |
 | Process      | branch-status            | Map unique-ahead branches, stacks, and stale work                                               |
