@@ -96,7 +96,6 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | review-walkthrough       | Explain a bounded change through the smallest useful causal story                               |
 | Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
-| Process      | css-craft                | Focused CSS diagnosis, technique choice, and browser-aware proof                                |
 | Process      | taste                    | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
 | Process      | swatches                 | Choose a look from 2-4 rendered options side by side; records each pick                         |
 | Process      | evidence-based-debugging | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |

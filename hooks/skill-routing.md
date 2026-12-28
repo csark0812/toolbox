@@ -5,7 +5,6 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - evidence-based-debugging: a bug, error, crash, failing test or wrong output to fix
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)
 - refactor-companion: rename, move, merge, tidy, replace or migrate with output unchanged
-- css-craft: something on a page looks wrong and CSS fixes it
 - taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
 - swatches: show 2-4 options for how something looks, moves or reads
 - review-walkthrough: explain what a diff, commit, branch or PR changed or adds, and why

@@ -32,7 +32,6 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **review-walkthrough**       | Explain a bound code change through the smallest useful causal story; stay read-only and separate formal review.                                                 |
 | **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
-| **css-craft**                | Focused CSS diagnosis, browser-aware technique choice, and rendered verification                                                                                 |
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
