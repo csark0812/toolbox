@@ -51,7 +51,7 @@ No prompt, reply, command, path or project name is sent. On this machine, `~/.to
 ## Limits
 
 - `reaction` is a keyword guess. Most replies are `new-topic`, including requests for small changes to the work, so read it with the other outcomes.
-- `matched_skills` uses the same keyword [fingerprints](skill-usage.md#missed-triggers), which cover eight skills. The others have no comparison group.
+- `matched_skills` uses the same keyword [fingerprints](skill-usage.md#missed-triggers), which cover seven skills. The others have no comparison group.
 - A test run hidden by a pipe counts as failed only when its last lines say so.
 - `reaction` judges the task right before the reply. When an agent's brief came in between, it judges that.
 - Commits come from the folder's own git log, so a commit someone else makes in the same checkout during a task counts as the task's.
