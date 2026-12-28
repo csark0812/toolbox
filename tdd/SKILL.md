@@ -19,7 +19,7 @@ Use this for new or changed behaviour. Write the code as you normally would. Thi
 
 ## Steps
 
-1. Before you edit an existing function or command, list what it does today that no test checks: what it saves and in exactly what format, its exit codes, what goes to stdout and stderr, its defaults, its order, what it accepts and refuses. Add a test for each and run them on the untouched code, where they must pass. Leave out what the request changes, and report a bug instead of writing a test that expects it.
+1. Before you edit, read every file you will change, line by line, as it is today. For each default, fallback, condition, limit, sort, filter, pattern and error path, and for what it saves and prints, its exit codes and what goes to stdout and stderr, name the test that would fail if that piece were gone. Where there is none, add one, and run them on the untouched code, where they must pass. Leave out what the request changes, and report a bug instead of writing a test that expects it.
 2. Write the tests for the new behaviour, at the public functions and commands the request names, and run them once to see them fail. Then write the code.
 3. Give each rule its own named test, with an expected value worked out by hand from the request, not from the code you wrote. Don't mock the repository's own modules.
 4. Test both sides of every limit (last allowed, first refused), ties in every sort, each option left out, and old behaviour that must stay the same. For sums, dates and constants, use an example far enough out that a slightly wrong number shows: many days, several items, a month end.
