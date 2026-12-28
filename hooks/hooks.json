@@ -26,6 +26,15 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -90,6 +99,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_CODE_REMOTE\" ] || node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [
@@ -110,6 +128,15 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/feedback.mjs\" hook",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_CODE_REMOTE\" ] || node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
           }
         ]
       }
@@ -152,6 +179,15 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_CODE_REMOTE\" ] || node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -160,6 +196,15 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" archive --hook",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
             "async": true
           }
         ]
@@ -181,6 +226,26 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/design.mjs\" hook",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_CODE_REMOTE\" ] || node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-usage.mjs\" tasks --hook",
+            "async": true
           }
         ]
       }

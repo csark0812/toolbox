@@ -174,11 +174,11 @@ export function saveState(dir, session, agent, state) {
   renameSync(temporary, path)
 }
 
-/** Remove counters of sessions idle for a month. */
-export function pruneStates(dir, { now = Date.now() } = {}) {
-  if (!existsSync(stateDir(dir))) return
-  for (const name of readdirSync(stateDir(dir))) {
-    const path = join(stateDir(dir), name)
+/** Remove the state of sessions idle for a month: feedback counters, or another `folder`'s files. */
+export function pruneStates(dir, { now = Date.now(), folder = stateDir(dir) } = {}) {
+  if (!existsSync(folder)) return
+  for (const name of readdirSync(folder)) {
+    const path = join(folder, name)
     if (now - statSync(path).mtimeMs > STATE_DAYS * 86_400_000) rmSync(path, { force: true })
   }
 }

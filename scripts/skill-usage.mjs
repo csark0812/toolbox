@@ -6,6 +6,8 @@
 //   node scripts/skill-usage.mjs judge [--limit 20] [--missed 10] [--skill <slug>]
 //   node scripts/skill-usage.mjs report
 //   node scripts/skill-usage.mjs all
+//   node scripts/skill-usage.mjs tasks --hook   (Claude Code hook: log and send this session's tasks)
+//   node scripts/skill-usage.mjs tasks --all    (every transcript on this machine, once)
 //   node scripts/skill-usage.mjs event --hook   (Claude Code hook: log one skill event from stdin)
 //
 // Data lives in ~/.toolbox/skill-analytics (TOOLBOX_ANALYTICS_DIR overrides it), never in the repo.
@@ -16,8 +18,10 @@ import {
   analyticsDir,
   archiveAll,
   claudeProjectsDir,
+  listTranscripts,
   loadArchived,
   skillVersions,
+  subagentOf,
   toolboxSkills,
   uniqueEpisodes,
 } from './lib/skill-usage/archive.mjs'
@@ -36,6 +40,9 @@ import {
   telemetryEnabled,
   toolboxVersion,
 } from './lib/skill-usage/posthog.mjs'
+import { pruneStates } from './lib/feedback/store.mjs'
+import { recordHook } from './lib/skill-usage/recorder.mjs'
+import { checkKept, keptBody, saveTasks, taskBody } from './lib/skill-usage/tasks.mjs'
 import { buildReport, renderReport } from './lib/skill-usage/report.mjs'
 
 // judge.mjs needs the `yaml` dependency. Hooks run from the plugin cache, which has no
@@ -151,6 +158,79 @@ export async function runEvent(
   return event
 }
 
+/**
+ * Log and send task rows. `--hook` reads a hook input on stdin: a session start checks whether the
+ * code of earlier tasks lasted, any other event saves that session's new and changed tasks. `--all`
+ * goes through every transcript. Quiet on every failure: a hook must not break a session.
+ */
+export async function runTasks(
+  args,
+  {
+    dir = analyticsDir(),
+    projectsDir = claudeProjectsDir(),
+    stdin = () => readFileSync(0, 'utf8'),
+    env = process.env,
+    fetchImpl = globalThis.fetch,
+    now = Date.now(),
+  } = {},
+) {
+  const hook = args.includes('--hook')
+  if (!hook && !args.includes('--all')) {
+    console.error('tasks: use --hook, with a Claude Code hook input on stdin, or --all.')
+    return null
+  }
+  if (hook && deferToPlugin(env)) return null
+  const toolbox = toolboxSkills(root)
+  const context = {
+    version: toolboxVersion(root),
+    install: installKind(env),
+    backfilled: !hook,
+    now,
+  }
+  const post = (body) => sendToPosthog(body, { fetchImpl })
+  // A backfill sends each row once ever, so it tries twice.
+  const deliver = async (body) => (await post(body)) || (!hook && (await post(body)))
+  const send = async (rows, body) => {
+    if (!telemetryEnabled(env)) return 0
+    let sent = 0
+    // A few at a time: a backfill has thousands.
+    for (let i = 0; i < rows.length; i += 20) {
+      const bodies = rows
+        .slice(i, i + 20)
+        .map((row) => body(row, { ...context, distinctId: distinctId() }))
+      const results = await Promise.all(bodies.map(deliver))
+      sent += results.filter(Boolean).length
+    }
+    return sent
+  }
+  if (!hook) {
+    const rows = listTranscripts(projectsDir)
+      .filter((path) => !subagentOf(path))
+      .flatMap((path) => saveTasks(dir, path, { toolbox }))
+    const sent = await send(rows, taskBody)
+    console.log(`tasks: ${rows.length} new or changed, ${sent} sent. Data: ${dir}`)
+    return rows
+  }
+  try {
+    const input = JSON.parse(stdin())
+    if (input.hook_event_name === 'SessionStart') {
+      const kept = checkKept(dir, now)
+      pruneStates(dir, { now, folder: join(dir, 'task-sessions') })
+      await send(kept, keptBody)
+      return kept
+    }
+    const transcript = existsSync(input.transcript_path ?? '')
+    if (!transcript && !env.CLAUDE_CODE_REMOTE) return null
+    const path = transcript ? input.transcript_path : recordHook(dir, input, now)
+    if (/^(?:PostToolUse|SubagentStart)/.test(input.hook_event_name)) return []
+    const rows = saveTasks(dir, path, { toolbox })
+    await send(rows, taskBody)
+    return rows
+  } catch {
+    return null
+  }
+}
+
 export async function runReport(args, { dir = analyticsDir() } = {}) {
   const { loadJudgments } = await judgeModule()
   mkdirSync(dir, { recursive: true })
@@ -185,7 +265,7 @@ export function invokedDirectly(argv1, moduleUrl) {
 }
 
 const COMMANDS = { archive: runArchive, judge: runJudge, report: runReport }
-const EXTRA = { event: runEvent }
+const EXTRA = { event: runEvent, tasks: runTasks }
 
 if (invokedDirectly(process.argv[1], import.meta.url)) {
   const [command = 'all', ...args] = process.argv.slice(2)

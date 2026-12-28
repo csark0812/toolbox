@@ -28,7 +28,7 @@ pre-commit install
 ## Layout
 
 - Flat skills: `<slug>/SKILL.md` (for example `council/SKILL.md`)
-- Claude Code plugin: `.claude-plugin/plugin.json` (all flat skills) and `hooks/hooks.json` (skill-usage and feedback hooks); see [docs/claude-plugin.md](docs/claude-plugin.md)
+- Claude Code plugin: `.claude-plugin/plugin.json` (all flat skills) and `hooks/hooks.json` (skill usage, task outcome, feedback and design hooks); see [docs/claude-plugin.md](docs/claude-plugin.md)
 - Shared module: `src/expected-skills.ts` (canonical composition metadata — `npm run typecheck`)
 - Tests: `tests/`
 - Agent conformance suites: `agent-suites/` (`npm run agent:test`)
@@ -42,17 +42,18 @@ Treat skills as adjacent, independently complete roles. Descriptions route by us
 
 ## Validation
 
-| Change                            | Run                                                                               |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| Hub docs (`README.md`, `docs/**`) | `npm run validate:changed -- <path>`                                              |
-| Ambient shared refs               | Edit `references/`. Skill bodies already point at raw GitHub URLs on `main`       |
-| Skill bodies / unsure             | `npm run check` (or `npm test` / `audit:skills` + `validate:ci`)                  |
-| Agent suite scenarios             | `npm run agent:test` (offline discovery and claim mapping)                        |
-| Does a skill beat its baseline?   | `npm run bench:skill:quick`, then `npm run bench:skill` (see docs/skill-bench.md) |
-| How do skills do in real use?     | `npm run usage` (see docs/skill-usage.md; data stays in `~/.toolbox`)             |
-| What has the user disliked?       | `npm run feedback -- list` (see docs/feedback.md; data stays in `~/.toolbox`)     |
-| Style (md/yaml)                   | `npm run lint` + `npm run format:check`                                           |
-| Shared `src/` TypeScript          | `npm run typecheck`                                                               |
+| Change                                 | Run                                                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| Hub docs (`README.md`, `docs/**`)      | `npm run validate:changed -- <path>`                                              |
+| Ambient shared refs                    | Edit `references/`. Skill bodies already point at raw GitHub URLs on `main`       |
+| Skill bodies / unsure                  | `npm run check` (or `npm test` / `audit:skills` + `validate:ci`)                  |
+| Agent suite scenarios                  | `npm run agent:test` (offline discovery and claim mapping)                        |
+| Does a skill beat its baseline?        | `npm run bench:skill:quick`, then `npm run bench:skill` (see docs/skill-bench.md) |
+| How do skills do in real use?          | `npm run usage` (see docs/skill-usage.md; data stays in `~/.toolbox`)             |
+| Does a skill help, or overlap another? | PostHog view `toolbox_tasks` (see docs/task-outcomes.md)                          |
+| What has the user disliked?            | `npm run feedback -- list` (see docs/feedback.md; data stays in `~/.toolbox`)     |
+| Style (md/yaml)                        | `npm run lint` + `npm run format:check`                                           |
+| Shared `src/` TypeScript               | `npm run typecheck`                                                               |
 
 `validate:changed` on skill paths runs the whole `audit skills` (path-scoped only with `--base`). Skill-body rules are global. Use `npm test` or `npm run check` for skill edits. Pre-commit runs `npm test` so local hooks match the skill gate.
 

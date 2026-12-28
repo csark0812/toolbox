@@ -3,9 +3,12 @@
 // anything unrecognised is counted, never fatal.
 import { closeSync, openSync, readSync } from 'node:fs'
 
-/** Bench, judge and harness sessions: synthetic work that must never count as real use. */
+/**
+ * Bench, judge and harness sessions: synthetic work that must never count as real use. The hillclimb
+ * runs use `~/.cache/work/<hash>`, a name that does not tell the agent it is being tested.
+ */
 const BENCH_PATH =
-  /agent-harness-(?:seal|claude|openai)-|skill-bench-judge-|bench-workspace-|\.agent-test\/executions\/|agent-test-executions|toolbox-bench/
+  /agent-harness-(?:seal|claude|openai)-|skill-bench-judge-|bench-workspace-|\.agent-test\/executions\/|agent-test-executions|toolbox-bench|\/\.cache\/work\/[0-9a-f]{6,}/
 
 export const isBenchPath = (text = '') => BENCH_PATH.test(text)
 
@@ -18,18 +21,23 @@ export const skillSlug = (name) => (typeof name === 'string' ? name.replace(/^to
 const CHUNK = 8 << 20
 /** Lines this long are API request dumps, not conversation; they are skipped unparsed. */
 export const MAX_LINE = 16 << 20
-const KEEP = new Set(['user', 'assistant'])
+const KEEP = new Set(['user', 'assistant', 'subagent-start'])
 
-/** Each line of a file as a Buffer with its 1-based number, read in chunks (files can pass 1 GB). */
-function* lines(path) {
+/**
+ * Each line of a file as a Buffer with its 1-based number and where it starts, read in chunks (files
+ * can pass 1 GB). `from` starts at that byte, which must begin a line; numbers then count from there.
+ */
+function* lines(path, from = 0) {
   const fd = openSync(path, 'r')
   const chunk = Buffer.alloc(CHUNK)
   let parts = []
   let size = 0
   let number = 1
   let oversized = false
+  let offset = from
+  let position = from
   try {
-    for (let read; (read = readSync(fd, chunk, 0, CHUNK, null)) > 0;) {
+    for (let read; (read = readSync(fd, chunk, 0, CHUNK, position)) > 0; position += read) {
       let start = 0
       for (
         let end = chunk.indexOf(10, start);
@@ -37,7 +45,8 @@ function* lines(path) {
         end = chunk.indexOf(10, start)
       ) {
         if (!oversized) parts.push(Buffer.from(chunk.subarray(start, end)))
-        yield { number: number++, buffer: oversized ? null : Buffer.concat(parts) }
+        yield { number: number++, offset, buffer: oversized ? null : Buffer.concat(parts) }
+        offset = position + end + 1
         parts = []
         size = 0
         oversized = false
@@ -51,7 +60,8 @@ function* lines(path) {
         } else parts.push(Buffer.from(chunk.subarray(start, read)))
       }
     }
-    if (parts.length || oversized) yield { number, buffer: oversized ? null : Buffer.concat(parts) }
+    if (parts.length || oversized)
+      yield { number, offset, buffer: oversized ? null : Buffer.concat(parts) }
   } finally {
     closeSync(fd)
   }
@@ -60,16 +70,16 @@ function* lines(path) {
 /**
  * The user and assistant records with their 1-based line numbers, plus the skill names Claude Code
  * listed to the model in the session. Other record types (API dumps, titles, snapshots) are
- * dropped. Unparsable lines are counted, oversized ones skipped.
+ * dropped. Unparsable lines are counted, oversized ones skipped. `from` skips to a record's `offset`.
  */
-export function readTranscript(path) {
+export function readTranscript(path, { from = 0 } = {}) {
   const records = []
   const listed = new Set()
   const shortened = new Set()
   let listings = 0
   let unparsable = 0
   let oversized = 0
-  for (const { number, buffer } of lines(path)) {
+  for (const { number, offset, buffer } of lines(path, from)) {
     if (!buffer) {
       oversized++
       continue
@@ -77,7 +87,7 @@ export function readTranscript(path) {
     if (!buffer.length || buffer.toString('utf8', 0, 1).trim() === '') continue
     try {
       const record = JSON.parse(buffer.toString('utf8'))
-      if (KEEP.has(record.type)) records.push({ ...record, line: number })
+      if (KEEP.has(record.type)) records.push({ ...record, line: number, offset })
       else if (record.attachment?.type === 'skill_listing') {
         listings++
         const listing = skillListing(record.attachment.content)
