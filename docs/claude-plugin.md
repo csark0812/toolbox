@@ -6,11 +6,11 @@
 
 This repository is a Claude Code plugin and the `csark0812` plugin marketplace. It is also a Cursor plugin (`.cursor-plugin/`), with skills only; see [Cursor](#cursor). Its Cursor marketplace also lists a Cursor `skeleton` plugin; see [Skeleton in Cursor](#skeleton-in-cursor). The Claude Code marketplace lists three plugins:
 
-| Plugin     | Source                                 | What it installs                                                                                                                                                                                            |
-| ---------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolbox`  | This repository                        | All flat skills as `toolbox:<skill>`, the [skill-usage](skill-usage.md) and [feedback](feedback.md) hooks, a [skill-routing](#skill-routing) `SessionStart` hook, and a [Bash output cap](#bash-output-cap) |
-| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                                                                                      |
-| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md`                                                                     |
+| Plugin     | Source                                 | What it installs                                                                                                                                                                                                                                  |
+| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `toolbox`  | This repository                        | All flat skills as `toolbox:<skill>`, the [skill-usage](skill-usage.md), [feedback](feedback.md) and [design outcome](design-outcomes.md) hooks, a [skill-routing](#skill-routing) `SessionStart` hook, and a [Bash output cap](#bash-output-cap) |
+| `personal` | `csark0812/personal-toolbox` (private) | The `voice` and `refine` skills. Needs GitHub access to that repository on the machine                                                                                                                                                            |
+| `skeleton` | `plugin/` in `csark0812/skeleton`      | A `SessionEnd` hook that sends Skeleton's `skeleton_session` event: session tokens and Skeleton use. See Skeleton's `docs/telemetry.md`                                                                                                           |
 
 ```bash
 claude plugin marketplace add csark0812/toolbox

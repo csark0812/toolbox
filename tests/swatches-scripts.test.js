@@ -47,6 +47,8 @@ beforeEach(() => {
     SWATCHES_RETROS: join(dir, 'retros-all.md'),
     TASTE_PROFILE: join(dir, 'profile.md'),
     CHROME_PATH: chrome ?? '',
+    TOOLBOX_ANALYTICS_DIR: join(dir, 'analytics'),
+    TOOLBOX_TELEMETRY: '0',
   }
 })
 // A headless Chrome the scripts start can still be writing into the round as it exits, so the

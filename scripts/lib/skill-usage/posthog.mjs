@@ -1,5 +1,6 @@
 // Sends toolbox events to the shared "AI Tooling" PostHog project, so skill use can be charted
-// across machines next to Skeleton's own events. Feedback events are built in ../feedback/store.mjs.
+// across machines next to Skeleton's own events. Feedback events are built in ../feedback/store.mjs,
+// design events in ../design/log.mjs.
 //
 // What leaves the machine for a skill call: the toolbox skill name, how it was called (main session, subagent or
 // typed), the subagent type, the toolbox commit and a hashed session id. Never prompts, args,
@@ -63,6 +64,12 @@ export function toolboxVersion(root) {
 
 /** How this copy of toolbox runs: `plugin` from the Claude Code plugin cache, else `clone`. */
 export const installKind = (env = process.env) => (env.CLAUDE_PLUGIN_ROOT ? 'plugin' : 'clone')
+
+/**
+ * The same for a script Claude runs from Bash, where CLAUDE_PLUGIN_ROOT is unset, so its path tells.
+ */
+export const installOf = (script, env = process.env) =>
+  /\/plugins?[/_]/.test(script) ? 'plugin' : installKind(env)
 
 /**
  * True when a hook runs from a clone (hand-added to settings.json) while the toolbox plugin is

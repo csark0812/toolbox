@@ -32,7 +32,7 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path'
-import { logPath, matchesDrop, readEntries, readLog, status } from './record.mjs'
+import { logPath, matchesDrop, readEntries, readLog, status, track } from './record.mjs'
 
 const args = process.argv.slice(2)
 const option = (name, fallback) => {
@@ -592,4 +592,11 @@ for (const { set, sheet, film } of written) {
 console.log(
   `for the user: ${join(root, 'index.html')}${live ? ' (live frames)' : ' (photographs embedded)'}`,
 )
+await track('shown', {
+  options: count,
+  sets: sets.length,
+  warnings,
+  in_app: Boolean(option('urls')),
+  motion,
+})
 finish(0)

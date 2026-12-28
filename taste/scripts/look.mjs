@@ -24,6 +24,16 @@ import {
 import { homedir } from 'node:os'
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path'
 
+/** Log this look to the toolbox design log, when this copy of the skill came with one. */
+async function track(values) {
+  try {
+    const { trackDesign } = await import(new URL('../../scripts/design.mjs', import.meta.url))
+    await trackDesign('looked', 'taste', values)
+  } catch {
+    // The skill is installed without the toolbox scripts.
+  }
+}
+
 const args = process.argv.slice(2)
 const option = (name, fallback) => {
   const index = args.indexOf(`--${name}`)
@@ -754,6 +764,12 @@ try {
       ? `${problems} FAIL(s). Fix them, then run this again.`
       : 'No FAILs measured. Now open the "look" picture and critique it.',
   )
+  await track({
+    fails: problems,
+    warnings: report.filter((line) => line.trim().startsWith('WARN')).length,
+    in_app: /^https?:/.test(target),
+    motion,
+  })
   finish(problems ? 1 : 0)
 } catch (error) {
   console.error(error)
