@@ -3,7 +3,6 @@ Toolbox skills are installed (names may show as `toolbox:<name>`). Before starti
 When you brief another agent or thread, make the brief's first line `Load toolbox:<skill> first`, naming the line below that fits its task, if one does.
 
 - evidence-based-debugging: a bug, error, crash, failing test or wrong output to fix
-- probe: is a claim, number or output right, or why something happens; explain, no fix
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)
 - refactor-companion: rename, move, merge, tidy, replace or migrate with output unchanged
 - css-craft: something on a page looks wrong and CSS fixes it

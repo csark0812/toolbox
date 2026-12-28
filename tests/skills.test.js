@@ -104,12 +104,10 @@ describe('toolbox skill SSOT', () => {
     expect(modes).toMatch(/Do not ask about a fact the repository can answer/)
   })
 
-  it('debugging and probe stop after two failed tries', () => {
-    for (const slug of ['evidence-based-debugging', 'probe']) {
-      const body = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
-      expect(body).toMatch(/Stop after two failed tries/)
-      expect(body).toMatch(/i-need-help/)
-    }
+  it('debugging stops after two failed tries', () => {
+    const body = readFileSync(join(root, 'evidence-based-debugging/SKILL.md'), 'utf8')
+    expect(body).toMatch(/Stop after two failed tries/)
+    expect(body).toMatch(/i-need-help/)
   })
 
   it('explicit skills have matching host policies', () => {
@@ -129,7 +127,6 @@ describe('toolbox skill SSOT', () => {
       'code-review',
       'council',
       'grill',
-      'probe',
       'evidence-based-debugging',
       'review-walkthrough',
       'branch-status',
@@ -437,11 +434,9 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('standalone workflows keep required behavior when companion skills are absent', () => {
-    const probe = readFileSync(join(root, 'probe/SKILL.md'), 'utf8')
     const walkthrough = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
     const refactor = readFileSync(join(root, 'refactor-companion/SKILL.md'), 'utf8')
 
-    expect(probe).toMatch(/Otherwise perform the same reads serially/)
     expect(walkthrough).toMatch(/Source rules → \[source-binding\.md\]/)
     expect(walkthrough).not.toMatch(/code-review surface adapters/)
     expect(refactor).toMatch(/core workflow remains complete without companion skills/)
@@ -627,7 +622,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of ['grill', 'tdd', 'probe', 'evidence-based-debugging', 'code-review']) {
+    for (const slug of ['grill', 'tdd', 'evidence-based-debugging', 'code-review']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)

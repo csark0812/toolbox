@@ -19,19 +19,19 @@ Choose examples with enough accessible evidence to try an investigation. Treat t
 
 ## Keep the current boundaries
 
-- `probe` tests a specific hunch or claim against primary evidence and returns a cited verdict. Its existing scope includes documents, data and research.
+- No skill covers checking a specific hunch or claim. Claude does that without one, and the `probe` skill was retired in December 2026.
 - [evidence-based-debugging](../../evidence-based-debugging/SKILL.md) investigates reported software and system failures. Keep its technical scope focused.
 - A possible `evidence-based-investigation` skill would need a distinct user intent, procedure and completion standard demonstrated by the examples.
 
 ## Questions to resolve
 
-1. Is the user testing a specific explanation, or trying to discover why an unexpected outcome occurred? Which cases does `probe` already handle well?
+1. Is the user testing a specific explanation, or trying to discover why an unexpected outcome occurred? Which cases does Claude already handle well without a skill?
 2. What counts as an observation, a supported explanation and a demonstrated cause when controlled reproduction is unavailable? How should the procedure handle confounders, incomplete records and conflicting accounts?
 3. What result should close an investigation: a settled claim, a bounded causal explanation, a recommended next observation, or a separate decision about an intervention?
 4. Which rules genuinely transfer from technical debugging, and which need a different contract? Evidence must still remain separate from authorization to act.
 
 ## Decision and next proof
 
-Walk through the selected cases using existing `probe` coverage first. Record where its claim-assessment contract is sufficient and where a broader investigation needs distinct guidance. Compare results against the user's intended outcome before deciding to author anything new.
+Walk through the selected cases without a skill first. Record where that is sufficient and where a broader investigation needs distinct guidance. Compare results against the user's intended outcome before deciding to author anything new.
 
 Keep this as a discussion until that distinction is clear. If a new skill is justified, define its scope and completion criteria with the user, then propose its implementation. Extract shared guidance only after both skills demonstrate a need for it, and keep each independently usable.
