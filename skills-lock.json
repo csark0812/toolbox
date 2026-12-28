@@ -47,7 +47,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "handoff/SKILL.md",
-      "computedHash": "e5e0d5f636b7769d97360ad3fefd4b5726f34d9b04f04464857545edddab69d3"
+      "computedHash": "8cde35320a744e43fc42b77b2047c872d5a11118a9340c5c55e9be3692e9e664"
     },
     "i-need-help": {
       "source": "csark0812/toolbox",
@@ -60,12 +60,6 @@
       "sourceType": "github",
       "skillPath": "orchestrate/SKILL.md",
       "computedHash": "c8db0dc7d70463ddf0a39dc001817f773848b4ef767c43ce7c5043e6006ac3d3"
-    },
-    "probe": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "probe/SKILL.md",
-      "computedHash": "605ef13fec11a5b7f0d4651c16eb74950f6db927b409431b3b20078136b351cf"
     },
     "refactor-companion": {
       "source": "csark0812/toolbox",

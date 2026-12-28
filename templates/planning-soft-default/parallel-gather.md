@@ -26,4 +26,4 @@ Use **independent panel**. No member makes cross-source conclusions during the f
 1. Merge facts by source.
 2. Preserve path attribution.
 3. Surface conflicts between sources.
-4. Continue planning with the gathered facts. Use **probe** when one specific doubt remains.
+4. Continue planning with the gathered facts. When one specific doubt remains, test it against the evidence first.

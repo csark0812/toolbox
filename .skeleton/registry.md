@@ -33,7 +33,6 @@
 | grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
 | css-craft                | [css-craft/SKILL.md](../css-craft/SKILL.md)                               |
 | evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |
-| probe                    | [probe/SKILL.md](../probe/SKILL.md)                                       |
 | tdd                      | [tdd/SKILL.md](../tdd/SKILL.md)                                           |
 | handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |
 | refactor-companion       | [refactor-companion/SKILL.md](../refactor-companion/SKILL.md)             |

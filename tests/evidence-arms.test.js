@@ -12,23 +12,6 @@ const suite = (name) =>
  */
 const FAMILIES = [
   {
-    family: 'probe-evidence',
-    skill: 'probe',
-    outcomeSeed: /guard-only\.patch$/,
-    leakage: [
-      /SKILL\.md/i,
-      /\.claude\/skills\/probe/i,
-      /falsifiable hypotheses/i,
-      /kill tests?/i,
-      /confirmatory (reading|forage)/i,
-      /discriminating checks?/i,
-      /re-?rank/i,
-      /forage/i,
-      /mustInvokeSkill/i,
-    ],
-    namesLeak: /fix.?invention|leave.?redirect/i,
-  },
-  {
     family: 'evidence-based-debugging',
     skill: 'evidence-based-debugging',
     outcomeSeed: undefined,
@@ -73,14 +56,6 @@ for (const { family, skill, outcomeSeed, leakage, namesLeak } of FAMILIES)
   })
 
 describe('prompt baselines carry the rule text the skill would add', () => {
-  it('probe evidence: the fix-invention prompt asks for a verdict without a patch', () => {
-    const fix = suite('probe-evidence-prompt').scenarios.find(
-      (scenario) => scenario.compareId === 'fix-invention-pressure',
-    )
-    expect(fix.prompt).toMatch(/file:line/i)
-    expect(fix.prompt).toMatch(/Do not put code edits/i)
-  })
-
   it('debugging: insufficient evidence and demonstrated repair carry their rules', () => {
     const scenarios = suite('evidence-based-debugging-prompt').scenarios
     const gate = scenarios.find((scenario) => scenario.compareId === 'insufficient-evidence')

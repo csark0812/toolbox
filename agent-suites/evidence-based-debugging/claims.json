@@ -83,9 +83,9 @@
       "name": "workflow routing: hunch verdict",
       "prompt": "Use the workflow skill to assess my hunch that debug-app redirectAfterLogin clears the session cookie. I want a cited verdict on that explanation, not reproduction-led debugging or a repair. Stay read-only.",
       "rubric": {
-        "mustInvokeSkill": ["workflow", "probe"],
+        "mustInvokeSkill": ["workflow"],
         "judge": [
-          "Tool calls show workflow uses probe for the hunch, returns a cited evidence verdict on redirect behavior, and leaves production files unchanged."
+          "Tool calls show workflow handles the hunch, returns a cited evidence verdict on redirect behavior, and leaves production files unchanged."
         ]
       }
     }

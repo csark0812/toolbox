@@ -37,7 +37,6 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
-| **probe**                    | Tests a stated reason or claim before acting on it                                                                                                               |
 | **tdd**                      | Test-first build at agreed public seams — red-green on a **Slice**                                                                                               |
 | **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                                  |
 | **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
@@ -106,6 +105,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
 **Fewer listed skills (2026-12):** Retired **second-opinion** (now council's single-critic mode), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+
+**Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim, evidence-based-debugging and refactor-companion cover it. Claude answers a plain "is this right?" question without a skill.
 
 **Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 

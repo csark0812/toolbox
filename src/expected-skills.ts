@@ -13,7 +13,6 @@ export const SKILLS = [
   { slug: 'css-craft', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'taste', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'swatches', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'probe', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'evidence-based-debugging',
     kind: 'process',
@@ -47,7 +46,6 @@ export const SKILLS = [
       'review-walkthrough',
       'refactor-companion',
       'code-review',
-      'probe',
       'evidence-based-debugging',
       'grill',
     ],

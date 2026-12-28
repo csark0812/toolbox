@@ -259,7 +259,7 @@ describe('credit goes to the right task', () => {
       answers()
       await stop()
     }
-    lists(['toolbox:probe'])
+    lists(['toolbox:council'])
     says('The export is broken')
     uses('Edit', { file_path: '/work/shop/src/a.js' })
     answers()
@@ -410,7 +410,7 @@ describe('a cloud session with no transcript', () => {
   it('builds the same row from hooks', async () => {
     await cloud('UserPromptSubmit', { prompt: 'The export is broken', prompt_id: 'p1' })
     await tool('Skill', { skill: 'toolbox:evidence-based-debugging' })
-    await tool('Skill', { skill: 'toolbox:probe' }, { agent_id: 'a1' })
+    await tool('Skill', { skill: 'toolbox:council' }, { agent_id: 'a1' })
     await tool('Edit', { file_path: '/work/shop/src/a.js', new_string: 'x' })
     await tool('Bash', { command: 'npm test' })
     await cloud('Stop')
@@ -418,7 +418,7 @@ describe('a cloud session with no transcript', () => {
     expect(props().at(-1)).toMatchObject({
       source: 'hooks',
       skills: ['evidence-based-debugging'],
-      subagent_skills: ['probe'],
+      subagent_skills: ['council'],
       tests_run: 1,
       last_test_passed: true,
       files_edited: 1,
@@ -450,7 +450,7 @@ describe('a cloud session with no transcript', () => {
       await cloud('UserPromptSubmit', { prompt: 'More', prompt_id: id })
       await cloud('Stop')
     }
-    await tool('Skill', { skill: 'toolbox:probe' }, { agent_id: 'a1' })
+    await tool('Skill', { skill: 'toolbox:council' }, { agent_id: 'a1' })
     await cloud('Stop')
     expect(newest().at(-1).subagent_skills).toEqual([])
   })

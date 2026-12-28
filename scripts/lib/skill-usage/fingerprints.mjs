@@ -38,12 +38,6 @@ export const FINGERPRINTS = {
     /\b(?:bug|broken|wrong|error|crash(?:es|ed)?|fail(?:s|ing|ed)?|doesn'?t work|not working|regression|exception|twice|duplicate)\b/i.test(
       task.prompt,
     ),
-  probe: (task) =>
-    edits(task).length === 0 &&
-    task.actions.length >= 3 &&
-    /\b(?:why (?:does|is|do|did)|is (?:it|this|that) (?:right|correct)|are they (?:right|correct)|explain|what'?s going on|how come)\b/i.test(
-      task.prompt,
-    ),
   tdd: (task) =>
     sourceEdits(task).length > 0 &&
     /\b(?:add|implement|support|introduce)\b[^.?!]{0,60}\b(?:function|flag|option|endpoint|field|parser|command|format|validation)\b/i.test(

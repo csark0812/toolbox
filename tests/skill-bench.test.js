@@ -49,6 +49,9 @@ const run = (overrides = {}) => ({
   ...overrides,
 })
 
+/** Task sets keep the tasks written for a skill after it is retired. */
+const BENCHED_SKILLS = [...EXPECTED_SKILLS, 'probe']
+
 describe('skill bench wording variants', () => {
   const variants = tasks.filter((task) => task.variant)
   it('marks every -plain task as a variant, and nothing else', () => {
@@ -90,7 +93,7 @@ describe('skill bench blinding', () => {
       const prompt = task.prompt ?? scenario.prompt
       expect(blindingLeaks(prompt)).toEqual([])
       expect(prompt).not.toMatch(new RegExp(`\\b${task.targetSkill}\\b`))
-      expect(EXPECTED_SKILLS).toContain(task.targetSkill)
+      expect(BENCHED_SKILLS).toContain(task.targetSkill)
       expect(task.criteria.length).toBeGreaterThanOrEqual(3)
       expect(task.criteria.length).toBeLessThanOrEqual(6)
     })
@@ -306,7 +309,7 @@ for (const { set, tasks: frozen } of heldOut)
       it(`${task.id} is blind, checked and scored on 3-6 criteria`, () => {
         expect(blindingLeaks(task.claim.prompt)).toEqual([])
         expect(task.claim.prompt).not.toMatch(new RegExp(`\\b${task.targetSkill}\\b|holdout`))
-        expect(EXPECTED_SKILLS).toContain(task.targetSkill)
+        expect(BENCHED_SKILLS).toContain(task.targetSkill)
         expect(existsSync(join(root, `${checksDir(set)}/${task.check}.mjs`))).toBe(true)
         expect(task.criteria.length).toBeGreaterThanOrEqual(3)
         expect(task.criteria.length).toBeLessThanOrEqual(6)

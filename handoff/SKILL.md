@@ -27,7 +27,7 @@ New work and half-done work use the same rules. Same-session continuation with n
 
 ## Non-negotiables
 
-1. **Name the skill** — when the receiver's job matches a skill it has, the brief tells it to load that skill first, by name. Receivers follow the brief over their own skill list. A brief that names the skill gets it used; a generic "use your skills" line does not. Pick from the receiver's skill list or the toolbox routing index (for example `tdd` for new behaviour, `evidence-based-debugging` for a bug, `probe` for a why-question, `workflow` for several jobs). Write the name as the receiver's list shows it (`toolbox:tdd` under the plugin). Omit the line when no skill fits; do not guess.
+1. **Name the skill** — when the receiver's job matches a skill it has, the brief tells it to load that skill first, by name. Receivers follow the brief over their own skill list. A brief that names the skill gets it used; a generic "use your skills" line does not. Pick from the receiver's skill list or the toolbox routing index (for example `tdd` for new behaviour, `evidence-based-debugging` for a bug, `workflow` for several jobs). Write the name as the receiver's list shows it (`toolbox:tdd` under the plugin). Omit the line when no skill fits; do not guess.
 2. **Pointers not bodies** — paths, URLs, SHAs. Never paste plans, PRDs, or diffs into a handoff.
 3. **Honest state** — done vs in-progress vs broken. When you claim progress, cite commits or tests.
 4. **Redact** secrets, tokens, and PII before write or paste.
