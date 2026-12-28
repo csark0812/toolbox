@@ -42,6 +42,5 @@ Planning orchestrates work; it does **not** replace other skills:
 | **grill**                  | When intent or assumptions are still fuzzy (`build.md` Step 5) — clarify the outcome, then pressure-test material choices.                                      |
 | **council**                | Multi-agent depth — invent perspectives and spawn; use with [parallel-explore.md](parallel-explore.md) (`build.md` Step 3) or one critic for a written artifact |
 | **Optional tracker skill** | Branch, draft PR, Closes / issue-tracker state **after** a plan exists and you’re starting work (`verify.md` Step 5), if the consumer ships one.                |
-| **code-review**            | Holistic PR / implementation review **after** code exists; AI drift / hygiene on staged/unstaged (consumer AI-drift doc / project docs).                        |
 
 Structural checks in plans belong to the installed artifact-critique process.

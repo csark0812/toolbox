@@ -104,6 +104,6 @@ After the report:
 - Gaps in assumptions → "Want a **grill** pass on the assumptions, or a **council** critique of the plan text?"
 - Significant scope gaps → "Want to run [build.md](build.md) to fill these in?"
 - Ready to build → "Want to kick off your tracker / issue-workflow skill to start work?"
-- Before commit → **code-review** staged (includes AI drift hygiene)
+- Before commit → review staged changes in a fresh context (includes AI drift hygiene)
 
-See [README.md](README.md) (Peripheral skills) for **code-review** and **council** ([parallel-explore.md](parallel-explore.md)).
+See [README.md](README.md) (Peripheral skills) for **council** ([parallel-explore.md](parallel-explore.md)).

@@ -43,7 +43,6 @@ Match the receiver's job to one skill it has, and name it in the brief. Use the 
 | Add or change behaviour with rules            | `tdd`                      |
 | Rename, move, migrate with output unchanged   | `refactor-companion`       |
 | Two or more separate jobs, or resuming work   | `workflow`                 |
-| Review a branch, PR or diff                   | `code-review`              |
 | Get an open PR green                          | `babysit-pr`               |
 | Shape a fuzzy idea before building            | `grill`                    |
 

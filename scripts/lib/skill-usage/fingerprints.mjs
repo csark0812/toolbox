@@ -44,10 +44,6 @@ export const FINGERPRINTS = {
       /\b(?:rename|move|migrate|consolidate|merge (?:these|the two)|replace [^.?!]{0,40} with|tidy|clean ?up|extract)\b/i.test(
         task.prompt,
       )),
-  'code-review': (task) =>
-    /\b(?:review (?:this|the|my)|look over|check (?:this|the|my) (?:pr|diff|branch|change)|safe to (?:ship|merge))\b/i.test(
-      task.prompt,
-    ),
   'babysit-pr': (task) =>
     /\b(?:ci (?:is )?(?:red|failing)|fix (?:the )?ci|review comments|mergeable|ready to merge|checks? (?:are )?failing)\b/i.test(
       task.prompt,

@@ -7,7 +7,6 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - refactor-companion: rename, move, merge, tidy, replace or migrate with output unchanged
 - taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
 - swatches: show 2-4 options for how something looks, moves or reads
-- code-review: review a branch, PR or diff before merge
 - review-walkthrough: explain what a diff, commit, branch or PR changed or adds, and why
 - babysit-pr: fix a PR's conflicts, failing checks or review comments; automerge; is it ready to merge
 - branch-status: which branches or PRs are open, stacked or stale

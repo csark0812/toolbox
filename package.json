@@ -33,7 +33,6 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run agent:test && npm run audit:deps",
     "start": "npm run check",
     "agent:test:comparisons": "node scripts/run-agent-suites.mjs comparisons",
-    "agent:test:publication": "vitest run tests/durable-contracts.test.js -t publication",
     "test:network": "TOOLBOX_NETWORK_TESTS=1 vitest run tests/github-ambient-refs.test.js",
     "agent:test:debugging-evidence-parity": "node scripts/run-debugging-evidence-parity.mjs",
     "bench:skill": "node scripts/skill-bench.mjs run",

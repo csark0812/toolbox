@@ -7,12 +7,6 @@
       "skillPath": "branch-status/SKILL.md",
       "computedHash": "c7862c074ab2853b08fffd567cfd53ce920c22f469b16ca5f85c86fdffa59128"
     },
-    "code-review": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "code-review/SKILL.md",
-      "computedHash": "4ec5fcd7ecec6a061d78534ac3e7b28759654d5ba5ff8014b0409cc918f2a8fb"
-    },
     "council": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
@@ -59,7 +53,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "orchestrate/SKILL.md",
-      "computedHash": "c8db0dc7d70463ddf0a39dc001817f773848b4ef767c43ce7c5043e6006ac3d3"
+      "computedHash": "8a23b9a2d4f595e1b3b762a383d8d6708f0a2912f7f62f2cff03582458a627a9"
     },
     "refactor-companion": {
       "source": "csark0812/toolbox",
@@ -107,7 +101,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "workflow/SKILL.md",
-      "computedHash": "92d72563c2205a8898ce2140a5e1dd0d2668d1866fd14d0e125b8221e5907805"
+      "computedHash": "f45940ae846b44567df839dec7f2e03ce241bf6b2314e14a83ea5a7e66702dd9"
     },
     "hillclimb": {
       "source": "csark0812/toolbox",

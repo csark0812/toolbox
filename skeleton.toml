@@ -10,7 +10,6 @@ include = [
   ".skeleton/registry.md",
   "agent-suites/README.md",
   "council/**",
-  "code-review/**",
   "review-walkthrough/**",
   "grill/**",
   "evidence-based-debugging/**",
@@ -49,7 +48,6 @@ paths = []
 lockfile = "skills-lock.json"
 ownedSlugs = [
   "council",
-  "code-review",
   "review-walkthrough",
   "grill",
   "evidence-based-debugging",

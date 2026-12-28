@@ -94,7 +94,7 @@ After the first question batch, evaluate whether a mode shift helps:
 
 Never shift without offering. User decides.
 
-See also [README.md](README.md) (Peripheral skills) for optional tracker skills, **code-review**, **council** ([parallel-explore.md](parallel-explore.md)).
+See also [README.md](README.md) (Peripheral skills) for optional tracker skills and **council** ([parallel-explore.md](parallel-explore.md)).
 
 ## Step 6: Sketch modules (PRD output only)
 
@@ -133,4 +133,4 @@ Multiple outputs can be generated in one pass. Generate them sequentially.
 
 Use [plan-format.md](plan-format.md), [prd-format.md](prd-format.md), and [issues-format.md](issues-format.md) as appropriate.
 
-**After implementation exists:** holistic code review → **code-review** skill (staged/unstaged includes AI drift hygiene).
+**After implementation exists:** holistic code review in a fresh context (staged/unstaged includes AI drift hygiene).

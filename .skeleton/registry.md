@@ -28,7 +28,6 @@
 | Slug                     | Canonical file                                                            |
 | ------------------------ | ------------------------------------------------------------------------- |
 | council                  | [council/SKILL.md](../council/SKILL.md)                                   |
-| code-review              | [code-review/SKILL.md](../code-review/SKILL.md)                           |
 | review-walkthrough       | [review-walkthrough/SKILL.md](../review-walkthrough/SKILL.md)             |
 | grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
 | evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |

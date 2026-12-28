@@ -9,4 +9,4 @@ Explain one meaningful part through review-walkthrough. Classify each concern as
 
 On source changes identify affected covered parts. Preserve accepted intent and unaffected decisions; invalidate changed implementation acceptance and proof. Show material differences and renew acceptance where the implementation no longer matches what was accepted. Offer affected earlier parts without moving the current cursor automatically. End with each part accepted, explicitly deferred or explicitly pending. Editing success alone is not human acceptance.
 
-An uncertain issue sent to code-review is an independent question. A disliked but viable abstraction is a preference, not a defect. Process lessons are proposals for skill evolution, separate from product decisions.
+An uncertain issue sent to a reviewer is an independent question. A disliked but viable abstraction is a preference, not a defect. Process lessons are proposals for skill evolution, separate from product decisions.
