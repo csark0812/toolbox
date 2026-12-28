@@ -26,7 +26,7 @@ Persona, interaction, and pack references live under orchestrator trees. Process
 
 ### Process skills — atoms
 
-Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
+Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
 | Slug                         | Atom (natural language)                                                                                                                                          |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,7 +35,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
-| **tdd**                      | Test-first build at agreed public seams — red-green on a **Slice**                                                                                               |
+| **tdd**                      | Test-first build that leaves tests able to catch a later break in any rule the change added                                                                      |
 | **refactor-companion**       | Preserve a developer's target design through evidence-led slices, focused proof, and an explicit cutover sweep.                                                  |
 | **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
 | **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                          |
@@ -107,6 +107,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim, evidence-based-debugging and refactor-companion cover it. Claude answers a plain "is this right?" question without a skill.
 
 **Shorter evidence-based-debugging (2026-12):** Cut from 861 words to about half. On 18 bugs, Opus fixed the reported bug every time with the old text and without the skill. The old text changed two habits: fixing a second documented fault in the same code (6 of 6 against 1 of 6) and showing the new tests fail first (13 of 14 against 8 of 14). The short text keeps those, the repair gate and the two-try stop.
+
+**Shorter tdd (2026-12):** Cut from about 1,060 words to about 410, and its three references removed. Opus's code was correct with the old text, the new text and no skill. The skill changes the tests it leaves: on 12 changes, separate agents planted 168 realistic bugs, and the tests written with the old text missed 14 while those written with the new steps missed 11. On the six changes also run without the skill, 17 of 96 were missed, against 9 and 8. Each version ran once per change. The entry gate, the mocking rule and the proof line were added after those runs.
 
 **Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 
