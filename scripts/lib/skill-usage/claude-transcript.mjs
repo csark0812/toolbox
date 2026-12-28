@@ -5,10 +5,10 @@ import { closeSync, openSync, readSync } from 'node:fs'
 
 /**
  * Bench, judge and harness sessions: synthetic work that must never count as real use. The hillclimb
- * runs use `~/.cache/work/<hash>`, a name that does not tell the agent it is being tested.
+ * runs and other tests use folders in `~/.cache/work`, a name that does not tell the agent it is being tested.
  */
 const BENCH_PATH =
-  /agent-harness-(?:seal|claude|openai)-|skill-bench-judge-|bench-workspace-|\.agent-test\/executions\/|agent-test-executions|toolbox-bench|\/\.cache\/work\/[0-9a-f]{6,}/
+  /agent-harness-(?:seal|claude|openai)-|skill-bench-judge-|bench-workspace-|\.agent-test\/executions\/|agent-test-executions|toolbox-bench|\/\.cache\/work\//
 
 export const isBenchPath = (text = '') => BENCH_PATH.test(text)
 
