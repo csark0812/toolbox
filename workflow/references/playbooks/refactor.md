@@ -5,7 +5,7 @@
 
 **You own** the structural change until the old path is gone and behavior is unchanged.
 
-1. Run refactor-companion to agree the target design and slice the change.
+1. Agree the target design with the user and slice the change.
 2. Remove before adding. Migrate callers and delete the old path in the same wave.
 3. Commit each slice only once the tests and acceptance check pass; never delete or weaken a test.
 4. Review the diff in a fresh context.

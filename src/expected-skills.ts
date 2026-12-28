@@ -21,13 +21,6 @@ export const SKILLS = [
   { slug: 'tdd', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'handoff', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'i-need-help', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  {
-    slug: 'refactor-companion',
-    kind: 'process',
-    invocation: 'automatic',
-    required: [],
-    optional: [],
-  },
   { slug: 'branch-status', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'create-bounded-commits',
@@ -40,7 +33,7 @@ export const SKILLS = [
     slug: 'workflow',
     kind: 'orchestrator',
     invocation: 'automatic',
-    required: ['review-walkthrough', 'refactor-companion', 'evidence-based-debugging', 'grill'],
+    required: ['review-walkthrough', 'evidence-based-debugging', 'grill'],
     optional: [
       'council',
       'orchestrate',

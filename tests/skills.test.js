@@ -67,43 +67,6 @@ describe('toolbox skill SSOT', () => {
     expect(story).toMatch(/understanding summary/)
   })
 
-  it('refactor companion uses evidence-first modes and a compact internal card', () => {
-    const skill = readFileSync(join(root, 'refactor-companion/SKILL.md'), 'utf8')
-    const card = readFileSync(join(root, 'refactor-companion/references/refactor-card.md'), 'utf8')
-    const modes = readFileSync(
-      join(root, 'refactor-companion/references/interaction-modes.md'),
-      'utf8',
-    )
-
-    for (const field of [
-      'Outcome:',
-      'Invariants:',
-      'Required shape:',
-      'Prohibited shape:',
-      'Resolved decisions:',
-      'Open decision:',
-      'Current slice:',
-      'Proof:',
-      'Stop if:',
-    ]) {
-      expect(skill).toContain(field)
-    }
-    for (const mode of [
-      'Discovery before change',
-      'Decision checkpoint',
-      'Direct slice',
-      'Cutover sweep',
-    ]) {
-      expect(skill).toContain(mode)
-    }
-    expect(skill).toMatch(/Inspect current behavior, callers, contracts, tests/)
-    expect(skill).toMatch(/Never reopen a resolved decision unless new evidence conflicts/)
-    expect(skill).toMatch(/Continue automatically/)
-    expect(skill).toMatch(/Git state changes need explicit user authority/)
-    expect(card).toMatch(/One to three accepted examples/)
-    expect(modes).toMatch(/Do not ask about a fact the repository can answer/)
-  })
-
   it('debugging stops after two failed tries', () => {
     const body = readFileSync(join(root, 'evidence-based-debugging/SKILL.md'), 'utf8')
     expect(body).toMatch(/Stop after two failed tries/)
@@ -212,17 +175,6 @@ describe('toolbox skill SSOT', () => {
     expect(existsSync(join(root, 'references/dialogue-contract.md'))).toBe(true)
     expect(existsSync(join(root, 'references/v2/process-skill-composition.md'))).toBe(true)
     expect(existsSync(join(root, '.skeleton/references'))).toBe(false)
-  })
-
-  it('adjacent ownership skills stay independently complete without peer routing', () => {
-    const roles = ['review-walkthrough', 'refactor-companion']
-    for (const slug of roles) {
-      const body = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
-      for (const peer of roles.filter((candidate) => candidate !== slug)) {
-        expect(body, `${slug} directly names peer ${peer}`).not.toContain(peer)
-      }
-      expect(body).toContain('process-skill-composition.md')
-    }
   })
 
   it('skill packages do not link into peer skill trees', () => {
@@ -364,13 +316,12 @@ describe('toolbox skill SSOT', () => {
     }
   })
 
-  it('standalone workflows keep required behavior when companion skills are absent', () => {
+  it('review-walkthrough keeps its required behavior when companion skills are absent', () => {
     const walkthrough = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
-    const refactor = readFileSync(join(root, 'refactor-companion/SKILL.md'), 'utf8')
 
+    expect(walkthrough).toContain('process-skill-composition.md')
     expect(walkthrough).toMatch(/Source rules → \[source-binding\.md\]/)
     expect(walkthrough).not.toMatch(/code-review surface adapters/)
-    expect(refactor).toMatch(/core workflow remains complete without companion skills/)
   })
 
   it('branch-status ships collector script and output schema', () => {
