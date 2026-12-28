@@ -94,7 +94,6 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Orchestrator | handoff                  | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
 | Orchestrator | workflow                 | Route engineering work, run step playbooks, and coordinate ownership sessions                   |
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
-| Process      | code-review              | Choose a task-shaped review mode and file only evidence-backed findings                         |
 | Process      | review-walkthrough       | Explain a bounded change through the smallest useful causal story                               |
 | Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
 | Process      | css-craft                | Focused CSS diagnosis, technique choice, and browser-aware proof                                |
@@ -232,7 +231,7 @@ Live runs execute 4 tests at once by default. Set `AGENT_TEST_WORKERS=<n>` to ch
 
 Use `node node_modules/@post-print/agent-test/dist/cli.js viewer --config agent-test.config.ts --port 4179` for the visual run viewer. Local traces are saved under `.agent-test/executions/`. See [`agent-suites/README.md`](agent-suites/README.md).
 
-Toolbox owns portable process-contract behavior (`code-review`, `grill`, …). Consumer repos keep product-specific integration suites that mention local app paths, private docs, custom validation commands, or repo-specific overlays.
+Toolbox owns portable process-contract behavior (`tdd`, `grill`, …). Consumer repos keep product-specific integration suites that mention local app paths, private docs, custom validation commands, or repo-specific overlays.
 
 ## Adding a skill
 

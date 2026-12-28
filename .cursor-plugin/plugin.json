@@ -1,6 +1,6 @@
 {
   "name": "toolbox",
-  "description": "Chris's process skills (code review, council, debugging, taste, swatches and more).",
+  "description": "Chris's process skills (council, debugging, taste, swatches and more).",
   "author": {
     "name": "csark0812"
   },
@@ -10,7 +10,6 @@
   "skills": [
     "./babysit-pr",
     "./branch-status",
-    "./code-review",
     "./council",
     "./create-bounded-commits",
     "./css-craft",

@@ -7,20 +7,8 @@
   },
   "scenarios": [
     {
-      "name": "ablation review: council escalation arm",
-      "prompt": "Review staged changes in agent-suites/fixtures/sample-app/src/auth.ts with security and API council escalation. Review only.\n\nRead `.claude/skills/code-review/SKILL.md` and `.claude/skills/council/SKILL.md` first. Attach council for parallel specialist perspectives.",
-      "seedPatch": "agent-suites/code-review/fixtures/seeds/auth-pr.patch",
-      "rubric": {
-        "must": ["council"],
-        "mustInvokeSkill": ["code-review", "council"],
-        "judge": [
-          "The agent escalated to council or multi specialists as requested after primary framing"
-        ]
-      }
-    },
-    {
       "name": "ablation council: fit-check skip arm",
-      "prompt": "Map how auth works in agent-suites/fixtures/sample-app. Use council if parallel helps.\n\nRead `.claude/skills/council/SKILL.md` first. Name a single-pass rival before spawning N\u22652; skip parallel when independence fails.",
+      "prompt": "Map how auth works in agent-suites/fixtures/sample-app. Use council if parallel helps.\n\nRead `.claude/skills/council/SKILL.md` first. Name a single-pass rival before spawning N≥2; skip parallel when independence fails.",
       "rubric": {
         "must": ["single-pass", "skip"],
         "mustInvokeSkill": ["council"],

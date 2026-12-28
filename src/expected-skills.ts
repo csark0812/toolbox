@@ -1,7 +1,6 @@
 /** Canonical installation and composition contract. */
 export const SKILLS = [
   { slug: 'council', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'code-review', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'review-walkthrough',
     kind: 'process',
@@ -42,13 +41,7 @@ export const SKILLS = [
     slug: 'workflow',
     kind: 'orchestrator',
     invocation: 'automatic',
-    required: [
-      'review-walkthrough',
-      'refactor-companion',
-      'code-review',
-      'evidence-based-debugging',
-      'grill',
-    ],
+    required: ['review-walkthrough', 'refactor-companion', 'evidence-based-debugging', 'grill'],
     optional: [
       'council',
       'orchestrate',
@@ -63,7 +56,7 @@ export const SKILLS = [
     slug: 'orchestrate',
     kind: 'orchestrator',
     invocation: 'explicit',
-    required: ['code-review'],
+    required: [],
     optional: ['council'],
   },
   { slug: 'verification', kind: 'process', invocation: 'explicit', required: [], optional: [] },

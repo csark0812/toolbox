@@ -24,5 +24,5 @@ User-facing blocks must use clear English: short sentences, concrete subjects an
 
 ### What to do next
 
-- [next slice, code-review, handoff]
+- [next slice, review, handoff]
 ```

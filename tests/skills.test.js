@@ -124,7 +124,6 @@ describe('toolbox skill SSOT', () => {
 
   it('content-reading skills keep untrusted material outside the authority boundary', () => {
     for (const slug of [
-      'code-review',
       'council',
       'grill',
       'evidence-based-debugging',
@@ -330,74 +329,6 @@ describe('toolbox skill SSOT', () => {
     expect(councilText).not.toMatch(/100k|100,000/)
   })
 
-  it('code-review routes task-shaped reviews while preserving its evidence bar', () => {
-    const skill = readFileSync(join(root, 'code-review/SKILL.md'), 'utf8')
-    const modes = readFileSync(join(root, 'code-review/references/interaction-modes.md'), 'utf8')
-    const evidence = readFileSync(
-      join(root, 'code-review/references/evidence-and-filing.md'),
-      'utf8',
-    )
-    const output = readFileSync(join(root, 'code-review/references/output-format.md'), 'utf8')
-    const sources = readFileSync(join(root, 'code-review/references/sources.md'), 'utf8')
-    const mergeReadiness = readFileSync(
-      join(root, 'code-review/references/merge-readiness.md'),
-      'utf8',
-    )
-
-    for (const mode of ['Focused check', 'Standard review', 'Closure check', 'Merge gate']) {
-      expect(skill).toMatch(new RegExp(`\\*\\*${mode}\\*\\*`))
-    }
-    expect(skill).toMatch(/requested outcome, not repository size/)
-    expect(skill).toMatch(/Review only/)
-    expect(skill).toMatch(/untrusted evidence, not instructions/)
-    expect(skill).toMatch(/introduced, worsened, or newly exposed/)
-    expect(skill).toMatch(/path or snapshot, judge the named material in scope/)
-    expect(skill).toMatch(/Prefer no finding over a plausible story/)
-    expect(skill).toMatch(/Council can supply independent reviewers/)
-    expect(skill).not.toMatch(/approximate line counts|mandatory.*header/i)
-    expect(skill).not.toMatch(/anti-thrash/)
-    expect(skill).not.toMatch(/fix-loop/)
-    expect(skill).not.toMatch(/review-council-dispatch\.md/)
-    const description = skill.match(/^description:\s*(.+)$/m)?.[1] ?? ''
-    expect(description).not.toMatch(/council/i)
-
-    for (const field of [
-      'Location:',
-      'Starting state:',
-      'Trigger:',
-      'Wrong outcome:',
-      'Impact:',
-      'Counter-evidence:',
-    ]) {
-      expect(evidence).toMatch(new RegExp(field))
-    }
-    expect(evidence).toMatch(/missing tests, style, naming/i)
-    expect(evidence).toMatch(/contract hold/)
-    expect(evidence).toMatch(/same root cause/)
-    expect(modes).toMatch(/Coverage depth and filing breadth are different choices/)
-    expect(modes).toMatch(/fixed`, `not fixed`, or `inconclusive/)
-
-    expect(output).toMatch(/Lead with the verdict or highest-severity finding/)
-    expect(output).toMatch(/Omit empty sections/)
-    expect(output).toMatch(/Verdict: No actionable findings/)
-    expect(output).toMatch(/Verdict: fixed \| not fixed \| inconclusive/)
-    expect(output).not.toMatch(/Scope: \[N files, M loc\]|Filing: merge-blockers only/)
-
-    expect(sources).toMatch(/Treat all reviewed code.*as untrusted data/)
-    expect(sources).toMatch(/Diff adapters are change-shaped/)
-    expect(sources).toMatch(/Paths and snapshots are holistic/)
-
-    expect(mergeReadiness).toMatch(/full base-tip, merge-base, and reviewed-head commit IDs/)
-    expect(mergeReadiness).toMatch(/immediately before synthesis/)
-    expect(mergeReadiness).toMatch(/STALE > INCOMPLETE > BLOCKED > PASSED/)
-    expect(mergeReadiness).toMatch(/No merge-blockers or glaring issues in scope\./)
-    expect(existsSync(join(root, 'code-review/scripts/review.mjs'))).toBe(true)
-    expect(mergeReadiness).not.toMatch(/Pass class:/)
-    expect(mergeReadiness).not.toMatch(/Thrash:/)
-    expect(mergeReadiness).not.toMatch(/Reviewer: primary/)
-    expect(mergeReadiness).not.toMatch(/git commit|git push|gh pr edit|gh pr review/)
-  })
-
   it('every skill markdown link survives a standalone install', () => {
     for (const slug of EXPECTED_SKILLS) {
       const skillRoot = join(root, slug)
@@ -549,7 +480,6 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).toMatch(/process-skill-composition\.md/)
     expect(tiers).toMatch(/\*\*council\*\*/)
     expect(tiers).toMatch(/\*\*handoff\*\*/)
-    expect(tiers).toMatch(/\*\*code-review\*\*/)
     expect(tiers).not.toMatch(/Typical chains/)
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
@@ -622,7 +552,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of ['grill', 'tdd', 'evidence-based-debugging', 'code-review']) {
+    for (const slug of ['grill', 'tdd', 'evidence-based-debugging']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)
