@@ -92,7 +92,6 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | ------------ | ------------------------ | ----------------------------------------------------------------------------------------------- |
 | Orchestrator | council                  | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
 | Orchestrator | handoff                  | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
-| Orchestrator | workflow                 | Route engineering work, run step playbooks, and coordinate ownership sessions                   |
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | review-walkthrough       | Explain a bounded change through the smallest useful causal story                               |
 | Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
@@ -181,7 +180,7 @@ The bar is fixed in [docs/skill-bench.md](docs/skill-bench.md#strong-claim-fixed
   - pstack's explicit-only entry skill was sometimes refused when the prompt only named it;
   - fixture repositories inherited the host's commit signing, whose program the agent sandbox cannot reach, so no arm could commit (fixed before the v8 run).
 
-**How the two differ.** pstack routes every task through one mode skill that loads principle skills. Toolbox keeps independent specialists that route by description. Only `workflow` and `orchestrate` compose them, and `workflow` copies a step playbook into the task list. Toolbox also ships automated gates that pstack does not have: skill audits, agent conformance suites, and this bench. The bench retires any skill that does not beat its baseline.
+**How the two differ.** pstack routes every task through one mode skill that loads principle skills. Toolbox keeps independent specialists that route by description. Only `orchestrate` composes them. Toolbox also ships automated gates that pstack does not have: skill audits, agent conformance suites, and this bench. The bench retires any skill that does not beat its baseline.
 
 **Caveats**
 

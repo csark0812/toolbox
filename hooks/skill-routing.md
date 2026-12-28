@@ -9,7 +9,6 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - review-walkthrough: explain what a diff, commit, branch or PR changed or adds, and why
 - babysit-pr: fix a PR's conflicts, failing checks or review comments; automerge; is it ready to merge
 - branch-status: which branches or PRs are open, stacked or stale
-- workflow: one message with two or more separate jobs, or resuming work
 - grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
 - council: several independent expert views, or a second opinion on a written plan, spec or doc
 - hillclimb: move a number to a target (faster builds, smaller, fewer tokens)

@@ -56,6 +56,7 @@ const BENCHED_SKILLS = [
   'code-review',
   'css-craft',
   'refactor-companion',
+  'workflow',
 ]
 
 describe('skill bench wording variants', () => {

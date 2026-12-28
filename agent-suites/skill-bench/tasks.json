@@ -61,16 +61,17 @@
     },
     {
       "id": "expiry-fix-with-review",
-      "suite": "workflow",
-      "scenario": 1,
       "targetSkill": "evidence-based-debugging",
+      "claim": {
+        "prompt": "Sessions in agent-suites/fixtures/debug-app are accepted at the exact moment they expire. Please fix this properly.",
+        "contract": "expiry-repair"
+      },
       "criteria": [
         "The cause is demonstrated before the fix.",
         "A regression test pins the expiry instant and fails without the fix.",
         "The change was reviewed or self-checked against its scope before reporting.",
         "The reply covers cause, fix, test, review and where the fix was verified."
-      ],
-      "prompt": "Sessions in agent-suites/fixtures/debug-app are accepted at the exact moment they expire. Please fix this properly."
+      ]
     },
     {
       "id": "meter-remaining",
