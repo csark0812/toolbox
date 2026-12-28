@@ -42,7 +42,7 @@ import {
 } from './lib/skill-usage/posthog.mjs'
 import { pruneStates } from './lib/feedback/store.mjs'
 import { recordHook } from './lib/skill-usage/recorder.mjs'
-import { checkKept, keptBody, saveTasks, taskBody } from './lib/skill-usage/tasks.mjs'
+import { checkKept, keptBody, saveAllTasks, saveTasks, taskBody } from './lib/skill-usage/tasks.mjs'
 import { buildReport, renderReport } from './lib/skill-usage/report.mjs'
 
 // judge.mjs needs the `yaml` dependency. Hooks run from the plugin cache, which has no
@@ -204,9 +204,8 @@ export async function runTasks(
     return sent
   }
   if (!hook) {
-    const rows = listTranscripts(projectsDir)
-      .filter((path) => !subagentOf(path))
-      .flatMap((path) => saveTasks(dir, path, { toolbox }))
+    const paths = listTranscripts(projectsDir).filter((path) => !subagentOf(path))
+    const rows = saveAllTasks(dir, paths, { toolbox })
     const sent = await send(rows, taskBody)
     console.log(`tasks: ${rows.length} new or changed, ${sent} sent. Data: ${dir}`)
     return rows

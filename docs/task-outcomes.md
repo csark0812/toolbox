@@ -6,7 +6,7 @@
 
 [Skill usage](skill-usage.md) counts skill calls. This log ties each call to the task it was part of and to how that task ended, and it keeps the tasks that used no skill, because a success rate means nothing without them.
 
-A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`. Bench runs, and sessions that start in a temp folder, are left out.
+A task runs from one request to the next. Notifications and CI events in between belong to it. A brief from another agent starts one too, marked `from: agent`. So does a request from a program that runs `claude -p`, such as the PostPrint dock, marked `from: script`. Its text mixes the request with the program's own instructions, so it is not matched against skills, and a call that used no tool is left out. Bench runs, and sessions that start in a temp folder, are left out.
 
 ## Questions it answers
 
@@ -46,6 +46,7 @@ No prompt, reply, command, path or project name is sent. On this machine, `~/.to
 - `SessionStart` makes the `kept` checks.
 - In a cloud session, the agent can run outside the container that runs the hooks, and there is no transcript. There, each prompt and tool call is recorded from its hook into `task-sessions/` and read the same way. These rows have `source: hooks` and no tokens, model or skill versions. The recording holds prompts, commands, and the output of test runs and failed calls. It stays in the container and is deleted after a month.
 - `node scripts/skill-usage.mjs tasks --all` goes through every transcript still on the machine, once.
+- A forked or resumed session holds copies of earlier tasks, some cut short. A copy that holds less than the logged one is dropped, and `--all` sends one row per task.
 
 ## Limits
 

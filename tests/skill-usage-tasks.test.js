@@ -316,10 +316,16 @@ describe('logging and sending', () => {
     await stop({ env: { ...env, TOOLBOX_TELEMETRY: '0' } })
     expect(sent).toEqual([])
     expect(loadTasks(dir)).toHaveLength(1)
-    for (const cwd of ['/tmp/x', '/Users/a/.cache/work/1a2b3c4d5e/app']) {
-      writeFileSync(transcript, '')
-      line({ type: 'user', message: { content: 'hi' }, cwd })
-      line({ type: 'assistant', message: { content: [] }, cwd })
+    for (const cwd of [
+      '/tmp/x',
+      '/private/tmp',
+      '/Users/a/.cache/work/1a2b3c4d5e/app',
+      '/Users/a/.cache/work/probe43819',
+    ]) {
+      // A new file each time: a skipped transcript stays skipped.
+      transcript = join(dir, 'projects', '-work-shop', `t${ids}.jsonl`)
+      line({ type: 'user', message: { content: 'hi' }, cwd }, transcript)
+      line({ type: 'assistant', message: { content: [] }, cwd }, transcript)
       await stop()
     }
     expect(sent).toEqual([])
@@ -331,6 +337,60 @@ describe('logging and sending', () => {
     await run(['--all'])
     await run(['--all'])
     expect(props()).toMatchObject([{ backfilled: true }])
+  })
+
+  it('sends one row with --all for a task that several transcripts hold, the fullest', async () => {
+    says('one')
+    answers()
+    const early = readFileSync(transcript, 'utf8')
+    uses('Edit', { file_path: '/work/shop/a.js' })
+    answers()
+    const unanswered = readFileSync(transcript, 'utf8')
+    says('Thanks, great')
+    const folder = join(dir, 'projects', '-work-shop')
+    // Read before and after the full one, in name order.
+    writeFileSync(join(folder, 's0.jsonl'), early)
+    writeFileSync(join(folder, 's2.jsonl'), early)
+    writeFileSync(join(folder, 's3.jsonl'), unanswered)
+    await run(['--all'])
+    const full = { files_edited: 1, reaction: 'accept' }
+    expect(props()).toMatchObject([full])
+    expect(loadTasks(dir)).toMatchObject([full])
+  })
+
+  it('marks a request a script made, and leaves out its calls that use no tool', async () => {
+    const asks = (content) =>
+      line({ type: 'user', entrypoint: 'sdk-cli', message: { content } }, transcript)
+    asks('Write a title for this change')
+    answers()
+    await stop()
+    expect(sent).toEqual([])
+    asks('The page crashes with an error, fix the failing test')
+    uses('Edit', { file_path: '/work/shop/a.js' })
+    answers()
+    await stop()
+    expect(props()).toMatchObject([
+      { from: 'script', task_index: 1, files_edited: 1, matched_skills: [], missed_skills: [] },
+    ])
+  })
+
+  it('never replaces a logged task with a copy that was cut short', async () => {
+    says('one')
+    answers()
+    const early = readFileSync(transcript, 'utf8')
+    uses('Edit', { file_path: '/work/shop/a.js' })
+    answers()
+    await stop()
+    const fork = (name) => {
+      transcript = join(dir, 'projects', '-work-shop', name)
+      writeFileSync(transcript, early)
+    }
+    fork('s2.jsonl')
+    await stop()
+    fork('s3.jsonl')
+    await run(['--all'])
+    expect(props()).toMatchObject([{ files_edited: 1 }])
+    expect(loadTasks(dir)).toMatchObject([{ files_edited: 1 }])
   })
 })
 
