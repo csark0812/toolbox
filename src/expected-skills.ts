@@ -30,21 +30,6 @@ export const SKILLS = [
     optional: [],
   },
   {
-    slug: 'workflow',
-    kind: 'orchestrator',
-    invocation: 'automatic',
-    required: ['review-walkthrough', 'evidence-based-debugging', 'grill'],
-    optional: [
-      'council',
-      'orchestrate',
-      'tdd',
-      'i-need-help',
-      'hillclimb',
-      'babysit-pr',
-      'handoff',
-    ],
-  },
-  {
     slug: 'orchestrate',
     kind: 'orchestrator',
     invocation: 'explicit',

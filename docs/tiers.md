@@ -19,7 +19,6 @@ Define **how agents and sessions connect**: task-persona councils, purposeful in
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize; or one critic for a written artifact |
 | **handoff**     | Any A2A transfer — `channel` + `Pack` + `Goal` + `Skill`; pointers not bodies                                                                 |
-| **workflow**    | Route by intended result to declared companions, run step playbooks, and coordinate ownership sessions                                        |
 | **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                    |
 
 Persona, interaction, and pack references live under orchestrator trees. Process skills keep their own craft and final output contracts.
@@ -117,7 +116,9 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Code-review (2026-12):** Retired. In 24 blind-graded Opus reviews of six merged pull requests, reviews with the skill found as many serious problems as reviews without it (53% and 52%), fewer minor ones (34% and 45%), and took about 20% longer. A second independent review helped more: two reviews without the skill found 64% of the serious problems. Skeleton owns the pull request review flow.
 
-**Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse, and the workflow refactor playbook keeps the steps for a structural change.
+**Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse.
+
+**Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 

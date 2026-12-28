@@ -87,7 +87,7 @@ const props = () => sent.map((body) => body.properties)
 describe('one row per task', () => {
   it('records the skills in order, what happened, and what the person said next', async () => {
     says('Add a --json flag option to the export')
-    loads('workflow')
+    loads('grill')
     uses('Edit', { file_path: '/work/shop/src/export.js' })
     loads('tdd')
     uses(
@@ -101,8 +101,8 @@ describe('one row per task', () => {
     answers()
     await stop()
     expect(props()[0]).toMatchObject({
-      skills: ['workflow', 'tdd'],
-      path: 'workflow > tdd',
+      skills: ['grill', 'tdd'],
+      path: 'grill > tdd',
       from: 'human',
       source: 'transcript',
       calls_before_skill: 0,
