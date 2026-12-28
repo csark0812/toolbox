@@ -4,6 +4,7 @@
 //   node <skill>/scripts/record.mjs status                   none-streak, Drop traits, STOP line
 //   node <skill>/scripts/record.mjs add --round <name> --mode <directions|variables|in-app|question>
 //        --asked "..." [--options "..."] --picked "<letter, mix or none>" [--reason "..."]
+//        [--outcome <picked|changed|none|other>] [--axis <what was wrong>] [--by user|agent]
 //        [--strength slight|clear] [--keep "..."] [--drop "..."] [--open "..."] [--reference "..."] [--carry "..."]
 //        [--components "..."] [--data "..."] [--exceptions "..."] [--tokens "..."]
 //   node <skill>/scripts/record.mjs retro --asked "..." --outcome "..." --worked "..." --missed "..."
@@ -18,12 +19,57 @@
 // private taste profile ($TASTE_PROFILE, default ~/.agents/taste-profile.md); nothing is written there.
 // A slight pick (--strength slight) stays in the log, but its Drop traits ban nothing: they only lost a
 // close call. They are left out of `status`, of the sheet's dropped-trait check and of profile offers.
+// Inside the toolbox plugin or clone, `add` and `retro` also log how the round ended to the design log
+// (docs/design-outcomes.md); a copy of this skill alone skips that. --outcome is read from --picked when
+// left out. --axis takes one or more of AXES, comma-separated. --by agent marks a pick no user made.
 // Node 22+, no dependencies.
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+
+/** How a round ended. `other`: the user asked for something that was not among the options. */
+export const OUTCOMES = ['picked', 'changed', 'none', 'other']
+/** What the user objected to, in fixed words, so PostHog can count it without reading any text. */
+export const AXES = [
+  'layout',
+  'type',
+  'colour',
+  'spacing',
+  'density',
+  'motion',
+  'copy',
+  'content',
+  'generic', // seen before, or not this product's
+  'alike', // the options did not differ enough
+  'broken', // an option looked crashed or unfinished
+  'other',
+]
+
+/**
+ * How a round ended, from the words recorded as picked. "B" is `picked`; "B with A's type", "A + C"
+ * and "mix" are `changed`; "none" and "neither" are `none`; anything else is `other`.
+ */
+export function outcomeOf(picked = '') {
+  const text = picked.split(' · ')[0].trim()
+  if (/^(?:none|neither)\b/i.test(text)) return 'none'
+  if (/^mix\b/i.test(text)) return 'changed'
+  const option = text.match(/^(?:option\s+)?[A-Z]\d{0,2}(?![\w'’])(.*)$/i)
+  // "a different layout" and "I want tabs" start with a word, not with option A or I.
+  if (!option || /^(?:a|[iI])\s+(?!with|but|and|plus|minus|without)\w/.test(text)) return 'other'
+  return /^[\s.!]*(?:\([^)]*\))?[\s.!]*$/.test(option[1]) ? 'picked' : 'changed'
+}
+
+/** Log one step of this design to the toolbox design log, when this copy of the skill has one. */
+export async function track(stage, values) {
+  try {
+    const { trackDesign } = await import(new URL('../../scripts/design.mjs', import.meta.url))
+    await trackDesign(stage, 'swatches', values)
+  } catch {
+    // The skill is installed without the toolbox scripts.
+  }
+}
 
 /** Where the project's pick log lives: the common git directory, else the project's `.swatches/`. */
 export function logPath(project = process.cwd()) {
@@ -174,6 +220,9 @@ export function status(log, project) {
 const FIELDS = [
   ['asked', 'Asked'],
   ['options', 'Options'],
+  ['outcome', 'Outcome'],
+  ['axis', 'Axis'],
+  ['by', 'Picked by'],
   ['strength', 'Strength'],
   ['keep', 'Keep'],
   ['drop', 'Drop'],
@@ -280,7 +329,7 @@ export function formatRetro(values, { project, entries, covered }, date = new Da
   return `${lines.join('\n')}\n`
 }
 
-function writeRetro(values, log, project) {
+async function writeRetro(values, log, project) {
   const missing = ['asked', 'outcome', 'worked', 'missed', 'process', 'next'].filter(
     (key) => !values[key],
   )
@@ -301,6 +350,7 @@ function writeRetro(values, log, project) {
     appendFileSync(file, `${readIf(file).trim() ? '\n' : ''}${text}`)
   }
   console.log(`retro recorded in ${path} and ${retroStore()} (covers ${since} round(s))`)
+  await track('closed', {})
 }
 
 function parse(argv) {
@@ -313,7 +363,25 @@ function parse(argv) {
   return values
 }
 
-function main() {
+/** What `add` cannot record: missing parts, or a word outside a fixed list. Null when it is fine. */
+function problemWith(values) {
+  const listed = (key, words) =>
+    key in values && !words.includes(values[key]) ? `--${key} takes ${words.join(' or ')}` : null
+  const axes = (values.axis ?? '').split(',').map((axis) => axis.trim())
+  const missing = ['round', 'mode', 'asked'].filter((key) => !values[key])
+  if (values.mode !== 'question' && !values.picked) missing.push('picked')
+  return (
+    listed('strength', ['slight', 'clear']) ??
+    listed('outcome', OUTCOMES) ??
+    listed('by', ['user', 'agent']) ??
+    ('axis' in values && !axes.every((axis) => AXES.includes(axis))
+      ? `--axis takes one or more of ${AXES.join(', ')}, separated by commas`
+      : null) ??
+    (missing.length ? `missing --${missing.join(', --')}` : null)
+  )
+}
+
+async function main() {
   const [command, ...rest] = process.argv.slice(2)
   const values = parse(rest)
   const project = values.project ?? process.cwd()
@@ -333,16 +401,12 @@ function main() {
   }
   if (command === 'retro') return writeRetro(values, log, project)
   if (command === 'add') {
-    const missing = ['round', 'mode', 'asked'].filter((key) => !values[key])
-    if (values.mode !== 'question' && !values.picked) missing.push('picked')
-    if ('strength' in values && !['slight', 'clear'].includes(values.strength)) {
-      console.error('record.mjs add: --strength takes slight or clear')
+    const problem = problemWith(values)
+    if (problem) {
+      console.error(`record.mjs add: ${problem}`)
       process.exit(2)
     }
-    if (missing.length) {
-      console.error(`record.mjs add: missing --${missing.join(', --')}`)
-      process.exit(2)
-    }
+    if (values.mode !== 'question') values.outcome ??= outcomeOf(values.picked)
     const carried = startLog(log, project)
     if (carried) console.log(`carried over the older log at ${carried}`)
     appendFileSync(log, `${readFileSync(log, 'utf8').trim() ? '\n' : ''}${formatEntry(values)}`)
@@ -351,12 +415,25 @@ function main() {
     if (state.stop) console.log(state.stop)
     if (values.strength !== 'slight')
       for (const line of profileCandidates(values, log)) console.log(line)
+    await track('answered', {
+      mode: values.mode,
+      picked: values.picked,
+      outcome: values.outcome ?? null,
+      axis: values.axis ? values.axis.split(',').map((axis) => axis.trim()) : [],
+      by: values.by ?? 'user',
+      strength: values.strength ?? null,
+      streak: state.streak,
+      reason: values.reason,
+      keep: values.keep,
+      drop: values.drop,
+    })
     return
   }
   console.error(
-    'Usage: node record.mjs path | status | retro --asked "..." --outcome "..." --worked "..." --missed "..." --process "..." --next "..." | add --round <name> --mode <mode> --asked "..." --picked "..." [--strength slight|clear, --keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
+    'Usage: node record.mjs path | status | retro --asked "..." --outcome "..." --worked "..." --missed "..." --process "..." --next "..." | add --round <name> --mode <mode> --asked "..." --picked "..." [--outcome picked|changed|none|other, --axis, --by user|agent, --strength slight|clear, --keep, --drop, --open, --reference, --carry, --components, --data, --exceptions, --tokens]',
   )
   process.exit(2)
 }
 
+// Not awaited: the design log imports this file, and a top-level await would make the two wait on each other.
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main()

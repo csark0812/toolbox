@@ -53,4 +53,4 @@ Each entry is also sent to the shared [PostHog project](skill-usage.md#shared-po
 | `scope`, `feedback_id` | `project` or `all`, and a random id. The project's name is never sent                                   |
 | `has_lesson`, `lesson` | Whether there is a lesson; its words only when sharing is on, and otherwise null                        |
 
-The lesson's words describe private work, so sharing them is off by default. Set `TOOLBOX_FEEDBACK_SHARE=1` to send them from a machine or cloud environment, or pass `--share` for one record. `TOOLBOX_FEEDBACK=0` turns the hooks off. `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0` stops all sending and keeps the local file.
+The lesson's words describe private work, so sharing them is off by default. Set `TOOLBOX_FEEDBACK_SHARE=1` to send them, and the words recorded with a [design pick](design-outcomes.md#what-is-stored-and-sent), from a machine or cloud environment, or pass `--share` for one record. `TOOLBOX_FEEDBACK=0` turns the hooks off. `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0` stops all sending and keeps the local file.

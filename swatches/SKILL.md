@@ -65,12 +65,14 @@ Record every answer, including "none" and rounds held inside the app, with the s
 ```bash
 node <skill>/scripts/record.mjs add --round <name> --mode <directions|variables|in-app|question> \
   --asked "<what was being decided>" --options "A <idea> · B <idea> · C <idea>" \
-  --picked "<letter, mix or none>" --reason "<the user's words>" \
+  --picked "<letter, mix or none>" --outcome <picked|changed|none|other> --axis <what was wrong> --reason "<the user's words>" \
   --strength <slight|clear> --keep "<traits to carry>" --drop "<traits never to repeat>" --open "<still undecided>" \
   --reference "<craft to borrow / look not to copy>" --carry "<decisions the build must honour>" \
   --components "<real components used>" --data "<real or fake, and at what scale>" \
   --exceptions "<design-system exceptions approved>" --tokens "<values now fixed>"
 ```
+
+`--outcome` is how the round ended: `picked` (one option as shown), `changed` (an option with changes, or a mix), `none`, or `other` (the user asked for something not shown). `--axis` names what the user objected to, for any answer but a plain pick, and only what their words support: one or more of `layout`, `type`, `colour`, `spacing`, `density`, `motion`, `copy`, `content`, `generic`, `alike` (the options did not differ enough), `broken`, `other`, separated by commas. Add `--by agent` when nobody could answer and you chose. These fixed words are how the toolbox counts whether its design skills work, so record every round, the ones that failed above all.
 
 The log lives in the repository's common git directory, so every worktree shares it and removing a worktree loses nothing. The script prints the path it wrote; quote it. `--carry` holds negative decisions too ("the wordmark never moves"). When a Keep or Drop trait also came up in another project, the script prints a PROFILE? line: offer that line to the user for their taste profile, and add it only on their yes.
 

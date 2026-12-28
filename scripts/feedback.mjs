@@ -33,7 +33,7 @@ import { skillSlug } from './lib/skill-usage/claude-transcript.mjs'
 import {
   deferToPlugin,
   distinctId,
-  installKind,
+  installOf,
   sendToPosthog,
   telemetryEnabled,
   toolboxVersion,
@@ -43,9 +43,6 @@ import { invokedDirectly } from './skill-usage.mjs'
 const root = join(import.meta.dirname, '..')
 const script = fileURLToPath(import.meta.url)
 
-/** Claude runs `record` from Bash, where CLAUDE_PLUGIN_ROOT is unset, so the path tells instead. */
-const install = (env) => (/\/plugins?[/_]/.test(script) ? 'plugin' : installKind(env))
-
 const send = (entry, { env, fetchImpl, share = false }) =>
   telemetryEnabled(env)
     ? sendToPosthog(
@@ -53,7 +50,7 @@ const send = (entry, { env, fetchImpl, share = false }) =>
           share,
           distinctId: distinctId(),
           version: toolboxVersion(root),
-          install: install(env),
+          install: installOf(script, env),
         }),
         { fetchImpl },
       )
