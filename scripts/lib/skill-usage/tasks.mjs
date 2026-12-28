@@ -41,7 +41,7 @@ const CHECK_WINDOW_DAYS = 14
 const EDITS = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
 const NOT_CODE =
   /\.(?:md|json|ya?ml|lock|txt|snap|svg|csv)$|(?:^|\/)(?:dist|build|generated|vendor)\//i
-const TEMP = /^(?:\/private)?\/(?:tmp|var\/folders)\//
+const TEMP = /^(?:\/private)?\/(?:tmp|var\/folders)(?:\/|$)/
 const FAILED = /\b[1-9]\d* (?:tests? )?fail(?:ed|ures?|ing)?\b|^FAIL\b|^# fail [1-9]/im
 const REVERT =
   /\bgit\b[^;&|\n]*\s(?:revert\b|restore\s(?!--staged)|reset\s+--hard\b(?!\s+(?:origin|upstream)\/)|checkout\s+--\s)/
@@ -384,6 +384,31 @@ export function saveTasks(dir, path, { toolbox }) {
   writeFileSync(temporary, JSON.stringify({ ...state, saved }))
   renameSync(temporary, file)
   return changed
+}
+
+/** Orders copies of a task by how much of it they hold: work done, then the reply to it. */
+const fuller = (a, b) =>
+  a.total_tokens + a.subagent_tokens - (b.total_tokens + b.subagent_tokens) ||
+  a.tool_calls - b.tool_calls ||
+  Number(a.reaction !== 'none') - Number(b.reaction !== 'none')
+
+/**
+ * `saveTasks` for many transcripts at once. A forked or resumed session holds copies of earlier
+ * tasks, some cut short, so this returns one row per task, the fullest, and logs it as the newest.
+ */
+export function saveAllTasks(dir, paths, { toolbox }) {
+  const rows = paths.flatMap((path) => saveTasks(dir, path, { toolbox }))
+  const best = new Map()
+  for (const row of rows) {
+    const other = best.get(row.task)
+    if (!other || fuller(row, other) >= 0) best.set(row.task, row)
+  }
+  const last = new Map(rows.map((row) => [row.task, row]))
+  append(
+    rowsFile(dir),
+    [...best.values()].filter((row) => last.get(row.task) !== row),
+  )
+  return [...best.values()]
 }
 
 /** Look for the code of earlier tasks on the default branch, 7 and 30 days on. */
