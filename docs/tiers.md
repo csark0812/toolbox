@@ -106,6 +106,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim, evidence-based-debugging and refactor-companion cover it. Claude answers a plain "is this right?" question without a skill.
 
+**Shorter evidence-based-debugging (2026-12):** Cut from 861 words to about half. On 18 bugs, Opus fixed the reported bug every time with the old text and without the skill. The old text changed two habits: fixing a second documented fault in the same code (6 of 6 against 1 of 6) and showing the new tests fail first (13 of 14 against 8 of 14). The short text keeps those, the repair gate and the two-try stop.
+
 **Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
