@@ -340,6 +340,26 @@
         main {
           padding-top: 14px;
         }
+        /* The tabs scroll sideways under the count, which stays in sight. */
+        header {
+          overflow-x: auto;
+        }
+        #left {
+          flex: none;
+          position: sticky;
+          right: -12px;
+          padding: 10px 12px;
+          background: var(--bg);
+        }
+        header button {
+          flex: none;
+          padding: 0 9px;
+        }
+        /* A desktop picture is no larger than its thumbnail at this width: open it bigger, to scroll around. */
+        dialog img.wide {
+          max-width: none;
+          width: 960px;
+        }
       }
       @media (max-width: 760px) {
         .pair.narrow {
@@ -362,6 +382,7 @@
       <button id="t-all" data-tab="all">All</button>
       <button id="t-code" data-tab="code">Code</button>
       <button id="t-design" data-tab="design">Design</button>
+      <button id="t-copy" data-tab="copy">Copy</button>
       <button id="t-reply" data-tab="reply">Replies</button>
       <button id="t-rules" data-tab="rules">Learned</button>
       <span id="left" role="status"></span>
@@ -414,6 +435,14 @@
             'Better order',
             'More honest',
             'Better next step',
+          ],
+          copy: [
+            'Sounds like a person',
+            'Fits the product',
+            'More character',
+            'Clearer',
+            'Right length',
+            'Less try-hard',
           ],
         }
         const NEITHER = 'Neither is good enough'
@@ -557,7 +586,9 @@
               el('img', { src, alt: `Version ${letter}` }),
             )
             button.addEventListener('click', () => {
-              $('zoom').firstElementChild.src = src
+              const full = $('zoom').firstElementChild
+              full.src = src
+              full.classList.toggle('wide', button.firstElementChild.naturalWidth > 1000)
               $('zoom').showModal()
             })
             box.append(button)
