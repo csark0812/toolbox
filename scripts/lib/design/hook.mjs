@@ -2,10 +2,9 @@
 // round or to finished work, a commit, and later whether the build lasted. The only text it adds to
 // a session is one reminder to record an answer, when options were shown and the user has replied.
 import { AXES } from '../../../swatches/scripts/record.mjs'
-import { promptSignal, typedText } from '../feedback/detect.mjs'
+import { reactionOf, typedText } from '../feedback/detect.mjs'
 import { projectOf } from '../feedback/store.mjs'
 import { isBenchPath, skillSlug } from '../skill-usage/claude-transcript.mjs'
-import { classifyNextPrompt } from '../skill-usage/signals.mjs'
 import { buildOf, CHECKS, commitFolder, survivalOf } from './build.mjs'
 import { appendDesign, currentDesign, DESIGN_SKILLS, loadDesign, saveDesign } from './log.mjs'
 
@@ -15,12 +14,6 @@ const CHECKS_PER_START = 5
 
 const answerNote = (record) =>
   `[toolbox design log] You showed the user options and no answer to them is recorded. If this message answers them, "none" included, record it before you build: node "${record}" add --round <name> --mode <directions|variables|in-app> --asked "..." --picked "<letter, mix or none>" --outcome <picked|changed|none|other> [--axis <${AXES.join('|')}>] --reason "<the user's words>". Otherwise ignore this note.`
-
-/** What the user's first message after finished work says about it. */
-export function reactionOf(text) {
-  if (['correction', 'missed'].includes(promptSignal(text))) return 'correction'
-  return classifyNextPrompt({ text }, '')
-}
 
 function onSkill(name, trigger, { save }) {
   const skill = skillSlug(name)

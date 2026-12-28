@@ -2,11 +2,12 @@
 // matter, and the report always shows counts next to rates.
 
 const TEST_COMMAND =
-  /\b(?:npm (?:run )?test|npm run check|npx vitest|vitest|jest|pytest|go test|cargo test|pnpm test|yarn test|bun test|xcodebuild test|swift test)\b/
+  /\b(?:npm (?:run )?test|npm run check|npx vitest|vitest|jest|pytest|go test|cargo test|(?:pnpm|yarn|bun) (?:run )?test|node --test|xcodebuild test|swift test)\b/
+export const GIT_COMMIT = /\bgit\b[^;&|\n]*\bcommit\b/
 export const CORRECTION =
   /^(?:no\b|nope\b|wrong\b|that'?s (?:not|wrong)|actually\b|instead\b|you (?:didn'?t|forgot|missed|broke)|why did you|stop\b|don'?t\b|do not\b|revert\b|undo\b|still\b)|\b(?:not what i|that'?s wrong|is still (?:broken|wrong)|are still)\b/i
 const ACCEPT =
-  /^(?:ok(?:ay)?\b|yes\b|yep\b|yeah\b|great\b|thanks?\b|thank you|perfect\b|nice\b|good\b|lgtm\b|ship it|commit\b|merge\b|go ahead|do it|continue\b|proceed\b|looks good)/i
+  /^(?:ok(?:ay)?\b|yes\b|yep\b|yeah\b|great\b|thanks?\b|thank you|perfect\b|nice\b|awesome\b|cool\b|love\b|good\b|lgtm\b|ship it|commit\b|merge\b|go ahead|do it|continue\b|proceed\b|looks good)/i
 const DENIAL = /doesn't want to proceed|permission (?:denied|to use)|was (?:rejected|denied)/i
 
 const words = (text = '') => new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])
@@ -35,16 +36,24 @@ const mentions = (text, skill) =>
     text,
   )
 
+export const isTest = (action) =>
+  action.name === 'Bash' && TEST_COMMAND.test(String(action.args?.command ?? ''))
+
+/** Tool calls that failed, and those the person refused. */
+export const errorsIn = (actions) => ({
+  toolErrors: actions.filter((action) => action.isError).length,
+  permissionDenials: actions.filter((action) => action.isError && DENIAL.test(action.result))
+    .length,
+})
+
 /** Commits, PRs and the last test run inside the episode. */
 export function artifactsOf(actions) {
   const command = (action) => String(action.args?.command ?? '')
   const ok = (action) => !action.isError
-  const tests = actions.filter(
-    (action) => action.name === 'Bash' && TEST_COMMAND.test(command(action)),
-  )
+  const tests = actions.filter(isTest)
   return {
     commits: actions.filter(
-      (action) => action.name === 'Bash' && /\bgit commit\b/.test(command(action)) && ok(action),
+      (action) => action.name === 'Bash' && GIT_COMMIT.test(command(action)) && ok(action),
     ).length,
     prCreated: actions.some(
       (action) =>
@@ -69,10 +78,7 @@ export function episodeSignals(episode, toolboxSkills) {
       /\b(?:wrong skill|don'?t use|stop using|instead of (?:the )?skill)\b/i.test(next),
     nextPrompt: classifyNextPrompt(episode.next, episode.prompt),
     toolCalls: episode.actions.length,
-    toolErrors: episode.actions.filter((action) => action.isError).length,
-    permissionDenials: episode.actions.filter(
-      (action) => action.isError && DENIAL.test(action.result),
-    ).length,
+    ...errorsIn(episode.actions),
     subagents: episode.actions.filter((action) => ['Agent', 'Task'].includes(action.name)).length,
     ...artifactsOf(episode.actions),
   }

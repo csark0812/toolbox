@@ -10,6 +10,7 @@ const INTERFACE = /\.(?:css|scss|sass|less|html?|tsx|jsx|vue|svelte|astro|swift|
 const NOT_INTERFACE =
   /(?:^|\/)(?:tests?|__tests__|\.swatches|\.taste)\/|\.(?:test|spec|gen|d)\.\w+$/i
 const MAX_LINES = 3000
+const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
 /** A commit older than this was not made by the command that just ran. */
 const FRESH_MS = 2 * 60_000
 /** Days after a build when it is looked for on the default branch. */
@@ -55,6 +56,13 @@ export function commitAdded(folder, now = Date.now()) {
     ...['-c', 'core.quotePath=false', 'show', '--format=', '--unified=0', '--no-ext-diff'],
     ...['--no-color', '--src-prefix=a/', '--dst-prefix=b/', 'HEAD'],
   )
+  return addedLines(patch, isInterface)
+}
+
+const isInterface = (path) => INTERFACE.test(path) && !NOT_INTERFACE.test(path)
+
+/** The added lines of a patch as hashes, by file, for the files `keep` accepts; null when none. */
+function addedLines(patch, keep) {
   const files = {}
   let current = null
   let inHeader = false
@@ -64,7 +72,7 @@ export function commitAdded(folder, now = Date.now()) {
       current = null
     } else if (inHeader && line.startsWith('+++ b/')) {
       const path = line.slice(6).trim()
-      current = INTERFACE.test(path) && !NOT_INTERFACE.test(path) ? path : null
+      current = keep(path) ? path : null
       if (current) files[current] = []
     } else if (line.startsWith('@@')) inHeader = false
     else if (!inHeader && current && line.startsWith('+') && telling(line.slice(1)))
@@ -74,7 +82,44 @@ export function commitAdded(folder, now = Date.now()) {
   return changed.length ? Object.fromEntries(changed) : null
 }
 
-const countOf = (files) => Object.values(files).reduce((sum, lines) => sum + lines.length, 0)
+/**
+ * The commits made in `folder` between two times, read from the reflog of its HEAD, which each
+ * worktree has to itself: `{ commits, repo, files, paths }`, or null when it made none. `files` holds
+ * hashes of the lines they added to the files `keep` accepts, together, up to a limit.
+ */
+export function commitsBetween(folder, start, end, keep) {
+  if (!existsSync(folder)) return null
+  const made = (git(folder, 'log', '-g', '--format=%H %ct %gs', 'HEAD') ?? '')
+    .split('\n')
+    .map((line) => line.match(/^(\w+) (\d+) commit\b/))
+    .filter((match) => match && Number(match[2]) >= Math.floor(start / 1000))
+    .filter((match) => Number(match[2]) <= Math.ceil(end / 1000))
+    .map(([, commit]) => commit)
+  if (!made.length) return null
+  const [last, first] = [made[0], made.at(-1)]
+  const from = git(folder, 'rev-parse', '--verify', '--quiet', `${first}^`)?.trim() || EMPTY_TREE
+  const plain = ['-c', 'core.quotePath=false', 'diff', '--no-ext-diff', '--no-color']
+  const paths = git(folder, ...plain, '--name-only', from, last)
+  const patch = git(
+    folder,
+    ...plain,
+    ...['--unified=0', '--src-prefix=a/', '--dst-prefix=b/', from, last],
+  )
+  let room = MAX_LINES
+  const files = {}
+  for (const [path, lines] of Object.entries(addedLines(patch, keep) ?? {})) {
+    if (room) files[path] = [...new Set(lines)].slice(0, room)
+    room -= files[path]?.length ?? 0
+  }
+  return {
+    commits: made.length,
+    repo: git(folder, 'rev-parse', '--path-format=absolute', '--git-common-dir')?.trim() ?? null,
+    files,
+    paths: (paths ?? '').split('\n').filter(Boolean),
+  }
+}
+
+export const countOf = (files) => Object.values(files).reduce((sum, lines) => sum + lines.length, 0)
 
 /**
  * One commit's part of a design. `files` also carries the earlier commits' lines that this commit

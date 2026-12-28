@@ -17,6 +17,7 @@ The report is advisory. It shows which episodes to read. Change a skill only thr
 | `npm run usage:report`                          | Write `report.md` and `report.json`                                                                                                                         |
 | `npm run usage`                                 | All three, in order                                                                                                                                         |
 | `node scripts/skill-usage.mjs event --hook`     | Log one skill event from a Claude Code hook input on stdin. Hooks call it; you do not run it by hand                                                        |
+| `node scripts/skill-usage.mjs tasks --all`      | Log and send [one row per task](task-outcomes.md) from every transcript still on this machine                                                               |
 
 Run `usage:archive` at least every few weeks. Claude Code deletes transcripts after 30 days by default, and only archived episodes survive. A `SessionEnd` hook can archive each session as it ends:
 
@@ -143,22 +144,23 @@ The `event --hook` command also sends each toolbox skill call to the shared "AI 
 | `session_hash`                                     | First 16 hex characters of sha256 of the session id, as Skeleton hashes it |
 | `$geoip_disable`, `$process_person_profile`, `$ip` | `true`, `false`, `null`: no location, no person profile, no IP             |
 
-The plugin also sends `toolbox_feedback` and `toolbox_design` events; [feedback.md](feedback.md#what-is-stored-and-sent) and [design-outcomes.md](design-outcomes.md#what-is-stored-and-sent) say what they hold. Nothing else about skill use leaves the machine: no prompts, args, paths, repository names or replies. The distinct id is the shared `~/.config/ai-tooling/install-id` when a tool created it after an opt-in, and otherwise a fresh id per event. The project key in `scripts/lib/skill-usage/posthog.mjs` can only write. Each send has a 1.5-second limit and fails silently. Turn it off with `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0`; `TOOLBOX_POSTHOG_HOST` points it elsewhere. The local `events.jsonl` is written either way.
+The plugin also sends `toolbox_task`, `toolbox_feedback` and `toolbox_design` events; [task-outcomes.md](task-outcomes.md#what-a-row-holds), [feedback.md](feedback.md#what-is-stored-and-sent) and [design-outcomes.md](design-outcomes.md#what-is-stored-and-sent) say what they hold. Nothing else about skill use leaves the machine: no prompts, args, paths, repository names or replies. The distinct id is the shared `~/.config/ai-tooling/install-id` when a tool created it after an opt-in, and otherwise a fresh id per event. The project key in `scripts/lib/skill-usage/posthog.mjs` can only write. Each send has a 1.5-second limit and fails silently. Turn it off with `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0`; `TOOLBOX_POSTHOG_HOST` points it elsewhere. The local `events.jsonl` is written either way.
 
 ## Where the data lives
 
 Everything is written to `~/.toolbox/skill-analytics/`, or to `TOOLBOX_ANALYTICS_DIR` if you set it. It holds private prompts from every project, so it never goes in this repository.
 
-| Path                       | Contents                                                                                                                                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `episodes/*.json`          | One skill call: trigger, prompt, args, reasoning, actions, reply, next prompt, free signals. A call inside a subagent also has `subagent` (agent id and type) |
-| `events.jsonl`             | The live event log from the hooks above                                                                                                                       |
-| `candidates/*.json`        | A turn with no toolbox skill that matched a skill's fingerprint                                                                                               |
-| `bodies/<sha>.md`          | The exact skill text each episode loaded                                                                                                                      |
-| `judgments.jsonl`          | Episode verdicts, cached by episode id and rubric version                                                                                                     |
-| `misses.jsonl`             | Missed-trigger verdicts                                                                                                                                       |
-| `judge-errors.jsonl`       | Judge replies that could not be read. These cases are retried next run                                                                                        |
-| `report.md`, `report.json` | The latest report                                                                                                                                             |
+| Path                                                | Contents                                                                                                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `episodes/*.json`                                   | One skill call: trigger, prompt, args, reasoning, actions, reply, next prompt, free signals. A call inside a subagent also has `subagent` (agent id and type) |
+| `events.jsonl`                                      | The live event log from the hooks above                                                                                                                       |
+| `tasks.jsonl`, `tasks-kept.jsonl`, `task-sessions/` | [Task outcomes](task-outcomes.md)                                                                                                                             |
+| `candidates/*.json`                                 | A turn with no toolbox skill that matched a skill's fingerprint                                                                                               |
+| `bodies/<sha>.md`                                   | The exact skill text each episode loaded                                                                                                                      |
+| `judgments.jsonl`                                   | Episode verdicts, cached by episode id and rubric version                                                                                                     |
+| `misses.jsonl`                                      | Missed-trigger verdicts                                                                                                                                       |
+| `judge-errors.jsonl`                                | Judge replies that could not be read. These cases are retried next run                                                                                        |
+| `report.md`, `report.json`                          | The latest report                                                                                                                                             |
 
 Bench, judge and harness sessions are skipped by where they started (see `isBenchPath` in `scripts/lib/skill-usage/claude-transcript.mjs`). The event log skips them by working directory.
 

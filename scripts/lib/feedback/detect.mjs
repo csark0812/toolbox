@@ -2,7 +2,7 @@
 // work, a request to record feedback, and a command that keeps failing the same way. Keyword
 // heuristics: the hook only asks Claude to look, and Claude decides whether it was a correction.
 import { withoutReminders } from '../skill-usage/claude-transcript.mjs'
-import { CORRECTION } from '../skill-usage/signals.mjs'
+import { classifyNextPrompt, CORRECTION } from '../skill-usage/signals.mjs'
 
 /** Weak signs count only near the start: a long brief that says "still broken" later is not a complaint. */
 const HEAD = 400
@@ -16,7 +16,7 @@ const MISSED =
   /\b(?:(?:should(?:'?ve| have|a)|could have) (?:been )?(?:caught|noticed|flagged|found)|how did (?:you|(?:the )?(?:code )?review|this) (?:miss|get (?:past|through))|slipped (?:past|through))\b/i
 const REQUEST = /\b(?:record|log|save|leave|give|capture)\b.{0,24}\bfeedback\b/i
 const HOST_TEXT =
-  /^\s*<(?:task-notification|local-command-|bash-|command-|relay\b|cross-session-message\b)/
+  /^\s*<(?:task-notification|local-command-|bash-|command-|ci-monitor-event\b|relay\b|cross-session-message\b)/
 
 const ENTITIES = {
   '&#39;': "'",
@@ -54,6 +54,12 @@ export function promptSignal(text) {
   if (REQUEST.test(head)) return 'request'
   if (MISSED.test(head)) return 'missed'
   return CORRECTION.test(head) || WRONG.test(head) || DISLIKE.test(body) ? 'correction' : null
+}
+
+/** What a person's next message says about finished work. `prompt` is the request it followed. */
+export function reactionOf(text, prompt = '') {
+  if (['correction', 'missed'].includes(promptSignal(text))) return 'correction'
+  return classifyNextPrompt({ text }, prompt)
 }
 
 /**

@@ -46,8 +46,11 @@ export function splitTurns(records, { sidechain = false } = {}) {
   return turns
 }
 
-/** Tool calls in order, each with whether its result was an error and a short result. */
-function actionsOf(records) {
+/**
+ * Tool calls in order, each with whether its result was an error and a short result. `whole` keeps
+ * arguments uncut and the end of the result, where a test run says how it went.
+ */
+export function actionsOf(records, { whole = false } = {}) {
   const results = new Map()
   for (const record of records)
     if (record.type === 'user')
@@ -63,9 +66,9 @@ function actionsOf(records) {
           actions.push({
             id: block.id,
             name: block.name,
-            args: clipArgs(block.input),
+            args: whole ? (block.input ?? {}) : clipArgs(block.input),
             isError: Boolean(result?.is_error),
-            result: clip(resultText, CLIP.result),
+            result: whole ? resultText.slice(-2000) : clip(resultText, CLIP.result),
             line: record.line,
           })
         }
@@ -86,7 +89,7 @@ function clipArgs(input = {}) {
 }
 
 /** Input, output and cache tokens, counted once per API message. */
-function tokensOf(records) {
+export function tokensOf(records) {
   const seen = new Set()
   const total = { input: 0, output: 0, cacheRead: 0, cacheCreate: 0 }
   for (const record of records) {
