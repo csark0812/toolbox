@@ -26,7 +26,7 @@ Persona, interaction, and pack references live under orchestrator trees. Process
 
 ### Process skills — atoms
 
-Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
+Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
 | Slug                         | Atom (natural language)                                                                                                                                          |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,7 +108,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Shorter evidence-based-debugging (2026-12):** Cut from 861 words to about half. On 18 bugs, Opus fixed the reported bug every time with the old text and without the skill. The old text changed two habits: fixing a second documented fault in the same code (6 of 6 against 1 of 6) and showing the new tests fail first (13 of 14 against 8 of 14). The short text keeps those, the repair gate and the two-try stop.
 
-**Shorter tdd (2026-12):** Cut from about 1,060 words to about 410, and its three references removed. Opus's code was correct with the old text, the new text and no skill. The skill changes the tests it leaves: on 12 changes, separate agents planted 168 realistic bugs, and the tests written with the old text missed 14 while those written with the new steps missed 11. On the six changes also run without the skill, 17 of 96 were missed, against 9 and 8. Each version ran once per change. The entry gate was added after those runs.
+**Shorter tdd (2026-12):** Cut from about 1,060 words to about 410, and its three references removed. Opus's code was correct with the old text, the new text and no skill. The skill changes the tests it leaves: on 12 changes, separate agents planted 168 realistic bugs, and the tests written with the old text missed 14 while those written with the new steps missed 11. On the six changes also run without the skill, 17 of 96 were missed, against 9 and 8. Each version ran once per change. The entry gate, the mocking rule and the proof line were added after those runs.
 
 **Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 

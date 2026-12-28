@@ -1,6 +1,6 @@
 {
   "name": "tdd",
-  "description": "Portable tdd skill conformance: seam confirmation before first test, red-green slice discipline",
+  "description": "Portable tdd skill conformance: seam confirmation before the first test when the user asks for it",
   "defaults": {
     "profile": "cursor",
     "skills": "full"

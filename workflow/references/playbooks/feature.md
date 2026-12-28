@@ -11,4 +11,4 @@
 4. Review the diff in a fresh context.
 5. Verify the feature path end to end on its real surface.
 
-**Reply contract:** the named data shape, slices built with their tests, review outcome, and how the feature was exercised.
+**Reply contract:** the named data shape, what was built with its tests, review outcome, and how the feature was exercised.

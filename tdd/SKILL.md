@@ -20,8 +20,8 @@ Use this for new or changed behaviour. Write the code as you normally would. Thi
 ## Steps
 
 1. Write the tests first, at the public functions and commands the request names, and run them once to see them fail. Then write the code.
-2. Give each rule its own named test, with an expected value worked out by hand from the request, not from the code.
+2. Give each rule its own named test, with an expected value worked out by hand from the request, not from the code. Don't mock the repository's own modules.
 3. Test both sides of every limit (last allowed, first refused), ties in every sort, each option left out, and old behaviour that must stay the same. For sums, dates and constants, use an example far enough out that a slightly wrong number shows: many days, several items, a month end.
 4. If the request adds or changes a command, spawn it in a test and check its output, its exit code and any file it saves.
 5. Before you finish, list the bugs a later edit could bring into this code: each condition flipped or off by one, each constant slightly wrong, each sort reversed or its tie ignored, a rule applied in the wrong order, one entry point skipped, a value saved or printed in the wrong place. For each, name the test that would fail. Where you can't, add the test, or delete the code if nothing needs it.
-6. Update the docs that list what you changed. In the reply, name any reading you chose where the request was open.
+6. Update the docs that list what you changed. In the reply, name any reading you chose where the request was open. Name the test command you ran after your last edit, with its result.
