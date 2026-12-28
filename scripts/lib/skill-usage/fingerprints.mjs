@@ -11,10 +11,6 @@ const edits = (task) =>
   task.actions
     .filter((action) => ['Write', 'Edit', 'MultiEdit'].includes(action.name))
     .map((action) => String(action.args?.file_path ?? ''))
-const commands = (task) =>
-  task.actions
-    .filter((action) => action.name === 'Bash')
-    .map((action) => String(action.args?.command ?? ''))
 const sourceEdits = (task) =>
   edits(task).filter((file) => !DOC_FILE.test(file) && !TEST_FILE.test(file))
 
@@ -38,12 +34,6 @@ export const FINGERPRINTS = {
     /\b(?:add|implement|support|introduce)\b[^.?!]{0,60}\b(?:function|flag|option|endpoint|field|parser|command|format|validation)\b/i.test(
       task.prompt,
     ),
-  'refactor-companion': (task) =>
-    commands(task).some((command) => /\bgit mv\b/.test(command)) ||
-    (edits(task).length >= 2 &&
-      /\b(?:rename|move|migrate|consolidate|merge (?:these|the two)|replace [^.?!]{0,40} with|tidy|clean ?up|extract)\b/i.test(
-        task.prompt,
-      )),
   'babysit-pr': (task) =>
     /\b(?:ci (?:is )?(?:red|failing)|fix (?:the )?ci|review comments|mergeable|ready to merge|checks? (?:are )?failing)\b/i.test(
       task.prompt,

@@ -10,7 +10,7 @@ description: Load first when one message holds two or more separate jobs, or to 
 
 ## Route
 
-Discover installed companions by slug from the host catalog. Required: review-walkthrough, refactor-companion, evidence-based-debugging, grill. Optional: council, orchestrate, tdd, i-need-help, hillclimb, babysit-pr, handoff. Check only the selected route's dependencies. Missing companions are a capability boundary, never evidence that a process ran. If i-need-help is unavailable on its route, stop using the same contract inline and disclose the missing skill.
+Discover installed companions by slug from the host catalog. Required: review-walkthrough, evidence-based-debugging, grill. Optional: council, orchestrate, tdd, i-need-help, hillclimb, babysit-pr, handoff. Check only the selected route's dependencies. Missing companions are a capability boundary, never evidence that a process ran. If i-need-help is unavailable on its route, stop using the same contract inline and disclose the missing skill.
 
 | Intended result                | Route                                                                 |
 | ------------------------------ | --------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Discover installed companions by slug from the host catalog. Required: review-wa
 | Reported failure               | evidence-based-debugging: investigate and verify an authorized repair |
 | Product/design decision        | grill after discovering repository facts                              |
 | Empirical alternatives         | grill: a throwaway prototype for one discriminating question          |
-| Agreed structural change       | refactor-companion                                                    |
+| Agreed structural change       | [refactor.md](references/playbooks/refactor.md)                       |
 | Independent assessment         | two fresh-context reviewers of the diff; merge their findings         |
 | Explicit program               | orchestrate, subject to host permission                               |
 | App proof                      | the discovered consumer verification recipe                           |

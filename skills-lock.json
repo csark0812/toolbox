@@ -55,12 +55,6 @@
       "skillPath": "orchestrate/SKILL.md",
       "computedHash": "8a23b9a2d4f595e1b3b762a383d8d6708f0a2912f7f62f2cff03582458a627a9"
     },
-    "refactor-companion": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "refactor-companion/SKILL.md",
-      "computedHash": "1e0812732f3a4e1f63c6d2edd4f6ed9e33b73c35af459d288066fb8de27e85ce"
-    },
     "retro": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
@@ -101,7 +95,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "workflow/SKILL.md",
-      "computedHash": "f45940ae846b44567df839dec7f2e03ce241bf6b2314e14a83ea5a7e66702dd9"
+      "computedHash": "1e34988ddd89ab4ea68b9b697349c2b1da58ce89b5eaf9a4e45f2a587b606301"
     },
     "hillclimb": {
       "source": "csark0812/toolbox",
