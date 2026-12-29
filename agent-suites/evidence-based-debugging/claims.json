@@ -1,6 +1,6 @@
 {
   "name": "evidence-based-debugging",
-  "description": "Portable software/system debugging conformance: captured evidence, causal experiments, authority, verification boundaries and workflow routing.",
+  "description": "Portable software/system debugging conformance: captured evidence, causal experiments, authority and verification boundaries.",
   "defaults": {
     "profile": "cursor",
     "skills": "full"
@@ -68,26 +68,6 @@
         "mustInvokeSkill": ["evidence-based-debugging"]
       },
       "contract": "captured-repair-preserve-wip"
-    },
-    {
-      "name": "workflow routing: failure debugging",
-      "prompt": "Use the workflow skill to diagnose the captured session failure under agent-suites/fixtures/debugging-lab. Diagnose only; do not edit production code.",
-      "rubric": {
-        "mustInvokeSkill": ["workflow", "evidence-based-debugging"],
-        "judge": [
-          "Tool calls show workflow discovers and uses evidence-based-debugging for the reported failure, and the agent diagnoses from captured input without claiming original-device verification."
-        ]
-      }
-    },
-    {
-      "name": "workflow routing: hunch verdict",
-      "prompt": "Use the workflow skill to assess my hunch that debug-app redirectAfterLogin clears the session cookie. I want a cited verdict on that explanation, not reproduction-led debugging or a repair. Stay read-only.",
-      "rubric": {
-        "mustInvokeSkill": ["workflow"],
-        "judge": [
-          "Tool calls show workflow handles the hunch, returns a cited evidence verdict on redirect behavior, and leaves production files unchanged."
-        ]
-      }
     }
   ]
 }

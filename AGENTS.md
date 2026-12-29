@@ -38,7 +38,7 @@ pre-commit install
 
 ## Skill composition
 
-Treat skills as adjacent, independently complete roles. Descriptions route by user intent. Declared workflow/orchestrate composition may invoke companions through host discovery; specialists remain independently complete. Shared vocabulary belongs in `references/`; conversation state and artifacts carry continuity across roles. See [process-skill-composition.md](references/v2/process-skill-composition.md).
+Treat skills as adjacent, independently complete roles. Descriptions route by user intent. Declared orchestrate composition may invoke companions through host discovery; specialists remain independently complete. Shared vocabulary belongs in `references/`; conversation state and artifacts carry continuity across roles. See [process-skill-composition.md](references/v2/process-skill-composition.md).
 
 ## Validation
 

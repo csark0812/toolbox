@@ -38,7 +38,7 @@ New work and half-done work use the same rules. Same-session continuation with n
 ## Workflow
 
 1. **Pick the kind and channel** — brief or continuation, then the closest rows in [pack.md](references/pack.md). These values control production only; keep them out of the receiving text.
-2. **Pick the skill** — match the receiver's job (not your own) to one skill. Several separate jobs → one brief per job, or `workflow`.
+2. **Pick the skill** — match the receiver's job (not your own) to one skill. Several separate jobs → one brief per job.
 3. **Gather** — minimal claims from the thread: goal, the user's words, decisions, state, pointers, limits, how to report back. Omit empty categories.
 4. **Deliver** per [output.md](references/output.md):
    - `channel:brief` → task brief as the tool's prompt or message

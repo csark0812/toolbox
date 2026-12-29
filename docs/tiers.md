@@ -19,7 +19,6 @@ Define **how agents and sessions connect**: task-persona councils, purposeful in
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize; or one critic for a written artifact |
 | **handoff**     | Any A2A transfer — `channel` + `Pack` + `Goal` + `Skill`; pointers not bodies                                                                 |
-| **workflow**    | Route by intended result to declared companions, run step playbooks, and coordinate ownership sessions                                        |
 | **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                    |
 
 Persona, interaction, and pack references live under orchestrator trees. Process skills keep their own craft and final output contracts.
@@ -35,7 +34,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
-| **tdd**                      | Test-first build that leaves tests able to catch a later break in any rule the change added                                                                      |
+| **tdd**                      | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
 | **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
 | **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                          |
 | **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
@@ -109,13 +108,17 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Shorter tdd (2026-12):** Cut from about 1,060 words to about 410, and its three references removed. Opus's code was correct with the old text, the new text and no skill. The skill changes the tests it leaves: on 12 changes, separate agents planted 168 realistic bugs, and the tests written with the old text missed 14 while those written with the new steps missed 11. On the six changes also run without the skill, 17 of 96 were missed, against 9 and 8. Each version ran once per change. The entry gate, the mocking rule and the proof line were added after those runs.
 
+**tdd covers old behaviour first (2026-12):** Step 1 now asks for tests of what the code already does, before editing it. Separate agents planted bugs in old behaviour after each run; the numbers are how many the run's tests missed, with two runs per change unless noted. On six new changes, the current wording (go through the code line by line and name the test for each piece) missed 21 of 120, so expect about one in six to get through. On the six changes used to write it, tdd without the step missed 59 of 120, a first wording ("list what it does today that no test checks") missed 41, and a draft of the current one missed 20. That last figure was partly luck: on a harder set of six, the same draft missed 27 of 120 and then 20 of 60 when repeated once per change, and the current wording missed 44 of 120. On four other new changes the first wording missed 16 of 80 and the draft 11. The draft cost about 4,000 to 5,000 more tokens of context per change than the first wording, and more time. A script that broke the code one piece at a time and listed what no test noticed missed 17 of 120 on the first six, but took more than twice as long, so it was left out. Three more wordings were tried: the best, a list written down before editing, missed 28 of 120 on the harder six but 19 of 120 on the six new changes, no real gain over 21, so none was kept. Bugs in new behaviour missed on the six new changes: 9 of 72. The limit for long files and "at a public function or command" were added after the draft runs, and are in the current wording's numbers.
+
 **Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
 
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
 
 **Code-review (2026-12):** Retired. In 24 blind-graded Opus reviews of six merged pull requests, reviews with the skill found as many serious problems as reviews without it (53% and 52%), fewer minor ones (34% and 45%), and took about 20% longer. A second independent review helped more: two reviews without the skill found 64% of the serious problems. Skeleton owns the pull request review flow.
 
-**Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse, and the workflow refactor playbook keeps the steps for a structural change.
+**Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse.
+
+**Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 

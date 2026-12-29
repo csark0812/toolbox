@@ -27,7 +27,6 @@
     "./taste",
     "./tdd",
     "./technical-writing",
-    "./verification",
-    "./workflow"
+    "./verification"
   ]
 }

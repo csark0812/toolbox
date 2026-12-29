@@ -41,7 +41,6 @@ Match the receiver's job to one skill it has, and name it in the brief. Use the 
 | --------------------------------------------- | -------------------------- |
 | Bug, error, failing test, wrong output to fix | `evidence-based-debugging` |
 | Add or change behaviour with rules            | `tdd`                      |
-| Two or more separate jobs, or resuming work   | `workflow`                 |
 | Get an open PR green                          | `babysit-pr`               |
 | Shape a fuzzy idea before building            | `grill`                    |
 
