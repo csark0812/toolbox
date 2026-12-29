@@ -34,7 +34,7 @@ A pair about how Claude writes to the person has `"kind": "reply"` and `"text"` 
 
 A pair about wording has `"kind": "copy"` and one picture on each side. Take both pictures of the same design, so only the words differ.
 
-Test one thing per pair. Give desktop, phone and dark mode a pair each, and keep wording out of a pair about looks: with several things to weigh, a pick can't say which one decided it.
+Test one thing per pair. Give desktop and phone a pair each, leave dark mode out unless its colours are the question, and keep wording out of a pair about looks: with several things to weigh, a pick can't say which one decided it.
 
 ## Read the picks
 
