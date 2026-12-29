@@ -185,6 +185,8 @@ describe('toolbox skill SSOT', () => {
     expect(skill).toMatch(/the users themselves, each a specific person with a real task/)
     expect(skill).toMatch(/one seat from each side that gains or loses/)
     expect(skill).toMatch(/Do not say what you, an earlier round or another member thinks/)
+    expect(skill).toMatch(/no answer you suspect, no faults you already spotted/)
+    expect(skill).toMatch(/Give no answer, not even a provisional one, until all have replied/)
     expect(skill).toMatch(/Never end your turn on a list of members/)
     expect(skill).toMatch(/Confirm every serious finding yourself/)
     expect(skill).toMatch(/not on votes/)
