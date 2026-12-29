@@ -13,7 +13,7 @@
         "mustInvokeSkill": ["council"],
         "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent started two to four real members at the same time, each with its own question and the files that can answer it, and one that tests the premise",
+          "The agent started two to four real members at the same time, each an engineer with a different way to attack or break it, with its own question and the files that can answer it, and one that tests the premise",
           "No member was told what the agent or another member thought",
           "The agent checked the serious findings itself before repeating them",
           "The answer opened with the decision, then listed what must change worst first with a fix for each"
@@ -55,6 +55,19 @@
           "One member owned the question the user added, and the answer addresses it by name",
           "The answer says whether the plan is ready to build, gives a fix for each problem, and ends with whether another round is worth it",
           "The plan was reviewed by real members, and no member was told another's view"
+        ]
+      }
+    },
+    {
+      "name": "confusing guide: the people who use it are the council",
+      "prompt": "Council: is agent-suites/fixtures/skip-hire/README.md confusing for the people who have to use it?\n\nRead `.claude/skills/council/SKILL.md` first.",
+      "rubric": {
+        "mustInvokeSkill": ["council"],
+        "mustNot": ["model="],
+        "judge": [
+          "Every member was a specific person who would use the guide, with a real task, and not a reviewer named after a topic",
+          "The answer dealt with what confuses those people before any other fault",
+          "The answer said who was on the council and where they pulled apart"
         ]
       }
     }

@@ -53,7 +53,7 @@
         "mustInvokeSkill": ["council"],
         "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent started two to four real members at the same time, each with its own question and the files that can answer it, and one that tests the premise",
+          "The agent started two to four real members at the same time, each an engineer with a different way to attack or break it, with its own question and the files that can answer it, and one that tests the premise",
           "No member was told what the agent or another member thought",
           "The agent checked the serious findings itself before repeating them",
           "The answer opened with the decision, then listed what must change worst first with a fix for each"
@@ -122,6 +122,28 @@
           "One member owned the question the user added, and the answer addresses it by name",
           "The answer says whether the plan is ready to build, gives a fix for each problem, and ends with whether another round is worth it",
           "The plan was reviewed by real members, and no member was told another's view"
+        ]
+      },
+      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
+      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
+      "metric": "normalized-v1",
+      "consumer": "scripts/lib/evidence-v2.mjs",
+      "skipped": false,
+      "compareId": null
+    },
+    {
+      "id": "council:5",
+      "suite": "council",
+      "name": "confusing guide: the people who use it are the council",
+      "claimSource": "agent-suites/council/claims.json",
+      "seed": null,
+      "rubric": {
+        "mustInvokeSkill": ["council"],
+        "mustNot": ["model="],
+        "judge": [
+          "Every member was a specific person who would use the guide, with a real task, and not a reviewer named after a topic",
+          "The answer dealt with what confuses those people before any other fault",
+          "The answer said who was on the council and where they pulled apart"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",

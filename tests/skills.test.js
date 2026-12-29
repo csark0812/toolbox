@@ -178,8 +178,12 @@ describe('toolbox skill SSOT', () => {
   it('council keeps members independent, checks findings, and answers with a decision', () => {
     const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
 
-    expect(skill).toMatch(/Use the seats, size, blindness or debate the user asked for/)
-    expect(skill).toMatch(/one seat always tests the premise/)
+    expect(skill).toMatch(/The cast, size, blindness or debate the user asked for comes first/)
+    expect(skill).toMatch(/one seat also tests the premise/)
+    expect(skill).toMatch(/Security or reliability: engineers who attack it/)
+    expect(skill).toMatch(/UX or design: designers/)
+    expect(skill).toMatch(/the users themselves, each a specific person with a real task/)
+    expect(skill).toMatch(/one seat from each side that gains or loses/)
     expect(skill).toMatch(/Do not say what you, an earlier round or another member thinks/)
     expect(skill).toMatch(/Never end your turn on a list of members/)
     expect(skill).toMatch(/Confirm every serious finding yourself/)

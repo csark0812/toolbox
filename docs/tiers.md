@@ -15,10 +15,10 @@ Every toolbox skill is either an **orchestrator** (agent-to-agent plumbing) or a
 
 Define **how agents and sessions connect**: independent council members and durable multi-unit programs. Process skills stay atoms. Multi-agent depth requires attaching **council**.
 
-| Slug            | A2A role                                                                                                                              |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **council**     | Fresh agents answer separate questions about a plan, choice or change without seeing each other; the lead checks, decides and answers |
-| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                            |
+| Slug            | A2A role                                                                                                                                  |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **council**     | A cast picked to fit the ask (attackers, designers, users, each affected side) argues it separately; the lead checks, decides and answers |
+| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                |
 
 Process skills keep their own craft and final output contracts.
 
@@ -125,7 +125,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Review-walkthrough, branch-status and i-need-help (2026-12):** Retired. Opus did as well or better without each (26 small runs, graded blind). Explaining two real branches: usefulness 4.3 of 5 with **review-walkthrough** and 4.8 without, and both caught the one line that did not belong. Mapping a repo's branches and PRs: every fact right either way, 4.0 with **branch-status** and 4.7 without. Tasks where two tries had already failed: 3.5 with **i-need-help** and 4.7 without, because the skill stopped it from reading the error or the code before asking. Claude still stopped and asked without it. The stop rules in **evidence-based-debugging** and **hillclimb** stay.
 
-**Council (2026-12):** Rewritten from a skill with five references to one page, for how it is really used: 119 asks, most of them about plans, open choices and research, with pull requests a minority. Replayed on eight real asks with known outcomes, it was graded blind on Opus against the old skill and one agent working alone. On the last five asks the final version ranked first in 7 of 10 gradings and the old one in 1. Its answers were a quarter shorter and easier to act on, but named slightly fewer of the known points (76% against 83%; one agent alone 73%). It was adjusted after seeing those five asks, so expect a smaller gain on new ones. Not tested: other models, and the one-pass second opinion.
+**Council (2026-12):** Rewritten from a skill with five references to one page, for how it is really used: 119 asks, most of them about plans, open choices and research, with pull requests a minority. The cast comes from the ask: attackers for security, designers for UX, the users themselves for "is this confusing", and each affected side for a mixed decision. Graded blind on Opus on six asks (security, UX, confusing commands, a mixed decision and two plans; 12 gradings), it ranked above the old skill in 11 and named about as many known points (80% against 81%) in a fifth fewer words. The text was adjusted after seeing results on all six, so expect a smaller gain on new ones. Not tested: other models, and the one-pass second opinion.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 
