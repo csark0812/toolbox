@@ -6,6 +6,13 @@
 
 When the agent does something the user dislikes, the Claude Code plugin notices, has Claude write one lesson, shows that lesson to later sessions and counts it in PostHog.
 
+In short:
+
+- **What you do:** nothing. Complain as usual, or type `/toolbox:lessons` to record something yourself.
+- **What you see:** one line saying which lesson was recorded. Later sessions on the same machine follow it.
+- **What changes a skill:** never this loop. When a problem repeats, [skill evolution](skill-evolution.md) tests a change, and a person approves it.
+- **How to turn it off:** `TOOLBOX_FEEDBACK=0`.
+
 ## What it notices
 
 | Signal                    | When                                                                                            | What Claude is told                                                                               |
@@ -20,6 +27,7 @@ Detection is by English keywords, so it misses some complaints and flags some me
 ## How later sessions learn
 
 - A lesson tied to a skill is shown when that skill loads. A lesson tied to none is shown at session start.
+- A lesson follows its skill when the skill is renamed.
 - At most 5 lessons are shown each time. Near-identical lessons count as one, and the most repeated come first.
 - A lesson applies to the project it came from, across its worktrees, unless it was recorded with `--everywhere`.
 - Nothing is added to a session that has no lessons and no signals.

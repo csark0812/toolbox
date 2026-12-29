@@ -120,6 +120,21 @@ describe('skill usage signals', () => {
     expect(classifyNextPrompt({ text: 'now add a dark theme' }, 'fix the export')).toBe('new-topic')
   })
 
+  it('does not read a short follow-up to a long request as asking again', () => {
+    const request =
+      'Add a retry button to the library page when the first load fails, keep the list on screen if there is one, write tests for it, and open a pull request when it is done with pictures of the page.'
+    const next = (text) => classifyNextPrompt({ text }, request)
+    expect(next('Great, now open the pull request for that')).toBe('accept')
+    expect(next('Tell me when the pull request is open')).toBe('new-topic')
+    expect(next(request.replace('Add a', 'Please add the'))).toBe('repeat')
+  })
+
+  it('takes praise at its word, even when it repeats the request', () => {
+    expect(
+      classifyNextPrompt({ text: 'great, now open the pull request' }, 'open the pull request'),
+    ).toBe('accept')
+  })
+
   it('reads commits, PRs and the last test result', () => {
     const bash = (command, isError = false) => ({ name: 'Bash', args: { command }, isError })
     expect(

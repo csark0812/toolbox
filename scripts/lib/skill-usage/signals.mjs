@@ -14,13 +14,16 @@ const DENIAL = /doesn't want to proceed|permission (?:denied|to use)|was (?:reje
 
 const words = (text = '') => new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])
 
-/** Share of the smaller word set found in the other: rewording the same request scores high. */
-export function overlap(a, b) {
+/**
+ * Share of the smaller word set found in the other. `of: Math.max` measures against the larger set
+ * instead, so a short message scores low against a long one that happens to hold its words.
+ */
+export function overlap(a, b, of = Math.min) {
   const [left, right] = [words(a), words(b)]
   if (!left.size || !right.size) return 0
   let shared = 0
   for (const word of left) if (right.has(word)) shared++
-  return shared / Math.min(left.size, right.size)
+  return shared / of(left.size, right.size)
 }
 
 /** What the person did next: correction, repeat, accept, new-topic, or none (session ended). */
@@ -28,8 +31,8 @@ export function classifyNextPrompt(next, prompt) {
   if (!next?.text) return 'none'
   const text = next.text.trim()
   if (CORRECTION.test(text)) return 'correction'
-  if (text.length > 20 && overlap(text, prompt) >= 0.6) return 'repeat'
   if (ACCEPT.test(text)) return 'accept'
+  if (text.length > 20 && overlap(text, prompt, Math.max) >= 0.6) return 'repeat'
   return 'new-topic'
 }
 
