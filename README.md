@@ -99,10 +99,10 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Process      | fix-bug             | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
 | Process      | tdd                 | Test-first build that leaves tests able to catch a later break in new rules or old behaviour    |
 | Process      | split-commits       | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
-| Process      | feedback            | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
+| Process      | lessons             | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
 | Process      | retro               | Explicit session retrospective with prioritized recommendations for the agent's environment     |
 | Process      | hillclimb           | Move one measured number to a target through a frozen harness and logged keep-or-revert commits |
-| Process      | verification        | Typed only: create or maintain an executable repo verification recipe                           |
+| Process      | user-flow-checks    | Typed only: create or maintain an executable repo verification recipe                           |
 | Process      | write-docs          | Typed only: write or revise technical documents around the reader task                          |
 | Process      | plain-english       | Explicit constrained plain-English rewrite                                                      |
 | Process      | quantum-safe-crypto | Inventory quantum-vulnerable crypto, rank it, then migrate in small PRs after approval          |
