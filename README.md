@@ -88,24 +88,24 @@ See the [design and CSS source index](references/design-source-index.md) for the
 
 ## Skills
 
-| Group        | Slug                     | Purpose                                                                                         |
-| ------------ | ------------------------ | ----------------------------------------------------------------------------------------------- |
-| Orchestrator | council                  | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
-| Orchestrator | handoff                  | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
-| Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
-| Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
-| Process      | taste                    | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
-| Process      | swatches                 | Choose a look from 2-4 rendered options side by side; records each pick                         |
-| Process      | evidence-based-debugging | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
-| Process      | tdd                      | Test-first build that leaves tests able to catch a later break in new rules or old behaviour    |
-| Process      | create-bounded-commits   | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
-| Process      | feedback                 | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
-| Process      | retro                    | Explicit session retrospective with prioritized recommendations for the agent's environment     |
-| Process      | hillclimb                | Move one measured number to a target through a frozen harness and logged keep-or-revert commits |
-| Process      | verification             | Typed only: create or maintain an executable repo verification recipe                           |
-| Process      | technical-writing        | Typed only: write or revise technical documents around the reader task                          |
-| Process      | strict-english           | Explicit constrained plain-English rewrite                                                      |
-| Process      | pq-crypto-audit          | Inventory quantum-vulnerable crypto, rank it, then migrate in small PRs after approval          |
+| Group        | Slug                | Purpose                                                                                         |
+| ------------ | ------------------- | ----------------------------------------------------------------------------------------------- |
+| Orchestrator | council             | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
+| Orchestrator | handoff             | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
+| Orchestrator | orchestrate         | Explicit durable multi-unit programs with ownership and recovery                                |
+| Process      | grill               | Decision-focused dialogue for unclear intent and consequential design choices                   |
+| Process      | taste               | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
+| Process      | swatches            | Choose a look from 2-4 rendered options side by side; records each pick                         |
+| Process      | fix-bug             | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
+| Process      | tdd                 | Test-first build that leaves tests able to catch a later break in new rules or old behaviour    |
+| Process      | split-commits       | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
+| Process      | lessons             | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
+| Process      | retro               | Explicit session retrospective with prioritized recommendations for the agent's environment     |
+| Process      | hillclimb           | Move one measured number to a target through a frozen harness and logged keep-or-revert commits |
+| Process      | user-flow-checks    | Typed only: create or maintain an executable repo verification recipe                           |
+| Process      | write-docs          | Typed only: write or revise technical documents around the reader task                          |
+| Process      | plain-english       | Explicit constrained plain-English rewrite                                                      |
+| Process      | quantum-safe-crypto | Inventory quantum-vulnerable crypto, rank it, then migrate in small PRs after approval          |
 
 Orchestrators define **agent-to-agent** wiring; process skills describe **what happens**. Layered prompts compose them without peer runtime dependencies. See [docs/tiers.md](docs/tiers.md).
 

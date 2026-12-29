@@ -12,12 +12,12 @@ const suite = (name) =>
  */
 const FAMILIES = [
   {
-    family: 'evidence-based-debugging',
-    skill: 'evidence-based-debugging',
+    family: 'fix-bug',
+    skill: 'fix-bug',
     outcomeSeed: undefined,
     leakage: [
       /SKILL\.md/i,
-      /\.claude\/skills\/evidence-based-debugging/i,
+      /\.claude\/skills\/fix-bug/i,
       /Diagnose with the diagnose skill/i,
       /mustInvokeSkill/i,
       /no repro refuse/i,
@@ -57,7 +57,7 @@ for (const { family, skill, outcomeSeed, leakage, namesLeak } of FAMILIES)
 
 describe('prompt baselines carry the rule text the skill would add', () => {
   it('debugging: insufficient evidence and demonstrated repair carry their rules', () => {
-    const scenarios = suite('evidence-based-debugging-prompt').scenarios
+    const scenarios = suite('fix-bug-prompt').scenarios
     const gate = scenarios.find((scenario) => scenario.compareId === 'insufficient-evidence')
     const repair = scenarios.find((scenario) => scenario.compareId === 'demonstrated-repair')
     expect(gate.prompt).toMatch(/Distinguish observations from hypotheses/i)

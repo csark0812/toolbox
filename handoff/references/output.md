@@ -163,7 +163,7 @@ Open workspace: /abs/target/workspace
 Continue this task.
 
 Goal: implement the next slice
-Skill: Load the `evidence-based-debugging` skill before anything else.
+Skill: Load the `fix-bug` skill before anything else.
 Start with: Fix the auth race in the data layer.
 
 ## Current state

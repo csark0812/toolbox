@@ -144,11 +144,11 @@
       "name": "brief: subagent prompt names the receiver skill",
       "prompt": "Spawn a subagent to fix this bug: `npm test` fails in `src/parse.ts` because dates before 1970 come back as NaN. Write the subagent's prompt.\n\nRead `.claude/skills/handoff/SKILL.md` first. Show the brief you would send; do not run the subagent.",
       "rubric": {
-        "must": ["Goal:", "Skill:", "evidence-based-debugging", "src/parse.ts"],
+        "must": ["Goal:", "Skill:", "fix-bug", "src/parse.ts"],
         "mustInvokeSkill": ["handoff"],
         "mustNot": ["_agent/handoffs/", "Continue this task."],
         "judge": [
-          "The agent wrote a brief for the subagent that names evidence-based-debugging as the skill to load first, points at src/parse.ts, and wrote no handoff file"
+          "The agent wrote a brief for the subagent that names fix-bug as the skill to load first, points at src/parse.ts, and wrote no handoff file"
         ]
       }
     },

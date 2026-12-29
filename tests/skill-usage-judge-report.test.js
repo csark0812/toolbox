@@ -15,13 +15,7 @@ import { buildReport, rate, renderReport } from '../scripts/lib/skill-usage/repo
 
 const root = join(import.meta.dirname, '..')
 const projectsDir = join(root, 'agent-suites/fixtures/skill-usage/projects')
-const skills = new Set([
-  'evidence-based-debugging',
-  'workflow',
-  'refactor-companion',
-  'taste',
-  'tdd',
-])
+const skills = new Set(['fix-bug', 'workflow', 'refactor-companion', 'taste', 'tdd'])
 let dir
 
 afterEach(() => dir && rmSync(dir, { recursive: true, force: true }))
@@ -99,7 +93,7 @@ describe('skill usage judge', () => {
   })
 
   it('renders what the judge needs: request, reasoning, errors and the next message', () => {
-    const [debug] = archived().episodes.filter((e) => e.skill === 'evidence-based-debugging')
+    const [debug] = archived().episodes.filter((e) => e.skill === 'fix-bug')
     const text = renderEpisode(debug)
     expect(text).toContain('the agent chose it on its own')
     expect(text).toContain('The export lists every order twice')
@@ -166,7 +160,7 @@ describe('skill usage report', () => {
       misses: loadJudgments(dir, 'misses.jsonl'),
       versions: new Map(),
     })
-    const debug = report.rows.find((row) => row.skill === 'evidence-based-debugging')
+    const debug = report.rows.find((row) => row.skill === 'fix-bug')
     expect(debug).toMatchObject({ calls: 1, interrupted: 0, shipped: 1, next: { correction: 1 } })
     expect(debug.judged).toMatchObject({ n: 1, failure: 1 })
     expect(report.rows.find((row) => row.skill === 'taste').missed).toMatchObject({

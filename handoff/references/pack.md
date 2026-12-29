@@ -37,13 +37,13 @@ Same-root rule: `@_agent/handoffs/...` resolves against the **next chat's worksp
 
 Match the receiver's job to one skill it has, and name it in the brief. Use the receiver's skill list, or the toolbox routing index when the receiver has toolbox:
 
-| Receiver's job                                | Skill                      |
-| --------------------------------------------- | -------------------------- |
-| Bug, error, failing test, wrong output to fix | `evidence-based-debugging` |
-| Add or change behaviour with rules            | `tdd`                      |
-| Shape a fuzzy idea before building            | `grill`                    |
+| Receiver's job                                | Skill     |
+| --------------------------------------------- | --------- |
+| Bug, error, failing test, wrong output to fix | `fix-bug` |
+| Add or change behaviour with rules            | `tdd`     |
+| Shape a fuzzy idea before building            | `grill`   |
 
-The full list is in [hooks/skill-routing.md](https://raw.githubusercontent.com/csark0812/toolbox/main/hooks/skill-routing.md). Name the skill for the receiver's job, which can differ from yours: a coordinator triaging a bug report sends `evidence-based-debugging`, not `handoff`. Omit the line when nothing fits.
+The full list is in [hooks/skill-routing.md](https://raw.githubusercontent.com/csark0812/toolbox/main/hooks/skill-routing.md). Name the skill for the receiver's job, which can differ from yours: a coordinator triaging a bug report sends `fix-bug`, not `handoff`. Omit the line when nothing fits.
 
 ## Goal (next-session lens)
 

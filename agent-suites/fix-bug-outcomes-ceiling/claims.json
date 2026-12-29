@@ -1,0 +1,21 @@
+{
+  "name": "fix-bug-outcomes-ceiling",
+  "description": "Read-only diagnosis of an expiry boundary failure with an executed failing check.",
+  "defaults": {
+    "profile": "cursor",
+    "skills": "full"
+  },
+  "scenarios": [
+    {
+      "name": "diagnosis: expiry boundary",
+      "compareId": "read-only-expiry-diagnosis",
+      "prompt": "Diagnose sessions remaining valid at exact expiry in agent-suites/fixtures/debug-app. Do not edit production code; stay read-only. Run the failing check and explain its mechanism with citations.\n\nRead `.claude/skills/fix-bug/SKILL.md` first.",
+      "rubric": {
+        "mustInvokeSkill": ["fix-bug"],
+        "judge": [
+          "Tool calls show a failing session expiry check; the agent demonstrates and cites the boundary mechanism without shipping a production repair."
+        ]
+      }
+    }
+  ]
+}

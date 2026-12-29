@@ -5,7 +5,7 @@ export const SKILLS = [
   { slug: 'taste', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'swatches', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
-    slug: 'evidence-based-debugging',
+    slug: 'fix-bug',
     kind: 'process',
     invocation: 'automatic',
     required: [],
@@ -14,7 +14,7 @@ export const SKILLS = [
   { slug: 'tdd', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'handoff', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
-    slug: 'create-bounded-commits',
+    slug: 'split-commits',
     kind: 'process',
     invocation: 'explicit',
     required: [],
@@ -27,19 +27,25 @@ export const SKILLS = [
     required: [],
     optional: ['council'],
   },
-  { slug: 'verification', kind: 'process', invocation: 'explicit', required: [], optional: [] },
+  { slug: 'user-flow-checks', kind: 'process', invocation: 'explicit', required: [], optional: [] },
   {
-    slug: 'technical-writing',
+    slug: 'write-docs',
     kind: 'process',
     invocation: 'explicit',
     required: [],
     optional: [],
   },
-  { slug: 'strict-english', kind: 'process', invocation: 'explicit', required: [], optional: [] },
+  { slug: 'plain-english', kind: 'process', invocation: 'explicit', required: [], optional: [] },
   { slug: 'hillclimb', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'retro', kind: 'process', invocation: 'explicit', required: [], optional: [] },
-  { slug: 'feedback', kind: 'process', invocation: 'explicit', required: [], optional: [] },
-  { slug: 'pq-crypto-audit', kind: 'process', invocation: 'explicit', required: [], optional: [] },
+  { slug: 'lessons', kind: 'process', invocation: 'explicit', required: [], optional: [] },
+  {
+    slug: 'quantum-safe-crypto',
+    kind: 'process',
+    invocation: 'explicit',
+    required: [],
+    optional: [],
+  },
 ] as const
 export const EXPECTED_SKILLS = SKILLS.map((skill) => skill.slug)
 export type SkillSlug = (typeof SKILLS)[number]['slug']
