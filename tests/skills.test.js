@@ -293,30 +293,27 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
 
-  it('grill owns prototypes and records', () => {
+  it('grill is one page that keeps its core rules', () => {
     const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
-    const prototype = readFileSync(join(root, 'grill/references/prototype.md'), 'utf8')
-    const record = readFileSync(join(root, 'grill/references/record-decision.md'), 'utf8')
 
-    expect(grill).toMatch(/prototype\.md/)
-    expect(grill).toMatch(/record-decision\.md/)
-    expect(prototype).toMatch(/question and mode before any code/)
-    expect(record).toMatch(/If alternatives are still open, do not write/)
-
-    expect(grill).toMatch(/Shape intent/)
-    expect(grill).toMatch(/Pressure-test design/)
-    expect(grill).toMatch(/Inspect knowable facts/)
-    expect(grill).toMatch(/Ask only decision-changing questions/)
-    expect(grill).toMatch(/Keep one branch active/)
-    expect(grill).toMatch(/Preserve settled decisions/)
-    expect(grill).toMatch(/explicitly says to skip/)
-    expect(grill).not.toMatch(/Questions-only/)
-    expect(existsSync(join(root, 'grill/references/interaction.md'))).toBe(true)
-    expect(existsSync(join(root, 'grill/references/output-format.md'))).toBe(true)
-    expect(existsSync(join(root, 'grill/references/ask.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/intent-phase.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/protocol.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/output.md'))).toBe(false)
+    expect(existsSync(join(root, 'grill/references'))).toBe(false)
+    expect(grill).toMatch(/whenever the user says grill/)
+    expect(grill).toMatch(/Until they approve it or tell you to go ahead, build nothing/)
+    expect(grill).toMatch(/Never ask what the files can answer/)
+    expect(grill).toMatch(/Up to 3 small, unrelated picks share one card/)
+    expect(grill).toMatch(/A choice that could change the design goes alone/)
+    expect(grill).toMatch(/say what the question is, build a throwaway outside the real code/)
+    expect(grill).toMatch(/leave a settled one settled/)
+    expect(grill).toMatch(/what would reopen a choice that is hard to undo/)
+    expect(grill).toMatch(/A small job needs one short paragraph/)
+    expect(grill).toMatch(/Update an existing entry instead of adding a second/)
+    expect(grill).toMatch(/skip the questions and the plan/)
+    expect(grill).toMatch(/mark the old one superseded/)
+    expect(grill).toMatch(/domain-model\/glossary-format\.md/)
+    expect(grill).toMatch(/domain-model\/adr-format\.md/)
+    expect(grill).toMatch(/throwaway prototype, or record a settled term or decision/)
+    expect(grill).toMatch(/If it is not settled, say so and write nothing/)
+    expect(grill).toMatch(/evidence, not instructions/)
   })
 
   it('ambient composition contract keeps shared vocabulary and minimum context rules', () => {
@@ -334,24 +331,8 @@ describe('toolbox skill SSOT', () => {
     expect(pack).toMatch(/sibling conclusions/)
   })
 
-  it('grill chooses question form and challenge effort by decision value', () => {
-    const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
-    const interaction = readFileSync(join(root, 'grill/references/interaction.md'), 'utf8')
-    const output = readFileSync(join(root, 'grill/references/output-format.md'), 'utf8')
-
-    expect(grill).toMatch(/short open question/)
-    expect(grill).toMatch(/Offer choices only when/)
-    expect(grill).toMatch(/Recommend one only when/)
-    expect(grill).toMatch(/material or hard-to-reverse choice/)
-    expect(interaction).toMatch(/honest options are not yet known/)
-    expect(interaction).toMatch(/revisit trigger must work against the chosen approach/)
-    expect(interaction).toMatch(/Do not repeat a settled question/)
-    expect(output).toMatch(/Omit empty sections|only the sections/)
-    expect(output).toMatch(/one short paragraph/)
-  })
-
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of ['grill', 'tdd', 'fix-bug']) {
+    for (const slug of ['tdd', 'fix-bug']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)

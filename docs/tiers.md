@@ -24,11 +24,11 @@ Process skills keep their own craft and final output contracts.
 
 ### Process skills — atoms
 
-Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
+Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps, and keep its entry gate in the description. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
 | Slug                    | Atom (natural language)                                                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill**               | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
+| **grill**               | Settle the choices that shape a feature, change or idea with a few questions, then write the plan                                                                |
 | **taste**               | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**            | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **fix-bug**             | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
@@ -97,7 +97,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
-**Fewer listed skills (2026-12):** Retired **second-opinion** (now a single pass in council), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+**Fewer listed skills (2026-12):** Retired **second-opinion** (now a single pass in council), **domain-model** and **prototype** (now lines in grill). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
 
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim and evidence-based-debugging cover it. Claude answers a plain "is this right?" question without a skill.
 

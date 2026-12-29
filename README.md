@@ -92,7 +92,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | ------------ | ------------------- | ----------------------------------------------------------------------------------------------- |
 | Orchestrator | council             | People picked to fit the ask argue it separately; the lead checks, decides and answers          |
 | Orchestrator | orchestrate         | Explicit durable multi-unit programs with ownership and recovery                                |
-| Process      | grill               | Decision-focused dialogue for unclear intent and consequential design choices                   |
+| Process      | grill               | A few questions that settle a feature, change or idea, then a plan to build from                |
 | Process      | taste               | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
 | Process      | swatches            | Choose a look from 2-4 rendered options side by side; records each pick                         |
 | Process      | fix-bug             | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
