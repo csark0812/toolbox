@@ -1,0 +1,41 @@
+# Good screens
+
+<!-- source-of-truth: taste patterns for settings, notification lists, item lists, forms, sharing and empty or error screens, read off well-made products. -->
+<!-- doc-meta: owner=eng -->
+
+What Linear, the Claude app and Notion do on the screens people build most. Take the structure; keep the product's own colours, type and radii.
+
+## On every screen
+
+- One quiet ground and one step up for cards. Colour is saved for the main button, a switch that is on, and one small mark per row.
+- Hierarchy comes from weight and grey, not size: a medium title, a grey line under it, two text sizes in a row at most.
+- A row reads left to right: a small icon or avatar, the title over its grey line, then the control or fact flush right. Every control in a column shares one right edge.
+- Dividers are hairlines that start at the text and stop at the control. Groups are split by space and a heading outside the card, not by more lines.
+- Selected means a soft grey fill, not a coloured bar.
+
+## Settings
+
+- Each group: a heading, one grey sentence if it needs one, then a card or plain rows. Four to six rows a group.
+- Each row: what it is, a short line on what changes, and one control: a switch, a small menu, or a plain text button.
+- **Notifications:** group by kind and keep every switch on the one page. With two channels, use two narrow switch columns, their names on the line of the group's grey sentence, centred over them. A channel's own row says its state in words ("All notifications", "Off").
+
+## Notification list
+
+- An unread dot in the left gutter, the avatar, then one sentence: who and what in medium weight, the verb in regular ("**Ryan** commented in **Marketing goals**"). Under it, in grey, the place and a short time ("12h", "6d").
+- Quote the comment itself when there is one. Read rows lose the dot and the weight, and keep their place.
+
+## List of items
+
+- Group headers are a soft band with a name and a count. Rows are one line, or a title and one grey line, all the same height.
+- The title is the strongest thing. Dates, counts and people sit right, in grey. More than one coloured tag a row turns a list into noise.
+
+## Form or dialog
+
+- A title that names the job, labels above the fields, one column; two short related fields may share a row.
+- Buttons end the form: bottom right in a dialog, Cancel in grey beside the filled one; full width on a phone or a narrow card.
+- **Inviting people:** the field and its button on one line, and the people listed straight under it, each with avatar, name, address and role or remove at the right. That list is the preview; do not repeat it elsewhere.
+
+## Empty, missing or signed out
+
+- A short title, one plain sentence, one filled action, in a narrow block with room around it.
+- One touch of character from the brand, such as its mark or a small drawing. A full scene, a joke or a wall of links is too much.
