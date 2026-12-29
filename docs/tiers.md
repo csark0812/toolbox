@@ -30,6 +30,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **grill**               | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
 | **taste**               | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
+| **smooth-states**       | How a page moves between loading, empty, error and finished states; films it and checks every frame                                                              |
 | **swatches**            | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **fix-bug**             | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
 | **tdd**                 | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |

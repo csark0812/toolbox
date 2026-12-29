@@ -36,6 +36,7 @@
 | retro               | [retro/SKILL.md](../retro/SKILL.md)                             |
 | lessons             | [lessons/SKILL.md](../lessons/SKILL.md)                         |
 | taste               | [taste/SKILL.md](../taste/SKILL.md)                             |
+| smooth-states       | [smooth-states/SKILL.md](../smooth-states/SKILL.md)             |
 | swatches            | [swatches/SKILL.md](../swatches/SKILL.md)                       |
 | quantum-safe-crypto | [quantum-safe-crypto/SKILL.md](../quantum-safe-crypto/SKILL.md) |
 | orchestrate         | [orchestrate/SKILL.md](../orchestrate/SKILL.md)                 |

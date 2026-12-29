@@ -55,6 +55,12 @@
       "skillPath": "retro/SKILL.md",
       "computedHash": "eb385781c805365c5f5774902c93cee0f5a638bef45be8e04881011449691ae1"
     },
+    "smooth-states": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "smooth-states/SKILL.md",
+      "computedHash": "ccba7c3e350fcb701294579612ee542c53fdcd1264446c67821959b9ebb77ec8"
+    },
     "split-commits": {
       "source": "csark0812/toolbox",
       "sourceType": "github",

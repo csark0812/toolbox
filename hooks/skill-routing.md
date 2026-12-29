@@ -5,6 +5,7 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - fix-bug: a bug, error, crash, failing test or wrong output to fix
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)
 - taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
+- smooth-states: a page is choppy, jumps or flickers between loading, empty and finished states; a new screen that waits on data (with taste)
 - swatches: show 2-4 options for how something looks, moves or reads
 - grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
 - council: several independent views on a plan, open choice, system, screen or large change, or a second opinion on a plan, spec or doc
