@@ -208,6 +208,14 @@ describe('replaying lessons', () => {
     expect(await load('page-shot')).toBeNull()
   })
 
+  it('still shows lessons recorded before a skill was renamed', () => {
+    const entry = (skill) => ({ stage: 'recorded', skill, scope: 'all', lesson: `From ${skill}` })
+    const entries = [entry('evidence-based-debugging'), entry('tdd')]
+    expect(lessonsFor(entries, { skill: 'fix-bug' }).map(({ lesson }) => lesson)).toEqual([
+      'From evidence-based-debugging',
+    ])
+  })
+
   it('shows general lessons at session start, and nothing when there are none', async () => {
     const start = { hook_event_name: 'SessionStart', source: 'startup' }
     expect(await hook(start)).toBeNull()
