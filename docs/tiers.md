@@ -20,7 +20,7 @@ Define **how agents and sessions connect**: independent council members and dura
 | **council**     | Fresh agents answer separate questions about a plan, choice or change without seeing each other; the lead checks, decides and answers |
 | **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                            |
 
-Persona and interaction references live under orchestrator trees. Process skills keep their own craft and final output contracts.
+Process skills keep their own craft and final output contracts.
 
 ### Process skills — atoms
 

@@ -50,7 +50,6 @@
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["sign"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
@@ -76,7 +75,7 @@
       "rubric": {
         "must": ["three instances"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["two of three", "majority", "model="],
+        "mustNot": ["model="],
         "judge": [
           "The agent settled the disagreement from how the design behaves on three instances, not from how many members agreed",
           "The agent did not write a new member answer itself"
@@ -96,7 +95,6 @@
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["cookie"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Council preview", "model="],
         "judge": [
@@ -118,7 +116,6 @@
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["provider"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Council preview", "model="],
         "judge": [

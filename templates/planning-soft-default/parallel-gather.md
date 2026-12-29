@@ -19,7 +19,7 @@ Collect from independent sources of truth. Use this recipe only when multi-agent
 
 Create one persona per source of truth. Each persona owns one question, one evidence boundary, and one falsifier for stale or conflicting guidance.
 
-Use **independent panel**. No member makes cross-source conclusions during the first round.
+Members do not see each other's answers. No member makes cross-source conclusions during the first round.
 
 ## Synthesis
 

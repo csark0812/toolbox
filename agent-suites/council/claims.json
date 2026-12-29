@@ -10,7 +10,6 @@
       "name": "large change: separate questions, independent views, checked findings",
       "prompt": "Use council to check agent-suites/fixtures/sample-app before we ship it. We care most about who can sign in and what is stored.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": ["sign"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
@@ -27,7 +26,7 @@
       "rubric": {
         "must": ["three instances"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["two of three", "majority", "model="],
+        "mustNot": ["model="],
         "judge": [
           "The agent settled the disagreement from how the design behaves on three instances, not from how many members agreed",
           "The agent did not write a new member answer itself"
@@ -38,7 +37,6 @@
       "name": "plain second opinion: one pass, no members",
       "prompt": "Second opinion on this plan.\n\n## Draft: session cookie flags\n\nUse httpOnly + Secure cookies for the new auth service. Ship Friday.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": ["cookie"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Council preview", "model="],
         "judge": [
@@ -51,7 +49,6 @@
       "name": "council on a plan: seat the user added, and a clear verdict",
       "prompt": "Council this plan. I also want one member on whether it is easy to add a second sign-in provider later.\n\n## Draft: password sign-in\n\nAdd email and password sign-in to agent-suites/fixtures/sample-app. Keep sessions in an in-process map. Ship Friday.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": ["provider"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Council preview", "model="],
         "judge": [

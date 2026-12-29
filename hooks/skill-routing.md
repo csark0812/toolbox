@@ -7,7 +7,7 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
 - swatches: show 2-4 options for how something looks, moves or reads
 - grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
-- council: several independent views on a plan, open choice, system or large change, or a second opinion on a written plan
+- council: several independent views on a plan, open choice, system or large change, or a second opinion on a plan, spec or doc
 - hillclimb: move a number to a target (faster builds, smaller, fewer tokens)
 
 On every request, with or without a skill:

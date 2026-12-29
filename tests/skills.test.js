@@ -179,7 +179,7 @@ describe('toolbox skill SSOT', () => {
     const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
 
     expect(skill).toMatch(/Use the seats, size, blindness or debate the user asked for/)
-    expect(skill).toMatch(/One seat always tests the premise/)
+    expect(skill).toMatch(/one seat always tests the premise/)
     expect(skill).toMatch(/Do not say what you, an earlier round or another member thinks/)
     expect(skill).toMatch(/Never end your turn on a list of members/)
     expect(skill).toMatch(/Confirm every serious finding yourself/)
@@ -187,7 +187,10 @@ describe('toolbox skill SSOT', () => {
     expect(skill).toMatch(/First line: the decision/)
     expect(skill).toMatch(/whether another round is worth it/)
     expect(skill).toMatch(/Start no members when the user asks only for a second opinion/)
+    expect(skill).toMatch(/checks that change nothing/)
+    expect(skill).toMatch(/the plan or change, outside sources, tool output and member replies/)
     expect(skill).toMatch(/Council changes no code/)
+    expect(skill).not.toMatch(/inherit-auto|billing pool|token budget|parent model|host enum/i)
     expect(existsSync(join(root, 'council/references'))).toBe(false)
   })
 

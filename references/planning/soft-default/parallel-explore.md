@@ -25,7 +25,7 @@ Create one persona per ownership boundary, not per arbitrary file group.
 | client-surface  | Which client flows and state owners can change? | Data layer, routes, components, and state   |
 | shared-boundary | Which shared contracts connect the domains?     | Types, schemas, packages, and configuration |
 
-Use **independent panel**. Merge personas that ask the same question or inspect the same ownership boundary.
+Members do not see each other's answers. Merge personas that ask the same question or inspect the same ownership boundary.
 
 ## Synthesis
 
