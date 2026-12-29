@@ -46,7 +46,6 @@ export const SKILLS = [
   },
   { slug: 'strict-english', kind: 'process', invocation: 'explicit', required: [], optional: [] },
   { slug: 'hillclimb', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'babysit-pr', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'retro', kind: 'process', invocation: 'explicit', required: [], optional: [] },
   { slug: 'feedback', kind: 'process', invocation: 'explicit', required: [], optional: [] },
   { slug: 'pq-crypto-audit', kind: 'process', invocation: 'explicit', required: [], optional: [] },

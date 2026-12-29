@@ -104,7 +104,6 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Process      | create-bounded-commits   | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
 | Process      | feedback                 | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
 | Process      | retro                    | Explicit session retrospective with prioritized recommendations for the agent's environment     |
-| Process      | babysit-pr               | Drive one open PR to merge-ready: fix CI, resolve conflicts, address threads; never merge       |
 | Process      | hillclimb                | Move one measured number to a target through a frozen harness and logged keep-or-revert commits |
 | Process      | verification             | Typed only: create or maintain an executable repo verification recipe                           |
 | Process      | technical-writing        | Typed only: write or revise technical documents around the reader task                          |

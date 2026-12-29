@@ -40,7 +40,6 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
 | **retro**                    | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                                  |
 | **feedback**                 | Typed only: record what the user disliked, list past lessons, or delete one.                                                                                     |
-| **babysit-pr**               | Drive one PR to merge-ready: classify CI, merge base on conflict, address threads, push; never merge                                                             |
 | **hillclimb**                | Target-driven metric loop: frozen harness, stop predicate, one hypothesis per attempt, keep or revert in full                                                    |
 | **verification**             | Typed only: create or maintain an executable consumer verification recipe and run it                                                                             |
 | **technical-writing**        | Typed only: write or revise technical documents around the reader task                                                                                           |
@@ -119,6 +118,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Code-review (2026-12):** Retired. In 24 blind-graded Opus reviews of six merged pull requests, reviews with the skill found as many serious problems as reviews without it (53% and 52%), fewer minor ones (34% and 45%), and took about 20% longer. A second independent review helped more: two reviews without the skill found 64% of the serious problems. Skeleton owns the pull request review flow.
 
 **Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse.
+
+**Babysit-pr (2026-12):** Retired. In 20 Opus runs on four pull request jobs (fix conflicts, red CI with review comments, "is it ready?", automerge), Opus fixed the same things without it. Asked to automerge a draft, it stopped at the draft both times with the skill and finished both times without it. The skill's status script counted a skipped check as unfinished, and every one of 20 recent PostPrint pull requests had skipped checks. Its one gain was a reply on the review thread that was left for later. In three weeks it loaded for 1 of 59 asks. The host's pull request monitor and the always-on rules cover the job.
 
 **Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
 

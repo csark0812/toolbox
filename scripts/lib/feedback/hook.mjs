@@ -17,7 +17,7 @@ import {
 /** The same command failing the same way this many times is a loop. */
 export const STUCK_AFTER = 3
 /** Skills that start from a defect, so an earlier review, test or claim of done may have missed it. */
-const LATENT_SKILLS = new Set(['evidence-based-debugging', 'babysit-pr'])
+const LATENT_SKILLS = new Set(['evidence-based-debugging'])
 
 const recordCommand = (script, source, extra = '') =>
   `node "${script}" record --source ${source} --kind <${KINDS.join('|')}>${extra} --lesson "<one general sentence: what to do next time>"`

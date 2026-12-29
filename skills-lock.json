@@ -97,12 +97,6 @@
       "skillPath": "hillclimb/SKILL.md",
       "computedHash": "94bde2aea7aacbba67347fab4f4bc0a3082d1037d8a53b926d6447004b539160"
     },
-    "babysit-pr": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "babysit-pr/SKILL.md",
-      "computedHash": "9e4308c6eeac52508c22a7610404e799d63ab360b4121f3c5a64cc54bf500d6c"
-    },
     "taste": {
       "source": "csark0812/toolbox",
       "sourceType": "github",

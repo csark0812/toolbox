@@ -8,7 +8,6 @@
   "repository": "https://github.com/csark0812/toolbox",
   "keywords": ["skills", "process"],
   "skills": [
-    "./babysit-pr",
     "./branch-status",
     "./council",
     "./create-bounded-commits",
