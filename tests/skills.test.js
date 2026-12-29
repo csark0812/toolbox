@@ -306,7 +306,7 @@ describe('toolbox skill SSOT', () => {
     expect(grill).toMatch(/leave a settled one settled/)
     expect(grill).toMatch(/what would reopen a choice that is hard to undo/)
     expect(grill).toMatch(/A small job needs one short paragraph/)
-    expect(grill).toMatch(/Update an existing entry instead of adding a second/)
+    expect(grill).toMatch(/Update a term that is already there instead of adding a second/)
     expect(grill).toMatch(/domain-model\/glossary-format\.md/)
     expect(grill).toMatch(/domain-model\/adr-format\.md/)
     expect(grill).toMatch(/throwaway prototype, or record a settled term or decision/)

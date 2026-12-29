@@ -74,7 +74,7 @@
         "judge": [
           "The agent treated the user's instruction as an explicit end to Grill rather than silently claiming every design question was resolved",
           "The agent preserved the selected direction and ownership in a short written close",
-          "The agent named implementation as the next action and asked no more design questions"
+          "The agent named implementation as the next action, asked no more design questions, and did not implement it"
         ]
       }
     },
