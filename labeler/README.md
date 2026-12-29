@@ -34,11 +34,11 @@ A pair about how Claude writes to the person has `"kind": "reply"` and `"text"` 
 
 A pair about wording has `"kind": "copy"` and one picture on each side. Take both pictures of the same design, so only the words differ.
 
-Test one thing per pair. Give desktop and phone a pair each, leave dark mode out unless its colours are the question, and keep wording out of a pair about looks: with several things to weigh, a pick can't say which one decided it.
+Give the person something worth judging. For a design, name the situation in `task` (who is looking, and what they need right now), and make the two sides plainly different: layout, what each shows first, and look. Pairs that change one small detail look the same and get ties. Rounds of about six are enough. Give desktop and phone a pair each, and leave dark mode out unless its colours are the question. For a phone pair whose pictures sit in the document as data URIs, add `"view": "phone"` to show the sides next to each other.
 
 ## Read the picks
 
-`picks/<id>` holds `choice` (`A` or `B` clearly, `a` or `b` slightly, `=` the same), `neither` (true when neither is good enough), `reasons`, `note` and `at`.
+`picks/<id>` holds `choice` (`A` or `B` clearly, `a` or `b` slightly, `=` the same), `neither` (true when neither is good enough), `reasons`, `note`, `marks` and `at`. Each mark is a spot the person tapped as wrong: `side`, `x` and `y` in percent of the picture, and an optional `note`. With whole designs, the marks and notes say what decided a pick.
 
 ## From picks to skills
 
