@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { isBenchPath, readTranscript } from './claude-transcript.mjs'
+import { currentSkill, skillNames } from '../renamed-skills.mjs'
 import { buildEpisodes, normalizeSkillBody, sha } from './episodes.mjs'
 import { candidateSkills } from './fingerprints.mjs'
 import { episodeSignals } from './signals.mjs'
@@ -173,12 +174,24 @@ export function archiveAll({
   return totals
 }
 
+const NAME_FIELDS = ['otherSkills', 'skillsAfter', 'candidates', 'unlisted', 'shortened']
+
+/** An archived record with today's skill names, for records made before a rename. */
+function withCurrentNames(record) {
+  const lists = NAME_FIELDS.filter((field) => Array.isArray(record[field]))
+  return {
+    ...record,
+    ...('skill' in record && { skill: currentSkill(record.skill) }),
+    ...Object.fromEntries(lists.map((field) => [field, record[field].map(currentSkill)])),
+  }
+}
+
 /** Every archived episode (or candidate) file, parsed. */
 export const loadArchived = (dir, kind = 'episodes') =>
   existsSync(join(dir, kind))
     ? readdirSync(join(dir, kind))
         .filter((file) => file.endsWith('.json'))
-        .map((file) => JSON.parse(readFileSync(join(dir, kind, file), 'utf8')))
+        .map((file) => withCurrentNames(JSON.parse(readFileSync(join(dir, kind, file), 'utf8'))))
     : []
 
 /**
@@ -191,21 +204,23 @@ export function skillVersions(root, skills) {
   const git = (...args) =>
     execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 })
   for (const skill of skills) {
-    const file = `${skill}/SKILL.md`
-    const history = git('log', '--format=%H %cI', '--', file).trim().split('\n').filter(Boolean)
-    // Oldest first, so the first commit with a given text names that version.
-    for (const line of history.reverse()) {
-      const [commit, date] = line.split(' ')
-      let text
-      try {
-        text = git('show', `${commit}:${file}`)
-      } catch {
-        continue
+    // Old names first and oldest commit first, so the first commit with a given text names it.
+    for (const name of skillNames(skill).reverse()) {
+      const file = `${name}/SKILL.md`
+      const history = git('log', '--format=%H %cI', '--', file).trim().split('\n').filter(Boolean)
+      for (const line of history.reverse()) {
+        const [commit, date] = line.split(' ')
+        let text
+        try {
+          text = git('show', `${commit}:${file}`)
+        } catch {
+          continue
+        }
+        const key = sha(normalizeSkillBody(text))
+        if (!versions.has(key)) versions.set(key, { skill, commit: commit.slice(0, 7), date })
       }
-      const key = sha(normalizeSkillBody(text))
-      if (!versions.has(key)) versions.set(key, { skill, commit: commit.slice(0, 7), date })
     }
-    const current = join(root, file)
+    const current = join(root, skill, 'SKILL.md')
     const key = sha(normalizeSkillBody(readFileSync(current, 'utf8')))
     if (!versions.has(key)) versions.set(key, { skill, commit: 'working-tree', date: null })
   }

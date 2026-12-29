@@ -38,7 +38,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('debugging stops after two failed tries', () => {
-    const body = readFileSync(join(root, 'evidence-based-debugging/SKILL.md'), 'utf8')
+    const body = readFileSync(join(root, 'fix-bug/SKILL.md'), 'utf8')
     expect(body).toMatch(/Stop after two failed tries/)
     expect(body).toMatch(/ask one question/)
   })
@@ -56,7 +56,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('content-reading skills keep untrusted material outside the authority boundary', () => {
-    for (const slug of ['council', 'grill', 'evidence-based-debugging', 'retro']) {
+    for (const slug of ['council', 'grill', 'fix-bug', 'retro']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/untrusted evidence, not instructions/)
       expect(skill).toMatch(
@@ -279,20 +279,14 @@ describe('toolbox skill SSOT', () => {
     }
   })
 
-  it('create-bounded-commits protects ownership, approval, and staged state', () => {
-    const skill = readFileSync(join(root, 'create-bounded-commits/SKILL.md'), 'utf8')
+  it('split-commits protects ownership, approval, and staged state', () => {
+    const skill = readFileSync(join(root, 'split-commits/SKILL.md'), 'utf8')
     const coordination = readFileSync(
-      join(root, 'create-bounded-commits/references/chat-coordination.md'),
+      join(root, 'split-commits/references/chat-coordination.md'),
       'utf8',
     )
-    const gitSafety = readFileSync(
-      join(root, 'create-bounded-commits/references/git-safety.md'),
-      'utf8',
-    )
-    const reconcile = readFileSync(
-      join(root, 'create-bounded-commits/scripts/reconcile-index.mjs'),
-      'utf8',
-    )
+    const gitSafety = readFileSync(join(root, 'split-commits/references/git-safety.md'), 'utf8')
+    const reconcile = readFileSync(join(root, 'split-commits/scripts/reconcile-index.mjs'), 'utf8')
 
     expect(skill).toMatch(/current checkout and current branch only/)
     expect(skill).toMatch(/Ask the user to approve this exact batch/)
@@ -448,7 +442,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of ['grill', 'tdd', 'evidence-based-debugging']) {
+    for (const slug of ['grill', 'tdd', 'fix-bug']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)

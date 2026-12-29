@@ -237,7 +237,7 @@ describe('replaying lessons', () => {
   })
 
   it('asks who missed the defect when a debugging skill loads', async () => {
-    expect(await load('toolbox:evidence-based-debugging')).toContain('--source latent')
+    expect(await load('toolbox:fix-bug')).toContain('--source latent')
   })
 
   it('shares lessons between worktrees of one repository', () => {
@@ -339,7 +339,7 @@ describe('wiring', () => {
   })
 
   it('documents every kind in the skill and the docs', () => {
-    for (const path of ['feedback/SKILL.md', 'docs/feedback.md'])
+    for (const path of ['lessons/SKILL.md', 'docs/feedback.md'])
       for (const kind of KINDS)
         expect(readFileSync(join(root, path), 'utf8')).toContain(`\`${kind}\``)
   })

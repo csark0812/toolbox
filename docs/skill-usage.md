@@ -2,7 +2,7 @@
 
 <!-- source-of-truth: how real Claude Code skill use is archived, measured and reported. -->
 <!-- doc-meta: owner=eng -->
-<!-- review-deps: paths=scripts/skill-usage.mjs,scripts/lib/skill-usage/**,hooks/hooks.json,.claude-plugin/plugin.json -->
+<!-- review-deps: paths=scripts/skill-usage.mjs,scripts/lib/skill-usage/**,scripts/lib/renamed-skills.mjs,hooks/hooks.json,.claude-plugin/plugin.json -->
 
 The skill bench measures skills on frozen tasks. This tool measures them in real work: why each toolbox skill was called, whether it was the right skill, whether it worked, and which requests should have called a skill but did not. It reads Claude Code transcripts, including subagent transcripts, and an optional live event log written by Claude Code hooks. Codex sessions are out of scope.
 
@@ -51,6 +51,8 @@ claude plugin install toolbox@csark0812
 Plugin skills are named `toolbox:<skill>`. Every analytics path strips that prefix, so plugin and clone calls count as the same skill. Hooks run from the plugin cache, which has no `node_modules`; they use only Node built-ins. `judge` and `report` still need a clone with `npm ci`.
 
 While moving from hand-added hooks to the plugin, both can be installed. A hook that runs from a clone does nothing when `enabledPlugins` in `~/.claude/settings.json` turns on `toolbox@<marketplace>`, so no event is counted twice. Remove the hand-added hooks once the plugin works.
+
+A renamed skill counts under the name it has today. `scripts/lib/renamed-skills.mjs` lists the old names, and records made before the rename are mapped when they are read. PostHog keeps the names it was sent: the `toolbox_tasks` view maps them, while a query on raw `toolbox_skill_call` events has to do it itself.
 
 ## Live event log
 

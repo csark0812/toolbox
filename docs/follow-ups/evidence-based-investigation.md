@@ -20,7 +20,7 @@ Choose examples with enough accessible evidence to try an investigation. Treat t
 ## Keep the current boundaries
 
 - No skill covers checking a specific hunch or claim. Claude does that without one, and the `probe` skill was retired in December 2026.
-- [evidence-based-debugging](../../evidence-based-debugging/SKILL.md) investigates reported software and system failures. Keep its technical scope focused.
+- [fix-bug](../../fix-bug/SKILL.md) investigates reported software and system failures. Keep its technical scope focused.
 - A possible `evidence-based-investigation` skill would need a distinct user intent, procedure and completion standard demonstrated by the examples.
 
 ## Questions to resolve

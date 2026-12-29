@@ -9,20 +9,20 @@
   "keywords": ["skills", "process"],
   "skills": [
     "./council",
-    "./create-bounded-commits",
-    "./evidence-based-debugging",
+    "./split-commits",
+    "./fix-bug",
     "./grill",
     "./handoff",
     "./hillclimb",
     "./orchestrate",
-    "./pq-crypto-audit",
+    "./quantum-safe-crypto",
     "./retro",
-    "./feedback",
-    "./strict-english",
+    "./lessons",
+    "./plain-english",
     "./swatches",
     "./taste",
     "./tdd",
-    "./technical-writing",
-    "./verification"
+    "./write-docs",
+    "./user-flow-checks"
   ]
 }

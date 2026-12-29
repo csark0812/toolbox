@@ -27,21 +27,21 @@ Persona, interaction, and pack references live under orchestrator trees. Process
 
 Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
-| Slug                         | Atom (natural language)                                                                                                                                          |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
-| **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
-| **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
-| **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
-| **tdd**                      | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
-| **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
-| **retro**                    | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                                  |
-| **feedback**                 | Typed only: record what the user disliked, list past lessons, or delete one.                                                                                     |
-| **hillclimb**                | Target-driven metric loop: frozen harness, stop predicate, one hypothesis per attempt, keep or revert in full                                                    |
-| **verification**             | Typed only: create or maintain an executable consumer verification recipe and run it                                                                             |
-| **technical-writing**        | Typed only: write or revise technical documents around the reader task                                                                                           |
-| **strict-english**           | Explicit constrained plain-English rewrite that preserves meaning and uncertainty                                                                                |
-| **pq-crypto-audit**          | Inventory public-key crypto, rank harvest-now and long-lived-key exposure, and migrate to ML-KEM and ML-DSA in small PRs after approval                          |
+| Slug                    | Atom (natural language)                                                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **grill**               | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
+| **taste**               | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
+| **swatches**            | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
+| **fix-bug**             | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
+| **tdd**                 | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
+| **split-commits**       | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
+| **retro**               | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                                  |
+| **lessons**             | Typed only: record what the user disliked, list past lessons, or delete one.                                                                                     |
+| **hillclimb**           | Target-driven metric loop: frozen harness, stop predicate, one hypothesis per attempt, keep or revert in full                                                    |
+| **user-flow-checks**    | Typed only: create or maintain an executable consumer verification recipe and run it                                                                             |
+| **write-docs**          | Typed only: write or revise technical documents around the reader task                                                                                           |
+| **plain-english**       | Explicit constrained plain-English rewrite that preserves meaning and uncertainty                                                                                |
+| **quantum-safe-crypto** | Inventory public-key crypto, rank harvest-now and long-lived-key exposure, and migrate to ML-KEM and ML-DSA in small PRs after approval                          |
 
 ## Process SSOT (`toolbox/`)
 
@@ -93,6 +93,8 @@ Existing project-scoped `--copy` trees of toolbox process skills keep loading un
 Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this hub only teaches the recipe.
 
 ### Migration notes (skill taxonomy)
+
+**Plain names (2026-12):** Seven skills got names that say what they do: evidence-based-debugging is now **fix-bug**, create-bounded-commits **split-commits**, technical-writing **write-docs**, strict-english **plain-english**, pq-crypto-audit **quantum-safe-crypto**, verification **user-flow-checks** and feedback **lessons** (Claude Code has its own `/feedback` and `/verify`). The notes below use the old names. Usage records keep the name they were made with; [`renamed-skills.mjs`](../scripts/lib/renamed-skills.mjs) maps old to new when they are read, so add any later rename there. The five always-on rules in [`hooks/skill-routing.md`](../hooks/skill-routing.md) are named too.
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
