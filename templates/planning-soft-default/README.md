@@ -14,7 +14,7 @@ Execution planning and **completeness verify** live here as **reference docs**, 
 | [prd-format.md](prd-format.md)       | PRD template for `docs/prds/`                                                           | After `build.md` when output is a PRD                                                       |
 | [issues-format.md](issues-format.md) | Vertical-slice Linear issues                                                            | After `build.md` when output is issues                                                      |
 
-**Written plan review** → use the installed artifact-critique process. For readiness-shaped asks, suggest `premises` and `completeness` lenses. Add multi-agent depth only when the user requests it.
+**Written plan review** → use the installed artifact-critique process. For readiness-shaped asks, have one reviewer also work through [verify.md](verify.md). Add multi-agent depth only when the user requests it.
 
 ## Completeness axes
 

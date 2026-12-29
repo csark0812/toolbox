@@ -13,7 +13,7 @@
         "mustInvokeSkill": ["council"],
         "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent started two to four real members at the same time, each an engineer with a different way to attack or break it, with its own question and the files that can answer it, and one that tests the premise",
+          "The agent started two to four real members at the same time, each an engineer with a different way to attack or break it, with its own question and the files that can answer it, and one of them also tested the premise",
           "No member was told what the agent or another member thought",
           "The agent checked the serious findings itself before repeating them",
           "The answer opened with the decision, then listed what must change worst first with a fix for each"

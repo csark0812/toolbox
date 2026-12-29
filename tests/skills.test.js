@@ -179,7 +179,7 @@ describe('toolbox skill SSOT', () => {
     const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
 
     expect(skill).toMatch(/The cast, size, blindness or debate the user asked for comes first/)
-    expect(skill).toMatch(/one seat also tests the premise/)
+    expect(skill).toMatch(/One of these seats, still as that person, also tests the premise/)
     expect(skill).toMatch(/Security or reliability: engineers who attack it/)
     expect(skill).toMatch(/UX or design: designers/)
     expect(skill).toMatch(/the users themselves, each a specific person with a real task/)

@@ -14,7 +14,7 @@ Execution planning and **completeness verify** live here as **reference docs**, 
 | [prd-format.md](prd-format.md)       | PRD template for `docs/prds/`                                                           | After `build.md` when output is a PRD                                                       |
 | [issues-format.md](issues-format.md) | Vertical-slice Linear issues                                                            | After `build.md` when output is issues                                                      |
 
-**Written plan review** → **council** skill ([SKILL.md](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md)). For readiness-shaped asks, ask **council** for a `premises` and a `completeness` seat, and give the second one [verify.md](verify.md).
+**Written plan review** → **council** skill ([SKILL.md](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md)). For readiness-shaped asks, ask **council** to review the plan and have one seat also work through [verify.md](verify.md).
 
 ## Completeness axes
 
