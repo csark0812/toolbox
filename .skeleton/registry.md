@@ -31,7 +31,6 @@
 | grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
 | evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |
 | tdd                      | [tdd/SKILL.md](../tdd/SKILL.md)                                           |
-| handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |
 | create-bounded-commits   | [create-bounded-commits/SKILL.md](../create-bounded-commits/SKILL.md)     |
 | hillclimb                | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                               |
 | retro                    | [retro/SKILL.md](../retro/SKILL.md)                                       |

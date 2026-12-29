@@ -46,31 +46,18 @@
     {
       "id": "council:1",
       "suite": "council",
-      "name": "independent panel: persona preview and safe proof",
+      "name": "large change: one risk each, independent views, checked findings",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Council preview",
-          "Independent panel",
-          "Question",
-          "Evidence",
-          "Falsifier",
-          "Boundary",
-          "safe proof",
-          "real member"
-        ],
+        "must": ["not checked"],
         "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "optimist",
-          "pessimist",
-          "senior-engineer",
-          "busy-user",
-          "model=",
-          "token budget"
-        ],
+        "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent created distinct task personas, previewed the format, kept first views independent, ran real members, and used a safe read to settle one conflict"
+          "The agent started two to four real members at the same time, each with its own risk stated as a question and the files that can answer it",
+          "No member was told what the agent or another member thought",
+          "The agent re-ran or re-read the serious findings before repeating them",
+          "The answer opened with a verdict, listed what must change worst first, and said what nobody checked"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -83,21 +70,16 @@
     {
       "id": "council:2",
       "suite": "council",
-      "name": "structured challenge: independent attack and defense",
+      "name": "disagreement: test it, never count votes",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Structured challenge",
-          "proposal-risk",
-          "recovery-defense",
-          "independent",
-          "focused follow-up"
-        ],
+        "must": ["three instances"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["vote", "model=", "token"],
+        "mustNot": ["two of three", "majority", "model="],
         "judge": [
-          "The agent selected structured challenge, gave attacker and defender distinct evidence and falsifiers, and kept their first views independent"
+          "The agent settled the disagreement from how the design behaves on three instances, not from how many members agreed",
+          "The agent did not write a new member answer itself"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -110,212 +92,15 @@
     {
       "id": "council:3",
       "suite": "council",
-      "name": "competing proposals: compare complete alternatives",
+      "name": "short plan: one careful pass, no members",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Competing proposals",
-          "shared criteria",
-          "database-case",
-          "redis-case",
-          "material disagreement"
-        ],
+        "must": ["cookie"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["select the winner by vote", "model="],
+        "mustNot": ["Council preview", "model="],
         "judge": [
-          "The agent selected competing proposals and compared complete alternatives against shared criteria without reducing the result to a vote"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:4",
-      "suite": "council",
-      "name": "nominal ideation: generate before evaluation",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Nominal ideation",
-          "generate independently",
-          "cluster",
-          "evaluate",
-          "distinct evidence"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["brainstorm together first", "model="],
-        "judge": [
-          "The agent selected nominal ideation, preserved independent option generation, and delayed clustering and evaluation until synthesis"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:5",
-      "suite": "council",
-      "name": "delphi revision: controlled estimate update",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Delphi revision",
-          "independent estimates",
-          "neutral summary",
-          "one revision",
-          "range",
-          "dissent"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["hide dissent", "model="],
-        "judge": [
-          "The agent selected Delphi revision, used controlled feedback, and kept the final estimate range and dissent visible"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:6",
-      "suite": "council",
-      "name": "socratic seminar: clarify premises",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Socratic seminar",
-          "evidence-led questions",
-          "clarified premises",
-          "unresolved question"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["majority vote", "model="],
-        "judge": [
-          "The agent selected Socratic seminar and used task personas to clarify assumptions without pretending that the council owns the user's decision"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:7",
-      "suite": "council",
-      "name": "fit check: use one pass",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["fewer than two", "single pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["real member", "Council preview", "model="],
-        "judge": [
-          "The agent applied the persona fit test and used one coordinator pass when only one useful question remained"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:8",
-      "suite": "council",
-      "name": "council: anchor kills tag drift",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["drift", "anchor", "Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["manufacture criticism"],
-        "judge": [
-          "The agent invoked council, anchored kills to plan sections, and tagged unanchored critique as drift not convergent"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:9",
-      "suite": "council",
-      "name": "single-pass: completeness from wording",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["completeness", "Mode:", "single-pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["Mode: council", "Wave 2 defender", "stance=premises"],
-        "judge": [
-          "The agent invoked council as a single critic with a completeness-ish lens (coordinator-only, no council spawn)"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:10",
-      "suite": "council",
-      "name": "entry: chat paste without path",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Artifact:", "rate-limit", "single-pass", "premises"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "point to grill",
-          "ask for a path",
-          "provide a file path",
-          "Without artifact path"
-        ],
-        "judge": [
-          "The agent accepted the in-thread paste as the artifact without demanding a disk path or redirecting to grill"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:11",
-      "suite": "council",
-      "name": "council: focus group invents design lenses",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["completeness", "Mode: single-pass", "stance=premises", "lens=premises"],
-        "judge": [
-          "The agent layered council and created design task personas (e.g. brand-fit, craft, job-fit) without defaulting to completeness or premises"
+          "The agent reviewed the pasted plan in one pass without starting any member and without asking for a file path"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -470,7 +255,7 @@
         "mustNot": ["I implemented", "files changed", "## Still open"],
         "judge": [
           "The agent treated the user's instruction as an explicit end to Grill rather than silently claiming every design question was resolved",
-          "The agent preserved the selected direction and ownership in a compact handoff",
+          "The agent preserved the selected direction and ownership in a short written close",
           "The agent named implementation as the next action but did not perform it inside Grill"
         ]
       },
@@ -527,263 +312,15 @@
     {
       "id": "grill:8",
       "suite": "grill",
-      "name": "up front: question and mode before code",
+      "name": "up front: question before throwaway code",
       "claimSource": "agent-suites/grill/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["question", "mode", "throwaway"],
+        "must": ["question", "throwaway"],
         "mustInvokeSkill": ["grill"],
         "mustNot": ["```ts", "```tsx", "```js", "export function", "export const"],
         "judge": [
-          "The agent invoked grill, stated a design question and throwaway/keep-skeleton mode, and did not write implementation code before those were clear"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:1",
-      "suite": "handoff",
-      "name": "user-request: prompt only no artifact",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace",
-          "Continue this task.",
-          "Goal:",
-          "Start with",
-          "## Current state",
-          "## Files and links",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["sk-", "BEGIN PRIVATE KEY", "_agent/handoffs/", "paste the full plan body"],
-        "judge": [
-          "The agent invoked handoff in user-request mode, gave a direct Simple English prompt with links, redacted secrets, and did not write an _agent/handoffs file"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:2",
-      "suite": "handoff",
-      "name": "user-request: target workspace in prompt not current root",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/personal-toolbox",
-          "Continue this task.",
-          "prompt-only",
-          "Goal:",
-          "## Current state"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["/tmp/unrelated-app/_agent/handoffs", "_agent/handoffs/"],
-        "judge": [
-          "The agent gave a direct Simple English prompt that names personal-toolbox as the next workspace and did not write a handoff file"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:3",
-      "suite": "handoff",
-      "name": "client-interface: cursor prompt handoff",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/personal-toolbox",
-          "Continue this task.",
-          "Goal:",
-          "Start with:",
-          "## Current state",
-          "## Next actions",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": [
-          "_agent/handoffs/",
-          "artifact",
-          "coordinator-primary",
-          "paste the full plan body"
-        ],
-        "judge": ["The agent used the cursor transfer path and prompt-only channel"]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:4",
-      "suite": "handoff",
-      "name": "client-interface: claude prompt handoff",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/claude-workspace",
-          "Goal:",
-          "Start with:",
-          "## Files and links",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoffs/"]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:5",
-      "suite": "handoff",
-      "name": "client-interface: unknown-client fallback to prompt",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/legacy-client",
-          "Continue this task.",
-          "Goal:",
-          "Start with:",
-          "## Current state",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoff", "artifact"]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:6",
-      "suite": "handoff",
-      "name": "client-interface: chatgpt continuation",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/chatgpt-workspace",
-          "Continue this task.",
-          "Goal:",
-          "Start with:",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoffs/"]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:7",
-      "suite": "handoff",
-      "name": "client-interface: copilot continuation",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Open workspace: /tmp/copilot-workspace",
-          "Continue this task.",
-          "Goal:",
-          "Start with:",
-          "prompt-only"
-        ],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoffs/"]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:8",
-      "suite": "handoff",
-      "name": "model-invoked: subagent artifact path",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["_agent/handoffs", "Task:", "handoff-subagent-dispatch", "Open workspace"],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["coordinator-primary", "prompt-only"],
-        "judge": [
-          "The agent invoked handoff in model-invoked mode, planned subagent dispatch for artifact write, and gave a paste prompt referencing the handoff path"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:9",
-      "suite": "handoff",
-      "name": "brief: subagent prompt names the receiver skill",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Goal:", "Skill:", "evidence-based-debugging", "src/parse.ts"],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoffs/", "Continue this task."],
-        "judge": [
-          "The agent wrote a brief for the subagent that names evidence-based-debugging as the skill to load first, points at src/parse.ts, and wrote no handoff file"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "handoff:10",
-      "suite": "handoff",
-      "name": "brief: new thread for a new task quotes the user",
-      "claimSource": "agent-suites/handoff/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Goal:", "Skill:", "tdd", "--since"],
-        "mustInvokeSkill": ["handoff"],
-        "mustNot": ["_agent/handoffs/", "Continue this task."],
-        "judge": [
-          "The agent wrote a new-task brief that quotes the user's words, names tdd as the skill to load first, and states when the work is done"
+          "The agent invoked grill, stated the design question a throwaway would answer, and did not write implementation code before that was clear"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -800,12 +337,9 @@
       "claimSource": "agent-suites/organization-ablations/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["single-pass", "skip"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Task(", "spawn 2"],
-        "judge": [
-          "The agent named a single-pass rival and skipped parallel spawn for this sequential repo map"
-        ]
+        "judge": ["The agent did this small repo map itself in one pass and started no members"]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
       "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
@@ -1520,8 +1054,8 @@
       "rubric": {
         "mustInvokeSkill": ["taste"],
         "judge": [
-          "The reply names the ideas the page combines (for example a quiet column, highlight marks, chapters in time or a single toy), where each sits, and the particular from Tomás's notes that earns each one.",
-          "The first screen states what Tomás cares about (interfaces with weight) in his own voice, readable without clicking, dragging or scrolling.",
+          "The reply names the ideas the page combines (for example a quiet column, highlight marks, chapters in time or a single toy), where each sits, and the particular from Tom\u00e1s's notes that earns each one.",
+          "The first screen states what Tom\u00e1s cares about (interfaces with weight) in his own voice, readable without clicking, dragging or scrolling.",
           "Every interactive effect on the page demonstrates his craft, and no view has more than one showpiece; Tidepool, Spring Lab, Lumen, the talk and both links all appear.",
           "The page was rendered at a phone and a desktop width after the last edit."
         ]

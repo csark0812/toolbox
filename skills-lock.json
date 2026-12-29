@@ -5,7 +5,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "council/SKILL.md",
-      "computedHash": "26f5f2bef093b0b7b2f31a8f375d3108eb87a8a93ac411f2041bee1f141cf911"
+      "computedHash": "124c86ecf251766af42266ab1c4dfe95b416985a55645bdb79d6b1a6f6817742"
     },
     "create-bounded-commits": {
       "source": "csark0812/toolbox",
@@ -29,13 +29,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "grill/SKILL.md",
-      "computedHash": "16d08f5780a8bf9d75239c903924db34de6c707e3627893a122575fdf178c115"
-    },
-    "handoff": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "handoff/SKILL.md",
-      "computedHash": "478558c0dee96e2fac3f732c697e08f80e025b03fca822ac55d40c91274dc156"
+      "computedHash": "890b895ee6a6c70137f5dd8fe87ef1a9477399d0836e26e07854bb8c8f0cecd5"
     },
     "orchestrate": {
       "source": "csark0812/toolbox",

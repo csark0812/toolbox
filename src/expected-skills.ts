@@ -12,7 +12,6 @@ export const SKILLS = [
     optional: [],
   },
   { slug: 'tdd', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'handoff', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'create-bounded-commits',
     kind: 'process',

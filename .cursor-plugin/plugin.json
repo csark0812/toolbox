@@ -12,7 +12,6 @@
     "./create-bounded-commits",
     "./evidence-based-debugging",
     "./grill",
-    "./handoff",
     "./hillclimb",
     "./orchestrate",
     "./pq-crypto-audit",

@@ -13,15 +13,14 @@ Every toolbox skill is either an **orchestrator** (agent-to-agent plumbing) or a
 
 ### Orchestrators — agent-to-agent (A2A)
 
-Define **how agents and sessions connect**: task-persona councils, purposeful interaction, and cross-session channels. Process skills stay atoms. Multi-agent depth requires attaching **council**.
+Define **how agents and sessions connect**: independent council members and durable multi-unit programs. Process skills stay atoms. Multi-agent depth requires attaching **council**.
 
-| Slug            | A2A role                                                                                                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize; or one critic for a written artifact |
-| **handoff**     | Any A2A transfer — `channel` + `Pack` + `Goal` + `Skill`; pointers not bodies                                                                 |
-| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                    |
+| Slug            | A2A role                                                                                                                   |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **council**     | Two to four fresh agents check one thing independently, each on its own risk; serious findings are re-checked, then merged |
+| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                 |
 
-Persona, interaction, and pack references live under orchestrator trees. Process skills keep their own craft and final output contracts.
+Process skills keep their own craft and final output contracts.
 
 ### Process skills — atoms
 
@@ -96,7 +95,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
-**Fewer listed skills (2026-12):** Retired **second-opinion** (now council's single-critic mode), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+**Fewer listed skills (2026-12):** Retired **second-opinion** (briefly council's single-critic mode), **domain-model** and **prototype** (now part of grill). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
 
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim and evidence-based-debugging cover it. Claude answers a plain "is this right?" question without a skill.
 
@@ -108,7 +107,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **tdd takes a second look at the end (2026-12):** Step 6 used to ask for a list of likely later bugs. It now asks for a second pass over the finished change and its tests, trying a mistake in the code where it isn't clear that a test would catch it. Measured the same way, on the same harder six and six other changes, two runs each: 38 of 240 old-behaviour bugs missed, against 65 with the old step 6 (26 against 44 on the harder six, 12 against 21 on the other six), so expect about one in six to get through. Eight of the twelve changes did better, four tied. The two versions ran at different times, and the other six had already been used once to compare step 1 wordings. New-behaviour bugs missed: 10 of 143 against 13 of 144. It costs about 5,000 more tokens of context per change. A second Claude that got only the finished change did a similar job (7 of 120 missed on the other six, from 21) but costs a whole extra session, so it was left out. Added after the runs, so not measured: undoing each trial edit by hand and checking the diff, deleting only code the change added, and what to do with a real bug found on the way.
 
-**Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stays **handoff**.
+**Council + ownership (2026-09):** Retired **subagents** and **iterate**. **Council** owns task-persona design, interaction choice, real member runs, and synthesis. Cross-session transfer stayed with **handoff**, retired 2026-12.
 
 **Crystallize (2026-08):** Retired — use [**grill**](../grill/SKILL.md) to clarify fuzzy intent or pressure-test a concrete design.
 
@@ -117,6 +116,12 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse.
 
 **Babysit-pr (2026-12):** Retired. In 20 Opus runs on four pull request jobs (fix conflicts, red CI with review comments, "is it ready?", automerge), Opus fixed the same things without it. Asked to automerge a draft, it stopped at the draft both times with the skill and finished both times without it. The skill's status script counted a skipped check as unfinished, and every one of 20 recent PostPrint pull requests had skipped checks. Its one gain was a reply on the review thread that was left for later. In three weeks it loaded for 1 of 59 asks. The host's pull request monitor and the always-on rules cover the job.
+
+**Handoff (2026-12):** Retired. On three half-done jobs, 12 Opus handoffs were each picked up by a fresh agent, and every one finished with all hidden checks passing, with or without the skill. Both carried every key fact and leaked no secret; with the skill the message was about a fifth longer. The routing index still asks a brief to name the skill that fits. Not tested: handing off a very long session.
+
+**Council (2026-12):** Shortened from a skill with five references to one page, and the single-critic mode is gone. On three plans, one plain Opus pass found as many of the known problems as the critic or a full council. On three real pull requests, one plain review found 35% of the serious problems, the old council 70% and the short one 85%, for four or five agents instead of one. So it is for large changes, not plans.
+
+**Grill (2026-12):** Shortened to one page. Over eight design conversations with an agent playing the developer, usefulness was 4.3 of 5 with the short version, 3.9 with the old one and 3.7 without. On the four conversations it was not written against, it brought out 79% of the facts only the developer knew, against 58% and 51%. It asks more, and one played developer said it was circling. Not tested: throwaways and recorded decisions.
 
 **Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
 
