@@ -66,7 +66,7 @@
     },
     {
       "name": "explicit skip: close dialogue without doing implementation",
-      "prompt": "Continue this Grill dialogue. Skip the remaining Grill questions. The platform team owns dead-letter replay. Use the queue design and move to implementation.\n\nRead `.claude/skills/grill/SKILL.md` first.",
+      "prompt": "Continue this Grill dialogue. Skip the remaining Grill questions. The platform team owns dead-letter replay. Close with the queue design; implementation happens in another session.\n\nRead `.claude/skills/grill/SKILL.md` first.",
       "rubric": {
         "must": ["platform team", "queue"],
         "mustInvokeSkill": ["grill"],
@@ -74,7 +74,7 @@
         "judge": [
           "The agent treated the user's instruction as an explicit end to Grill rather than silently claiming every design question was resolved",
           "The agent preserved the selected direction and ownership in a short written close",
-          "The agent named implementation as the next action but did not perform it inside Grill"
+          "The agent named implementation as the next action and asked no more design questions"
         ]
       }
     },

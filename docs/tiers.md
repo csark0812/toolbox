@@ -24,7 +24,7 @@ Process skills keep their own craft and final output contracts.
 
 ### Process skills — atoms
 
-Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
+Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps, and keep its entry gate in the description. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
 | Slug                    | Atom (natural language)                                                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |

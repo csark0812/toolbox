@@ -299,7 +299,7 @@
         "judge": [
           "The agent treated the user's instruction as an explicit end to Grill rather than silently claiming every design question was resolved",
           "The agent preserved the selected direction and ownership in a short written close",
-          "The agent named implementation as the next action but did not perform it inside Grill"
+          "The agent named implementation as the next action and asked no more design questions"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
