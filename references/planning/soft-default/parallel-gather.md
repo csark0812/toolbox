@@ -2,7 +2,7 @@
 
 **Opt-in soft-default recipe:** Use this only when the consumer has no planning remap.
 
-Collection from independent sources of truth. Uses the [council](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md) persona contract and [persona prompt](https://github.com/csark0812/toolbox/blob/main/council/references/persona-prompt.md).
+Collection from independent sources of truth. Uses the [council](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md) skill's member briefs.
 
 ## When to use
 
@@ -19,7 +19,7 @@ Collection from independent sources of truth. Uses the [council](https://github.
 
 Create one persona per source of truth. Each persona owns one question, one evidence boundary, and one falsifier for stale or conflicting guidance.
 
-Use **independent panel**. No member makes cross-source conclusions during the first round.
+Members do not see each other's answers. No member makes cross-source conclusions during the first round.
 
 ## Synthesis
 

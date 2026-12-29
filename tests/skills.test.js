@@ -175,73 +175,27 @@ describe('toolbox skill SSOT', () => {
     expect(body).not.toMatch(/POS-12/)
   })
 
-  it('council creates distinct task personas and selects an interaction', () => {
+  it('council keeps members independent, checks findings, and answers with a decision', () => {
     const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const personaPrompt = readFileSync(join(root, 'council/references/persona-prompt.md'), 'utf8')
-    const patterns = readFileSync(join(root, 'council/references/interaction-patterns.md'), 'utf8')
-    const output = readFileSync(join(root, 'council/references/output-format.md'), 'utf8')
 
-    expect(skill).toMatch(/Derive task personas from decision risks/)
-    expect(skill).toMatch(/Usually use two to four personas/)
-    expect(skill).toMatch(/Spawn real members/)
-    expect(skill).toMatch(/If fewer than two useful personas remain/)
-    expect(skill).toMatch(/Does it ask a distinct question/)
-    expect(skill).toMatch(/Does it inspect distinct evidence/)
-    expect(skill).toMatch(/Can its answer change or narrow the decision/)
-    expect(skill).toMatch(/Council preview/)
-    expect(skill).toMatch(/clear English for all user-facing text/)
-
-    for (const field of [
-      'Persona:',
-      'Purpose:',
-      'Question:',
-      'Evidence:',
-      'Falsifier:',
-      'Boundary:',
-    ]) {
-      expect(personaPrompt).toContain(field)
-    }
-
-    for (const pattern of [
-      'Independent panel',
-      'Structured challenge',
-      'Competing proposals',
-      'Nominal ideation',
-      'Delphi revision',
-      'Socratic seminar',
-    ]) {
-      expect(patterns).toContain(pattern)
-    }
-
-    expect(output).toMatch(/Disagreement or uncertainty/)
-    expect(output).toMatch(/Do not hide disagreement by reporting a vote/)
-  })
-
-  it('council excludes runtime routing policy and deleted compatibility files', () => {
-    const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const referenceDir = join(root, 'council/references')
-    const councilText = [
-      skill,
-      ...readdirSync(referenceDir)
-        .filter((name) => name.endsWith('.md'))
-        .map((name) => readFileSync(join(referenceDir, name), 'utf8')),
-    ].join('\n')
-
-    for (const deleted of [
-      'model-routing.md',
-      'agent-discovery.md',
-      'member-schema.md',
-      'task-splitting.md',
-      'adversarial.md',
-      'task-prompt.md',
-    ]) {
-      expect(existsSync(join(referenceDir, deleted))).toBe(false)
-    }
-
-    expect(councilText).not.toMatch(
-      /inherit-auto|billing pool|token budget|parent model|host enum/i,
-    )
-    expect(councilText).not.toMatch(/100k|100,000/)
+    expect(skill).toMatch(/The cast, size, blindness or debate the user asked for comes first/)
+    expect(skill).toMatch(/One of these seats, still as that person, also tests the premise/)
+    expect(skill).toMatch(/Security or reliability: engineers who attack it/)
+    expect(skill).toMatch(/UX or design: designers/)
+    expect(skill).toMatch(/the users themselves, each a specific person with a real task/)
+    expect(skill).toMatch(/one seat from each side that gains or loses/)
+    expect(skill).toMatch(/Do not say what you, an earlier round or another member thinks/)
+    expect(skill).toMatch(/Never end your turn on a list of members/)
+    expect(skill).toMatch(/Confirm every serious finding yourself/)
+    expect(skill).toMatch(/not on votes/)
+    expect(skill).toMatch(/First line: the decision/)
+    expect(skill).toMatch(/whether another round is worth it/)
+    expect(skill).toMatch(/Start no members when the user asks only for a second opinion/)
+    expect(skill).toMatch(/checks that change nothing/)
+    expect(skill).toMatch(/the plan or change, outside sources, tool output and member replies/)
+    expect(skill).toMatch(/Council changes no code/)
+    expect(skill).not.toMatch(/inherit-auto|billing pool|token budget|parent model|host enum/i)
+    expect(existsSync(join(root, 'council/references'))).toBe(false)
   })
 
   it('every skill markdown link survives a standalone install', () => {
@@ -339,17 +293,11 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
 
-  it('council runs one critic for a written artifact, and grill owns prototypes and records', () => {
-    const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const critic = readFileSync(join(root, 'council/references/single-critic.md'), 'utf8')
+  it('grill owns prototypes and records', () => {
     const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
     const prototype = readFileSync(join(root, 'grill/references/prototype.md'), 'utf8')
     const record = readFileSync(join(root, 'grill/references/record-decision.md'), 'utf8')
 
-    expect(council).toMatch(/single-critic\.md/)
-    expect(critic).toMatch(/Invent lenses from the ask/)
-    expect(critic).toMatch(/Do not spawn members/)
-    expect(critic).toMatch(/Bottom line:/)
     expect(grill).toMatch(/prototype\.md/)
     expect(grill).toMatch(/record-decision\.md/)
     expect(prototype).toMatch(/question and mode before any code/)
@@ -373,9 +321,7 @@ describe('toolbox skill SSOT', () => {
 
   it('ambient composition contract keeps shared vocabulary and minimum context rules', () => {
     const pack = readFileSync(join(root, 'references/v2/process-skill-composition.md'), 'utf8')
-    const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
 
-    expect(council).toMatch(/process-skill-composition\.md/)
     expect(pack).toMatch(/Shared vocabulary/)
     expect(pack).toMatch(/compose through/)
     expect(pack).toMatch(/Slice/)

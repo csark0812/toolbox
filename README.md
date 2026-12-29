@@ -90,7 +90,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 
 | Group        | Slug                | Purpose                                                                                         |
 | ------------ | ------------------- | ----------------------------------------------------------------------------------------------- |
-| Orchestrator | council             | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
+| Orchestrator | council             | People picked to fit the ask argue it separately; the lead checks, decides and answers          |
 | Orchestrator | orchestrate         | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | grill               | Decision-focused dialogue for unclear intent and consequential design choices                   |
 | Process      | taste               | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |

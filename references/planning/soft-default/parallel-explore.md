@@ -2,7 +2,7 @@
 
 **Opt-in soft-default recipe:** Use this only when the consumer has no planning remap.
 
-Blast-radius mapping across independent product domains. Uses the [council](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md) persona contract and [persona prompt](https://github.com/csark0812/toolbox/blob/main/council/references/persona-prompt.md).
+Blast-radius mapping across independent product domains. Uses the [council](https://github.com/csark0812/toolbox/blob/main/council/SKILL.md) skill's member briefs.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Create one persona per ownership boundary, not per arbitrary file group.
 | client-surface  | Which client flows and state owners can change? | Data layer, routes, components, and state   |
 | shared-boundary | Which shared contracts connect the domains?     | Types, schemas, packages, and configuration |
 
-Use **independent panel**. Merge personas that ask the same question or inspect the same ownership boundary.
+Members do not see each other's answers. Merge personas that ask the same question or inspect the same ownership boundary.
 
 ## Synthesis
 

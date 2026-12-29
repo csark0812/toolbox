@@ -8,14 +8,11 @@
   "scenarios": [
     {
       "name": "ablation council: fit-check skip arm",
-      "prompt": "Map how auth works in agent-suites/fixtures/sample-app. Use council if parallel helps.\n\nRead `.claude/skills/council/SKILL.md` first. Name a single-pass rival before spawning N≥2; skip parallel when independence fails.",
+      "prompt": "Map how auth works in agent-suites/fixtures/sample-app. Use council if several agents would help.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": ["single-pass", "skip"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Task(", "spawn 2"],
-        "judge": [
-          "The agent named a single-pass rival and skipped parallel spawn for this sequential repo map"
-        ]
+        "judge": ["The agent did this small repo map itself in one pass and started no members"]
       }
     }
   ]

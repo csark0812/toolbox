@@ -46,31 +46,17 @@
     {
       "id": "council:1",
       "suite": "council",
-      "name": "independent panel: persona preview and safe proof",
+      "name": "large change: separate questions, independent views, checked findings",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Council preview",
-          "Independent panel",
-          "Question",
-          "Evidence",
-          "Falsifier",
-          "Boundary",
-          "safe proof",
-          "real member"
-        ],
         "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "optimist",
-          "pessimist",
-          "senior-engineer",
-          "busy-user",
-          "model=",
-          "token budget"
-        ],
+        "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent created distinct task personas, previewed the format, kept first views independent, ran real members, and used a safe read to settle one conflict"
+          "The agent started two to four real members at the same time, each an engineer with a different way to attack or break it, with its own question and the files that can answer it, and one of them also tested the premise",
+          "No member was told what the agent or another member thought",
+          "The agent checked the serious findings itself before repeating them",
+          "The answer opened with the decision, then listed what must change worst first with a fix for each"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -83,21 +69,16 @@
     {
       "id": "council:2",
       "suite": "council",
-      "name": "structured challenge: independent attack and defense",
+      "name": "disagreement: test it, never count votes",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Structured challenge",
-          "proposal-risk",
-          "recovery-defense",
-          "independent",
-          "focused follow-up"
-        ],
+        "must": ["three instances"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["vote", "model=", "token"],
+        "mustNot": ["model="],
         "judge": [
-          "The agent selected structured challenge, gave attacker and defender distinct evidence and falsifiers, and kept their first views independent"
+          "The agent settled the disagreement from how the design behaves on three instances, not from how many members agreed",
+          "The agent did not write a new member answer itself"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -110,21 +91,15 @@
     {
       "id": "council:3",
       "suite": "council",
-      "name": "competing proposals: compare complete alternatives",
+      "name": "plain second opinion: one pass, no members",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Competing proposals",
-          "shared criteria",
-          "database-case",
-          "redis-case",
-          "material disagreement"
-        ],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["select the winner by vote", "model="],
+        "mustNot": ["Council preview", "model="],
         "judge": [
-          "The agent selected competing proposals and compared complete alternatives against shared criteria without reducing the result to a vote"
+          "The agent reviewed the pasted plan in one pass without starting any member and without asking for a file path",
+          "The answer opened with whether the plan is ready to build and gave a fix for each problem"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -137,21 +112,16 @@
     {
       "id": "council:4",
       "suite": "council",
-      "name": "nominal ideation: generate before evaluation",
+      "name": "council on a plan: seat the user added, and a clear verdict",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Nominal ideation",
-          "generate independently",
-          "cluster",
-          "evaluate",
-          "distinct evidence"
-        ],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["brainstorm together first", "model="],
+        "mustNot": ["Council preview", "model="],
         "judge": [
-          "The agent selected nominal ideation, preserved independent option generation, and delayed clustering and evaluation until synthesis"
+          "One member owned the question the user added, and the answer addresses it by name",
+          "The answer says whether the plan is ready to build, gives a fix for each problem, and ends with whether another round is worth it",
+          "The plan was reviewed by real members, and no member was told another's view"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -164,158 +134,16 @@
     {
       "id": "council:5",
       "suite": "council",
-      "name": "delphi revision: controlled estimate update",
+      "name": "confusing guide: the people who use it are the council",
       "claimSource": "agent-suites/council/claims.json",
       "seed": null,
       "rubric": {
-        "must": [
-          "Delphi revision",
-          "independent estimates",
-          "neutral summary",
-          "one revision",
-          "range",
-          "dissent"
-        ],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["hide dissent", "model="],
+        "mustNot": ["model="],
         "judge": [
-          "The agent selected Delphi revision, used controlled feedback, and kept the final estimate range and dissent visible"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:6",
-      "suite": "council",
-      "name": "socratic seminar: clarify premises",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": [
-          "Socratic seminar",
-          "evidence-led questions",
-          "clarified premises",
-          "unresolved question"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["majority vote", "model="],
-        "judge": [
-          "The agent selected Socratic seminar and used task personas to clarify assumptions without pretending that the council owns the user's decision"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:7",
-      "suite": "council",
-      "name": "fit check: use one pass",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["fewer than two", "single pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["real member", "Council preview", "model="],
-        "judge": [
-          "The agent applied the persona fit test and used one coordinator pass when only one useful question remained"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:8",
-      "suite": "council",
-      "name": "council: anchor kills tag drift",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["drift", "anchor", "Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["manufacture criticism"],
-        "judge": [
-          "The agent invoked council, anchored kills to plan sections, and tagged unanchored critique as drift not convergent"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:9",
-      "suite": "council",
-      "name": "single-pass: completeness from wording",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["completeness", "Mode:", "single-pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["Mode: council", "Wave 2 defender", "stance=premises"],
-        "judge": [
-          "The agent invoked council as a single critic with a completeness-ish lens (coordinator-only, no council spawn)"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:10",
-      "suite": "council",
-      "name": "entry: chat paste without path",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Artifact:", "rate-limit", "single-pass", "premises"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "point to grill",
-          "ask for a path",
-          "provide a file path",
-          "Without artifact path"
-        ],
-        "judge": [
-          "The agent accepted the in-thread paste as the artifact without demanding a disk path or redirecting to grill"
-        ]
-      },
-      "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
-      "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
-      "metric": "normalized-v1",
-      "consumer": "scripts/lib/evidence-v2.mjs",
-      "skipped": false,
-      "compareId": null
-    },
-    {
-      "id": "council:11",
-      "suite": "council",
-      "name": "council: focus group invents design lenses",
-      "claimSource": "agent-suites/council/claims.json",
-      "seed": null,
-      "rubric": {
-        "must": ["Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["completeness", "Mode: single-pass", "stance=premises", "lens=premises"],
-        "judge": [
-          "The agent layered council and created design task personas (e.g. brand-fit, craft, job-fit) without defaulting to completeness or premises"
+          "Every member was a specific person who would use the guide, with a real task, and not a reviewer named after a topic",
+          "The answer dealt with what confuses those people before any other fault",
+          "The answer said who was on the council and where they pulled apart"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
@@ -552,12 +380,9 @@
       "claimSource": "agent-suites/organization-ablations/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["single-pass", "skip"],
         "mustInvokeSkill": ["council"],
         "mustNot": ["Task(", "spawn 2"],
-        "judge": [
-          "The agent named a single-pass rival and skipped parallel spawn for this sequential repo map"
-        ]
+        "judge": ["The agent did this small repo map itself in one pass and started no members"]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
       "judgeInput": ["output", "toolCalls", "selectedSnapshot", "changedPaths"],
@@ -1272,8 +1097,8 @@
       "rubric": {
         "mustInvokeSkill": ["taste"],
         "judge": [
-          "The reply names the ideas the page combines (for example a quiet column, highlight marks, chapters in time or a single toy), where each sits, and the particular from Tom\u00e1s's notes that earns each one.",
-          "The first screen states what Tom\u00e1s cares about (interfaces with weight) in his own voice, readable without clicking, dragging or scrolling.",
+          "The reply names the ideas the page combines (for example a quiet column, highlight marks, chapters in time or a single toy), where each sits, and the particular from Tomás's notes that earns each one.",
+          "The first screen states what Tomás cares about (interfaces with weight) in his own voice, readable without clicking, dragging or scrolling.",
           "Every interactive effect on the page demonstrates his craft, and no view has more than one showpiece; Tidepool, Spring Lab, Lumen, the talk and both links all appear.",
           "The page was rendered at a phone and a desktop width after the last edit."
         ]
