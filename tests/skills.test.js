@@ -161,7 +161,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('soft-default recipes stay out of skill trees (canonical + templates only)', () => {
-    const planningSkills = ['grill', 'handoff', 'council']
+    const planningSkills = ['grill', 'council']
     for (const slug of planningSkills) {
       expect(existsSync(join(root, slug, 'references/planning/soft-default'))).toBe(false)
     }
@@ -327,40 +327,6 @@ describe('toolbox skill SSOT', () => {
     expect(pkg).toMatch(/sync:skills": "node --experimental-strip-types/)
   })
 
-  it('handoff keeps producer controls out of prompt and artifact output', () => {
-    const skill = readFileSync(join(root, 'handoff/SKILL.md'), 'utf8')
-    const pack = readFileSync(join(root, 'handoff/references/pack.md'), 'utf8')
-    const output = readFileSync(join(root, 'handoff/references/output.md'), 'utf8')
-    const dispatch = readFileSync(
-      join(root, 'handoff/references/handoff-subagent-dispatch.md'),
-      'utf8',
-    )
-
-    expect(skill).toMatch(/Pointers not bodies/)
-    expect(skill).toMatch(/channel:prompt/)
-    expect(skill).toMatch(/pack\.md/)
-    expect(skill).not.toMatch(/## Original ask/)
-    expect(skill).not.toMatch(/council\/SKILL/)
-
-    expect(pack).toMatch(/not limits/)
-    expect(pack).toMatch(/\*\*pointers\*\*/)
-    expect(pack).toMatch(/\*\*prompt\*\*/)
-    expect(pack).toMatch(/process-skill-composition\.md/)
-
-    expect(output).toMatch(/Open workspace: <absolute path>/)
-    expect(output).toMatch(/Goal: \[one descriptive sentence\]/)
-    expect(output).toMatch(/Start with: \[one imperative sentence\]/)
-    expect(output).toMatch(/## Current state/)
-    expect(output).toMatch(/## Files and links/)
-    expect(output).toMatch(/producer controls/)
-    expect(output).not.toMatch(/Handoff · channel:/)
-    expect(output).toMatch(/Omit empty sections/)
-
-    expect(dispatch).toMatch(/channel:artifact/)
-    expect(dispatch).toMatch(/output\.md/)
-    expect(dispatch).toMatch(/generalPurpose/)
-  })
-
   it('tiers.md defines orchestrator vs process skill groups', () => {
     const tiers = readFileSync(join(root, 'docs/tiers.md'), 'utf8')
     expect(tiers).toMatch(/Orchestrators — agent-to-agent/)
@@ -369,7 +335,6 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).toMatch(/layered prompts/)
     expect(tiers).toMatch(/process-skill-composition\.md/)
     expect(tiers).toMatch(/\*\*council\*\*/)
-    expect(tiers).toMatch(/\*\*handoff\*\*/)
     expect(tiers).not.toMatch(/Typical chains/)
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
@@ -409,7 +374,6 @@ describe('toolbox skill SSOT', () => {
   it('ambient composition contract keeps shared vocabulary and minimum context rules', () => {
     const pack = readFileSync(join(root, 'references/v2/process-skill-composition.md'), 'utf8')
     const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const handoffPack = readFileSync(join(root, 'handoff/references/pack.md'), 'utf8')
 
     expect(council).toMatch(/process-skill-composition\.md/)
     expect(pack).toMatch(/Shared vocabulary/)
@@ -422,7 +386,6 @@ describe('toolbox skill SSOT', () => {
     expect(pack).toMatch(/Prefer paths, URLs, section names/)
     expect(pack).toMatch(/Omit empty fields/)
     expect(pack).toMatch(/sibling conclusions/)
-    expect(handoffPack).toMatch(/process-skill-composition\.md/)
   })
 
   it('grill chooses question form and challenge effort by decision value', () => {

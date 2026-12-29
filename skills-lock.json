@@ -19,12 +19,6 @@
       "skillPath": "grill/SKILL.md",
       "computedHash": "16d08f5780a8bf9d75239c903924db34de6c707e3627893a122575fdf178c115"
     },
-    "handoff": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "handoff/SKILL.md",
-      "computedHash": "9a5273f1c558406f7a1bd74c760af8a583199e86f03b94dd0b4f8535a9a6b459"
-    },
     "hillclimb": {
       "source": "csark0812/toolbox",
       "sourceType": "github",

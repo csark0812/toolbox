@@ -31,7 +31,6 @@
 | grill               | [grill/SKILL.md](../grill/SKILL.md)                             |
 | fix-bug             | [fix-bug/SKILL.md](../fix-bug/SKILL.md)                         |
 | tdd                 | [tdd/SKILL.md](../tdd/SKILL.md)                                 |
-| handoff             | [handoff/SKILL.md](../handoff/SKILL.md)                         |
 | split-commits       | [split-commits/SKILL.md](../split-commits/SKILL.md)             |
 | hillclimb           | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                     |
 | retro               | [retro/SKILL.md](../retro/SKILL.md)                             |

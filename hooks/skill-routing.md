@@ -9,7 +9,6 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
 - council: several independent expert views, or a second opinion on a written plan, spec or doc
 - hillclimb: move a number to a target (faster builds, smaller, fewer tokens)
-- handoff: you brief another agent (subagent, thread, fresh chat), new or half-done work
 
 On every request, with or without a skill:
 
