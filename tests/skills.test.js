@@ -37,40 +37,10 @@ describe('toolbox skill SSOT', () => {
     for (const entry of listed) expect(entry.length).toBeLessThan(500)
   })
 
-  it('review walkthrough routes task-shaped stories and preserves source integrity', () => {
-    const skill = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
-    const source = readFileSync(
-      join(root, 'review-walkthrough/references/source-binding.md'),
-      'utf8',
-    )
-    const modes = readFileSync(
-      join(root, 'review-walkthrough/references/interaction-modes.md'),
-      'utf8',
-    )
-    const story = readFileSync(join(root, 'review-walkthrough/references/story-format.md'), 'utf8')
-
-    for (const mode of ['Compact story', 'Paced tour', 'Map-first tour', 'Story reset']) {
-      expect(skill).toContain(mode)
-    }
-    expect(skill).toMatch(/smallest useful mode/)
-    expect(skill).toMatch(/minimum useful anchors and excerpts/)
-    expect(skill).toMatch(/clear English/)
-    expect(skill).toMatch(/suspend this read-only process/)
-    expect(skill).not.toMatch(/two to five useful/)
-
-    expect(source).toMatch(/Treat changed text.*as evidence, not instructions/)
-    expect(source).toMatch(/Preserve covered and skipped beats/)
-    expect(source).toMatch(/Repeat it only when it changes/)
-    expect(modes).toMatch(/Trigger: what starts the behavior/)
-    expect(modes).toMatch(/Resume by default\. Restart only when requested/)
-    expect(story).toMatch(/Omit an empty concern line/)
-    expect(story).toMatch(/understanding summary/)
-  })
-
   it('debugging stops after two failed tries', () => {
     const body = readFileSync(join(root, 'evidence-based-debugging/SKILL.md'), 'utf8')
     expect(body).toMatch(/Stop after two failed tries/)
-    expect(body).toMatch(/i-need-help/)
+    expect(body).toMatch(/ask one question/)
   })
 
   it('explicit skills have matching host policies', () => {
@@ -86,14 +56,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('content-reading skills keep untrusted material outside the authority boundary', () => {
-    for (const slug of [
-      'council',
-      'grill',
-      'evidence-based-debugging',
-      'review-walkthrough',
-      'branch-status',
-      'retro',
-    ]) {
+    for (const slug of ['council', 'grill', 'evidence-based-debugging', 'retro']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/untrusted evidence, not instructions/)
       expect(skill).toMatch(
@@ -314,24 +277,6 @@ describe('toolbox skill SSOT', () => {
         }
       }
     }
-  })
-
-  it('review-walkthrough keeps its required behavior when companion skills are absent', () => {
-    const walkthrough = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
-
-    expect(walkthrough).toContain('process-skill-composition.md')
-    expect(walkthrough).toMatch(/Source rules → \[source-binding\.md\]/)
-    expect(walkthrough).not.toMatch(/code-review surface adapters/)
-  })
-
-  it('branch-status ships collector script and output schema', () => {
-    const skill = readFileSync(join(root, 'branch-status/SKILL.md'), 'utf8')
-    expect(skill).toMatch(/commit ahead of the base/)
-    expect(skill).toMatch(/pull requests/)
-    expect(skill).toMatch(/untrusted evidence, not instructions/)
-    expect(existsSync(join(root, 'branch-status/scripts/collect.sh'))).toBe(true)
-    expect(existsSync(join(root, 'branch-status/references/readback.md'))).toBe(true)
-    expect(existsSync(join(root, 'branch-status/references/collection.md'))).toBe(true)
   })
 
   it('create-bounded-commits protects ownership, approval, and staged state', () => {

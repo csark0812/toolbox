@@ -93,14 +93,11 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Orchestrator | council                  | Multi-agent depth — create task personas, choose an interaction, run members, synthesize        |
 | Orchestrator | handoff                  | Any A2A transfer — brief or continuation; names the receiver's skill; pointers not bodies       |
 | Orchestrator | orchestrate              | Explicit durable multi-unit programs with ownership and recovery                                |
-| Process      | review-walkthrough       | Explain a bounded change through the smallest useful causal story                               |
 | Process      | grill                    | Decision-focused dialogue for unclear intent and consequential design choices                   |
 | Process      | taste                    | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
 | Process      | swatches                 | Choose a look from 2-4 rendered options side by side; records each pick                         |
 | Process      | evidence-based-debugging | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
 | Process      | tdd                      | Test-first build that leaves tests able to catch a later break in new rules or old behaviour    |
-| Process      | branch-status            | Map unique-ahead branches, stacks, and stale work                                               |
-| Process      | i-need-help              | Stop when repeated work makes no progress; ask the current owner for specific help              |
 | Process      | create-bounded-commits   | Typed only: coordinate ownership, group changes, validate, and create bounded local commits     |
 | Process      | feedback                 | Record what the user disliked about the agent's work, so later sessions and skill edits use it  |
 | Process      | retro                    | Explicit session retrospective with prioritized recommendations for the agent's environment     |

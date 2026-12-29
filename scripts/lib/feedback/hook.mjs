@@ -38,7 +38,7 @@ function promptNote(signal, { script, skills, offer }) {
 }
 
 const stuckNote = (script) =>
-  `[toolbox feedback] This command has now failed ${STUCK_AFTER} times with the same result. Do not run it again unchanged: get new evidence, or load the i-need-help skill. When you know what was wrong with the earlier attempts, run once: ${recordCommand(script, 'auto').replace(/<wrong-result[^>]*>/, 'stuck')}. ${HOW}`
+  `[toolbox feedback] This command has now failed ${STUCK_AFTER} times with the same result. Do not run it again unchanged: get new evidence, or say what each try showed and ask the user one question. When you know what was wrong with the earlier attempts, run once: ${recordCommand(script, 'auto').replace(/<wrong-result[^>]*>/, 'stuck')}. ${HOW}`
 
 const latentNote = (script) =>
   `[toolbox feedback] Once a defect is proven, check who let it through: use git log or blame to find the change that introduced it, and look at that change's review and tests. If an agent wrote, reviewed or tested it and should have caught it, run once: ${recordCommand(script, 'latent', ' --skill <the skill that should have caught it, such as tdd>')}. ${HOW} Skip this when there is no such evidence.`

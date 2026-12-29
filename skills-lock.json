@@ -1,12 +1,6 @@
 {
   "version": 1,
   "skills": {
-    "branch-status": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "branch-status/SKILL.md",
-      "computedHash": "c7862c074ab2853b08fffd567cfd53ce920c22f469b16ca5f85c86fdffa59128"
-    },
     "council": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
@@ -23,7 +17,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "evidence-based-debugging/SKILL.md",
-      "computedHash": "608b2a06d728f6e710d37e5f374f3e4f6477c37b7614c5f210f45c7a32b37a9c"
+      "computedHash": "73d1f976e238c55fd3e3f1edc1cb5e05a8ad7eb150e3053eb48a2319d1e5fce2"
     },
     "feedback": {
       "source": "csark0812/toolbox",
@@ -43,12 +37,6 @@
       "skillPath": "handoff/SKILL.md",
       "computedHash": "478558c0dee96e2fac3f732c697e08f80e025b03fca822ac55d40c91274dc156"
     },
-    "i-need-help": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "i-need-help/SKILL.md",
-      "computedHash": "61339d81e0e544b9a5c31df77249c02ccb651f900ffd4f13b96fef69e6be638c"
-    },
     "orchestrate": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
@@ -60,12 +48,6 @@
       "sourceType": "github",
       "skillPath": "retro/SKILL.md",
       "computedHash": "eb385781c805365c5f5774902c93cee0f5a638bef45be8e04881011449691ae1"
-    },
-    "review-walkthrough": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "review-walkthrough/SKILL.md",
-      "computedHash": "63e6ca7347b00ecdcd9cedc2af61115ad7f0da454195cf8c1a35e5b85184a0bc"
     },
     "strict-english": {
       "source": "csark0812/toolbox",
@@ -95,7 +77,7 @@
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "hillclimb/SKILL.md",
-      "computedHash": "94bde2aea7aacbba67347fab4f4bc0a3082d1037d8a53b926d6447004b539160"
+      "computedHash": "1ec7087dc4dfb1a96aba2250c671892bc074e49e6afa356d7cacb5188680e2c2"
     },
     "taste": {
       "source": "csark0812/toolbox",

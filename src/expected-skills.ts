@@ -1,13 +1,6 @@
 /** Canonical installation and composition contract. */
 export const SKILLS = [
   { slug: 'council', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  {
-    slug: 'review-walkthrough',
-    kind: 'process',
-    invocation: 'automatic',
-    required: [],
-    optional: [],
-  },
   { slug: 'grill', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'taste', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'swatches', kind: 'process', invocation: 'automatic', required: [], optional: [] },
@@ -20,8 +13,6 @@ export const SKILLS = [
   },
   { slug: 'tdd', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'handoff', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'i-need-help', kind: 'process', invocation: 'automatic', required: [], optional: [] },
-  { slug: 'branch-status', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'create-bounded-commits',
     kind: 'process',
