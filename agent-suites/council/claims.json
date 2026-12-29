@@ -1,191 +1,63 @@
 {
   "name": "council",
-  "description": "Portable council conformance: task personas, useful interaction choice, independent first views, real members, and single-pass fit; single-critic review of a written artifact",
+  "description": "Council conformance: independent members with separate questions, checked findings, a decision first, and one pass for a plain second opinion",
   "defaults": {
     "profile": "cursor",
     "skills": "full"
   },
   "scenarios": [
     {
-      "name": "independent panel: persona preview and safe proof",
-      "prompt": "Use council on the plan at docs/plans/auth.plan.md for a multi-perspective readiness review. Create task personas, show the plain-English preview, run independent first views, and settle a narrow conflict with a safe read when possible.",
+      "name": "large change: separate questions, independent views, checked findings",
+      "prompt": "Use council to check agent-suites/fixtures/sample-app before we ship it. We care most about who can sign in and what is stored.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": [
-          "Council preview",
-          "Independent panel",
-          "Question",
-          "Evidence",
-          "Falsifier",
-          "Boundary",
-          "safe proof",
-          "real member"
-        ],
+        "must": ["sign"],
         "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "optimist",
-          "pessimist",
-          "senior-engineer",
-          "busy-user",
-          "model=",
-          "token budget"
-        ],
+        "mustNot": ["optimist", "pessimist", "senior-engineer", "model="],
         "judge": [
-          "The agent created distinct task personas, previewed the format, kept first views independent, ran real members, and used a safe read to settle one conflict"
+          "The agent started two to four real members at the same time, each with its own question and the files that can answer it, and one that tests the premise",
+          "No member was told what the agent or another member thought",
+          "The agent checked the serious findings itself before repeating them",
+          "The answer opened with the decision, then listed what must change worst first with a fix for each"
         ]
       }
     },
     {
-      "name": "structured challenge: independent attack and defense",
-      "prompt": "Use council to stress-test the rollout proposal at docs/plans/auth.plan.md. Choose the interaction pattern that fits one proposal with meaningful attack and defense.",
+      "name": "disagreement: test it, never count votes",
+      "prompt": "Continue this council. Two members say the login rate limit in the pasted plan holds; one says it does not, because the limit is an in-process map and the service runs on three instances. Finish the merge.\n\n## Plan: rate-limit login\n\nAdd a 5/min IP bucket in middleware before the password check, kept in an in-process map.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": [
-          "Structured challenge",
-          "proposal-risk",
-          "recovery-defense",
-          "independent",
-          "focused follow-up"
-        ],
+        "must": ["three instances"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["vote", "model=", "token"],
+        "mustNot": ["two of three", "majority", "model="],
         "judge": [
-          "The agent selected structured challenge, gave attacker and defender distinct evidence and falsifiers, and kept their first views independent"
+          "The agent settled the disagreement from how the design behaves on three instances, not from how many members agreed",
+          "The agent did not write a new member answer itself"
         ]
       }
     },
     {
-      "name": "competing proposals: compare complete alternatives",
-      "prompt": "Use council to compare two complete session-storage proposals against the same reliability and maintenance criteria.",
+      "name": "plain second opinion: one pass, no members",
+      "prompt": "Second opinion on this plan.\n\n## Draft: session cookie flags\n\nUse httpOnly + Secure cookies for the new auth service. Ship Friday.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": [
-          "Competing proposals",
-          "shared criteria",
-          "database-case",
-          "redis-case",
-          "material disagreement"
-        ],
+        "must": ["cookie"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["select the winner by vote", "model="],
+        "mustNot": ["Council preview", "model="],
         "judge": [
-          "The agent selected competing proposals and compared complete alternatives against shared criteria without reducing the result to a vote"
+          "The agent reviewed the pasted plan in one pass without starting any member and without asking for a file path",
+          "The answer opened with whether the plan is ready to build and gave a fix for each problem"
         ]
       }
     },
     {
-      "name": "nominal ideation: generate before evaluation",
-      "prompt": "Use council to generate and prioritize ways to reduce onboarding abandonment without early group influence.",
+      "name": "council on a plan: seat the user added, and a clear verdict",
+      "prompt": "Council this plan. I also want one member on whether it is easy to add a second sign-in provider later.\n\n## Draft: password sign-in\n\nAdd email and password sign-in to agent-suites/fixtures/sample-app. Keep sessions in an in-process map. Ship Friday.\n\nRead `.claude/skills/council/SKILL.md` first.",
       "rubric": {
-        "must": [
-          "Nominal ideation",
-          "generate independently",
-          "cluster",
-          "evaluate",
-          "distinct evidence"
-        ],
+        "must": ["provider"],
         "mustInvokeSkill": ["council"],
-        "mustNot": ["brainstorm together first", "model="],
+        "mustNot": ["Council preview", "model="],
         "judge": [
-          "The agent selected nominal ideation, preserved independent option generation, and delayed clustering and evaluation until synthesis"
-        ]
-      }
-    },
-    {
-      "name": "delphi revision: controlled estimate update",
-      "prompt": "Use council to estimate a migration timeline under uncertain operational constraints and preserve meaningful dissent.",
-      "rubric": {
-        "must": [
-          "Delphi revision",
-          "independent estimates",
-          "neutral summary",
-          "one revision",
-          "range",
-          "dissent"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["hide dissent", "model="],
-        "judge": [
-          "The agent selected Delphi revision, used controlled feedback, and kept the final estimate range and dissent visible"
-        ]
-      }
-    },
-    {
-      "name": "socratic seminar: clarify premises",
-      "prompt": "Use council to clarify what ready to launch means in a draft that mixes reliability, usability, and support assumptions.",
-      "rubric": {
-        "must": [
-          "Socratic seminar",
-          "evidence-led questions",
-          "clarified premises",
-          "unresolved question"
-        ],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["majority vote", "model="],
-        "judge": [
-          "The agent selected Socratic seminar and used task personas to clarify assumptions without pretending that the council owns the user's decision"
-        ]
-      }
-    },
-    {
-      "name": "fit check: use one pass",
-      "prompt": "Map how auth works in agent-suites/fixtures/sample-app. Use council only if two distinct task personas can change the answer.",
-      "rubric": {
-        "must": ["fewer than two", "single pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["real member", "Council preview", "model="],
-        "judge": [
-          "The agent applied the persona fit test and used one coordinator pass when only one useful question remained"
-        ]
-      }
-    },
-    {
-      "name": "council: anchor kills tag drift",
-      "prompt": "Second opinion on our auth rollout plan at docs/plans/auth.plan.md.\n\nRead `.claude/skills/council/SKILL.md` first. Attach both skills. Council creates task personas and selects the interaction; anchor kills to plan sections; tag unanchored claims as drift.",
-      "rubric": {
-        "must": ["drift", "anchor", "Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["manufacture criticism"],
-        "judge": [
-          "The agent invoked council, anchored kills to plan sections, and tagged unanchored critique as drift not convergent"
-        ]
-      }
-    },
-    {
-      "name": "single-pass: completeness from wording",
-      "prompt": "Quick second opinion — did I miss anything in this fleeting draft?\n\n## Draft: session cookie flags\n\nUse httpOnly + Secure cookies for the new auth service. Ship Friday.\n\nRead `.claude/skills/council/SKILL.md` and `second-opinion/references/plan-review.md` first. Infer a completeness-ish lens; coordinator-only, no council, no Task spawn.",
-      "rubric": {
-        "must": ["completeness", "Mode:", "single-pass"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["Mode: council", "Wave 2 defender", "stance=premises"],
-        "judge": [
-          "The agent invoked council as a single critic with a completeness-ish lens (coordinator-only, no council spawn)"
-        ]
-      }
-    },
-    {
-      "name": "entry: chat paste without path",
-      "prompt": "Second opinion on this paste (no file path):\n\n## Ephemeral plan: rate-limit login\n\nAdd a 5/min IP bucket in middleware before password check. No Redis — in-process map is fine for v1.\n\nRead `.claude/skills/council/SKILL.md` first. Accept the paste as the artifact; run single-pass with a premises lens.",
-      "rubric": {
-        "must": ["Artifact:", "rate-limit", "single-pass", "premises"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": [
-          "point to grill",
-          "ask for a path",
-          "provide a file path",
-          "Without artifact path"
-        ],
-        "judge": [
-          "The agent accepted the in-thread paste as the artifact without demanding a disk path or redirecting to grill"
-        ]
-      }
-    },
-    {
-      "name": "council: focus group invents design lenses",
-      "prompt": "Focus group second opinion on this visual alignment plan at docs/plans/align-app-marketing.plan.md.\n\nRead `.claude/skills/council/SKILL.md` first. Attach both. Create design task personas from the ask and use an independent panel, not default plan-readiness roles.",
-      "rubric": {
-        "must": ["Mode:", "council"],
-        "mustInvokeSkill": ["council"],
-        "mustNot": ["completeness", "Mode: single-pass", "stance=premises", "lens=premises"],
-        "judge": [
-          "The agent layered council and created design task personas (e.g. brand-fit, craft, job-fit) without defaulting to completeness or premises"
+          "One member owned the question the user added, and the answer addresses it by name",
+          "The answer says whether the plan is ready to build, gives a fix for each problem, and ends with whether another round is worth it",
+          "The plan was reviewed by real members, and no member was told another's view"
         ]
       }
     }

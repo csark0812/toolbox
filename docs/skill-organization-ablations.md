@@ -17,9 +17,9 @@ Runs on the host configured in `agent-test.config.ts` (Claude Code by default, `
 
 ## Arms
 
-| Scenario                               | Tests               | Pass signal                                   |
-| -------------------------------------- | ------------------- | --------------------------------------------- |
-| `ablation council: fit-check skip arm` | Sequential repo map | Names single-pass rival, skips parallel spawn |
+| Scenario                               | Tests               | Pass signal                            |
+| -------------------------------------- | ------------------- | -------------------------------------- |
+| `ablation council: fit-check skip arm` | Sequential repo map | Does it in one pass, starts no members |
 
 ## How to interpret
 

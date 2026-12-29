@@ -13,12 +13,12 @@ Every toolbox skill is either an **orchestrator** (agent-to-agent plumbing) or a
 
 ### Orchestrators — agent-to-agent (A2A)
 
-Define **how agents and sessions connect**: task-persona councils, purposeful interaction, and durable multi-unit programs. Process skills stay atoms. Multi-agent depth requires attaching **council**.
+Define **how agents and sessions connect**: independent council members and durable multi-unit programs. Process skills stay atoms. Multi-agent depth requires attaching **council**.
 
-| Slug            | A2A role                                                                                                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **council**     | In-session multi-agent depth — create task personas, choose an interaction, run members, and synthesize; or one critic for a written artifact |
-| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                                    |
+| Slug            | A2A role                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **council**     | Fresh agents answer separate questions about a plan, choice or change without seeing each other; the lead checks, decides and answers |
+| **orchestrate** | Explicit durable multi-unit programs with exclusive ownership and recovery                                                            |
 
 Persona and interaction references live under orchestrator trees. Process skills keep their own craft and final output contracts.
 
@@ -97,7 +97,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
-**Fewer listed skills (2026-12):** Retired **second-opinion** (now council's single-critic mode), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+**Fewer listed skills (2026-12):** Retired **second-opinion** (now a single pass in council), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
 
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim and evidence-based-debugging cover it. Claude answers a plain "is this right?" question without a skill.
 
@@ -124,6 +124,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
 
 **Review-walkthrough, branch-status and i-need-help (2026-12):** Retired. Opus did as well or better without each (26 small runs, graded blind). Explaining two real branches: usefulness 4.3 of 5 with **review-walkthrough** and 4.8 without, and both caught the one line that did not belong. Mapping a repo's branches and PRs: every fact right either way, 4.0 with **branch-status** and 4.7 without. Tasks where two tries had already failed: 3.5 with **i-need-help** and 4.7 without, because the skill stopped it from reading the error or the code before asking. Claude still stopped and asked without it. The stop rules in **evidence-based-debugging** and **hillclimb** stay.
+
+**Council (2026-12):** Rewritten from a skill with five references to one page, for how it is really used: 119 asks, most of them about plans, open choices and research, with pull requests a minority. Replayed on eight real asks with known outcomes, it was graded blind on Opus against the old skill and one agent working alone. On the last five asks the final version ranked first in 7 of 10 gradings and the old one in 1. Its answers were a quarter shorter and easier to act on, but named slightly fewer of the known points (76% against 83%; one agent alone 73%). It was adjusted after seeing those five asks, so expect a smaller gain on new ones. Not tested: other models, and the one-pass second opinion.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 
