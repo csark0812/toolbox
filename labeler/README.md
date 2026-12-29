@@ -40,6 +40,8 @@ Give the person something worth judging. For a design, name the situation in `ta
 
 `picks/<id>` holds `choice` (`A` or `B` clearly, `a` or `b` slightly, `=` the same), `neither` (true when neither is good enough), `reasons`, `note`, `marks` and `at`. Each mark is a spot the person tapped as wrong: `side`, `x` and `y` in percent of the picture, and an optional `note`. With whole designs, the marks and notes say what decided a pick.
 
+On a phone the note stays at the top, over the pairs and the opened pictures, and a tap or a scroll elsewhere leaves it in use, so the person can look around while they type or dictate. Keep it outside `main`: a text box that scrolls out of sight stops dictation.
+
 ## From picks to skills
 
 1. A clear pick with a reason is a lead. Test the same choice in a second pair with different code before writing a rule.

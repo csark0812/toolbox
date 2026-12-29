@@ -341,8 +341,28 @@
         background: var(--bg);
         resize: vertical;
       }
-      footer {
+      /* The note stands outside the part that scrolls: a text box that scrolls away stops dictation. */
+      #notebar {
+        order: 1;
+        display: flex;
+        gap: 8px;
+        align-items: end;
+        padding: 10px max(12px, 3vw) 0;
         border-top: 1px solid var(--line);
+      }
+      #note {
+        flex: 1;
+        max-width: 860px;
+        margin: 0 auto;
+        field-sizing: content;
+        max-height: 146px;
+      }
+      #notedone {
+        display: none;
+        font-weight: 600;
+      }
+      footer {
+        order: 2;
         padding: 10px max(12px, 3vw) max(10px, env(safe-area-inset-bottom));
       }
       .picks {
@@ -413,6 +433,48 @@
         main {
           padding-top: 14px;
         }
+        /* The keyboard covers the lower half, so the note sits at the top, over the pictures too. */
+        #notebar {
+          order: 0;
+          padding: 8px 12px;
+          border-top: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        #note {
+          max-height: 122px;
+          resize: none;
+        }
+        #note:focus ~ #notedone {
+          display: block;
+        }
+        footer {
+          border-top: 1px solid var(--line);
+        }
+        /* Room to scroll the end of the pictures up from behind the keyboard. */
+        #notebar:focus-within ~ main,
+        #notebar:focus-within ~ dialog .pan {
+          padding-bottom: 50vh;
+        }
+        dialog[open] {
+          position: fixed;
+          inset: var(--below-note, 0) 0 0;
+          z-index: 1;
+          width: auto;
+          height: auto;
+          margin: 0;
+        }
+        .tell {
+          order: 1;
+          border-top: 0;
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 8px;
+        }
+        .pan {
+          order: 2;
+        }
+        #notebar:focus-within ~ dialog #hint {
+          display: none;
+        }
         /* The tabs scroll sideways under the count, which stays in sight. */
         header {
           overflow-x: auto;
@@ -461,6 +523,10 @@
       <span id="left" role="status"></span>
     </header>
     <p id="error" role="alert" hidden></p>
+    <div id="notebar" hidden>
+      <textarea id="note" rows="1" aria-label="Note"></textarea>
+      <button id="notedone">Done</button>
+    </div>
     <main id="main">
       <div class="wrap" id="view">
         <div class="empty"><p>Loading your pairs…</p></div>
@@ -474,7 +540,7 @@
       </div>
     </footer>
     <dialog id="zoom" aria-label="Full-size picture">
-      <div class="bar"><b id="zoomname"></b><button id="zoomdone">Done</button></div>
+      <div class="bar"><b id="zoomname"></b><button id="zoomdone">Close</button></div>
       <div class="pan">
         <div id="canvas"><img alt="" /></div>
       </div>
@@ -720,13 +786,33 @@
           $('canvas').classList.toggle('wide', image.naturalWidth > image.naturalHeight)
           $('zoomname').textContent = letter
           select(null)
-          $('zoom').showModal()
+          if (!phone.matches) return $('zoom').showModal()
+          // Opened by its attribute, the dialog takes neither the focus nor the note away.
+          fitNote()
+          for (const id of ['main', 'foot']) $(id).inert = true
+          $('zoom').setAttribute('open', '')
         }
 
         function closeZoom() {
+          for (const id of ['main', 'foot']) $(id).inert = false
           select(null)
           for (const box of document.querySelectorAll('.shot')) drawPins(box)
           keep()
+        }
+
+        const phone = matchMedia('(max-width: 760px)')
+
+        /** Grows the note with its text, and tells the open picture where the note ends. */
+        function fitNote() {
+          const note = $('note')
+          if (!CSS.supports('field-sizing', 'content')) {
+            note.style.height = 'auto'
+            note.style.height = `${note.scrollHeight + 2}px`
+          }
+          document.body.style.setProperty(
+            '--below-note',
+            `${$('notebar').getBoundingClientRect().bottom}px`,
+          )
         }
 
         const draftOf = (id) => picks[id] ?? store(`draft-${id}`) ?? {}
@@ -746,15 +832,14 @@
             })
             chips.append(chip)
           }
-          const note = el('textarea', {
-            id: 'note',
-            placeholder: pair.pick
-              ? 'For example: A, but with the list from C.'
-              : 'Anything else? A few words is plenty.',
-            value: draft.note ?? '',
-          })
-          note.setAttribute('aria-label', 'Note')
-          note.addEventListener('input', keep)
+          const note = $('note')
+          note.blur()
+          note.value = draft.note ?? ''
+          note.placeholder = pair.pick
+            ? 'For example: A, but with the list from C.'
+            : 'Type or say what you think'
+          $('notebar').hidden = false
+          fitNote()
           $('view').replaceChildren(
             el('h1', { textContent: pair.task }),
             el('p', { className: 'about', textContent: pair.about ?? '' }),
@@ -768,7 +853,6 @@
                   : 'Why? Optional. Tap any before you pick, or open a picture and tap what bugs you.',
               }),
               chips,
-              note,
             ),
           )
           $('picks').replaceChildren(
@@ -795,6 +879,7 @@
         function showEmpty(title, text) {
           shown = null
           $('foot').hidden = true
+          $('notebar').hidden = true
           $('view').replaceChildren(
             el(
               'div',
@@ -808,6 +893,7 @@
         function showRules() {
           shown = null
           $('foot').hidden = true
+          $('notebar').hidden = true
           if (!rules.length)
             return showEmpty(
               'Nothing learned yet',
@@ -845,6 +931,7 @@
         async function pick(choice) {
           const id = shown
           if (!id || !db) return
+          $('note').blur()
           const { reasons, note, marks } = answer()
           const pick = {
             pair: id,
@@ -890,6 +977,20 @@
           $('back').disabled = !seen.length
           if (pair) showPair(pair)
         })
+        $('note').addEventListener('input', () => {
+          keep()
+          fitNote()
+        })
+        $('notedone').addEventListener('click', () => $('note').blur())
+        // On a touch screen, a tap elsewhere would close the keyboard and stop dictation. Only Done does.
+        addEventListener('mousedown', (event) => {
+          if (
+            matchMedia('(pointer: coarse)').matches &&
+            document.activeElement === $('note') &&
+            !event.target.closest('textarea, input')
+          )
+            event.preventDefault()
+        })
         $('zoomdone').addEventListener('click', () => $('zoom').close())
         $('zoom').addEventListener('close', closeZoom)
         $('canvas').addEventListener('click', (event) => {
@@ -914,6 +1015,7 @@
           keep()
         })
         addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && $('zoom').open && phone.matches) $('zoom').close()
           if (
             $('zoom').open ||
             event.target.matches?.('textarea') ||
