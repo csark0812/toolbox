@@ -23,6 +23,7 @@ import {
   TASK_SETS,
   VISUAL_RUBRIC,
 } from './lib/skill-bench-material.mjs'
+import { currentSkill, RENAMED_SKILLS } from './lib/renamed-skills.mjs'
 import { mulberry32 } from './lib/pairwise-stats.mjs'
 
 export const JUDGE_VERSION = 1
@@ -74,7 +75,9 @@ export async function knownSkillNames() {
   const packSkills = await Promise.all(
     packs.map((pack) => readdir(join('_agent/packs', pack, 'skills')).catch(() => [])),
   )
-  return [...new Set([...Object.keys(lock.skills), ...packSkills.flat()])]
+  return [
+    ...new Set([...Object.keys(lock.skills), ...Object.keys(RENAMED_SKILLS), ...packSkills.flat()]),
+  ]
 }
 
 /** Development and held-out tasks together, each tagged with its `set`; ids are unique across every set. */
@@ -82,7 +85,8 @@ export async function loadTasks() {
   const sets = TASK_SETS.filter((set) => existsSync(`agent-suites/skill-bench/${set}.json`))
   const read = async (set) =>
     JSON.parse(await readFile(`agent-suites/skill-bench/${set}.json`, 'utf8')).tasks.map(
-      (task) => ({ ...task, set }),
+      // Frozen sets keep the names their skills had when they were written.
+      (task) => ({ ...task, targetSkill: currentSkill(task.targetSkill), set }),
     )
   return (await Promise.all(sets.map(read))).flat()
 }

@@ -13,13 +13,7 @@ import { artifactsOf, classifyNextPrompt } from '../scripts/lib/skill-usage/sign
 
 const root = join(import.meta.dirname, '..')
 const projectsDir = join(root, 'agent-suites/fixtures/skill-usage/projects')
-const skills = new Set([
-  'evidence-based-debugging',
-  'workflow',
-  'refactor-companion',
-  'taste',
-  'tdd',
-])
+const skills = new Set(['fix-bug', 'workflow', 'refactor-companion', 'taste', 'tdd'])
 let dir
 
 afterEach(() => dir && rmSync(dir, { recursive: true, force: true }))
@@ -35,7 +29,7 @@ describe('skill usage archive', () => {
     expect(totals).toMatchObject({ transcripts: 1, episodes: 3, unparsable: 1 })
     const episodes = loadArchived(dir)
     expect(episodes.map((episode) => episode.skill).sort()).toEqual([
-      'evidence-based-debugging',
+      'fix-bug',
       'refactor-companion',
       'workflow',
     ])
@@ -85,7 +79,7 @@ describe('skill usage archive', () => {
 
   it('stores free signals with each episode', () => {
     archive()
-    const debug = loadArchived(dir).find((episode) => episode.skill === 'evidence-based-debugging')
+    const debug = loadArchived(dir).find((episode) => episode.skill === 'fix-bug')
     expect(debug.signals).toMatchObject({
       nextPrompt: 'correction',
       namedInPrompt: false,
@@ -106,7 +100,7 @@ describe('skill usage archive', () => {
       otherSkills: ['taste-skill:redesign-skill'],
     })
     expect(byPrompt["No, that's wrong, the totals are still doubled"].candidates).toEqual([
-      'evidence-based-debugging',
+      'fix-bug',
     ])
     expect(byPrompt.thanks).toBeUndefined()
   })

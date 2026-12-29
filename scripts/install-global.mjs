@@ -3,10 +3,11 @@ import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { RENAMED_SKILLS } from './lib/renamed-skills.mjs'
 
 const root = resolve(new URL('..', import.meta.url).pathname)
 const destination = process.env.TOOLBOX_SKILLS_DIR ?? join(homedir(), '.agents', 'skills')
-const retired = ['refine-agent-work']
+const retired = ['refine-agent-work', ...Object.keys(RENAMED_SKILLS)]
 const registry = JSON.parse(await readFile(join(root, 'skills-lock.json'), 'utf8'))
 const managed = Object.keys(registry.skills ?? registry)
 async function exists(path) {

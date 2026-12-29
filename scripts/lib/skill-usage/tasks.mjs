@@ -15,6 +15,7 @@ import {
 import { join } from 'node:path'
 import { CHECKS, commitFolder, commitsBetween, countOf, survivalOf } from '../design/build.mjs'
 import { reactionOf, typedText } from '../feedback/detect.mjs'
+import { currentSkill } from '../renamed-skills.mjs'
 import { subagentOf, subagentTranscripts } from './archive.mjs'
 import {
   isBenchPath,
@@ -137,9 +138,11 @@ function versionsIn(records, toolbox) {
     records
       .filter((record) => record.type === 'user' && userRecordKind(record) === 'skill-body')
       .flatMap((record) => {
-        const folder = textOf(record.message?.content).match(
-          /^Base directory for this skill:[^\n]*\/([\w-]+)\/?\s*$/m,
-        )?.[1]
+        const folder = currentSkill(
+          textOf(record.message?.content).match(
+            /^Base directory for this skill:[^\n]*\/([\w-]+)\/?\s*$/m,
+          )?.[1],
+        )
         return toolbox.has(folder)
           ? [`${folder}@${sha(normalizeSkillBody(skillBodyText(record))).slice(0, 8)}`]
           : []

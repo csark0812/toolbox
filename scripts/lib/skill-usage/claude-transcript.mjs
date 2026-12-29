@@ -2,6 +2,7 @@
 // what each record is. The format is internal to Claude Code and changes between versions, so
 // anything unrecognised is counted, never fatal.
 import { closeSync, openSync, readSync } from 'node:fs'
+import { currentSkill } from '../renamed-skills.mjs'
 
 /**
  * Bench, judge and harness sessions: synthetic work that must never count as real use. The hillclimb
@@ -14,9 +15,13 @@ export const isBenchPath = (text = '') => BENCH_PATH.test(text)
 
 /**
  * A skill name without the `toolbox:` prefix Claude Code adds to skills loaded from the toolbox
- * plugin, so `toolbox:council` and a clone's `council` count as the same skill.
+ * plugin, so `toolbox:council` and a clone's `council` count as the same skill. A renamed skill gets
+ * the name it has today. A bare `feedback` stays as it is: that is Claude Code's own command.
  */
-export const skillSlug = (name) => (typeof name === 'string' ? name.replace(/^toolbox:/, '') : name)
+export const skillSlug = (name) => {
+  if (typeof name !== 'string' || name === 'feedback') return name
+  return currentSkill(name.replace(/^toolbox:/, ''))
+}
 
 const CHUNK = 8 << 20
 /** Lines this long are API request dumps, not conversation; they are skipped unparsed. */
@@ -121,13 +126,13 @@ export function listedSkillNames(content = '') {
 /**
  * The skills a listing showed, and those it showed with a cut description or by name only. A
  * plugin skill (`toolbox:grill`) is recorded under its full name and its bare name, so it matches
- * the bare names the fingerprints use.
+ * the bare names the fingerprints use, and under today's name if it was renamed.
  */
 export function skillListing(content = '') {
   const listed = new Set()
   const shortened = new Set()
   for (const { name, description } of listingLines(content)) {
-    const names = name.includes(':') ? [name, name.slice(name.lastIndexOf(':') + 1)] : [name]
+    const names = [name, name.slice(name.lastIndexOf(':') + 1), skillSlug(name)]
     for (const each of names) {
       listed.add(each)
       if (!description || description.endsWith('…')) shortened.add(each)
