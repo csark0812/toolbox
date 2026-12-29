@@ -34,7 +34,6 @@
 | handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |
 | create-bounded-commits   | [create-bounded-commits/SKILL.md](../create-bounded-commits/SKILL.md)     |
 | hillclimb                | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                               |
-| babysit-pr               | [babysit-pr/SKILL.md](../babysit-pr/SKILL.md)                             |
 | retro                    | [retro/SKILL.md](../retro/SKILL.md)                                       |
 | feedback                 | [feedback/SKILL.md](../feedback/SKILL.md)                                 |
 | taste                    | [taste/SKILL.md](../taste/SKILL.md)                                       |

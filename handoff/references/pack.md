@@ -41,7 +41,6 @@ Match the receiver's job to one skill it has, and name it in the brief. Use the 
 | --------------------------------------------- | -------------------------- |
 | Bug, error, failing test, wrong output to fix | `evidence-based-debugging` |
 | Add or change behaviour with rules            | `tdd`                      |
-| Get an open PR green                          | `babysit-pr`               |
 | Shape a fuzzy idea before building            | `grill`                    |
 
 The full list is in [hooks/skill-routing.md](https://raw.githubusercontent.com/csark0812/toolbox/main/hooks/skill-routing.md). Name the skill for the receiver's job, which can differ from yours: a coordinator triaging a bug report sends `evidence-based-debugging`, not `handoff`. Omit the line when nothing fits.

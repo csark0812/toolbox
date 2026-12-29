@@ -238,7 +238,6 @@ describe('replaying lessons', () => {
 
   it('asks who missed the defect when a debugging skill loads', async () => {
     expect(await load('toolbox:evidence-based-debugging')).toContain('--source latent')
-    expect(await load('toolbox:babysit-pr')).toContain('--source latent')
   })
 
   it('shares lessons between worktrees of one repository', () => {

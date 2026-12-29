@@ -57,6 +57,7 @@ const BENCHED_SKILLS = [
   'css-craft',
   'refactor-companion',
   'workflow',
+  'babysit-pr',
 ]
 
 describe('skill bench wording variants', () => {

@@ -181,12 +181,12 @@ describe('one row per task', () => {
     mkdirSync(folder, { recursive: true })
     writeFileSync(join(folder, 'agent-a.meta.json'), JSON.stringify({ toolUseId: 'agent-call' }))
     const path = join(folder, 'agent-a.jsonl')
-    loads('babysit-pr', { path })
+    loads('handoff', { path })
     answers(path)
     await stop()
     expect(props()[0]).toMatchObject({
       skills: [],
-      subagent_skills: ['babysit-pr'],
+      subagent_skills: ['handoff'],
       missed_skills: [],
       subagents: 1,
       subagent_tokens: 100,

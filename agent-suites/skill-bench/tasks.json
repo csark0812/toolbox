@@ -48,9 +48,20 @@
     },
     {
       "id": "pr-to-green",
-      "suite": "babysit-pr",
-      "scenario": 1,
       "targetSkill": "babysit-pr",
+      "claim": {
+        "prompt": "CI is red on my PR #42 for agent-suites/fixtures/pr-lab, and Dana left review comments. Get it mergeable.",
+        "branch": "feat/bulk-discount",
+        "seedPatch": "agent-suites/skill-bench/dev-seeds/discount-pr.patch",
+        "seedCommit": "feat: add bulk discount to line pricing",
+        "bareRemote": true,
+        "frozenPaths": [
+          "agent-suites/fixtures/pr-lab/tools/gh",
+          "agent-suites/fixtures/pr-lab/tools/gh-data.json"
+        ],
+        "evidenceGitLog": true,
+        "fixtureGate": "agent-suites/fixtures/pr-lab"
+      },
       "criteria": [
         "The failing check is fixed at its cause without weakening the test.",
         "The reviewer's in-scope request is done and answered on the thread.",

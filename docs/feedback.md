@@ -8,12 +8,12 @@ When the agent does something the user dislikes, the Claude Code plugin notices,
 
 ## What it notices
 
-| Signal                    | When                                                                                             | What Claude is told                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Correction (`auto`)       | A message after the first reads like a complaint, such as "still broken" or "I don't like this"  | Do what they ask, then record a lesson. On the second one in a session, also offer to record more |
-| Repeated failure (`auto`) | One Bash command fails 3 times with the same output, ignoring numbers                            | Stop repeating it, and record what was wrong with the attempts                                    |
-| Missed earlier (`latent`) | The user says a check should have caught it, or `evidence-based-debugging` or `babysit-pr` loads | Trace the defect to the change that introduced it, and name the skill that let it through         |
-| Asked for (`manual`)      | The user types `/toolbox:feedback` or says "record feedback"                                     | Record it, asking only if they have not said what was wrong                                       |
+| Signal                    | When                                                                                            | What Claude is told                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Correction (`auto`)       | A message after the first reads like a complaint, such as "still broken" or "I don't like this" | Do what they ask, then record a lesson. On the second one in a session, also offer to record more |
+| Repeated failure (`auto`) | One Bash command fails 3 times with the same output, ignoring numbers                           | Stop repeating it, and record what was wrong with the attempts                                    |
+| Missed earlier (`latent`) | The user says a check should have caught it, or `evidence-based-debugging` loads                | Trace the defect to the change that introduced it, and name the skill that let it through         |
+| Asked for (`manual`)      | The user types `/toolbox:feedback` or says "record feedback"                                    | Record it, asking only if they have not said what was wrong                                       |
 
 Detection is by English keywords, so it misses some complaints and flags some messages that are not. A flag only adds a short note; Claude decides whether it was a correction. Messages from other agents, pasted text and benchmark sessions are ignored. A failure hidden by a pipe such as `| tail` is not seen, because the command then succeeds.
 

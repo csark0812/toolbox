@@ -34,10 +34,6 @@ export const FINGERPRINTS = {
     /\b(?:add|implement|support|introduce)\b[^.?!]{0,60}\b(?:function|flag|option|endpoint|field|parser|command|format|validation)\b/i.test(
       task.prompt,
     ),
-  'babysit-pr': (task) =>
-    /\b(?:ci (?:is )?(?:red|failing)|fix (?:the )?ci|review comments|mergeable|ready to merge|checks? (?:are )?failing)\b/i.test(
-      task.prompt,
-    ),
 }
 
 /** Skills whose fingerprint matches a task. */

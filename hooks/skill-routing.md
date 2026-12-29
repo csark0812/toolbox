@@ -6,7 +6,6 @@ When you brief another agent or thread, make the brief's first line `Load toolbo
 - tdd: add or change behaviour with rules (function, parser, CLI flag, API field)
 - taste: build, redesign or restyle a page, panel, popup or component; "it looks ugly"
 - swatches: show 2-4 options for how something looks, moves or reads
-- babysit-pr: fix a PR's conflicts, failing checks or review comments; automerge; is it ready to merge
 - grill: shape a fuzzy idea or pressure-test a design; throwaway prototype; record a decision (glossary, ADR)
 - council: several independent expert views, or a second opinion on a written plan, spec or doc
 - hillclimb: move a number to a target (faster builds, smaller, fewer tokens)
