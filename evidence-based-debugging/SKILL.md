@@ -30,7 +30,7 @@ Save the output of the user's command before any edit, and reproduce the failure
 
 - Add a test where the user hit the bug. Run it on the old code and see it fail, then on the fix and see it pass. Say both in the reply.
 - Rerun the user's command and explain every line that changed. Copy or recompute each total you quote.
-- **Stop after two failed tries** at the same blocker that taught you nothing new, or when the user says the symptom is still there after two. Use i-need-help when it is installed; otherwise say what each try showed and ask one question.
+- **Stop after two failed tries** at the same blocker that taught you nothing new, or when the user says the symptom is still there after two. Say what each try showed and ask one question.
 
 ## Reply
 

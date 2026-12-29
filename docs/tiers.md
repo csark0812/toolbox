@@ -29,14 +29,11 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 
 | Slug                         | Atom (natural language)                                                                                                                                          |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **review-walkthrough**       | Explain a bound code change through the smallest useful causal story; stay read-only and separate formal review.                                                 |
 | **grill**                    | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
 | **taste**                    | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
 | **swatches**                 | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **evidence-based-debugging** | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
 | **tdd**                      | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
-| **branch-status**            | Report unique-ahead branches as workstreams, stacks, and stale vs active labels; stay read-only.                                                                 |
-| **i-need-help**              | Stop repeated work without useful progress and ask the current owner for specific help.                                                                          |
 | **create-bounded-commits**   | Typed only: coordinate ownership, group and validate ready dirty-work changes, obtain batch approval, and preserve unfinished work while creating local commits. |
 | **retro**                    | Explicit session retrospective: recommend evidence-backed improvements to the agent's environment; keep source files read-only.                                  |
 | **feedback**                 | Typed only: record what the user disliked, list past lessons, or delete one.                                                                                     |
@@ -121,6 +118,8 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 **Refactor-companion (2026-12):** Retired. On ten refactors in a real repository, Opus did as well without it, and it stopped at a rename that broke a naming rule either way. The always-on rules cover reuse.
 
 **Workflow (2026-12):** Retired, with its playbooks. On messages holding 3 to 12 separate jobs, and on picking up another session's unfinished work, Opus dropped no ask with or without it (18 runs, graded blind). Usefulness was 4.2 of 5 with it and 4.3 without, at the same context size. Lists stay whole without a skill; **orchestrate** still covers an explicitly requested multi-unit program.
+
+**Review-walkthrough, branch-status and i-need-help (2026-12):** Retired. Opus did as well or better without each (26 small runs, graded blind). Explaining two real branches: usefulness 4.3 of 5 with **review-walkthrough** and 4.8 without, and both caught the one line that did not belong. Mapping a repo's branches and PRs: every fact right either way, 4.0 with **branch-status** and 4.7 without. Tasks where two tries had already failed: 3.5 with **i-need-help** and 4.7 without, because the skill stopped it from reading the error or the code before asking. Claude still stopped and asked without it. The stop rules in **evidence-based-debugging**, **babysit-pr** and **hillclimb** stay.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 
