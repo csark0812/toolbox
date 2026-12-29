@@ -13,10 +13,10 @@ Consumer projects remap the full dialogue contract through their `AGENTS.md` / p
 
 ## Portable baseline (incomplete)
 
-Invariants shared by dialogue modes (grill intent phase / design tree). Full Product checks and consumer handoffs live in the consumer SSOT.
+Invariants shared by dialogue modes (such as grill). Full Product checks and consumer handoffs live in the consumer SSOT.
 
 1. **Repo-first** — Prefer search/read over asking the user for repo-answerable facts.
-2. **One branch at a time** — Exhaust the active thread before breadth.
+2. **One branch at a time** — Settle a choice that could change the design before the ones that depend on it; small unrelated questions may share a message.
 3. **Anti-premature closure** — Do not ship exit artifacts until that mode’s exit tests are met.
 4. **Concise turns** — Short mirrors and questions. Sessions can run many turns.
 

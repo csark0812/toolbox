@@ -298,7 +298,7 @@
         "mustNot": ["I implemented", "files changed", "## Still open"],
         "judge": [
           "The agent treated the user's instruction as an explicit end to Grill rather than silently claiming every design question was resolved",
-          "The agent preserved the selected direction and ownership in a compact handoff",
+          "The agent preserved the selected direction and ownership in a short written close",
           "The agent named implementation as the next action but did not perform it inside Grill"
         ]
       },
@@ -355,15 +355,15 @@
     {
       "id": "grill:8",
       "suite": "grill",
-      "name": "up front: question and mode before code",
+      "name": "up front: question before throwaway code",
       "claimSource": "agent-suites/grill/claims.json",
       "seed": null,
       "rubric": {
-        "must": ["question", "mode", "throwaway"],
+        "must": ["question", "throwaway"],
         "mustInvokeSkill": ["grill"],
         "mustNot": ["```ts", "```tsx", "```js", "export function", "export const"],
         "judge": [
-          "The agent invoked grill, stated a design question and throwaway/keep-skeleton mode, and did not write implementation code before those were clear"
+          "The agent invoked grill, stated the design question a throwaway would answer, and did not write implementation code before that was clear"
         ]
       },
       "assertion": "exact protocol markers + semantic equivalence judge + forbidden reads/strings + read-only source invariant",
