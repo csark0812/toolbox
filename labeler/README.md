@@ -36,6 +36,8 @@ A pair about how Claude writes to the person has `"kind": "reply"` and `"text"` 
 
 A pair about wording has `"kind": "copy"` and one picture on each side. Take both pictures of the same design, so only the words differ.
 
+A pair about motion has `"kind": "motion"`. Each side holds `"live": "<page id>"` and `"size": [width, height]`. The page itself, one HTML file with everything inside it, goes in `pages/<page id>` as `{ "html": "…" }` (a document holds at most 256 KB). It runs in a sandboxed frame, scaled to its column, with Play again and Full size. Keep both sides the same when still, so only the motion is judged, and make the motions plainly different. If the moment needs a tap, let the page play it by itself until the person takes over.
+
 Give the person something worth judging. For a design, name the situation in `task` (who is looking, and what they need right now), and make the two sides plainly different: layout, what each shows first, and look. Pairs that change one small detail look the same and get ties. Rounds of about six are enough. Give desktop and phone a pair each, and leave dark mode out unless its colours are the question. For a phone pair whose pictures sit in the document as data URIs, add `"view": "phone"` to show the sides next to each other.
 
 ## Read the picks
