@@ -216,6 +216,49 @@
         display: block;
         width: 100%;
       }
+      /* A page that runs: drawn at its own size and scaled to fit its column. */
+      .live {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+      }
+      .live iframe {
+        display: block;
+        border: 0;
+        transform-origin: 0 0;
+      }
+      .run {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 14px;
+      }
+      .run button {
+        flex: 1;
+        border: 1px solid var(--line);
+        min-height: 44px;
+        font-size: 14px;
+      }
+      #stage {
+        display: grid;
+        flex: 1;
+        place-items: center;
+        min-height: 0;
+      }
+      #stage iframe {
+        border: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #stage.small iframe {
+        max-width: 390px;
+        max-height: 844px;
+      }
+      .bar span {
+        display: flex;
+        gap: 8px;
+      }
       .pair.narrow {
         grid-template-columns: repeat(var(--sides, 2), minmax(0, 390px));
       }
@@ -517,6 +560,7 @@
       <button id="t-all" data-tab="all">All</button>
       <button id="t-code" data-tab="code">Code</button>
       <button id="t-design" data-tab="design">Design</button>
+      <button id="t-motion" data-tab="motion">Motion</button>
       <button id="t-copy" data-tab="copy">Copy</button>
       <button id="t-reply" data-tab="reply">Replies</button>
       <button id="t-rules" data-tab="rules">Learned</button>
@@ -556,6 +600,13 @@
         </div>
       </div>
     </dialog>
+    <dialog id="full" aria-label="Full-size page">
+      <div class="bar">
+        <b id="fullname"></b>
+        <span><button id="fullagain">Play again</button><button id="fulldone">Close</button></span>
+      </div>
+      <div id="stage"></div>
+    </dialog>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>
       {
@@ -582,6 +633,14 @@
             'More character',
             'Does the job better',
             'Less busy',
+          ],
+          motion: [
+            'Helps me follow',
+            'More character',
+            'Feels real',
+            'Right speed',
+            'Less distracting',
+            'Smoother',
           ],
           reply: [
             'Clearer',
@@ -711,7 +770,7 @@
           const draw = () => {
             box.classList.toggle(
               'narrow',
-              (view === 'phone' || pair.view === 'phone') && pair.kind === 'design',
+              pair.view === 'phone' || (view === 'phone' && pair.kind === 'design'),
             )
             box.replaceChildren(...sidesOf(pair).map((key) => side(key.toUpperCase(), pair[key])))
           }
@@ -739,6 +798,7 @@
 
         function side(letter, content) {
           const box = el('section', { className: 'side' }, el('h2', { textContent: letter }))
+          if (content.live) box.append(livePage(letter, content))
           if (content.idea) box.append(el('p', { className: 'idea', textContent: content.idea }))
           for (const file of content.files ?? []) box.append(codeBlock(file))
           if (content.text) box.append(replyText(content.text))
@@ -751,6 +811,58 @@
             box.append(button)
           }
           return box
+        }
+
+        const runs = {}
+        const loadRun = (id) =>
+          (runs[id] ??= db
+            .doc(`pages/${id}`)
+            .get()
+            .then((snap) => {
+              if (!snap.exists) throw new Error('missing')
+              return snap.data().html
+            })
+            .catch((error) => {
+              delete runs[id]
+              throw error
+            }))
+
+        // The page runs alone: it can use scripts, but cannot reach this page or its data.
+        function runFrame(id, title) {
+          const frame = el('iframe', { title })
+          frame.setAttribute('sandbox', 'allow-scripts')
+          const play = () =>
+            loadRun(id).then(
+              (html) => (frame.srcdoc = html),
+              () => fail('Could not load a moving page. Open the page again to retry.'),
+            )
+          play()
+          return { frame, play }
+        }
+
+        function livePage(letter, { live: id, size: [width, height] }) {
+          const { frame, play } = runFrame(id, `Version ${letter}`)
+          Object.assign(frame.style, { width: `${width}px`, height: `${height}px` })
+          const box = el('div', { className: 'live' }, frame)
+          box.style.aspectRatio = `${width} / ${height}`
+          new ResizeObserver(() => {
+            frame.style.transform = `scale(${box.clientWidth / width})`
+          }).observe(box)
+          const again = el('button', { textContent: 'Play again' })
+          again.addEventListener('click', play)
+          const large = el('button', { textContent: 'Full size' })
+          large.addEventListener('click', () => openFull(letter, id, width))
+          return el('div', {}, box, el('div', { className: 'run' }, again, large))
+        }
+
+        let replay = null
+        function openFull(letter, id, width) {
+          const { frame, play } = runFrame(id, `Version ${letter}, full size`)
+          replay = play
+          $('fullname').textContent = letter
+          $('stage').classList.toggle('small', width < 500)
+          $('stage').replaceChildren(frame)
+          openDialog('full')
         }
 
         // What bugs the person: a numbered pin on the picture, placed in percent so it fits every size.
@@ -791,11 +903,15 @@
           $('canvas').classList.toggle('wide', image.naturalWidth > image.naturalHeight)
           $('zoomname').textContent = letter
           select(null)
-          if (!phone.matches) return $('zoom').showModal()
+          openDialog('zoom')
+        }
+
+        function openDialog(name) {
+          if (!phone.matches) return $(name).showModal()
           // Opened by its attribute, the dialog takes neither the focus nor the note away.
           fitNote()
           for (const id of ['main', 'foot']) $(id).inert = true
-          $('zoom').setAttribute('open', '')
+          $(name).setAttribute('open', '')
         }
 
         function closeZoom() {
@@ -848,6 +964,14 @@
           $('view').replaceChildren(
             el('h1', { textContent: pair.task }),
             el('p', { className: 'about', textContent: pair.about ?? '' }),
+            ...(pair.kind === 'motion' && matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? [
+                  el('p', {
+                    textContent:
+                      'This device is set to reduce motion, so these pages stand still. Turn that setting off to judge them.',
+                  }),
+                ]
+              : []),
             ...sides(pair),
             el(
               'div',
@@ -855,7 +979,9 @@
               el('p', {
                 textContent: pair.pick
                   ? 'Anything to change or mix in? Optional. Write it before you pick.'
-                  : 'Why? Optional. Tap any before you pick, or open a picture and tap what bugs you.',
+                  : pair.kind === 'motion'
+                    ? 'Why? Optional. Tap any before you pick.'
+                    : 'Why? Optional. Tap any before you pick, or open a picture and tap what bugs you.',
               }),
               chips,
             ),
@@ -911,7 +1037,12 @@
             return
           }
           const after = open().find((pair) => pair.id !== id && !skipped.has(pair.id))
-          if (after) load(after.id).catch(() => {})
+          if (!after) return
+          load(after.id)
+            .then((pair) =>
+              Promise.all(sidesOf(pair).map((key) => pair[key].live && loadRun(pair[key].live))),
+            )
+            .catch(() => {})
         }
 
         function showEmpty(title, text) {
@@ -1031,6 +1162,12 @@
           )
             event.preventDefault()
         })
+        $('fullagain').addEventListener('click', () => replay?.())
+        $('fulldone').addEventListener('click', () => $('full').close())
+        $('full').addEventListener('close', () => {
+          for (const id of ['main', 'foot']) $(id).inert = false
+          $('stage').replaceChildren()
+        })
         $('zoomdone').addEventListener('click', () => $('zoom').close())
         $('zoom').addEventListener('close', closeZoom)
         $('canvas').addEventListener('click', (event) => {
@@ -1055,9 +1192,10 @@
           keep()
         })
         addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && $('zoom').open && phone.matches) $('zoom').close()
+          const dialog = document.querySelector('dialog[open]')
+          if (event.key === 'Escape' && dialog && phone.matches) dialog.close()
           if (
-            $('zoom').open ||
+            dialog ||
             event.target.matches?.('textarea') ||
             event.metaKey ||
             event.ctrlKey ||
