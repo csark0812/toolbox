@@ -3,6 +3,7 @@ export const SKILLS = [
   { slug: 'council', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'grill', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'taste', kind: 'process', invocation: 'automatic', required: [], optional: [] },
+  { slug: 'smooth-states', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   { slug: 'swatches', kind: 'process', invocation: 'automatic', required: [], optional: [] },
   {
     slug: 'fix-bug',

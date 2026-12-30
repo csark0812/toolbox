@@ -94,6 +94,7 @@ See the [design and CSS source index](references/design-source-index.md) for the
 | Orchestrator | orchestrate         | Explicit durable multi-unit programs with ownership and recovery                                |
 | Process      | grill               | A few questions that settle a feature, change or idea, then a plan to build from                |
 | Process      | taste               | Build or polish a page or screen so it looks designed for its subject; screenshot and fix       |
+| Process      | smooth-states       | Film a page and fix jumps, flashes and hard cuts between its states                             |
 | Process      | swatches            | Choose a look from 2-4 rendered options side by side; records each pick                         |
 | Process      | fix-bug             | Reproduce and diagnose failures; demonstrate and verify authorized repairs                      |
 | Process      | tdd                 | Test-first build that leaves tests able to catch a later break in new rules or old behaviour    |
