@@ -29,7 +29,7 @@ Each process skill is an **atom**: entry gate → non-negotiables → workflow �
 | Slug                    | Atom (natural language)                                                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **grill**               | Settle the choices that shape a feature, change or idea with a few questions, then write the plan                                                                |
-| **taste**               | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
+| **taste**               | Pages and screens that are clear at a glance and have character, with a screenshot look-and-fix loop                                                             |
 | **swatches**            | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **fix-bug**             | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
 | **tdd**                 | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
