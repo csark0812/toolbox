@@ -2,6 +2,8 @@
 const LEFT_BEHIND = 0.12 // a neighbouring frame moving this share of the step means it is a motion
 const AFTER_INPUT_MS = 120 // a change this soon after a click or key is the answer to it
 const FLASH_MS = 150
+const CHAIN_MS = 120 // a loader this soon after another ended, in the same place, is the next one in a chain
+const GHOST_MS = 60
 const BRIEF_MS = 250
 
 /** Frames arrive as changes; each gets the full set of elements on screen at that moment. */
@@ -95,6 +97,109 @@ function brief(all) {
   return [...groups.values()]
 }
 
+const overlap = (a, b) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+  Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
+/** The smaller of the two lies mostly on the other. */
+const samePlace = (a, b) => overlap(a, b) > 0.3 * Math.min(a.w * a.h, b.w * b.h)
+
+/** The box around everything in a list, or null. */
+const around = (boxes) => {
+  if (!boxes.length) return null
+  const x = Math.min(...boxes.map((box) => box.x))
+  const y = Math.min(...boxes.map((box) => box.y))
+  return {
+    x,
+    y,
+    w: Math.max(...boxes.map((box) => box.x + box.w)) - x,
+    h: Math.max(...boxes.map((box) => box.y + box.h)) - y,
+  }
+}
+
+/** Loaders on screen, grouped by the outermost loading element they belong to. */
+const loadersIn = (frame) => {
+  const groups = new Map()
+  for (const box of frame.state.values())
+    if (box.loader && shown(box, frame, 0.3))
+      groups.set(box.loader, [...(groups.get(box.loader) ?? []), box])
+  return groups
+}
+
+/** Loaders that took the place of another loader, or of content nobody asked to leave. */
+function loaderChains(all) {
+  const found = []
+  const started = new Map()
+  const last = new Map()
+  for (const [i, frame] of all.entries()) {
+    for (const [id, boxes] of loadersIn(frame)) {
+      if (!started.has(id))
+        started.set(id, { at: frame.at, i, place: around(boxes), look: boxes[0].name })
+      last.set(id, { at: frame.at, place: around(boxes), look: boxes[0].name })
+    }
+  }
+  for (const [id, start] of started) {
+    const before = [...last].find(
+      ([other, end]) =>
+        other !== id &&
+        started.get(other).at < start.at &&
+        Math.abs(end.at - start.at) < CHAIN_MS &&
+        samePlace(end.place, start.place),
+    )
+    if (before) found.push({ kind: 'reload', at: start.at, look: start.look, from: before[1].look })
+    const earlier = all[start.i - 1]
+    if (before || !earlier || start.at - all[start.i].input < CHAIN_MS * 4) continue
+    const replaced = all[start.i].gone.filter(
+      ([, box]) =>
+        box?.text &&
+        !box.loader &&
+        shown(box, earlier, 0.5) &&
+        overlap(box, start.place) > 0.5 * box.w * box.h,
+    )
+    if (replaced.length > 1)
+      found.push({ kind: 'backwards', at: start.at, look: start.look, from: label(replaced[0][1]) })
+  }
+  return found
+}
+
+/** Text fading out under other text that fades in: both can be read at once, so neither can. */
+function ghosts(all) {
+  const spans = new Map()
+  for (const [i, frame] of all.entries()) {
+    const fading = [...frame.state].filter(
+      ([id, box]) =>
+        box.text &&
+        !box.loader &&
+        shown(box, frame, 0.15) &&
+        box.o < 0.95 &&
+        box.o !== all[i - 1]?.state.get(id)?.o,
+    )
+    const readable = [...frame.state].filter(
+      ([, box]) => box.text && !box.hidden && !box.loader && shown(box, frame, 0.15),
+    )
+    const pair = fading.flatMap(([id, box]) =>
+      readable
+        .filter(
+          ([other, under]) =>
+            other !== id &&
+            (box.text !== under.text ||
+              Math.abs(box.h - under.h) > 1 ||
+              Math.abs(box.x - under.x) > 1) &&
+            !within(box, under, id, other, frame) &&
+            samePlace(box, under),
+        )
+        .map(([, under]) => [box, under]),
+    )[0]
+    if (!pair) continue
+    const span = [...spans.values()].at(-1)
+    if (span && frame.at - span.to < 60) span.to = frame.at
+    else spans.set(frame.at, { from: frame.at, to: frame.at, pair })
+  }
+  return [...spans.values()].filter((span) => span.to - span.from >= GHOST_MS)
+}
+/** A label inside a link or button lies on its parent, which is one piece of text, not two. */
+const within = (box, under, id, other, frame) =>
+  box.o === under.o && frame.state.get(id).name !== frame.state.get(other).name
+
 /** Times in one step at which a loading state on screen ended. */
 function loadingEnds(all, segment) {
   let on = new Set()
@@ -154,7 +259,11 @@ export function analyse(frames, segments) {
         )
     }
     const least = frame.vw * frame.vh * 0.05
-    if (visibleArea(frame.gone, all[i - 1]) > least && visibleArea(frame.came, frame) > least)
+    if (
+      visibleArea(frame.gone, all[i - 1]) > least &&
+      visibleArea(frame.came, frame) > least &&
+      frame.gone.some(([, box]) => box?.loads)
+    )
       add(
         'LOOK',
         'cut',
@@ -174,6 +283,24 @@ export function analyse(frames, segments) {
       `${group.count} element(s) showed for only ${Math.round(group.lasted)}ms, e.g. ${label(group.box)}`,
     )
   }
+  for (const chain of loaderChains(all))
+    add(
+      'FAIL',
+      chain.kind,
+      chain.at,
+      chain.look,
+      chain.kind === 'reload'
+        ? `a second loader (${chain.look}) took over from another (${chain.from}) in the same place: one wait must have one look`
+        : `content (${chain.from}) was replaced by a loader (${chain.look}) that nobody asked for: it was shown too early`,
+    )
+  for (const ghost of ghosts(all))
+    add(
+      'FAIL',
+      'ghost',
+      ghost.from,
+      ghost.pair[0].name,
+      `two texts were readable on top of each other for ${Math.round(ghost.to - ghost.from)}ms: ${ghost.pair.map(label).join(' and ')}`,
+    )
   for (const segment of segments) {
     const ends = loadingEnds(all, segment)
     if (ends.length > 2)

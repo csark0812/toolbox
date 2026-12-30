@@ -3,7 +3,7 @@
 //   node <skill>/scripts/film.mjs <url> [--steps steps.json] [--api "<url part>"] [--widths 1440,390]
 //        [--runs real,fast,slow] [--fail "<url part>"] [--load-ms 4000] [--out <dir>]
 // Steps run after the load, each a Playwright selector or a value:
-//   {"click": "text=Soil lab"} {"type": ["#q", "kelp"]} {"key": "Escape"} {"scroll": 700} {"back": true}
+//   {"click": "text=Soil lab"} {"type": ["#q", "kelp"]} {"key": "Escape"} {"scroll": 700} {"scroll": [".rail", 300]} {"back": true}
 //   each may add "name" and "wait" (ms to film after it, default 2500).
 // Runs: the first film uses the page as served and records its API answers and their waits. Every
 // other film replays them: `real` after the same wait, `fast` after 40ms, `slow` after 1500ms. So the
@@ -35,6 +35,13 @@ const recorder = () => {
   for (const type of ['pointerdown', 'pointerup', 'keydown', 'popstate'])
     addEventListener(type, () => (input = now()), true)
   const idOf = (el) => ids.get(el) ?? (ids.set(el, ++count), count)
+  // Bars that shimmer side by side with no shared wrapper are one loader: name it by their parent.
+  const loaderOf = (el) => {
+    const siblings = [...(el.parentElement?.children ?? [])].filter((other) =>
+      LOADER.test(className(other)),
+    )
+    return idOf(siblings.length > 1 ? el.parentElement : el)
+  }
   const className = (el) => (typeof el.className === 'string' ? el.className.trim() : '')
   const nameOf = (el) =>
     el.tagName.toLowerCase() +
@@ -53,17 +60,48 @@ const recorder = () => {
     style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
     style.backgroundImage !== 'none' ||
     style.borderTopWidth !== '0px'
+  const cut = (a, b) => ({
+    left: Math.max(a.left, b.left),
+    top: Math.max(a.top, b.top),
+    right: Math.min(a.right, b.right),
+    bottom: Math.min(a.bottom, b.bottom),
+  })
+  const solid = (el) => {
+    if (!/^rgb\(/.test(getComputedStyle(el).backgroundColor)) return false
+    let opacity = 1
+    for (let at = el; at; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity)
+    return opacity > 0.9
+  }
+  /** Text that is mostly clipped away, or behind a solid layer, cannot be read. */
+  const isHidden = (el, box, clip, opacity) => {
+    const seen = cut(clip, box)
+    const width = seen.right - seen.left
+    const height = seen.bottom - seen.top
+    if (width <= 0 || height < box.height * 0.5) return true
+    if (opacity < 0.15) return false
+    const x = seen.left + Math.min(width / 2, 20)
+    const layers = document.elementsFromPoint(x, seen.top + height / 2)
+    if (!layers.includes(el)) return false // takes no pointer events, so its layer is unknown
+    for (const layer of layers) {
+      if (layer === el || layer.contains(el) || el.contains(layer)) return false
+      if (solid(layer)) return true
+    }
+    return false
+  }
   const half = (value) => Math.round(value * 2) / 2
   const frame = () => {
     const current = new Map()
-    const visit = (el, parentOpacity, parentLoads, parentFixed) => {
+    const visit = (el, parentOpacity, parentLoader, parentFixed, clip) => {
       const style = getComputedStyle(el)
       if (style.display === 'none') return
       const opacity = style.visibility === 'hidden' ? 0 : parentOpacity * Number(style.opacity)
-      const loads =
-        parentLoads ||
-        LOADER.test(className(el)) ||
+      // The outermost loading element, so a skeleton's bars count as one loader.
+      const loader =
+        parentLoader ||
+        (LOADER.test(className(el)) ||
         el.getAnimations().some((a) => a.effect?.getTiming().iterations === Infinity)
+          ? loaderOf(el)
+          : 0)
       const fixed = parentFixed || style.position === 'fixed'
       const box = el.getBoundingClientRect()
       const text = ownText(el)
@@ -77,17 +115,21 @@ const recorder = () => {
           w: half(box.width),
           h: half(box.height),
           o: Math.round(opacity * 50) / 50,
-          loads,
+          loads: Boolean(loader),
+          loader,
           text,
           name: nameOf(el),
           late: late.has(el),
+          hidden: Boolean(text) && isHidden(el, box, clip, opacity),
           control:
             /^(button|input|select)$/i.test(el.tagName) || el.getAttribute('role') === 'button',
         })
+      const inner = style.overflow === 'visible' ? clip : cut(clip, box)
       if (!/^svg$/i.test(el.tagName))
-        for (const child of el.children) visit(child, opacity, loads, fixed)
+        for (const child of el.children) visit(child, opacity, loader, fixed, inner)
     }
-    if (document.body) visit(document.body, 1, false, false)
+    if (document.body)
+      visit(document.body, 1, 0, false, { left: 0, top: 0, right: innerWidth, bottom: innerHeight })
     const changes = []
     for (const [id, box] of current) {
       const before = previous.get(id)
@@ -140,7 +182,13 @@ const ACTS = {
     await field.pressSequentially(text, { delay: 70 })
   },
   key: (page, key) => page.keyboard.press(key),
-  scroll: (page, top) => page.evaluate((y) => scrollTo({ top: y, behavior: 'smooth' }), top),
+  scroll: (page, to) =>
+    Array.isArray(to)
+      ? page
+          .locator(to[0])
+          .first()
+          .evaluate((el, top) => el.scrollTo({ top, behavior: 'smooth' }), to[1])
+      : page.evaluate((top) => scrollTo({ top, behavior: 'smooth' }), to),
   back: (page) => page.goBack({ waitUntil: 'commit' }),
   wait: () => {},
 }
@@ -177,9 +225,16 @@ async function serveApi(page, { api, fail, wait, tape }) {
     return answer
   }
   const recording = tape.size === 0
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms))
+  let loaded = false
+  page.once('load', () => (loaded = true))
   await page.route('**/*', async (route) => {
     const request = route.request()
-    if (!isApi(request)) return route.fallback()
+    if (!isApi(request)) {
+      // Code that loads later, such as a viewer opened by a click, is one more step to wait for.
+      if (wait >= 1000 && request.resourceType() === 'script' && loaded) await pause(600)
+      return route.fallback()
+    }
     const key = `${request.method()} ${request.url()} ${request.postData() ?? ''}`
     const turn = nextTurn(key)
     if (!recording && !tape.has(key)) return route.fallback()
