@@ -92,12 +92,16 @@ describe('smooth-states film analysis', () => {
     expect(run(100, three)).toEqual(['LOOK waves'])
   })
 
-  const loader = (id) => box({ h: 300, text: '', loads: true, loader: id, name: 'div.skeleton' })
+  const loader = (id) =>
+    box({ h: 300, text: '', loads: true, loader: id, name: 'div.skeleton', beat: 0, period: 1000 })
 
   it('fails a loader that takes over from another one in the same place', () => {
     const chain = (i) =>
-      i < 40 ? { 1: loader(1) } : i < 80 ? { 2: loader(2) } : { 3: box({ h: 300 }) }
+      i < 40 ? { 1: loader(1) } : i < 80 ? { 2: restarted } : { 3: box({ h: 300 }) }
+    let restarted = { ...loader(2), beat: 600, period: 1000 }
     expect(run(120, chain)).toContain('FAIL reload')
+    restarted = loader(2) // an exact copy on the same beat: nobody can see the change
+    expect(run(120, chain).filter((finding) => finding.startsWith('FAIL'))).toEqual([])
     const one = (i) => (i < 80 ? { 1: loader(1) } : { 3: box({ h: 300 }) })
     expect(run(120, one).filter((finding) => finding.startsWith('FAIL'))).toEqual([])
   })
@@ -112,6 +116,7 @@ describe('smooth-states film analysis', () => {
     const back = (i) => (i < 40 ? { 1: box(), 2: box({ y: 80, text: 'Two' }) } : { 3: loader(3) })
     expect(run(80, back)).toContain('FAIL backwards')
     expect(run(80, back, { input: 38 * 16 })).not.toContain('FAIL backwards')
+    expect(run(80, back, { input: 5 * 16 })).not.toContain('FAIL backwards') // slow to answer a click
   })
 
   it('fails text fading over other text, but not over a skeleton', () => {

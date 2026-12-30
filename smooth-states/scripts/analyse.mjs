@@ -5,15 +5,54 @@ const FLASH_MS = 150
 const CHAIN_MS = 120 // a loader this soon after another ended, in the same place, is the next one in a chain
 const GHOST_MS = 60
 const BRIEF_MS = 250
+const BEAT_MS = 60
+
+const near = (a, b, by) => Math.abs((a ?? 0) - (b ?? 0)) <= by
+/** Two pieces of a loader that nobody can tell apart: same place, same size, same point in the pulse. */
+const looksSame = (a, b) =>
+  a.name === b.name &&
+  a.text === b.text &&
+  ['x', 'y', 'w', 'h'].every((key) => near(a[key], b[key], 1)) &&
+  near(a.o, b.o, 0.1) &&
+  a.period === b.period &&
+  (near(a.beat, b.beat, BEAT_MS) || near(Math.abs(a.beat - b.beat), a.period ?? 0, BEAT_MS))
+
+/** A loader rebuilt in one frame as an exact copy keeps its old ids: on screen nothing changed. */
+function sameLoaders(frame, state, ids, loaders) {
+  const gone = new Map()
+  for (const [id, box] of frame.changes) {
+    const old = ids.get(id) ?? id
+    if (!box && state.get(old)?.loader) gone.set(old, state.get(old))
+  }
+  if (!gone.size) return
+  for (const [id, box] of frame.changes) {
+    if (!box?.loader || state.has(ids.get(id) ?? id)) continue
+    const twin = [...gone].find(([, old]) => looksSame(old, box))
+    if (!twin) continue
+    gone.delete(twin[0])
+    ids.set(id, twin[0])
+    loaders.set(box.loader, twin[1].loader)
+  }
+}
 
 /** Frames arrive as changes; each gets the full set of elements on screen at that moment. */
 function rebuild(frames) {
   let state = new Map()
+  const ids = new Map()
+  const loaders = new Map()
   return frames.map((frame) => {
     const next = new Map(state)
     const gone = []
     const came = []
-    for (const [id, box] of frame.changes) {
+    sameLoaders(frame, state, ids, loaders)
+    const kept = new Set(frame.changes.filter(([, box]) => box).map(([id]) => ids.get(id) ?? id))
+    const changes = frame.changes
+      .map(([id, box]) => [
+        ids.get(id) ?? id,
+        box && loaders.has(box.loader) ? { ...box, loader: loaders.get(box.loader) } : box,
+      ])
+      .filter(([id, box]) => box || !kept.has(id))
+    for (const [id, box] of changes) {
       if (box) {
         if (!state.has(id)) came.push([id, box])
         next.set(id, box)
@@ -148,8 +187,12 @@ function loaderChains(all) {
     if (before) found.push({ kind: 'reload', at: start.at, look: start.look, from: before[1].look })
     const earlier = all[start.i - 1]
     if (before || !earlier || start.at - all[start.i].input < CHAIN_MS * 4) continue
+    // Content from before the last click is what the user is leaving, so a loader may replace it.
+    const { input } = all[start.i]
+    const asked = all.findLast((frame) => frame.at <= input)?.state
     const replaced = all[start.i].gone.filter(
-      ([, box]) =>
+      ([id, box]) =>
+        !asked?.has(id) &&
         box?.text &&
         !box.loader &&
         shown(box, earlier, 0.5) &&
@@ -221,7 +264,7 @@ export function analyse(frames, segments) {
   const all = rebuild(frames)
   const findings = []
   const add = (level, kind, at, subject, text) => {
-    const segment = segments.find((one) => at >= one.start && at <= one.end) ?? segments.at(-1)
+    const segment = segments.findLast((one) => at >= one.start) ?? segments[0]
     findings.push({
       level,
       kind,

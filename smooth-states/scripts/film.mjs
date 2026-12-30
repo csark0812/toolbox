@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Film a running page and check every visible element on every frame for choppy state changes.
 //   node <skill>/scripts/film.mjs <url> [--steps steps.json] [--api "<url part>"] [--widths 1440,390]
-//        [--runs real,fast,slow] [--fail "<url part>"] [--load-ms 4000] [--out <dir>]
+//        [--runs real,fast,slow] [--fail "<url part>"] [--load-ms 4000] [--state <file>] [--out <dir>]
 // Steps run after the load, each a Playwright selector or a value:
 //   {"click": "text=Soil lab"} {"type": ["#q", "kelp"]} {"key": "Escape"} {"scroll": 700} {"scroll": [".rail", 300]} {"back": true}
 //   each may add "name" and "wait" (ms to film after it, default 2500).
 // Runs: the first film uses the page as served and records its API answers and their waits. Every
 // other film replays them: `real` after the same wait, `fast` after 40ms, `slow` after 1500ms. So the
 // server sees each write once, and a loader that only blinks on a quick answer shows too.
+// --state is a Playwright storage state (cookies, local storage), to film a signed-in page.
 // --fail answers the first matching call to each address with a 500, to film an error and its retry.
 // It is a part of "<METHOD> <url>", such as "/members" or "POST http://localhost:4000/api/groups/g1".
 // It needs Playwright, found in the current project or installed globally. Exit 1 when a FAIL is found.
@@ -88,9 +89,24 @@ const recorder = () => {
     }
     return false
   }
+  /** When each endless animation last began a turn: the same for two loaders that pulse as one. */
+  const beatsNow = () => {
+    const beats = new Map()
+    for (const animation of document.getAnimations()) {
+      const { target } = animation.effect ?? {}
+      const { iterations, duration } = animation.effect?.getComputedTiming() ?? {}
+      if (target && iterations === Infinity && duration > 0 && animation.startTime !== null)
+        beats.set(target, {
+          from: ((animation.startTime % duration) + duration) % duration,
+          duration,
+        })
+    }
+    return beats
+  }
   const half = (value) => Math.round(value * 2) / 2
   const frame = () => {
     const current = new Map()
+    const beats = beatsNow()
     const visit = (el, parentOpacity, parentLoader, parentFixed, clip) => {
       const style = getComputedStyle(el)
       if (style.display === 'none') return
@@ -117,6 +133,8 @@ const recorder = () => {
           o: Math.round(opacity * 50) / 50,
           loads: Boolean(loader),
           loader,
+          beat: loader ? Math.round(beats.get(el)?.from ?? -1) : -1,
+          period: loader ? Math.round(beats.get(el)?.duration ?? 0) : 0,
           text,
           name: nameOf(el),
           late: late.has(el),
@@ -245,10 +263,12 @@ async function serveApi(page, { api, fail, wait, tape }) {
   })
 }
 
-async function filmOnce(browser, { url, steps, width, loadMs, api, fail, wait, tape }) {
+async function filmOnce(browser, { url, steps, width, loadMs, api, fail, wait, tape, state }) {
   const context = await browser.newContext({
     viewport: { width, height: width < 600 ? 844 : 900 },
     serviceWorkers: 'block',
+    storageState: state,
+    ignoreHTTPSErrors: true, // local certificates
   })
   const page = await context.newPage()
   const frames = []
@@ -331,12 +351,23 @@ export async function film({
   loadMs = 4000,
   api,
   fail,
+  state,
 }) {
   const browser = await loadPlaywright().launch()
   const tape = new Map()
   const one = async (run, width) => ({
     run: `${run}, ${width}px`,
-    ...(await filmOnce(browser, { url, steps, width, loadMs, api, fail, wait: WAITS[run], tape })),
+    ...(await filmOnce(browser, {
+      url,
+      steps,
+      width,
+      loadMs,
+      api,
+      fail,
+      wait: WAITS[run],
+      tape,
+      state,
+    })),
   })
   const films = [await one('real', widths[0])]
   if (films[0].problems.length) return { browser, films }
@@ -371,6 +402,7 @@ async function main() {
     loadMs: Number(option('load-ms', 4000)),
     api: option('api'),
     fail: option('fail'),
+    state: option('state'),
   })
   // The same fault in several runs is one finding: keep the first and name the runs.
   const merged = new Map()
