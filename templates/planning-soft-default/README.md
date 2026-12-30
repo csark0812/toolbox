@@ -37,10 +37,10 @@ By plan type:
 
 Planning orchestrates work; it does **not** replace other skills:
 
-| Skill                      | When                                                                                                                                               |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill**                  | When intent or assumptions are still fuzzy (`build.md` Step 5) — clarify the outcome, then pressure-test material choices.                         |
-| **council**                | Several independent looks at once, or one pass for a plain second opinion; use with [parallel-explore.md](parallel-explore.md) (`build.md` Step 3) |
-| **Optional tracker skill** | Branch, draft PR, Closes / issue-tracker state **after** a plan exists and you’re starting work (`verify.md` Step 5), if the consumer ships one.   |
+| Skill                      | When                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **grill**                  | When intent or assumptions are still fuzzy (`build.md` Step 5) — clarify the outcome, then settle material choices. Grill ends in its own plan: use `build.md` after it only for a PRD, issues or CreatePlan todos. |
+| **council**                | Several independent looks at once, or one pass for a plain second opinion; use with [parallel-explore.md](parallel-explore.md) (`build.md` Step 3)                                                                  |
+| **Optional tracker skill** | Branch, draft PR, Closes / issue-tracker state **after** a plan exists and you’re starting work (`verify.md` Step 5), if the consumer ships one.                                                                    |
 
 Structural checks in plans belong to the installed artifact-critique process.

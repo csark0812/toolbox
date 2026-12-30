@@ -24,13 +24,13 @@ Process skills keep their own craft and final output contracts.
 
 ### Process skills — atoms
 
-Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
+Each process skill is an **atom**: entry gate → non-negotiables → workflow → exit artifact → non-goals (frontmatter `Not …`). A short skill can fold the middle parts into plain steps, and keep its entry gate in the description. Atoms stack on overlapping **Slice** / **Artifact** / **Seam** without naming siblings.
 
 | Slug                    | Atom (natural language)                                                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill**               | Clarify intent or pressure-test consequential design choices through focused dialogue before implementation                                                      |
-| **taste**               | Page and app-screen visual craft from the subject, built in full, screenshot look-and-fix loop                                                                   |
-| **smooth-states**       | How a page moves between loading, empty, error and finished states; films it and checks every frame                                                              |
+| **grill**               | Settle the choices that shape a feature, change or idea with a few questions, then write the plan                                                                |
+| **taste**               | Pages and screens that are clear at a glance and have character, with a screenshot look-and-fix loop                                                             |
+| **smooth-states**       | Films a running page and checks every frame for jumps, flashes and chained loaders                                                                               |
 | **swatches**            | Side-by-side rendered options (whole directions or one variable) for the user to pick in chat; keeps a pick record                                               |
 | **fix-bug**             | Reproduce and diagnose reported failures; repair a demonstrated cause when authorized and verify the affected surface                                            |
 | **tdd**                 | Test-first build that leaves tests able to catch a later break in new rules or in what the edited code already did                                               |
@@ -98,7 +98,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Atomic composition (2026-09):** Peer skills are not runtime dependencies. Compose through discriminating descriptions, layered prompts, shared state, and the ambient [composition contract](../references/v2/process-skill-composition.md).
 
-**Fewer listed skills (2026-12):** Retired **second-opinion** (now a single pass in council), **domain-model** and **prototype** (now grill references). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
+**Fewer listed skills (2026-12):** Retired **second-opinion** (now a single pass in council), **domain-model** and **prototype** (now lines in grill). **create-bounded-commits**, **technical-writing** and **verification** run only when typed. A week of real use showed no automatic calls to any of them, and a shorter list keeps other descriptions from being cut.
 
 **Probe (2026-12):** Retired. In 14 small Opus change requests, the toolbox caught every wrong reason, and probe loaded in only one of them. The always-on rule to check the user's claim and evidence-based-debugging cover it. Claude answers a plain "is this right?" question without a skill.
 
@@ -126,7 +126,7 @@ Consumer cleanup PRs (delete vendored dirs in other repos) are separate — this
 
 **Review-walkthrough, branch-status and i-need-help (2026-12):** Retired. Opus did as well or better without each (26 small runs, graded blind). Explaining two real branches: usefulness 4.3 of 5 with **review-walkthrough** and 4.8 without, and both caught the one line that did not belong. Mapping a repo's branches and PRs: every fact right either way, 4.0 with **branch-status** and 4.7 without. Tasks where two tries had already failed: 3.5 with **i-need-help** and 4.7 without, because the skill stopped it from reading the error or the code before asking. Claude still stopped and asked without it. The stop rules in **evidence-based-debugging** and **hillclimb** stay.
 
-**Council (2026-12):** Rewritten from a skill with five references to one page, for how it is really used: 119 asks, most of them about plans, open choices and research, with pull requests a minority. The cast comes from the ask: attackers for security, designers for UX, the users themselves for "is this confusing", and each affected side for a mixed decision. Graded blind on Opus on six asks (security, UX, confusing commands, a mixed decision and two plans; 12 gradings), it ranked above the old skill in 11 and named about as many known points (80% against 81%) in a fifth fewer words. The text was adjusted after seeing results on all six, so expect a smaller gain on new ones. Not tested: other models, and the one-pass second opinion.
+**Council (2026-12):** Rewritten from a skill with five references to one page, for how it is really used: 119 asks, most of them about plans, open choices and research, with pull requests a minority. The cast comes from the ask: attackers for security, designers for UX, the users themselves for "is this confusing", and each affected side for a mixed decision. Graded blind on Opus on six asks (security, UX, confusing commands, a mixed decision and two plans; 12 gradings), it ranked above the old skill in 11 and named about as many known points (80% against 81%) in a fifth fewer words. The text was adjusted after seeing results on all six. On five real asks it had never seen, with keys written before the runs, it won three and lost two (9 of 15 gradings, 78% of known points against 76%, a sixth fewer words): expect a clearer answer, not a deeper one. A live run then showed the lead hinting at its own suspicions in the briefs and answering before the members had replied, so the lead now writes the briefs before it studies the work and says only that members are running. In seven live runs after that, no brief named a fault from the code and no verdict came early, but four runs still posted a finding before every member had replied. Not tested: other models.
 
 **User-level process SSOT (2026-08):** Process skills install global-only for engineers; product repos own product + standards skills; prefs unnamed from this hub.
 

@@ -17,6 +17,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import { currentSkill } from '../renamed-skills.mjs'
 import { captureBody } from '../skill-usage/posthog.mjs'
 import { overlap } from '../skill-usage/signals.mjs'
 
@@ -111,7 +112,7 @@ export function lessonsFor(entries, { skill = null, project = null, limit = 5 } 
       (entry) =>
         entry.stage === 'recorded' &&
         entry.lesson &&
-        (entry.skill ?? null) === skill &&
+        currentSkill(entry.skill ?? null) === skill &&
         (entry.scope === 'all' || entry.project === project),
     )
     .reverse()

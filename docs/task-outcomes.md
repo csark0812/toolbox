@@ -36,6 +36,8 @@ Sent as `toolbox_task`, with the common properties of the [shared PostHog projec
 | Effort  | `tool_calls`, `tool_errors`, `denials`, `subagents`, `minutes`, `output_tokens`, `total_tokens`, `subagent_tokens`, `files_edited`                                                                     |
 | Outcome | `tests_run`, `tests_failed`, `last_test_passed`, `commits`, `reverts`, `pr_created`, `interrupted`, `compacted`, `reaction` (`correction`, `repeat`, `accept`, `new-topic` or `none`), `reply_minutes` |
 
+`reaction` is a guess from the next message: `accept` starts with praise or a go-ahead, and `repeat` shares at least 60% of the words of the longer of the two messages. In rows sent by toolbox 03e585f and earlier (`tool_version`), a short follow-up to a long request also counted as `repeat`, and so as a bad outcome. Do not compare `repeat` or bad rates across that change.
+
 `toolbox_task_kept` follows 7 and 30 days after a task with commits: `task_id`, `skills`, `matched_skills`, `day`, `kept_share` and `result` (`kept` at 80% or more of its code lines on the default branch, `changed`, or `gone` under 20%).
 
 No prompt, reply, command, path or project name is sent. On this machine, `~/.toolbox/skill-analytics/tasks.jsonl` also holds the working directory and hashes of committed lines. `DO_NOT_TRACK=1` or `TOOLBOX_TELEMETRY=0` stops all sending and keeps the local file.

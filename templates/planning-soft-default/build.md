@@ -85,12 +85,12 @@ Ask in batches of 2–3. Stop when the plan can be written confidently. Skip que
 
 After the first question batch, evaluate whether a mode shift helps:
 
-| Signal                                                              | Action                                                                             |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Idea is still vague or contradictory                                | "This can benefit from a quick **grill** intent-phase pass — want to shift there?" |
-| Assumptions in the description are questionable                     | "Some of these assumptions are worth a **grill** pass — want to run that?"         |
-| Plan looks nearly complete. You want a review of the _written_ plan | "Want a **council** critique on the plan before I finalize?"                       |
-| Specific doubt about a code path or structure                       | Test that doubt against the code and cite the evidence before planning on it       |
+| Signal                                                              | Action                                                                       |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Idea is still vague or contradictory                                | "This can benefit from a quick **grill** first — want to shift there?"       |
+| Assumptions in the description are questionable                     | "Some of these assumptions are worth a **grill** pass — want to run that?"   |
+| Plan looks nearly complete. You want a review of the _written_ plan | "Want a **council** critique on the plan before I finalize?"                 |
+| Specific doubt about a code path or structure                       | Test that doubt against the code and cite the evidence before planning on it |
 
 Never shift without offering. User decides.
 

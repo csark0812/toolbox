@@ -1,37 +1,17 @@
 # Skill evolution note
 
-Copy into `_agent/` or paste into a PR description. Do not commit into skill bodies.
+Paste into the pull request. The steps are in `docs/skill-evolution.md`. This repository is public, so describe private requests in general terms.
 
-## Failure
+- **Problem:** what went wrong, and in how many sessions
+- **Where the fix goes:** description, always-on rule, skill text, script, or nothing
+- **Without the skill:** result on the practice requests
 
-- **Suite:**
-- **Scenario:**
-- **Run:** `npm run agent:test:live -- "<test title>"` (date / execution id)
-- **Failed rubric:** `must` | `mustNot` | `judge` — which clause?
+| Version  | Practice requests | Unseen requests | Tokens per run |
+| -------- | ----------------- | --------------- | -------------- |
+| Old text |                   |                 |                |
+| New text |                   |                 |                |
 
-## Claim under test
-
-- **Skill:**
-- **Skill sentence under test:**
-- **Confidence before:**
-
-## Triage
-
-What did the agent do wrong? (1–3 sentences. Cite the execution's `normalized.json` or viewer link.)
-
-## Proposed patch
-
-- [ ] `SKILL.md` —
-- [ ] New or updated claim in `agent-suites/<skill>/claims.json` —
-- [ ] vitest string lock —
-
-## Decision
-
-- [ ] **Keep** — apply patch, lock it, and confirm with the skill bench
-- [ ] **Reject** — failure is model noise / prompt issue
-- [ ] **Defer** — needs more outcome runs
-
-## Follow-up scenario
-
-- **Name:**
-- **Band:** contract | outcome
+- **Wording before and after:**
+- **Runs per version, and who graded:**
+- **Not tested:**
+- **Decision:** keep, drop, or retire the skill
