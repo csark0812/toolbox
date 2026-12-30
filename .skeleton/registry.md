@@ -25,25 +25,20 @@
 
 ## Skills
 
-| Slug                     | Canonical file                                                            |
-| ------------------------ | ------------------------------------------------------------------------- |
-| council                  | [council/SKILL.md](../council/SKILL.md)                                   |
-| review-walkthrough       | [review-walkthrough/SKILL.md](../review-walkthrough/SKILL.md)             |
-| grill                    | [grill/SKILL.md](../grill/SKILL.md)                                       |
-| evidence-based-debugging | [evidence-based-debugging/SKILL.md](../evidence-based-debugging/SKILL.md) |
-| tdd                      | [tdd/SKILL.md](../tdd/SKILL.md)                                           |
-| handoff                  | [handoff/SKILL.md](../handoff/SKILL.md)                                   |
-| branch-status            | [branch-status/SKILL.md](../branch-status/SKILL.md)                       |
-| i-need-help              | [i-need-help/SKILL.md](../i-need-help/SKILL.md)                           |
-| create-bounded-commits   | [create-bounded-commits/SKILL.md](../create-bounded-commits/SKILL.md)     |
-| hillclimb                | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                               |
-| babysit-pr               | [babysit-pr/SKILL.md](../babysit-pr/SKILL.md)                             |
-| retro                    | [retro/SKILL.md](../retro/SKILL.md)                                       |
-| feedback                 | [feedback/SKILL.md](../feedback/SKILL.md)                                 |
-| taste                    | [taste/SKILL.md](../taste/SKILL.md)                                       |
-| swatches                 | [swatches/SKILL.md](../swatches/SKILL.md)                                 |
-| pq-crypto-audit          | [pq-crypto-audit/SKILL.md](../pq-crypto-audit/SKILL.md)                   |
-| orchestrate              | [orchestrate/SKILL.md](../orchestrate/SKILL.md)                           |
-| verification             | [verification/SKILL.md](../verification/SKILL.md)                         |
-| technical-writing        | [technical-writing/SKILL.md](../technical-writing/SKILL.md)               |
-| strict-english           | [strict-english/SKILL.md](../strict-english/SKILL.md)                     |
+| Slug                | Canonical file                                                  |
+| ------------------- | --------------------------------------------------------------- |
+| council             | [council/SKILL.md](../council/SKILL.md)                         |
+| grill               | [grill/SKILL.md](../grill/SKILL.md)                             |
+| fix-bug             | [fix-bug/SKILL.md](../fix-bug/SKILL.md)                         |
+| tdd                 | [tdd/SKILL.md](../tdd/SKILL.md)                                 |
+| split-commits       | [split-commits/SKILL.md](../split-commits/SKILL.md)             |
+| hillclimb           | [hillclimb/SKILL.md](../hillclimb/SKILL.md)                     |
+| retro               | [retro/SKILL.md](../retro/SKILL.md)                             |
+| lessons             | [lessons/SKILL.md](../lessons/SKILL.md)                         |
+| taste               | [taste/SKILL.md](../taste/SKILL.md)                             |
+| swatches            | [swatches/SKILL.md](../swatches/SKILL.md)                       |
+| quantum-safe-crypto | [quantum-safe-crypto/SKILL.md](../quantum-safe-crypto/SKILL.md) |
+| orchestrate         | [orchestrate/SKILL.md](../orchestrate/SKILL.md)                 |
+| user-flow-checks    | [user-flow-checks/SKILL.md](../user-flow-checks/SKILL.md)       |
+| write-docs          | [write-docs/SKILL.md](../write-docs/SKILL.md)                   |
+| plain-english       | [plain-english/SKILL.md](../plain-english/SKILL.md)             |

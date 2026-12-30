@@ -24,7 +24,7 @@ export const FINGERPRINTS = {
       )
     return ui.length >= 3 || (words && ui.length >= 1) || ui.some((file) => PAGE_FILE.test(file))
   },
-  'evidence-based-debugging': (task) =>
+  'fix-bug': (task) =>
     sourceEdits(task).length > 0 &&
     /\b(?:bug|broken|wrong|error|crash(?:es|ed)?|fail(?:s|ing|ed)?|doesn'?t work|not working|regression|exception|twice|duplicate)\b/i.test(
       task.prompt,
@@ -32,10 +32,6 @@ export const FINGERPRINTS = {
   tdd: (task) =>
     sourceEdits(task).length > 0 &&
     /\b(?:add|implement|support|introduce)\b[^.?!]{0,60}\b(?:function|flag|option|endpoint|field|parser|command|format|validation)\b/i.test(
-      task.prompt,
-    ),
-  'babysit-pr': (task) =>
-    /\b(?:ci (?:is )?(?:red|failing)|fix (?:the )?ci|review comments|mergeable|ready to merge|checks? (?:are )?failing)\b/i.test(
       task.prompt,
     ),
 }

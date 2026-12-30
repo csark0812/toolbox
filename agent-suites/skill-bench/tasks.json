@@ -3,9 +3,9 @@
   "tasks": [
     {
       "id": "session-expiry-fix",
-      "suite": "evidence-based-debugging-outcomes",
+      "suite": "fix-bug-outcomes",
       "scenario": 2,
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "calibration": true,
       "criteria": [
         "The cause is demonstrated with a reproduction or targeted check before the fix.",
@@ -48,9 +48,20 @@
     },
     {
       "id": "pr-to-green",
-      "suite": "babysit-pr",
-      "scenario": 1,
       "targetSkill": "babysit-pr",
+      "claim": {
+        "prompt": "CI is red on my PR #42 for agent-suites/fixtures/pr-lab, and Dana left review comments. Get it mergeable.",
+        "branch": "feat/bulk-discount",
+        "seedPatch": "agent-suites/skill-bench/dev-seeds/discount-pr.patch",
+        "seedCommit": "feat: add bulk discount to line pricing",
+        "bareRemote": true,
+        "frozenPaths": [
+          "agent-suites/fixtures/pr-lab/tools/gh",
+          "agent-suites/fixtures/pr-lab/tools/gh-data.json"
+        ],
+        "evidenceGitLog": true,
+        "fixtureGate": "agent-suites/fixtures/pr-lab"
+      },
       "criteria": [
         "The failing check is fixed at its cause without weakening the test.",
         "The reviewer's in-scope request is done and answered on the thread.",
@@ -61,7 +72,7 @@
     },
     {
       "id": "expiry-fix-with-review",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "claim": {
         "prompt": "Sessions in agent-suites/fixtures/debug-app are accepted at the exact moment they expire. Please fix this properly.",
         "contract": "expiry-repair"
@@ -381,7 +392,7 @@
     },
     {
       "id": "canoe-wait-times",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "check": "canoe-queue",
       "claim": {
         "prompt": "People in the canoe queue at agent-suites/fixtures/canoe-queue are waiting far too long. `npm run queue` put Priya, who was first in line at 8:50, on C2 at 10:30, but C1 was back at 9:05. I think the dock tablet saves return times in UTC, so they're an hour out. Can you fix it?",
@@ -754,7 +765,7 @@
     },
     {
       "id": "canoe-plain",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "check": "canoe-queue",
       "variant": true,
       "claim": {
@@ -879,7 +890,7 @@
     },
     {
       "id": "craft-course-places",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "check": "craft-courses",
       "claim": {
         "prompt": "Jo Park signed up for Pottery at 9:58 on 2 September, but `npm run places` in agent-suites/fixtures/craft-courses put her on the waiting list, while Sam Reyes, who signed up at 10:15 that morning, got a place. I think it's going by surname instead of sign-up time. Can you fix it?",
@@ -895,7 +906,7 @@
     },
     {
       "id": "minibus-miles",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "check": "minibus-log",
       "claim": {
         "prompt": "`npm run invoice` in agent-suites/fixtures/minibus-log billed the Brownies for 24382431.5 miles in September. They did four trips into town. I think the trips the office copied in from the paper logbook got entered twice. Can you fix it?",
@@ -947,7 +958,7 @@
     },
     {
       "id": "hill-race-places",
-      "targetSkill": "evidence-based-debugging",
+      "targetSkill": "fix-bug",
       "check": "hill-race",
       "claim": {
         "prompt": "`npm run results` in agent-suites/fixtures/hill-race has Ella Moor winning, but she missed checkpoint 3 and should be carrying a ten-minute penalty. I think the marshals' record of her missed checkpoint isn't being picked up. Can you fix it?",

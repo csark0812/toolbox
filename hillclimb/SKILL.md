@@ -19,7 +19,7 @@ description: Use to move a number to a target - faster builds, pages or tests, s
 
 ## Rules
 
-- **Stop rule.** Stop when the kept code meets the target with margin in the last A/B: every run under it and the median at or below 0.6× it, or one stalled run and the median at or below 0.4× (`--target` checks it). Then change nothing more; `ab.mjs` reverts any later change. At most 5 attempts. Two attempts in a row with no gain: change the kind of hypothesis, or stop and report (through i-need-help when installed). Never relax the target.
+- **Stop rule.** Stop when the kept code meets the target with margin in the last A/B: every run under it and the median at or below 0.6× it, or one stalled run and the median at or below 0.4× (`--target` checks it). Then change nothing more; `ab.mjs` reverts any later change. At most 5 attempts. Two attempts in a row with no gain: change the kind of hypothesis, or stop and report. Never relax the target.
 - **Frozen harness.** After the baseline, never edit the bench, its workload, its data or its run count.
 - **Equivalence test.** Before attempt 1, commit a test that compares the code with a frozen copy of the original over generated inputs with edge cases and mixed types, strictly or by a hash of the full output. The frozen copy lives with the tests, never as a source module. Keep it under 1 s. Show it failing once on a deliberately broken version (break, run, restore in one command).
 - **One hypothesis per attempt**, naming its mechanism, cheapest first: avoid the work, avoid repeating it, do less, do it cheaper. A memo table lives inside one call; a cache that outlives the call flatters repeated runs and is not a win.

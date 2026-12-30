@@ -124,8 +124,8 @@ describe('one row per task', () => {
     await stop()
     expect(props()[0]).toMatchObject({
       skills: [],
-      matched_skills: ['evidence-based-debugging'],
-      missed_skills: ['evidence-based-debugging'],
+      matched_skills: ['fix-bug'],
+      missed_skills: ['fix-bug'],
       unlisted_skills: null,
     })
   })
@@ -181,12 +181,12 @@ describe('one row per task', () => {
     mkdirSync(folder, { recursive: true })
     writeFileSync(join(folder, 'agent-a.meta.json'), JSON.stringify({ toolUseId: 'agent-call' }))
     const path = join(folder, 'agent-a.jsonl')
-    loads('babysit-pr', { path })
+    loads('council', { path })
     answers(path)
     await stop()
     expect(props()[0]).toMatchObject({
       skills: [],
-      subagent_skills: ['babysit-pr'],
+      subagent_skills: ['council'],
       missed_skills: [],
       subagents: 1,
       subagent_tokens: 100,
@@ -253,7 +253,7 @@ describe('credit goes to the right task', () => {
         type: 'attachment',
         attachment: { type: 'skill_listing', content: names.map((n) => `- ${n}: x`).join('\n') },
       })
-    lists(['toolbox:evidence-based-debugging'])
+    lists(['toolbox:fix-bug'])
     for (const text of ['one', 'two', 'three']) {
       says(text)
       answers()
@@ -265,7 +265,7 @@ describe('credit goes to the right task', () => {
     answers()
     await stop()
     expect(loadTasks(dir).at(-1)).toMatchObject({
-      missed_skills: ['evidence-based-debugging'],
+      missed_skills: ['fix-bug'],
       unlisted_skills: [],
     })
   })
@@ -409,7 +409,7 @@ describe('a cloud session with no transcript', () => {
 
   it('builds the same row from hooks', async () => {
     await cloud('UserPromptSubmit', { prompt: 'The export is broken', prompt_id: 'p1' })
-    await tool('Skill', { skill: 'toolbox:evidence-based-debugging' })
+    await tool('Skill', { skill: 'toolbox:fix-bug' })
     await tool('Skill', { skill: 'toolbox:council' }, { agent_id: 'a1' })
     await tool('Edit', { file_path: '/work/shop/src/a.js', new_string: 'x' })
     await tool('Bash', { command: 'npm test' })
@@ -417,7 +417,7 @@ describe('a cloud session with no transcript', () => {
     await cloud('UserPromptSubmit', { prompt: 'Still broken', prompt_id: 'p2' })
     expect(props().at(-1)).toMatchObject({
       source: 'hooks',
-      skills: ['evidence-based-debugging'],
+      skills: ['fix-bug'],
       subagent_skills: ['council'],
       tests_run: 1,
       last_test_passed: true,

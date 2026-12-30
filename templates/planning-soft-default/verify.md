@@ -4,7 +4,7 @@
 
 Completeness check on an existing plan, PRD, or issue set. Does not rewrite — flags gaps and suggests specific additions.
 
-Plan type and axis weighting — see [README.md](README.md) (Completeness axes). This file is the **axis checklist body** loaded when a council critic invents a readiness/gaps-shaped **`completeness`** lens. For readiness review, suggest asking for a **council** that invents `premises` + `completeness` — not a fixed cast inside the skill.
+Plan type and axis weighting — see [README.md](README.md) (Completeness axes). This file is the **axis checklist body** loaded for a readiness/gaps-shaped **`completeness`** question. For readiness review, ask for a **council** and give this checklist to one of its seats.
 
 ## Step 1: Locate the Artifact
 

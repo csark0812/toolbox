@@ -1,53 +1,35 @@
 {
   "version": 1,
   "skills": {
-    "branch-status": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "branch-status/SKILL.md",
-      "computedHash": "c7862c074ab2853b08fffd567cfd53ce920c22f469b16ca5f85c86fdffa59128"
-    },
     "council": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "council/SKILL.md",
-      "computedHash": "26f5f2bef093b0b7b2f31a8f375d3108eb87a8a93ac411f2041bee1f141cf911"
+      "computedHash": "f87e977d0de41c274edae8608c07d0b683743e2844bb07e5c32bc8a7dc934ab2"
     },
-    "create-bounded-commits": {
+    "fix-bug": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
-      "skillPath": "create-bounded-commits/SKILL.md",
-      "computedHash": "ca04e836038333a2529aa489430b62fe0a25147ad9ec7aa9727afc4415db0cae"
-    },
-    "evidence-based-debugging": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "evidence-based-debugging/SKILL.md",
-      "computedHash": "608b2a06d728f6e710d37e5f374f3e4f6477c37b7614c5f210f45c7a32b37a9c"
-    },
-    "feedback": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "feedback/SKILL.md",
-      "computedHash": "e63ede9640a8da7337b58b4cd9a2d96708c7482ed421e64f0ad2f25b28a855cf"
+      "skillPath": "fix-bug/SKILL.md",
+      "computedHash": "dbb709370d538a9941a8967b28769208fb7d5388e58cb35881dcee1790a05773"
     },
     "grill": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "grill/SKILL.md",
-      "computedHash": "16d08f5780a8bf9d75239c903924db34de6c707e3627893a122575fdf178c115"
+      "computedHash": "9c19ff3720a46b2c800f23557d1afb3d7f1df34e7f899a746467f5ad1cf0b839"
     },
-    "handoff": {
+    "hillclimb": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
-      "skillPath": "handoff/SKILL.md",
-      "computedHash": "478558c0dee96e2fac3f732c697e08f80e025b03fca822ac55d40c91274dc156"
+      "skillPath": "hillclimb/SKILL.md",
+      "computedHash": "1ec7087dc4dfb1a96aba2250c671892bc074e49e6afa356d7cacb5188680e2c2"
     },
-    "i-need-help": {
+    "lessons": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
-      "skillPath": "i-need-help/SKILL.md",
-      "computedHash": "61339d81e0e544b9a5c31df77249c02ccb651f900ffd4f13b96fef69e6be638c"
+      "skillPath": "lessons/SKILL.md",
+      "computedHash": "c4c421308635a11312522954573e67296bc3f1f4677f85e8c3d4881d70f251bd"
     },
     "orchestrate": {
       "source": "csark0812/toolbox",
@@ -55,59 +37,29 @@
       "skillPath": "orchestrate/SKILL.md",
       "computedHash": "8a23b9a2d4f595e1b3b762a383d8d6708f0a2912f7f62f2cff03582458a627a9"
     },
+    "plain-english": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "plain-english/SKILL.md",
+      "computedHash": "bfc31303f6779dac3fa82107ee10501474a2853f2f9a5c8e347725213d37deaf"
+    },
+    "quantum-safe-crypto": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "quantum-safe-crypto/SKILL.md",
+      "computedHash": "6b15315ff21a2b7cc28efc656020dd7e8f2322c73f04efdd8531839940061017"
+    },
     "retro": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
       "skillPath": "retro/SKILL.md",
       "computedHash": "eb385781c805365c5f5774902c93cee0f5a638bef45be8e04881011449691ae1"
     },
-    "review-walkthrough": {
+    "split-commits": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
-      "skillPath": "review-walkthrough/SKILL.md",
-      "computedHash": "63e6ca7347b00ecdcd9cedc2af61115ad7f0da454195cf8c1a35e5b85184a0bc"
-    },
-    "strict-english": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "strict-english/SKILL.md",
-      "computedHash": "db5b5d0e2ccc1dd2b0a0fa6a4e5d1fa129bb97269daedefde80049d9f3308dc9"
-    },
-    "tdd": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "tdd/SKILL.md",
-      "computedHash": "b6839d817b8bfa299598902e502d5d6aa510cb7657e08fd5ede1ccbfeecb9042"
-    },
-    "technical-writing": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "technical-writing/SKILL.md",
-      "computedHash": "9233d59642a5dfb417aaca4c1163c1ffbbf90ffa92add683f44c7a0bd8d88a36"
-    },
-    "verification": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "verification/SKILL.md",
-      "computedHash": "06b0d14041819c844aae6bbc78fc3c929207ca8ba68c3ad6ba18cd8f66c5e21d"
-    },
-    "hillclimb": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "hillclimb/SKILL.md",
-      "computedHash": "94bde2aea7aacbba67347fab4f4bc0a3082d1037d8a53b926d6447004b539160"
-    },
-    "babysit-pr": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "babysit-pr/SKILL.md",
-      "computedHash": "9e4308c6eeac52508c22a7610404e799d63ab360b4121f3c5a64cc54bf500d6c"
-    },
-    "taste": {
-      "source": "csark0812/toolbox",
-      "sourceType": "github",
-      "skillPath": "taste/SKILL.md",
-      "computedHash": "15f5b189952d3ab2a4efaba76c92a12ea1bb1f5d75c6c42a46a9aacfc06d28ae"
+      "skillPath": "split-commits/SKILL.md",
+      "computedHash": "01b98cb22ceaef2d4efa4d8361d4c5e632457bf3f59a9b4f80272b9f24bce2a6"
     },
     "swatches": {
       "source": "csark0812/toolbox",
@@ -115,11 +67,29 @@
       "skillPath": "swatches/SKILL.md",
       "computedHash": "e1089a726b11905e2a97d6fa72d8e251a8a1a1488658ca5fa6aafbd37f8134a0"
     },
-    "pq-crypto-audit": {
+    "taste": {
       "source": "csark0812/toolbox",
       "sourceType": "github",
-      "skillPath": "pq-crypto-audit/SKILL.md",
-      "computedHash": "9ba5afebeafb1c1b66a7138839f09725c704c8685a53072960720d42671b28e1"
+      "skillPath": "taste/SKILL.md",
+      "computedHash": "15f5b189952d3ab2a4efaba76c92a12ea1bb1f5d75c6c42a46a9aacfc06d28ae"
+    },
+    "tdd": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "tdd/SKILL.md",
+      "computedHash": "b6839d817b8bfa299598902e502d5d6aa510cb7657e08fd5ede1ccbfeecb9042"
+    },
+    "user-flow-checks": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "user-flow-checks/SKILL.md",
+      "computedHash": "31ee0b3aa0744f830f1f3119878055d7d1955453f05373cb7fd96bba82084099"
+    },
+    "write-docs": {
+      "source": "csark0812/toolbox",
+      "sourceType": "github",
+      "skillPath": "write-docs/SKILL.md",
+      "computedHash": "a730191433071fc52cc35d30d30aeeadf6204635765af222489eb5faf71de6be"
     }
   }
 }

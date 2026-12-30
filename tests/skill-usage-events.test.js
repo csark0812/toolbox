@@ -3,8 +3,17 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { archiveAll, listTranscripts, loadArchived } from '../scripts/lib/skill-usage/archive.mjs'
-import { listedSkillNames, skillListing } from '../scripts/lib/skill-usage/claude-transcript.mjs'
-import { eventFromHook, loadEvents, summarizeEvents } from '../scripts/lib/skill-usage/events.mjs'
+import {
+  listedSkillNames,
+  skillListing,
+  skillSlug,
+} from '../scripts/lib/skill-usage/claude-transcript.mjs'
+import {
+  appendEvent,
+  eventFromHook,
+  loadEvents,
+  summarizeEvents,
+} from '../scripts/lib/skill-usage/events.mjs'
 import {
   distinctId,
   posthogEvent,
@@ -12,7 +21,9 @@ import {
   telemetryEnabled,
 } from '../scripts/lib/skill-usage/posthog.mjs'
 import { buildReport, renderReport } from '../scripts/lib/skill-usage/report.mjs'
+import { RENAMED_SKILLS } from '../scripts/lib/renamed-skills.mjs'
 import { runEvent } from '../scripts/skill-usage.mjs'
+import { EXPECTED_SKILLS } from '../src/expected-skills.ts'
 
 // Hook inputs captured from Claude Code 2.1.336 (`claude -p`), with paths replaced.
 const hooks = join(import.meta.dirname, '..', 'agent-suites/fixtures/skill-usage/hooks')
@@ -327,7 +338,7 @@ describe('skill listing', () => {
           type: 'attachment',
           attachment: {
             type: 'skill_listing',
-            content: '- toolbox:evidence-based-debugging\n- toolbox:tdd: Tests.',
+            content: '- toolbox:fix-bug\n- toolbox:tdd: Tests.',
           },
         }),
         line({
@@ -349,12 +360,12 @@ describe('skill listing', () => {
     archiveAll({
       projectsDir: join(dir, 'projects'),
       dir: join(dir, 'out'),
-      skills: new Set(['evidence-based-debugging', 'tdd']),
+      skills: new Set(['fix-bug', 'tdd']),
     })
     const [candidate] = loadArchived(join(dir, 'out'), 'candidates')
-    expect(candidate.candidates).toContain('evidence-based-debugging')
+    expect(candidate.candidates).toContain('fix-bug')
     expect(candidate.unlisted).toEqual([])
-    expect(candidate.shortened).toEqual(['evidence-based-debugging'])
+    expect(candidate.shortened).toEqual(['fix-bug'])
   })
 
   it('marks a candidate whose skill the model was never shown', () => {
@@ -389,10 +400,44 @@ describe('skill listing', () => {
     archiveAll({
       projectsDir: join(dir, 'projects'),
       dir: join(dir, 'out'),
-      skills: new Set(['evidence-based-debugging', 'tdd']),
+      skills: new Set(['fix-bug', 'tdd']),
     })
     const [candidate] = loadArchived(join(dir, 'out'), 'candidates')
-    expect(candidate.candidates).toContain('evidence-based-debugging')
-    expect(candidate.unlisted).toEqual(['evidence-based-debugging'])
+    expect(candidate.candidates).toContain('fix-bug')
+    expect(candidate.unlisted).toEqual(['fix-bug'])
+  })
+})
+
+describe('renamed skills', () => {
+  it('counts a call under the name the skill has today', () => {
+    expect(skillSlug('toolbox:evidence-based-debugging')).toBe('fix-bug')
+    expect(skillSlug('evidence-based-debugging')).toBe('fix-bug')
+    expect(skillSlug('toolbox:feedback')).toBe('lessons')
+    expect(skillSlug('toolbox:tdd')).toBe('tdd')
+    expect(skillSlug(null)).toBeNull()
+  })
+
+  it("leaves Claude Code's own /feedback out", () => {
+    expect(skillSlug('feedback')).toBe('feedback')
+  })
+
+  it('reads events and archived episodes logged under an old name', () => {
+    tmp()
+    appendEvent(dir, { kind: 'skill-start', skill: 'evidence-based-debugging' })
+    appendEvent(dir, { kind: 'skill-start', skill: 'fix-bug' })
+    expect(summarizeEvents(loadEvents(dir), [], new Set(['fix-bug'])).rows).toMatchObject([
+      { skill: 'fix-bug', calls: 2 },
+    ])
+    mkdirSync(join(dir, 'episodes'))
+    const old = { skill: 'evidence-based-debugging', skillsAfter: ['strict-english', 'tdd'] }
+    writeFileSync(join(dir, 'episodes', 'a.json'), JSON.stringify(old))
+    expect(loadArchived(dir)).toEqual([{ skill: 'fix-bug', skillsAfter: ['plain-english', 'tdd'] }])
+  })
+
+  it('maps every old name to a skill that exists', () => {
+    for (const [old, now] of Object.entries(RENAMED_SKILLS)) {
+      expect(EXPECTED_SKILLS).toContain(now)
+      expect(EXPECTED_SKILLS).not.toContain(old)
+    }
   })
 })

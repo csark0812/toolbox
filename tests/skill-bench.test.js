@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { runSummary, saveResults } from '../scripts/lib/bench-results.mjs'
 import { latestHeldOut, PACK_ARM, weeklySteps } from '../scripts/skill-bench-weekly.mjs'
+import { RENAMED_SKILLS } from '../scripts/lib/renamed-skills.mjs'
 import { EXPECTED_SKILLS } from '../src/expected-skills.ts'
 import {
   blindingLeaks,
@@ -49,14 +50,16 @@ const run = (overrides = {}) => ({
   ...overrides,
 })
 
-/** Task sets keep the tasks written for a skill after it is retired. */
+/** Task sets keep the tasks written for a skill after it is retired or renamed. */
 const BENCHED_SKILLS = [
   ...EXPECTED_SKILLS,
+  ...Object.keys(RENAMED_SKILLS),
   'probe',
   'code-review',
   'css-craft',
   'refactor-companion',
   'workflow',
+  'babysit-pr',
 ]
 
 describe('skill bench wording variants', () => {

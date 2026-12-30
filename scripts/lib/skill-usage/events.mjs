@@ -6,6 +6,7 @@
 // only names, ids, timings and the working directory.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { currentSkill } from '../renamed-skills.mjs'
 import { isBenchPath, skillSlug } from './claude-transcript.mjs'
 
 export const EVENT_SCHEMA = 1
@@ -81,7 +82,8 @@ export function loadEvents(dir) {
     .filter(Boolean)
     .flatMap((line) => {
       try {
-        return [JSON.parse(line)]
+        const event = JSON.parse(line)
+        return [{ ...event, skill: currentSkill(event.skill) }]
       } catch {
         return []
       }

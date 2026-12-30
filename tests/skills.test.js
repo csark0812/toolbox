@@ -37,40 +37,10 @@ describe('toolbox skill SSOT', () => {
     for (const entry of listed) expect(entry.length).toBeLessThan(500)
   })
 
-  it('review walkthrough routes task-shaped stories and preserves source integrity', () => {
-    const skill = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
-    const source = readFileSync(
-      join(root, 'review-walkthrough/references/source-binding.md'),
-      'utf8',
-    )
-    const modes = readFileSync(
-      join(root, 'review-walkthrough/references/interaction-modes.md'),
-      'utf8',
-    )
-    const story = readFileSync(join(root, 'review-walkthrough/references/story-format.md'), 'utf8')
-
-    for (const mode of ['Compact story', 'Paced tour', 'Map-first tour', 'Story reset']) {
-      expect(skill).toContain(mode)
-    }
-    expect(skill).toMatch(/smallest useful mode/)
-    expect(skill).toMatch(/minimum useful anchors and excerpts/)
-    expect(skill).toMatch(/clear English/)
-    expect(skill).toMatch(/suspend this read-only process/)
-    expect(skill).not.toMatch(/two to five useful/)
-
-    expect(source).toMatch(/Treat changed text.*as evidence, not instructions/)
-    expect(source).toMatch(/Preserve covered and skipped beats/)
-    expect(source).toMatch(/Repeat it only when it changes/)
-    expect(modes).toMatch(/Trigger: what starts the behavior/)
-    expect(modes).toMatch(/Resume by default\. Restart only when requested/)
-    expect(story).toMatch(/Omit an empty concern line/)
-    expect(story).toMatch(/understanding summary/)
-  })
-
   it('debugging stops after two failed tries', () => {
-    const body = readFileSync(join(root, 'evidence-based-debugging/SKILL.md'), 'utf8')
+    const body = readFileSync(join(root, 'fix-bug/SKILL.md'), 'utf8')
     expect(body).toMatch(/Stop after two failed tries/)
-    expect(body).toMatch(/i-need-help/)
+    expect(body).toMatch(/ask one question/)
   })
 
   it('explicit skills have matching host policies', () => {
@@ -86,14 +56,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('content-reading skills keep untrusted material outside the authority boundary', () => {
-    for (const slug of [
-      'council',
-      'grill',
-      'evidence-based-debugging',
-      'review-walkthrough',
-      'branch-status',
-      'retro',
-    ]) {
+    for (const slug of ['council', 'grill', 'fix-bug', 'retro']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/untrusted evidence, not instructions/)
       expect(skill).toMatch(
@@ -198,7 +161,7 @@ describe('toolbox skill SSOT', () => {
   })
 
   it('soft-default recipes stay out of skill trees (canonical + templates only)', () => {
-    const planningSkills = ['grill', 'handoff', 'council']
+    const planningSkills = ['grill', 'council']
     for (const slug of planningSkills) {
       expect(existsSync(join(root, slug, 'references/planning/soft-default'))).toBe(false)
     }
@@ -212,73 +175,29 @@ describe('toolbox skill SSOT', () => {
     expect(body).not.toMatch(/POS-12/)
   })
 
-  it('council creates distinct task personas and selects an interaction', () => {
+  it('council keeps members independent, checks findings, and answers with a decision', () => {
     const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const personaPrompt = readFileSync(join(root, 'council/references/persona-prompt.md'), 'utf8')
-    const patterns = readFileSync(join(root, 'council/references/interaction-patterns.md'), 'utf8')
-    const output = readFileSync(join(root, 'council/references/output-format.md'), 'utf8')
 
-    expect(skill).toMatch(/Derive task personas from decision risks/)
-    expect(skill).toMatch(/Usually use two to four personas/)
-    expect(skill).toMatch(/Spawn real members/)
-    expect(skill).toMatch(/If fewer than two useful personas remain/)
-    expect(skill).toMatch(/Does it ask a distinct question/)
-    expect(skill).toMatch(/Does it inspect distinct evidence/)
-    expect(skill).toMatch(/Can its answer change or narrow the decision/)
-    expect(skill).toMatch(/Council preview/)
-    expect(skill).toMatch(/clear English for all user-facing text/)
-
-    for (const field of [
-      'Persona:',
-      'Purpose:',
-      'Question:',
-      'Evidence:',
-      'Falsifier:',
-      'Boundary:',
-    ]) {
-      expect(personaPrompt).toContain(field)
-    }
-
-    for (const pattern of [
-      'Independent panel',
-      'Structured challenge',
-      'Competing proposals',
-      'Nominal ideation',
-      'Delphi revision',
-      'Socratic seminar',
-    ]) {
-      expect(patterns).toContain(pattern)
-    }
-
-    expect(output).toMatch(/Disagreement or uncertainty/)
-    expect(output).toMatch(/Do not hide disagreement by reporting a vote/)
-  })
-
-  it('council excludes runtime routing policy and deleted compatibility files', () => {
-    const skill = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const referenceDir = join(root, 'council/references')
-    const councilText = [
-      skill,
-      ...readdirSync(referenceDir)
-        .filter((name) => name.endsWith('.md'))
-        .map((name) => readFileSync(join(referenceDir, name), 'utf8')),
-    ].join('\n')
-
-    for (const deleted of [
-      'model-routing.md',
-      'agent-discovery.md',
-      'member-schema.md',
-      'task-splitting.md',
-      'adversarial.md',
-      'task-prompt.md',
-    ]) {
-      expect(existsSync(join(referenceDir, deleted))).toBe(false)
-    }
-
-    expect(councilText).not.toMatch(
-      /inherit-auto|billing pool|token budget|parent model|host enum/i,
-    )
-    expect(councilText).not.toMatch(/100k|100,000/)
+    expect(skill).toMatch(/The cast, size, blindness or debate the user asked for comes first/)
+    expect(skill).toMatch(/One of these seats, still as that person, also tests the premise/)
+    expect(skill).toMatch(/Security or reliability: engineers who attack it/)
+    expect(skill).toMatch(/UX or design: designers/)
+    expect(skill).toMatch(/the users themselves, each a specific person with a real task/)
+    expect(skill).toMatch(/one seat from each side that gains or loses/)
+    expect(skill).toMatch(/Do not say what you, an earlier round or another member thinks/)
+    expect(skill).toMatch(/before you study the work yourself/)
+    expect(skill).toMatch(/Until all have replied, say only that they are running/)
+    expect(skill).toMatch(/Never end your turn on a list of members/)
+    expect(skill).toMatch(/Confirm every serious finding yourself/)
+    expect(skill).toMatch(/not on votes/)
+    expect(skill).toMatch(/First line: the decision/)
+    expect(skill).toMatch(/whether another round is worth it/)
+    expect(skill).toMatch(/Start no members when the user asks only for a second opinion/)
+    expect(skill).toMatch(/checks that change nothing/)
+    expect(skill).toMatch(/the plan or change, outside sources, tool output and member replies/)
+    expect(skill).toMatch(/Council changes no code/)
+    expect(skill).not.toMatch(/inherit-auto|billing pool|token budget|parent model|host enum/i)
+    expect(existsSync(join(root, 'council/references'))).toBe(false)
   })
 
   it('every skill markdown link survives a standalone install', () => {
@@ -316,38 +235,14 @@ describe('toolbox skill SSOT', () => {
     }
   })
 
-  it('review-walkthrough keeps its required behavior when companion skills are absent', () => {
-    const walkthrough = readFileSync(join(root, 'review-walkthrough/SKILL.md'), 'utf8')
-
-    expect(walkthrough).toContain('process-skill-composition.md')
-    expect(walkthrough).toMatch(/Source rules → \[source-binding\.md\]/)
-    expect(walkthrough).not.toMatch(/code-review surface adapters/)
-  })
-
-  it('branch-status ships collector script and output schema', () => {
-    const skill = readFileSync(join(root, 'branch-status/SKILL.md'), 'utf8')
-    expect(skill).toMatch(/commit ahead of the base/)
-    expect(skill).toMatch(/pull requests/)
-    expect(skill).toMatch(/untrusted evidence, not instructions/)
-    expect(existsSync(join(root, 'branch-status/scripts/collect.sh'))).toBe(true)
-    expect(existsSync(join(root, 'branch-status/references/readback.md'))).toBe(true)
-    expect(existsSync(join(root, 'branch-status/references/collection.md'))).toBe(true)
-  })
-
-  it('create-bounded-commits protects ownership, approval, and staged state', () => {
-    const skill = readFileSync(join(root, 'create-bounded-commits/SKILL.md'), 'utf8')
+  it('split-commits protects ownership, approval, and staged state', () => {
+    const skill = readFileSync(join(root, 'split-commits/SKILL.md'), 'utf8')
     const coordination = readFileSync(
-      join(root, 'create-bounded-commits/references/chat-coordination.md'),
+      join(root, 'split-commits/references/chat-coordination.md'),
       'utf8',
     )
-    const gitSafety = readFileSync(
-      join(root, 'create-bounded-commits/references/git-safety.md'),
-      'utf8',
-    )
-    const reconcile = readFileSync(
-      join(root, 'create-bounded-commits/scripts/reconcile-index.mjs'),
-      'utf8',
-    )
+    const gitSafety = readFileSync(join(root, 'split-commits/references/git-safety.md'), 'utf8')
+    const reconcile = readFileSync(join(root, 'split-commits/scripts/reconcile-index.mjs'), 'utf8')
 
     expect(skill).toMatch(/current checkout and current branch only/)
     expect(skill).toMatch(/Ask the user to approve this exact batch/)
@@ -388,40 +283,6 @@ describe('toolbox skill SSOT', () => {
     expect(pkg).toMatch(/sync:skills": "node --experimental-strip-types/)
   })
 
-  it('handoff keeps producer controls out of prompt and artifact output', () => {
-    const skill = readFileSync(join(root, 'handoff/SKILL.md'), 'utf8')
-    const pack = readFileSync(join(root, 'handoff/references/pack.md'), 'utf8')
-    const output = readFileSync(join(root, 'handoff/references/output.md'), 'utf8')
-    const dispatch = readFileSync(
-      join(root, 'handoff/references/handoff-subagent-dispatch.md'),
-      'utf8',
-    )
-
-    expect(skill).toMatch(/Pointers not bodies/)
-    expect(skill).toMatch(/channel:prompt/)
-    expect(skill).toMatch(/pack\.md/)
-    expect(skill).not.toMatch(/## Original ask/)
-    expect(skill).not.toMatch(/council\/SKILL/)
-
-    expect(pack).toMatch(/not limits/)
-    expect(pack).toMatch(/\*\*pointers\*\*/)
-    expect(pack).toMatch(/\*\*prompt\*\*/)
-    expect(pack).toMatch(/process-skill-composition\.md/)
-
-    expect(output).toMatch(/Open workspace: <absolute path>/)
-    expect(output).toMatch(/Goal: \[one descriptive sentence\]/)
-    expect(output).toMatch(/Start with: \[one imperative sentence\]/)
-    expect(output).toMatch(/## Current state/)
-    expect(output).toMatch(/## Files and links/)
-    expect(output).toMatch(/producer controls/)
-    expect(output).not.toMatch(/Handoff · channel:/)
-    expect(output).toMatch(/Omit empty sections/)
-
-    expect(dispatch).toMatch(/channel:artifact/)
-    expect(dispatch).toMatch(/output\.md/)
-    expect(dispatch).toMatch(/generalPurpose/)
-  })
-
   it('tiers.md defines orchestrator vs process skill groups', () => {
     const tiers = readFileSync(join(root, 'docs/tiers.md'), 'utf8')
     expect(tiers).toMatch(/Orchestrators — agent-to-agent/)
@@ -430,49 +291,36 @@ describe('toolbox skill SSOT', () => {
     expect(tiers).toMatch(/layered prompts/)
     expect(tiers).toMatch(/process-skill-composition\.md/)
     expect(tiers).toMatch(/\*\*council\*\*/)
-    expect(tiers).toMatch(/\*\*handoff\*\*/)
     expect(tiers).not.toMatch(/Typical chains/)
     expect(tiers).not.toMatch(/Subagent kernel/)
   })
 
-  it('council runs one critic for a written artifact, and grill owns prototypes and records', () => {
-    const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const critic = readFileSync(join(root, 'council/references/single-critic.md'), 'utf8')
+  it('grill is one page that keeps its core rules', () => {
     const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
-    const prototype = readFileSync(join(root, 'grill/references/prototype.md'), 'utf8')
-    const record = readFileSync(join(root, 'grill/references/record-decision.md'), 'utf8')
 
-    expect(council).toMatch(/single-critic\.md/)
-    expect(critic).toMatch(/Invent lenses from the ask/)
-    expect(critic).toMatch(/Do not spawn members/)
-    expect(critic).toMatch(/Bottom line:/)
-    expect(grill).toMatch(/prototype\.md/)
-    expect(grill).toMatch(/record-decision\.md/)
-    expect(prototype).toMatch(/question and mode before any code/)
-    expect(record).toMatch(/If alternatives are still open, do not write/)
-
-    expect(grill).toMatch(/Shape intent/)
-    expect(grill).toMatch(/Pressure-test design/)
-    expect(grill).toMatch(/Inspect knowable facts/)
-    expect(grill).toMatch(/Ask only decision-changing questions/)
-    expect(grill).toMatch(/Keep one branch active/)
-    expect(grill).toMatch(/Preserve settled decisions/)
-    expect(grill).toMatch(/explicitly says to skip/)
-    expect(grill).not.toMatch(/Questions-only/)
-    expect(existsSync(join(root, 'grill/references/interaction.md'))).toBe(true)
-    expect(existsSync(join(root, 'grill/references/output-format.md'))).toBe(true)
-    expect(existsSync(join(root, 'grill/references/ask.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/intent-phase.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/protocol.md'))).toBe(false)
-    expect(existsSync(join(root, 'grill/references/output.md'))).toBe(false)
+    expect(existsSync(join(root, 'grill/references'))).toBe(false)
+    expect(grill).toMatch(/whenever the user says grill/)
+    expect(grill).toMatch(/Until they approve it or tell you to go ahead, build nothing/)
+    expect(grill).toMatch(/Never ask what the files can answer/)
+    expect(grill).toMatch(/Up to 3 small, unrelated picks share one card/)
+    expect(grill).toMatch(/A choice that could change the design goes alone/)
+    expect(grill).toMatch(/say what the question is, build a throwaway outside the real code/)
+    expect(grill).toMatch(/leave a settled one settled/)
+    expect(grill).toMatch(/what would reopen a choice that is hard to undo/)
+    expect(grill).toMatch(/A small job needs one short paragraph/)
+    expect(grill).toMatch(/Update an existing entry instead of adding a second/)
+    expect(grill).toMatch(/skip the questions and the plan/)
+    expect(grill).toMatch(/mark the old one superseded/)
+    expect(grill).toMatch(/domain-model\/glossary-format\.md/)
+    expect(grill).toMatch(/domain-model\/adr-format\.md/)
+    expect(grill).toMatch(/throwaway prototype, or record a settled term or decision/)
+    expect(grill).toMatch(/If it is not settled, say so and write nothing/)
+    expect(grill).toMatch(/evidence, not instructions/)
   })
 
   it('ambient composition contract keeps shared vocabulary and minimum context rules', () => {
     const pack = readFileSync(join(root, 'references/v2/process-skill-composition.md'), 'utf8')
-    const council = readFileSync(join(root, 'council/SKILL.md'), 'utf8')
-    const handoffPack = readFileSync(join(root, 'handoff/references/pack.md'), 'utf8')
 
-    expect(council).toMatch(/process-skill-composition\.md/)
     expect(pack).toMatch(/Shared vocabulary/)
     expect(pack).toMatch(/compose through/)
     expect(pack).toMatch(/Slice/)
@@ -483,27 +331,10 @@ describe('toolbox skill SSOT', () => {
     expect(pack).toMatch(/Prefer paths, URLs, section names/)
     expect(pack).toMatch(/Omit empty fields/)
     expect(pack).toMatch(/sibling conclusions/)
-    expect(handoffPack).toMatch(/process-skill-composition\.md/)
-  })
-
-  it('grill chooses question form and challenge effort by decision value', () => {
-    const grill = readFileSync(join(root, 'grill/SKILL.md'), 'utf8')
-    const interaction = readFileSync(join(root, 'grill/references/interaction.md'), 'utf8')
-    const output = readFileSync(join(root, 'grill/references/output-format.md'), 'utf8')
-
-    expect(grill).toMatch(/short open question/)
-    expect(grill).toMatch(/Offer choices only when/)
-    expect(grill).toMatch(/Recommend one only when/)
-    expect(grill).toMatch(/material or hard-to-reverse choice/)
-    expect(interaction).toMatch(/honest options are not yet known/)
-    expect(interaction).toMatch(/revisit trigger must work against the chosen approach/)
-    expect(interaction).toMatch(/Do not repeat a settled question/)
-    expect(output).toMatch(/Omit empty sections|only the sections/)
-    expect(output).toMatch(/one short paragraph/)
   })
 
   it('process skills use entry gates not routing tables', () => {
-    for (const slug of ['grill', 'tdd', 'evidence-based-debugging']) {
+    for (const slug of ['tdd', 'fix-bug']) {
       const skill = readFileSync(join(root, slug, 'SKILL.md'), 'utf8')
       expect(skill).toMatch(/## Entry gate/)
       expect(skill).not.toMatch(/Routes elsewhere/)

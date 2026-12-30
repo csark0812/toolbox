@@ -5,12 +5,7 @@ import { buildEpisodes, normalizeSkillBody } from '../scripts/lib/skill-usage/ep
 
 const fixtures = join(import.meta.dirname, '..', 'agent-suites/fixtures/skill-usage/projects')
 const shop = join(fixtures, '-work-shop/shop-session.jsonl')
-const toolboxSkills = new Set([
-  'evidence-based-debugging',
-  'workflow',
-  'refactor-companion',
-  'taste',
-])
+const toolboxSkills = new Set(['fix-bug', 'workflow', 'refactor-companion', 'taste'])
 
 const load = () => {
   const { records, unparsable } = readTranscript(shop)
@@ -39,7 +34,7 @@ describe('skill usage episodes', () => {
   it('finds each toolbox skill call with how it was triggered', () => {
     const { episodes } = load()
     expect(episodes.map((episode) => [episode.skill, episode.trigger])).toEqual([
-      ['evidence-based-debugging', 'model-proactive'],
+      ['fix-bug', 'model-proactive'],
       ['workflow', 'user-slash'],
       ['refactor-companion', 'nested'],
     ])

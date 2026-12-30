@@ -8,25 +8,20 @@
   "repository": "https://github.com/csark0812/toolbox",
   "keywords": ["skills", "process"],
   "skills": [
-    "./babysit-pr",
-    "./branch-status",
     "./council",
-    "./create-bounded-commits",
-    "./evidence-based-debugging",
+    "./split-commits",
+    "./fix-bug",
     "./grill",
-    "./handoff",
     "./hillclimb",
-    "./i-need-help",
     "./orchestrate",
-    "./pq-crypto-audit",
+    "./quantum-safe-crypto",
     "./retro",
-    "./feedback",
-    "./review-walkthrough",
-    "./strict-english",
+    "./lessons",
+    "./plain-english",
     "./swatches",
     "./taste",
     "./tdd",
-    "./technical-writing",
-    "./verification"
+    "./write-docs",
+    "./user-flow-checks"
   ]
 }

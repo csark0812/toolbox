@@ -4,7 +4,7 @@ const result = spawnSync(
   [
     'scripts/run-agent-suites.mjs',
     'comparisons',
-    'evidence-based-debugging-(outcomes|transfer|prompt)',
+    'fix-bug-(outcomes|transfer|prompt)',
     ...process.argv.slice(2),
   ],
   { stdio: 'inherit' },
