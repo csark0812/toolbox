@@ -617,7 +617,10 @@
                 ['none', 'None'],
               ]
             : COMPARE
-        let pairs = []
+        // What is in line, without the pairs themselves: all of them at once is too much to load.
+        let queue = []
+        const loads = {}
+        let opening = null
         let picks = {}
         let rules = []
         let db = null
@@ -625,7 +628,9 @@
         let shown = null
         let skipped = new Set()
         const seen = []
-        let ready = { pairs: false, picks: false }
+        const ready = { queue: false, picks: false }
+        // The page may first get an older or partial copy; only a confirmed one can say nothing is left.
+        const confirmed = { queue: false, picks: false }
 
         const store = (key, value) => {
           try {
@@ -640,7 +645,7 @@
           $('error').hidden = !text
         }
 
-        const inTab = () => pairs.filter((pair) => tab === 'all' || pair.kind === tab)
+        const inTab = () => queue.filter((pair) => tab === 'all' || pair.kind === tab)
         const open = () => inTab().filter((pair) => !picks[pair.id])
         const next = () => open().find((pair) => !skipped.has(pair.id)) ?? null
 
@@ -876,6 +881,39 @@
         })
         const keep = () => shown && store(`draft-${shown}`, answer())
 
+        const load = (id) =>
+          (loads[id] ??= db
+            .doc(`pairs/${id}`)
+            .get()
+            .then((snap) => {
+              if (!snap.exists) throw new Error('missing')
+              return { ...snap.data(), id }
+            })
+            .catch((error) => {
+              delete loads[id]
+              throw error
+            }))
+
+        /** Shows a pair once it has loaded, then loads the one after it. */
+        async function openPair(id) {
+          opening = id
+          if (!shown) showEmpty('Loading this pair…', '')
+          try {
+            const pair = await load(id)
+            if (opening !== id || tab === 'rules') return
+            opening = null
+            fail('')
+            showPair(pair)
+          } catch {
+            if (opening !== id) return
+            opening = null
+            fail('Could not load the next pair. Open the page again to retry.')
+            return
+          }
+          const after = open().find((pair) => pair.id !== id && !skipped.has(pair.id))
+          if (after) load(after.id).catch(() => {})
+        }
+
         function showEmpty(title, text) {
           shown = null
           $('foot').hidden = true
@@ -914,17 +952,20 @@
         function render() {
           for (const button of document.querySelectorAll('[data-tab]'))
             button.setAttribute('aria-pressed', button.dataset.tab === tab)
-          if (!ready.pairs || !ready.picks) return
+          if (!ready.queue || !ready.picks) return
           const left = open().length
           $('left').textContent = tab === 'rules' ? '' : `${left} left`
           $('back').disabled = !seen.length
           if (tab === 'rules') return showRules()
           const pair = next()
-          if (pair) return showPair(pair)
+          shown = null
+          if (pair) return openPair(pair.id)
+          opening = null
           if (left) {
             skipped = new Set()
             return render()
           }
+          if (!confirmed.queue || !confirmed.picks) return showEmpty('Checking for new pairs…', '')
           showEmpty('All caught up', 'New pairs appear here on their own. Your picks are saved.')
         }
 
@@ -972,10 +1013,9 @@
           render()
         })
         $('back').addEventListener('click', () => {
-          const pair = pairs.find(({ id }) => id === seen.at(-1))
-          seen.pop()
+          const id = seen.pop()
           $('back').disabled = !seen.length
-          if (pair) showPair(pair)
+          if (id) openPair(id)
         })
         $('note').addEventListener('input', () => {
           keep()
@@ -1045,28 +1085,29 @@
           const listen = (name, use) =>
             db.collection(name).onSnapshot(
               (snap) => {
+                if (name in confirmed) confirmed[name] ||= !snap.metadata.fromCache
                 use(rows(snap))
-                if (ready.pairs && ready.picks) {
+                if (confirmed.queue && confirmed.picks) {
                   clearTimeout(slow)
                   fail('')
                 }
               },
               () => fail('Could not load your pairs. Open the page again to retry.'),
             )
-          listen('pairs', (list) => {
-            pairs = list.toSorted((a, b) => a.order - b.order)
-            ready.pairs = true
-            // Never swap a pair out from under someone who is reading it.
-            if (shown && pairs.some(({ id }) => id === shown))
-              $('left').textContent = `${open().length} left`
+          // Never swap a pair out from under someone who is reading it.
+          const refresh = () => {
+            if (shown) $('left').textContent = `${open().length} left`
             else render()
+          }
+          listen('queue', (list) => {
+            queue = list.toSorted((a, b) => a.order - b.order)
+            ready.queue = true
+            refresh()
           })
           listen('picks', (list) => {
-            const first = !ready.picks
             picks = Object.fromEntries(list.map((row) => [row.id, row]))
             ready.picks = true
-            if (first) render()
-            else if (tab !== 'rules') $('left').textContent = `${open().length} left`
+            refresh()
           })
           listen('rules', (list) => {
             rules = list

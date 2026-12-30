@@ -26,6 +26,8 @@ This repository holds only the page. Pairs, keys and picks can show private code
 }
 ```
 
+3. Put the pair in line with `queue/<id>`, holding only its `kind` and `order`. Write it after the pair. The page follows `queue` and loads one pair at a time, because a collection full of pictures is too large to load whole: the page then gets part of it and misses the newest pairs.
+
 A design pair has `"kind": "design"` and `"shots": ["shots/1a-desktop.jpg"]` on each side, with the pictures published beside the page. End each name in `-desktop`, `-phone` or `-desktop-dark`: the page shows one view at a time. With `"diff": true`, each line of `code` starts with `+`, `-` or a space.
 
 To let the person choose what gets built, add `"pick": true` to a design pair. It takes an optional third side `"c"`, and each side can carry `"idea"`, one line on what the design puts first. The buttons are then `A`, `B`, `C` and `None`, and `choice` holds that letter or `none`.
