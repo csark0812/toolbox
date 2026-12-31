@@ -64,4 +64,8 @@ Look at the page at its real size and also shrunk to a quarter. In the small one
 4. Anything clipped, misaligned, or empty for no reason.
 5. It is clear but dull: make the one striking thing stronger, not more things.
 
-Fix every FAIL too, then look again. In the reply, say what you built, what you checked, what is still weak, and anything you made up as a stand-in.
+Fix every FAIL too, then look again.
+
+If the page loads data or anything on it animates, also load the `smooth-states` skill once the look is settled, film the opening and the main moves, and fix what it finds. A sheet shows how the page ends up, not a logo that plays twice on the way there. A still page needs no film.
+
+In the reply, say what you built, what you checked, what is still weak, and anything you made up as a stand-in.
