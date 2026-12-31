@@ -12,7 +12,7 @@
 // --fail answers the first matching call to each address with a 500, to film an error and its retry.
 // It is a part of "<METHOD> <url>", such as "/members" or "POST http://localhost:4000/api/groups/g1".
 // It needs Playwright, found in the current project or installed globally. Exit 1 when a FAIL is found.
-/* global window, document, addEventListener, getComputedStyle, scrollX, scrollY, innerWidth, innerHeight, requestAnimationFrame, scrollTo */
+/* global window, document, location, HTMLElement, CSSTransition, addEventListener, getComputedStyle, scrollX, scrollY, innerWidth, innerHeight, requestAnimationFrame, scrollTo */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -62,6 +62,73 @@ const recorder = () => {
     style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
     style.backgroundImage !== 'none' ||
     style.borderTopWidth !== '0px'
+  /** What picture an element shows, so that two copies of a logo are one thing. */
+  const marks = new WeakMap()
+  const hash = (string) => {
+    let sum = 7
+    for (let i = 0; i < string.length; i++) sum = (sum * 31 + string.charCodeAt(i)) | 0
+    return `picture ${sum}`
+  }
+  const markOf = (el, style) => {
+    if (/^svg$/i.test(el.tagName)) {
+      if (!marks.has(el)) marks.set(el, hash(el.innerHTML))
+      return marks.get(el)
+    }
+    if (/^(img|video)$/i.test(el.tagName)) return hash(el.currentSrc || el.src)
+    return style.backgroundImage.startsWith('url(') ? hash(style.backgroundImage) : ''
+  }
+  /** Where an element rests, whatever a running transform does to it. */
+  const restOf = (el) => {
+    if (!(el instanceof HTMLElement)) {
+      const { x, y, width, height } = (el.parentElement ?? el).getBoundingClientRect()
+      return { x: x + scrollX, y: y + scrollY, w: width, h: height }
+    }
+    const rest = { x: 0, y: 0, w: el.offsetWidth, h: el.offsetHeight }
+    for (let at = el; at instanceof HTMLElement; at = at.offsetParent) {
+      rest.x += at.offsetLeft
+      rest.y += at.offsetTop
+    }
+    return rest
+  }
+  /** Entrances that started since the last frame. Endless ones, exits and transitions are not. */
+  const known = new WeakSet()
+  const playsNow = () => {
+    const plays = []
+    for (const animation of document.getAnimations()) {
+      const { effect } = animation
+      if (known.has(animation) || animation instanceof CSSTransition) continue
+      if (!effect?.target || effect.pseudoElement || animation.playState !== 'running') continue
+      known.add(animation)
+      const { iterations, endTime } = effect.getComputedTiming()
+      const steps = effect.getKeyframes()
+      if (iterations === Infinity || endTime < 80 || Number(steps.at(-1)?.opacity) < 0.5) continue
+      const el = effect.target.closest('svg') ?? effect.target
+      const text = el.textContent.trim().slice(0, 60)
+      plays.push({
+        ...restOf(el),
+        text,
+        name: nameOf(el),
+        key: markOf(el, getComputedStyle(el)) || `${nameOf(el)} ${text}`,
+        motion:
+          animation.animationName ??
+          JSON.stringify(steps, (key, value) => (key === 'computedOffset' ? undefined : value)),
+        ms: Math.round(endTime),
+      })
+    }
+    return plays
+  }
+  /** How light the page itself is, 0 to 1; undefined while it has no colour of its own. */
+  const lightNow = () => {
+    for (const el of [document.body, document.documentElement]) {
+      const parts =
+        el &&
+        getComputedStyle(el)
+          .backgroundColor.match(/[\d.]+/g)
+          ?.map(Number)
+      if (parts?.length === 3) return (0.3 * parts[0] + 0.6 * parts[1] + 0.1 * parts[2]) / 255
+    }
+    return undefined
+  }
   const cut = (a, b) => ({
     left: Math.max(a.left, b.left),
     top: Math.max(a.top, b.top),
@@ -108,7 +175,7 @@ const recorder = () => {
   const frame = () => {
     const current = new Map()
     const beats = beatsNow()
-    const visit = (el, parentOpacity, parentLoader, parentFixed, clip) => {
+    const visit = (el, parentOpacity, parentLoader, parentFixed, clip, up) => {
       const style = getComputedStyle(el)
       if (style.display === 'none') return
       const opacity = style.visibility === 'hidden' ? 0 : parentOpacity * Number(style.opacity)
@@ -125,8 +192,12 @@ const recorder = () => {
       const painted = Boolean(paints(el, style, text))
       if (painted && !ids.has(el) && visited.has(el)) late.add(el)
       visited.add(el)
-      if (box.width > 2 && box.height > 2 && el !== document.body && painted)
+      const isDrawn = box.width > 2 && box.height > 2 && el !== document.body && painted
+      if (isDrawn)
         current.set(idOf(el), {
+          up,
+          mark: markOf(el, style),
+          bar: el.tagName === 'PROGRESS' || el.getAttribute('role') === 'progressbar',
           x: half(box.x + (fixed ? 0 : scrollX)),
           y: half(box.y + (fixed ? 0 : scrollY)),
           w: half(box.width),
@@ -145,7 +216,8 @@ const recorder = () => {
         })
       const inner = style.overflow === 'visible' ? clip : cut(clip, box)
       if (!/^svg$/i.test(el.tagName))
-        for (const child of el.children) visit(child, opacity, loader, fixed, inner)
+        for (const child of el.children)
+          visit(child, opacity, loader, fixed, inner, isDrawn ? idOf(el) : up)
     }
     if (document.body)
       visit(document.body, 1, 0, false, { left: 0, top: 0, right: innerWidth, bottom: innerHeight })
@@ -166,6 +238,9 @@ const recorder = () => {
         at: now(),
         changes,
         fresh,
+        url: location.origin + location.pathname,
+        plays: playsNow(),
+        light: lightNow(),
         covered,
         input,
         top: scrollY,
@@ -288,11 +363,11 @@ async function filmOnce(browser, { url, steps, width, loadMs, api, fail, wait, t
     cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {})
   })
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 60, maxWidth: 900 })
-  const segment = async (name, act, ms) => {
+  const segment = async (name, act, ms, isAsked = false) => {
     const start = Date.now()
     await act().catch((error) => problems.push(`${name}: ${error.message.split('\n')[0]}`))
     await page.waitForTimeout(ms)
-    segments.push({ name, start, end: Date.now() })
+    segments.push({ name, start, end: Date.now(), isAsked })
   }
   await segment('load', () => page.goto(url, { waitUntil: 'commit' }), loadMs)
   for (const step of steps) {
@@ -301,7 +376,12 @@ async function filmOnce(browser, { url, steps, width, loadMs, api, fail, wait, t
     const target = { click: step.click, type: step.type?.[0] }[verb]
     const matches = target ? await page.locator(target).filter({ visible: true }).count() : 1
     if (matches > 1) notes.push(`${label}: ${matches} elements match ${target}; the first was used`)
-    await segment(label, async () => ACTS[verb](page, step[verb]), step.wait ?? 2500)
+    await segment(
+      label,
+      async () => ACTS[verb](page, step[verb]),
+      step.wait ?? 2500,
+      verb === 'back',
+    )
   }
   const title = await page.title()
   await context.close()

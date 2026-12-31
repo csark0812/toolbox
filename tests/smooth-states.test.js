@@ -19,7 +19,13 @@ const box = (over = {}) => ({
 const run = (
   count,
   at,
-  { input = -1e6, covered = () => false, top = () => 0, fresh = () => false } = {},
+  {
+    input = -1e6,
+    covered = () => false,
+    top = () => 0,
+    fresh = () => false,
+    extra = () => ({}),
+  } = {},
 ) => {
   let before = {}
   const frames = Array.from({ length: count }, (_, i) => {
@@ -36,6 +42,7 @@ const run = (
       covered: covered(i),
       top: top(i),
       fresh: fresh(i),
+      ...extra(i),
       vw: 1000,
       vh: 800,
     }
@@ -65,7 +72,7 @@ describe('smooth-states film analysis', () => {
     const button = { control: true, name: 'button' }
     expect(
       run(80, (i) => ({
-        1: box({ ...button, w: i < 30 ? 200 : 90, text: i < 30 ? 'Save' : 'Saving' }),
+        1: box({ ...button, w: i < 30 ? 200 : 90, text: 'Save' }),
       })),
     ).toEqual(['FAIL resize'])
   })
@@ -121,10 +128,24 @@ describe('smooth-states film analysis', () => {
     expect(run(120, one).filter((finding) => finding.startsWith('FAIL'))).toEqual([])
   })
 
-  it('does not chain two loaders that sit side by side', () => {
+  it('fails a loader that ends as another starts elsewhere, but not two that load side by side', () => {
     const beside = (i) =>
       i < 40 ? { 1: loader(1) } : i < 80 ? { 2: { ...loader(2), x: 500 } } : {}
-    expect(run(120, beside)).not.toContain('FAIL reload')
+    expect(run(120, beside)).toContain('FAIL reload')
+    const together = (i) => ({
+      ...(i < 40 ? { 1: loader(1) } : { 3: box({ h: 300 }) }),
+      ...(i < 80 ? { 2: { ...loader(2), x: 500 } } : { 4: box({ h: 300, x: 500 }) }),
+    })
+    expect(run(120, together)).not.toContain('FAIL reload')
+  })
+
+  it('does not count a redrawn heading as the content of the first loader', () => {
+    const page = (second) => (i) =>
+      i < 40
+        ? { 5: box({ y: 700, text: 'Library' }), 1: loader(1) }
+        : { 6: box({ y: 700, text: second }), 2: { ...loader(2), x: 500 } }
+    expect(run(80, page('Library'))).toContain('FAIL reload')
+    expect(run(80, page('Abstract'))).not.toContain('FAIL reload')
   })
 
   it('fails content that gives way to a loader, unless the user asked', () => {
@@ -174,18 +195,22 @@ describe('smooth-states film analysis', () => {
   it('passes text that stays away for a while, such as a page behind an open dialog', () => {
     const o = (i) =>
       i < 40 ? 1 : i < 50 ? (50 - i) / 10 : i < 160 ? 0 : Math.min(1, (i - 160) / 10)
-    expect(run(220, (i) => ({ 1: box({ o: o(i) }) }))).toEqual([])
+    const dialog = box({ y: 400, text: 'Delete it?' })
+    expect(run(220, (i) => ({ 1: box({ o: o(i) }), 2: dialog }))).toEqual([])
   })
 
   it('passes text that the scroll fades out and in, and text that comes back much later', () => {
     expect(run(140, twice(11), { top: (i) => Math.max(0, i - 50) })).toEqual([])
     expect(
-      run(260, (i) => (i < 60 ? typedIn(1, 0)(i) : i < 150 ? {} : typedIn(11, 150)(i))),
+      run(260, (i) => ({
+        99: box({ y: 400, text: 'Still here' }),
+        ...(i < 60 ? typedIn(1, 0)(i) : i < 150 ? {} : typedIn(11, 150)(i)),
+      })),
     ).toEqual([])
   })
 
-  it('sees the second entrance when the whole page loaded again', () => {
-    expect(run(140, twice(11), { fresh: (i) => i === 60 })).toEqual(['FAIL replay'])
+  it('fails a page that loads itself again, once for all it shows twice', () => {
+    expect(run(140, twice(11), { fresh: (i) => i === 60 })).toEqual(['FAIL reload'])
   })
 
   // The loading screen's logo and then the page's own logo, elsewhere: two entrances for one wait.
@@ -212,5 +237,151 @@ describe('smooth-states film analysis', () => {
         ...(i >= 60 && { 2: box({ text: 'Library', y: 600, o: Math.min(1, (i - 60) / 10) }) }),
       })),
     ).toEqual([])
+  })
+
+  // Something that stays, so that only the thing under test comes and goes.
+  const rest = { 99: box({ y: 600, text: 'Still here' }) }
+  const picture = (over) => box({ text: '', name: 'img', mark: 'picture 1', w: 120, ...over })
+
+  it('knows a picture by what it shows: twice in one place, or on the splash and then the page', () => {
+    const fade = (i, start) => Math.min(1, Math.max(0, (i - start) / 10))
+    const inPlace = (i) => ({ ...rest, [i < 60 ? 1 : 2]: picture({ o: fade(i, i < 60 ? 0 : 60) }) })
+    expect(run(140, inPlace)).toEqual(['FAIL replay'])
+    const moved = (mark) => (i) => ({
+      ...rest,
+      ...(i < 90 && { 1: picture({ y: 300, o: fade(i, 0) }) }),
+      ...(i >= 60 && { 2: picture({ name: 'img.big', w: 240, h: 120, mark, o: fade(i, 60) }) }),
+    })
+    expect(run(180, moved('picture 1'))).toEqual(['FAIL replay'])
+    expect(run(180, moved('picture 2'))).toEqual([])
+  })
+
+  const gone = (from, to) => (i) => ({ ...rest, ...((i < from || i >= to) && { 1: box() }) })
+
+  it('fails content that goes and comes back with no fade, for one frame or for most of a second', () => {
+    expect(run(200, gone(60, 61))).toEqual(['FAIL blink'])
+    expect(run(200, gone(60, 120))).toEqual(['FAIL blink'])
+    expect(run(200, gone(60, 126))).toEqual([]) // 1040ms: a new showing
+  })
+
+  it('asks for a look when a click came first, and passes what a second click brought back', () => {
+    expect(run(200, gone(60, 80), { input: 58 * 16 })).toEqual(['LOOK blink'])
+    expect(run(200, gone(60, 80), { input: 70 * 16 })).toEqual([])
+  })
+
+  it('folds what repeats on an even beat into one look', () => {
+    const blinking = (i) => ({ ...rest, ...(i % 40 < 20 && { 1: box() }) })
+    expect(run(200, blinking)).toEqual(['LOOK blink'])
+  })
+
+  it('does not take three faults of the same moment for a repeat', () => {
+    const three = (i) => {
+      const at = i < 40 ? 0 : 10
+      const beat = i < 40 ? 0 : 600
+      return Object.fromEntries(
+        [0, 1, 2].map((n) => [
+          at + n + 1,
+          { ...loader(at + n + 1), y: n * 100, h: 60, beat, w: i < 40 ? 400 : 380 },
+        ]),
+      )
+    }
+    expect(run(120, three).filter((one) => one === 'FAIL reload')).toHaveLength(3)
+  })
+
+  it('only asks for a look when words take turns in one place', () => {
+    const turns = (i) => ({ ...rest, 1: box({ text: i >= 100 && i < 140 ? 'calm' : 'fast' }) })
+    expect(run(200, turns)).toEqual(['LOOK blink'])
+  })
+
+  const play = (over) => ({ ...box(), key: 'h1 Acme', motion: 'wipe', ms: 400, ...over })
+  const playsAt = (list) => ({ extra: (i) => ({ plays: list[i] ?? [] }) })
+  const still = () => ({ 1: box() })
+
+  it('fails the same entrance played twice though the element never faded', () => {
+    expect(run(300, still, playsAt({ 5: [play()], 60: [play()] }))).toEqual(['FAIL replay'])
+    expect(run(300, still, playsAt({ 5: [play()], 60: [play({ motion: 'shake' })] }))).toEqual([])
+    expect(run(300, still, playsAt({ 5: [play()], 60: [play({ y: 300 })] }))).toEqual([])
+    expect(run(300, still, playsAt({ 5: [play()], 250: [play()] }))).toEqual([]) // 3.9s later
+  })
+
+  it('fails a loader that comes back after a gap, but not one for a second click', () => {
+    const twiceLoading = (i) => ({
+      ...rest,
+      ...(i < 40 && { 1: loader(1) }),
+      ...(i >= 60 && i < 100 && { 2: loader(2) }),
+      ...(i >= 100 && { 3: box({ h: 300 }) }),
+    })
+    expect(run(160, twiceLoading)).toContain('FAIL reload')
+    expect(run(160, twiceLoading, { input: 50 * 16 })).not.toContain('FAIL reload')
+  })
+
+  it('fails an empty moment of 100ms between two states, not a shorter one', () => {
+    const screens = (back) => (i) =>
+      i < 60 ? { 1: box({ h: 300 }) } : i < back ? {} : { 2: box({ h: 300, text: 'Library' }) }
+    expect(run(140, screens(67))).toEqual(['FAIL blank'])
+    expect(run(140, screens(66))).toEqual([])
+    expect(run(140, screens(80), { input: 58 * 16 })).toEqual(['LOOK blank'])
+  })
+
+  it('fails a loader whose place stays empty before its content, with the page around it', () => {
+    const late = (i) => ({
+      ...rest,
+      ...(i < 40 && { 1: loader(1) }),
+      ...(i >= 60 && { 2: box({ h: 300 }) }),
+    })
+    expect(run(140, late)).toEqual(['FAIL blank'])
+  })
+
+  it('asks about words that were replaced before they could be read', () => {
+    const header = (at) => (i) => ({ ...rest, 1: box({ text: i < at ? 'Log in' : 'Library' }) })
+    expect(run(200, header(40))).toEqual(['LOOK swap'])
+    expect(run(200, header(100))).toEqual([]) // 1.6s: long enough to be meant
+    expect(run(200, header(40), { input: 20 * 16 })).toEqual([])
+    const count = (i) => ({ ...rest, 1: box({ text: i < 40 ? '3 papers' : '4 papers' }) })
+    expect(run(200, count)).toEqual([])
+  })
+
+  it('fails a page that jumps between light and dark, not one that fades', () => {
+    const light = (of) => ({ extra: (i) => ({ light: of(i) }) })
+    expect(
+      run(
+        100,
+        still,
+        light((i) => (i < 30 ? 1 : 0.1)),
+      ),
+    ).toEqual(['FAIL flash'])
+    expect(
+      run(
+        100,
+        still,
+        light((i) => Math.max(0.1, 1 - i / 50)),
+      ),
+    ).toEqual([])
+  })
+
+  it('fails a progress bar that loses ground', () => {
+    const bar = (w) => (i) => ({ 1: box({ text: '', bar: true, h: 12, w: w(i) }) })
+    expect(
+      run(
+        100,
+        bar((i) => (i < 50 ? i * 6 : 100 + i)),
+      ),
+    ).toEqual(['FAIL backwards'])
+    expect(
+      run(
+        100,
+        bar((i) => 10 + i * 6),
+      ),
+    ).toEqual([])
+  })
+
+  it('only asks about a page that sent itself to another address', () => {
+    const url = (to) => ({
+      fresh: (i) => i === 60,
+      extra: (i) => ({ url: i < 60 ? '/' : to }),
+    })
+    expect(run(140, still, url('/'))).toEqual(['FAIL reload'])
+    expect(run(140, still, url('/login'))).toEqual(['LOOK reload'])
+    expect(run(140, still, { ...url('/login'), input: 58 * 16 })).toEqual([])
   })
 })
