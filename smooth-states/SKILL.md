@@ -22,12 +22,14 @@ It films the page at 1440 and 390px, three times each: with the real waits, with
 Open the picture of how each step ended first: it shows whether the film reached the right screens.
 
 - **FAIL**:
-  - `reload`: a second loader took over from another in the same place.
-  - `backwards`: content was replaced by a loader nobody asked for, so it was shown too early.
-  - `replay`: text that had arrived went away and played its entrance again, such as a logo that types itself in twice.
+  - `reload`: one wait showed two loaders: a second one took over in the same place or elsewhere, or came back after a gap. Also the whole page loading itself again.
+  - `backwards`: content was replaced by a loader nobody asked for, so it was shown too early, or a progress bar lost ground.
+  - `replay`: text or a picture played its entrance twice, in one place or on a splash screen and then on the page, such as a logo that types itself in twice.
+  - `blink`: something went away and came back within a second, with no fade.
+  - `blank`: the page, or the place of a loader, was empty for 100ms or more between two states.
   - `ghost`: two texts were readable on top of each other.
-  - `jump`, `resize`, `flash`: something moved or changed size in one frame without the user touching it, or showed for under 150ms.
-- **LOOK**: a skeleton that cut to content, a brief loader, several loaders ending one after another, a jump that answers a click, or a `replay` after one. Open the sheet it prints, which has the frame before and after each, and decide. These are fine: a cached view that opens at once, a new view that opens at once on its skeleton (`cut`), and a skeleton that fades early because the answer was quick (`flash`).
+  - `jump`, `resize`, `flash`: something moved or changed size in one frame without the user touching it, or showed for under 150ms. `flash` is also a page that jumps between light and dark.
+- **LOOK**: a skeleton that cut to content, a brief loader, several loaders ending one after another, words replaced before anyone could read them (`swap`, such as a signed-out header), or any of the above after a click. What repeats on an even beat is one LOOK: fine for a pulse or a carousel, a fault for a refresh. Open the sheet it prints, which has the frame before and after each, and decide. These are fine: a cached view that opens at once, a new view that opens at once on its skeleton (`cut`), and a skeleton that fades early because the answer was quick (`flash`).
 - A step that failed, and frames under a view transition, were not checked.
 
 Fix causes, not single findings: most share one loading helper or one missing height. Film again after the last change, twice, because timing varies. For a screen recording from the user, look at its frames first, find the same change in the app, then film that.

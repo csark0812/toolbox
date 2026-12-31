@@ -1,4 +1,17 @@
 // Finds choppy changes in the frames that film.mjs records. Pure, so it is tested without a browser.
+import {
+  blanks,
+  colourFlashes,
+  handovers,
+  playedTwice,
+  progressLost,
+  returns,
+  secondLoaders,
+  swaps,
+  wordsOf,
+} from './again.mjs'
+import { around, inView, label, loadersIn, overlap, samePlace, shown } from './boxes.mjs'
+
 const LEFT_BEHIND = 0.12 // a neighbouring frame moving this share of the step means it is a motion
 const AFTER_INPUT_MS = 120 // a change this soon after a click or key is the answer to it
 const FLASH_MS = 150
@@ -6,7 +19,6 @@ const CHAIN_MS = 120 // a loader this soon after another ended, in the same plac
 const GHOST_MS = 60
 const BRIEF_MS = 250
 const BEAT_MS = 60
-const REPLAY_MS = 1000 // text back on screen this soon after it left is the same showing, played again
 
 const near = (a, b, by) => Math.abs((a ?? 0) - (b ?? 0)) <= by
 /** Two pieces of a loader that nobody can tell apart: same place, same size, same point in the pulse. */
@@ -66,13 +78,10 @@ function rebuild(frames) {
       }
     }
     state = next
-    return { ...frame, state: next, gone, came }
+    const reloaded = Boolean(message.fresh && left.length)
+    return { ...frame, state: next, gone, came, reloaded }
   })
 }
-
-const inView = (box, frame) => box.y < frame.top + frame.vh && box.y + box.h > frame.top
-const shown = (box, frame, opacity = 0.15) => box && box.o > opacity && inView(box, frame)
-const label = (box) => `${box.name}${box.text ? ` "${box.text}"` : ''}`
 
 /** How far an element moved (or grew, with keys w and h) between frame i-1 and frame i. */
 const change = (all, i, id, [a, b]) => {
@@ -140,34 +149,6 @@ function brief(all) {
   return [...groups.values()]
 }
 
-const overlap = (a, b) =>
-  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
-  Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
-/** The smaller of the two lies mostly on the other. */
-const samePlace = (a, b) => overlap(a, b) > 0.3 * Math.min(a.w * a.h, b.w * b.h)
-
-/** The box around everything in a list, or null. */
-const around = (boxes) => {
-  if (!boxes.length) return null
-  const x = Math.min(...boxes.map((box) => box.x))
-  const y = Math.min(...boxes.map((box) => box.y))
-  return {
-    x,
-    y,
-    w: Math.max(...boxes.map((box) => box.x + box.w)) - x,
-    h: Math.max(...boxes.map((box) => box.y + box.h)) - y,
-  }
-}
-
-/** Loaders on screen, grouped by the outermost loading element they belong to. */
-const loadersIn = (frame) => {
-  const groups = new Map()
-  for (const box of frame.state.values())
-    if (box.loader && shown(box, frame, 0.3))
-      groups.set(box.loader, [...(groups.get(box.loader) ?? []), box])
-  return groups
-}
-
 /** Loaders that took the place of another loader, or of content nobody asked to leave. */
 function loaderChains(all) {
   const found = []
@@ -208,95 +189,6 @@ function loaderChains(all) {
   return found
 }
 
-/** Text that had fully arrived, went away for a moment and played its entrance again in the same place. */
-function replays(all) {
-  const lives = new Map()
-  const found = []
-  let input = -Infinity
-  for (const frame of all) {
-    input = Math.max(input, frame.input || -Infinity)
-    const boxes = [...frame.state.values()].filter(
-      (box) => box.text && !box.loader && !box.hidden && inView(box, frame),
-    )
-    // The strongest first: while one copy can still be read, another fading in under it is no replay.
-    for (const box of boxes.sort((a, b) => b.o - a.o)) {
-      const key = `${box.name} ${box.text}`
-      const known = lives.get(key) ?? []
-      const life = known.find((one) => samePlace(one.box, box))
-      if (box.o >= 0.9) {
-        if (life?.low && life.lowTo - life.low < REPLAY_MS)
-          found.push({ from: life.low, to: frame.at, box, asked: input > life.since })
-        if (!life)
-          lives.set(key, [...known, { box, since: frame.at, full: frame.at, top: frame.top }])
-        else {
-          if (life.low || frame.at - life.full > REPLAY_MS) life.since = frame.at
-          Object.assign(life, { box, full: frame.at, top: frame.top, low: 0 })
-        }
-      } else if (box.o <= 0.3 && life?.low) life.lowTo = frame.at
-      else if (box.o <= 0.3 && life && life.full < frame.at) {
-        // The scroll may fade text out and in; that is a motion the reader drives.
-        if (frame.at - life.full < REPLAY_MS && life.top === frame.top)
-          life.low = life.lowTo = frame.at
-      }
-    }
-  }
-  const groups = []
-  for (const one of found.sort((a, b) => a.from - b.from)) {
-    const group = groups.at(-1)
-    if (group && one.from - group.from < 50) {
-      group.boxes.push(one.box)
-      group.to = Math.max(group.to, one.to)
-    } else groups.push({ from: one.from, to: one.to, asked: one.asked, boxes: [one.box] })
-  }
-  return groups
-}
-/** Text that played its entrance, and then again as a copy elsewhere that took over as it left. */
-function handovers(all) {
-  const lives = new Map()
-  const found = []
-  for (const frame of all) {
-    for (const [id, box] of frame.state) {
-      if (!box.text || box.loader || box.hidden || !inView(box, frame)) continue
-      const life = lives.get(id) ?? { box }
-      lives.set(id, life)
-      if (box.o <= 0.3 && !life.full) life.low ??= frame.at
-      if (box.o >= 0.9 && life.low !== undefined) {
-        life.full ??= frame.at
-        Object.assign(life, { box, last: frame.at, input: Math.max(life.input ?? 0, frame.input) })
-      }
-    }
-  }
-  const end = all.at(-1).at
-  const played = [...lives.values()].filter((life) => life.full)
-  const isCopy = (one, next) => one.box.text === next.box.text && one.box.name === next.box.name
-  for (const next of played) {
-    // A copy that took the same place is a replay or a fade, not a move to somewhere else.
-    if (played.some((one) => one !== next && isCopy(one, next) && samePlace(one.box, next.box)))
-      continue
-    const first = played.find(
-      (one) =>
-        isCopy(one, next) &&
-        one.full < next.low &&
-        one.last < end - 100 &&
-        next.low - one.last < REPLAY_MS &&
-        one.last - next.full < REPLAY_MS &&
-        next.last > one.last &&
-        next.input < one.full,
-    )
-    if (first) found.push({ to: next.full, box: next.box })
-  }
-  return found.length
-    ? [{ to: Math.max(...found.map((one) => one.to)), boxes: found.map((one) => one.box) }]
-    : []
-}
-/** What a group of pieces says: a word whose letters are separate elements reads as the word. */
-const wordsOf = (boxes) => {
-  const inOrder = boxes
-    .toSorted((a, b) => (Math.abs(a.y - b.y) > a.h / 2 ? a.y - b.y : a.x - b.x))
-    .map((box) => box.text)
-  return inOrder.join(inOrder.every((text) => text.length === 1) ? '' : ' ').slice(0, 60)
-}
-
 /** Text fading out under other text that fades in: both can be read at once, so neither can. */
 function ghosts(all) {
   const spans = new Map()
@@ -334,7 +226,14 @@ function ghosts(all) {
 }
 /** A label inside a link or button lies on its parent, which is one piece of text, not two. */
 const within = (box, under, id, other, frame) =>
-  box.o === under.o && frame.state.get(id).name !== frame.state.get(other).name
+  holds(frame, id, other) ||
+  holds(frame, other, id) ||
+  (box.o === under.o && frame.state.get(id).name !== frame.state.get(other).name)
+const holds = (frame, outer, inner) => {
+  for (let at = frame.state.get(inner)?.up; at; at = frame.state.get(at)?.up)
+    if (at === outer) return true
+  return false
+}
 
 /** Times in one step at which a loading state on screen ended. */
 function loadingEnds(all, segment) {
@@ -352,9 +251,124 @@ function loadingEnds(all, segment) {
   return ends
 }
 
+/** Going back answers the user, but a page from another document cannot have seen the key. */
+function withInputs(all, segments) {
+  let input = -Infinity
+  return all.map((frame) => {
+    const step = segments.findLast((one) => frame.at >= one.start)
+    input = Math.max(input, frame.input || -Infinity, step?.isAsked ? step.start : -Infinity)
+    return { ...frame, input }
+  })
+}
+
+/** Everything the page showed, played or loaded a second time; each moment is reported once. */
+function addSecondShowings(all, segments, add) {
+  const told = []
+  const isTold = (from, to) => told.some((one) => from <= one.to + 100 && to >= one.from - 100)
+  const tell = (from, to, ...finding) => {
+    told.push({ from, to })
+    add(...finding)
+  }
+  for (const frame of all.filter((one) => one.reloaded && one.at - one.input > 2500)) {
+    const before = all.findLast((one) => one.at < frame.at)
+    const what =
+      frame.url === before.url ? 'the whole page loaded again' : 'the page sent itself on'
+    const arrived = all.find((one) => one.at > frame.at && one.state.size)?.at ?? frame.at
+    const level = frame.url === before.url ? 'FAIL' : 'LOOK'
+    tell(
+      before.at,
+      arrived + 1500,
+      level,
+      'reload',
+      arrived,
+      'page',
+      `${what}, after it had content`,
+    )
+  }
+  for (const one of secondLoaders(all)) {
+    if (isTold(one.at, one.at)) continue
+    const where = one.isHere ? 'came back to the same place' : 'took over somewhere else'
+    tell(
+      one.at - 1000,
+      one.at,
+      one.isSure ? 'FAIL' : 'LOOK',
+      'reload',
+      one.at,
+      one.look,
+      `after a loader (${one.from}) went away, one (${one.look}) ${where}: one wait must have one loader`,
+    )
+  }
+  const again = [
+    ...handovers(all).map((one) => [
+      one,
+      'played its entrance in one place and then again in another: one wait must have one entrance',
+    ]),
+    ...returns(all).map((one) => [
+      one,
+      one.cut
+        ? `was gone for ${Math.round(one.back - one.from) || 'under 20'}ms and came back to the same place`
+        : 'had arrived, went away and played its entrance again in the same place',
+    ]),
+    ...playedTwice(all).map((one) => [one, 'played the same entrance twice']),
+  ]
+  for (const [one, text] of again) {
+    if (isTold(one.from, one.at)) continue
+    const level = one.asked === 'no' ? 'FAIL' : 'LOOK'
+    const kind = one.cut ? 'blink' : 'replay'
+    tell(one.from, one.at, level, kind, one.at, one.boxes[0].name, `${wordsOf(one.boxes)} ${text}`)
+  }
+  for (const one of blanks(all)) {
+    if (isTold(one.from, one.at)) continue
+    tell(
+      one.from,
+      one.at,
+      one.asked === 'no' ? 'FAIL' : 'LOOK',
+      'blank',
+      one.at,
+      one.what,
+      `${one.what} was empty for ${Math.round(one.at - one.from)}ms between two states`,
+    )
+  }
+  for (const one of swaps(all).filter(({ at }) => !isTold(at, at)))
+    add(
+      'LOOK',
+      'swap',
+      one.at,
+      one.boxes[0].name,
+      `${wordsOf(one.boxes)} gave way to "${one.to.text}" after ${Math.round(one.age)}ms: was the first one wrong?`,
+    )
+  for (const frame of colourFlashes(all))
+    add('FAIL', 'flash', frame.at, 'page', 'the page jumped between light and dark in one frame')
+  for (const one of progressLost(all))
+    add(
+      'FAIL',
+      'backwards',
+      one.at,
+      one.box.name,
+      `${label(one.box)} went back from ${one.from}px to ${one.to}px`,
+    )
+}
+
+/** What repeats three times or more on an even beat may be meant to: one LOOK says so. */
+function foldRepeats(findings) {
+  const kinds = new Map()
+  for (const one of findings) {
+    const key = `${one.kind} ${one.subject}`
+    kinds.set(key, [...(kinds.get(key) ?? []), one])
+  }
+  return [...kinds.values()].flatMap((list) => {
+    const gaps = list.slice(1).map((one, i) => one.at - list[i].at)
+    const least = Math.min(...gaps)
+    if (list.length < 3 || least < 100 || Math.max(...gaps) > 1.5 * least) return list
+    const every = Math.round(gaps.reduce((a, b) => a + b) / gaps.length)
+    const text = `${list[0].text} (again every ${every}ms: fine for a pulse or a carousel, a fault for a refresh)`
+    return [{ ...list[0], level: 'LOOK', text }]
+  })
+}
+
 export function analyse(frames, segments) {
   if (!frames.length) return []
-  const all = rebuild(frames)
+  const all = withInputs(rebuild(frames), segments)
   const findings = []
   const add = (level, kind, at, subject, text) => {
     const segment = segments.findLast((one) => at >= one.start) ?? segments[0]
@@ -429,22 +443,7 @@ export function analyse(frames, segments) {
         ? `a second loader (${chain.look}) took over from another (${chain.from}) in the same place: one wait must have one look`
         : `content (${chain.from}) was replaced by a loader (${chain.look}) that nobody asked for: it was shown too early`,
     )
-  for (const group of replays(all))
-    add(
-      group.asked ? 'LOOK' : 'FAIL',
-      'replay',
-      group.to, // the frame shows the second entrance, not the empty moment before it
-      group.boxes[0].name,
-      `"${wordsOf(group.boxes)}" had arrived, went away and played its entrance again in the same place`,
-    )
-  for (const group of handovers(all))
-    add(
-      'FAIL',
-      'replay',
-      group.to, // the frame shows the second entrance, not the empty moment before it
-      group.boxes[0].name,
-      `"${wordsOf(group.boxes)}" played its entrance in one place and then again in another: one wait must have one entrance`,
-    )
+  addSecondShowings(all, segments, add)
   for (const ghost of ghosts(all))
     add(
       'FAIL',
@@ -464,5 +463,5 @@ export function analyse(frames, segments) {
         `${ends.length} loading states ended one after another, at ${ends.map((at) => Math.round(at - segment.start)).join(', ')}ms`,
       )
   }
-  return findings.sort((a, b) => a.at - b.at)
+  return foldRepeats(findings.sort((a, b) => a.at - b.at))
 }
