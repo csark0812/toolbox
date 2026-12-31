@@ -29,7 +29,8 @@ const recorder = () => {
   const ids = new WeakMap()
   const visited = new WeakSet()
   const late = new WeakSet() // was in the page before it painted anything, such as a wrapper given a background
-  let count = 0
+  let count = Math.round(performance.timeOrigin % 1e9) * 1e5 // ids of two documents never meet
+  let fresh = true // the first frame of this document
   let previous = new Map()
   let input = 0
   const now = () => performance.timeOrigin + performance.now()
@@ -164,6 +165,7 @@ const recorder = () => {
       JSON.stringify({
         at: now(),
         changes,
+        fresh,
         covered,
         input,
         top: scrollY,
@@ -171,6 +173,7 @@ const recorder = () => {
         vh: innerHeight,
       }),
     )
+    fresh = false
     requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)

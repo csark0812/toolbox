@@ -16,14 +16,29 @@ const box = (over = {}) => ({
 })
 
 /** Frames 16ms apart; `at(i)` gives the elements on screen in frame i, by id. */
-const run = (count, at, { input = -1e6, covered = () => false } = {}) => {
+const run = (
+  count,
+  at,
+  { input = -1e6, covered = () => false, top = () => 0, fresh = () => false } = {},
+) => {
   let before = {}
   const frames = Array.from({ length: count }, (_, i) => {
     const now = at(i)
     const changes = Object.entries(now).map(([id, value]) => [Number(id), value])
-    for (const id of Object.keys(before)) if (!(id in now)) changes.push([Number(id), null])
+    // A new document knows nothing of the last one, so it cannot say what went away.
+    if (!fresh(i))
+      for (const id of Object.keys(before)) if (!(id in now)) changes.push([Number(id), null])
     before = now
-    return { at: i * 16, changes, input, covered: covered(i), top: 0, vw: 1000, vh: 800 }
+    return {
+      at: i * 16,
+      changes,
+      input: i * 16 >= input ? input : -1e6,
+      covered: covered(i),
+      top: top(i),
+      fresh: fresh(i),
+      vw: 1000,
+      vh: 800,
+    }
   })
   return analyse(frames, [{ name: 'load', start: 0, end: count * 16 }]).map(
     ({ level, kind }) => `${level} ${kind}`,
@@ -127,5 +142,75 @@ describe('smooth-states film analysis', () => {
     })
     expect(run(80, over(box({ text: 'Old' })))).toContain('FAIL ghost')
     expect(run(80, over(loader(1)))).not.toContain('FAIL ghost')
+  })
+
+  // PostPrint's landing page typed its name in, dropped it for a moment and typed it in again. No
+  // rule saw it: the letters were no loader, kept their place and were back within a second.
+  const typedIn = (id, start, over) => (i) =>
+    Object.fromEntries(
+      [...'Logo'].map((text, n) => {
+        const o = Math.min(1, Math.max(0, (i - start - n * 4) / 10))
+        return [id + n, box({ name: 'span.letter', text, x: n * 30, w: 28, o, ...over })]
+      }),
+    )
+  const twice = (id) => (i) => (i < 60 ? typedIn(1, 0) : typedIn(id, 60))(i)
+
+  it('fails text that plays its entrance twice, once for the whole word', () => {
+    expect(run(140, twice(11))).toEqual(['FAIL replay'])
+    expect(run(140, twice(1))).toEqual(['FAIL replay'])
+  })
+
+  it('passes text that enters once, or whose copy fades in under it', () => {
+    expect(run(140, typedIn(1, 0))).toEqual([])
+    expect(
+      run(140, (i) => ({ ...(i < 90 && typedIn(1, 0)(i)), ...(i >= 60 && typedIn(11, 60)(i)) })),
+    ).toEqual([])
+  })
+
+  it('only asks for a look when text enters again after a click', () => {
+    expect(run(140, twice(11), { input: 58 * 16 })).toEqual(['LOOK replay'])
+  })
+
+  it('passes text that stays away for a while, such as a page behind an open dialog', () => {
+    const o = (i) =>
+      i < 40 ? 1 : i < 50 ? (50 - i) / 10 : i < 160 ? 0 : Math.min(1, (i - 160) / 10)
+    expect(run(220, (i) => ({ 1: box({ o: o(i) }) }))).toEqual([])
+  })
+
+  it('passes text that the scroll fades out and in, and text that comes back much later', () => {
+    expect(run(140, twice(11), { top: (i) => Math.max(0, i - 50) })).toEqual([])
+    expect(
+      run(260, (i) => (i < 60 ? typedIn(1, 0)(i) : i < 150 ? {} : typedIn(11, 150)(i))),
+    ).toEqual([])
+  })
+
+  it('sees the second entrance when the whole page loaded again', () => {
+    expect(run(140, twice(11), { fresh: (i) => i === 60 })).toEqual(['FAIL replay'])
+  })
+
+  // The loading screen's logo and then the page's own logo, elsewhere: two entrances for one wait.
+  const handedOver = (i) => ({
+    ...(i < 90 && typedIn(1, 0, { y: 300 })(i)),
+    ...(i >= 60 && typedIn(11, 60, { y: 600 })(i)),
+  })
+
+  it('fails words that enter in one place and then again in another as the first ones leave', () => {
+    expect(run(180, handedOver)).toEqual(['FAIL replay'])
+    expect(run(180, handedOver, { input: 58 * 16 })).toEqual([])
+  })
+
+  it('passes the same words in two places when the first ones stay, or never played in', () => {
+    expect(
+      run(180, (i) => ({
+        ...typedIn(1, 0, { y: 300 })(i),
+        ...(i >= 60 && typedIn(11, 60, { y: 600 })(i)),
+      })),
+    ).toEqual([])
+    expect(
+      run(180, (i) => ({
+        ...(i < 90 && { 1: box({ text: 'Library', y: 300 }) }),
+        ...(i >= 60 && { 2: box({ text: 'Library', y: 600, o: Math.min(1, (i - 60) / 10) }) }),
+      })),
+    ).toEqual([])
   })
 })
