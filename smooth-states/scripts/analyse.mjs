@@ -6,6 +6,7 @@ const CHAIN_MS = 120 // a loader this soon after another ended, in the same plac
 const GHOST_MS = 60
 const BRIEF_MS = 250
 const BEAT_MS = 60
+const REPLAY_MS = 1000 // text back on screen this soon after it left is the same showing, played again
 
 const near = (a, b, by) => Math.abs((a ?? 0) - (b ?? 0)) <= by
 /** Two pieces of a loader that nobody can tell apart: same place, same size, same point in the pulse. */
@@ -40,7 +41,10 @@ function rebuild(frames) {
   let state = new Map()
   const ids = new Map()
   const loaders = new Map()
-  return frames.map((frame) => {
+  return frames.map((message) => {
+    // A new document starts from an empty page and reports only what came.
+    const left = message.fresh ? [...state.keys()].map((id) => [id, null]) : []
+    const frame = left.length ? { ...message, changes: [...left, ...message.changes] } : message
     const next = new Map(state)
     const gone = []
     const came = []
@@ -204,6 +208,95 @@ function loaderChains(all) {
   return found
 }
 
+/** Text that had fully arrived, went away for a moment and played its entrance again in the same place. */
+function replays(all) {
+  const lives = new Map()
+  const found = []
+  let input = -Infinity
+  for (const frame of all) {
+    input = Math.max(input, frame.input || -Infinity)
+    const boxes = [...frame.state.values()].filter(
+      (box) => box.text && !box.loader && !box.hidden && inView(box, frame),
+    )
+    // The strongest first: while one copy can still be read, another fading in under it is no replay.
+    for (const box of boxes.sort((a, b) => b.o - a.o)) {
+      const key = `${box.name} ${box.text}`
+      const known = lives.get(key) ?? []
+      const life = known.find((one) => samePlace(one.box, box))
+      if (box.o >= 0.9) {
+        if (life?.low && life.lowTo - life.low < REPLAY_MS)
+          found.push({ from: life.low, to: frame.at, box, asked: input > life.since })
+        if (!life)
+          lives.set(key, [...known, { box, since: frame.at, full: frame.at, top: frame.top }])
+        else {
+          if (life.low || frame.at - life.full > REPLAY_MS) life.since = frame.at
+          Object.assign(life, { box, full: frame.at, top: frame.top, low: 0 })
+        }
+      } else if (box.o <= 0.3 && life?.low) life.lowTo = frame.at
+      else if (box.o <= 0.3 && life && life.full < frame.at) {
+        // The scroll may fade text out and in; that is a motion the reader drives.
+        if (frame.at - life.full < REPLAY_MS && life.top === frame.top)
+          life.low = life.lowTo = frame.at
+      }
+    }
+  }
+  const groups = []
+  for (const one of found.sort((a, b) => a.from - b.from)) {
+    const group = groups.at(-1)
+    if (group && one.from - group.from < 50) {
+      group.boxes.push(one.box)
+      group.to = Math.max(group.to, one.to)
+    } else groups.push({ from: one.from, to: one.to, asked: one.asked, boxes: [one.box] })
+  }
+  return groups
+}
+/** Text that played its entrance, and then again as a copy elsewhere that took over as it left. */
+function handovers(all) {
+  const lives = new Map()
+  const found = []
+  for (const frame of all) {
+    for (const [id, box] of frame.state) {
+      if (!box.text || box.loader || box.hidden || !inView(box, frame)) continue
+      const life = lives.get(id) ?? { box }
+      lives.set(id, life)
+      if (box.o <= 0.3 && !life.full) life.low ??= frame.at
+      if (box.o >= 0.9 && life.low !== undefined) {
+        life.full ??= frame.at
+        Object.assign(life, { box, last: frame.at, input: Math.max(life.input ?? 0, frame.input) })
+      }
+    }
+  }
+  const end = all.at(-1).at
+  const played = [...lives.values()].filter((life) => life.full)
+  const isCopy = (one, next) => one.box.text === next.box.text && one.box.name === next.box.name
+  for (const next of played) {
+    // A copy that took the same place is a replay or a fade, not a move to somewhere else.
+    if (played.some((one) => one !== next && isCopy(one, next) && samePlace(one.box, next.box)))
+      continue
+    const first = played.find(
+      (one) =>
+        isCopy(one, next) &&
+        one.full < next.low &&
+        one.last < end - 100 &&
+        next.low - one.last < REPLAY_MS &&
+        one.last - next.full < REPLAY_MS &&
+        next.last > one.last &&
+        next.input < one.full,
+    )
+    if (first) found.push({ to: next.full, box: next.box })
+  }
+  return found.length
+    ? [{ to: Math.max(...found.map((one) => one.to)), boxes: found.map((one) => one.box) }]
+    : []
+}
+/** What a group of pieces says: a word whose letters are separate elements reads as the word. */
+const wordsOf = (boxes) => {
+  const inOrder = boxes
+    .toSorted((a, b) => (Math.abs(a.y - b.y) > a.h / 2 ? a.y - b.y : a.x - b.x))
+    .map((box) => box.text)
+  return inOrder.join(inOrder.every((text) => text.length === 1) ? '' : ' ').slice(0, 60)
+}
+
 /** Text fading out under other text that fades in: both can be read at once, so neither can. */
 function ghosts(all) {
   const spans = new Map()
@@ -335,6 +428,22 @@ export function analyse(frames, segments) {
       chain.kind === 'reload'
         ? `a second loader (${chain.look}) took over from another (${chain.from}) in the same place: one wait must have one look`
         : `content (${chain.from}) was replaced by a loader (${chain.look}) that nobody asked for: it was shown too early`,
+    )
+  for (const group of replays(all))
+    add(
+      group.asked ? 'LOOK' : 'FAIL',
+      'replay',
+      group.to, // the frame shows the second entrance, not the empty moment before it
+      group.boxes[0].name,
+      `"${wordsOf(group.boxes)}" had arrived, went away and played its entrance again in the same place`,
+    )
+  for (const group of handovers(all))
+    add(
+      'FAIL',
+      'replay',
+      group.to, // the frame shows the second entrance, not the empty moment before it
+      group.boxes[0].name,
+      `"${wordsOf(group.boxes)}" played its entrance in one place and then again in another: one wait must have one entrance`,
     )
   for (const ghost of ghosts(all))
     add(
