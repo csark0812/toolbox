@@ -1,0 +1,11 @@
+{
+  "id": "weekly-2026-12-06-holdout-v12",
+  "toolboxCommit": "658f8d5",
+  "packs": {
+    "pstack": "dc94ac8e82547383d997359742240076e43cf474"
+  },
+  "tasksets": [
+    "holdout-v12"
+  ],
+  "writtenAt": "2026-12-06T10:22:13.987Z"
+}
