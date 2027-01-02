@@ -44,13 +44,15 @@ function toolRecords(input) {
   ]
 }
 
-function recordsOf(input) {
+function recordsOf(input, now) {
   const event = input.hook_event_name
   if (event === 'UserPromptSubmit')
     return [
       {
         type: 'user',
-        uuid: input.prompt_id ?? `${input.session_id}:${Date.now()}`,
+        // A message sent mid-turn carries the prompt id of the turn it joins, so the id alone would
+        // give two requests one task.
+        uuid: `${input.prompt_id ?? input.session_id}:${now}`,
         message: { content: input.prompt ?? '' },
       },
     ]
@@ -70,12 +72,13 @@ export function recordHook(dir, input, now = Date.now()) {
     cwd: input.cwd,
     ...(input.agent_id ? { helper: input.agent_id } : {}),
   }
-  const records = recordsOf(input)
+  const records = recordsOf(input, now)
   // The plugin can load after the first message, which then never reached a hook.
   if (records.length && !existsSync(path) && input.hook_event_name !== 'UserPromptSubmit')
     records.unshift({
       type: 'user',
-      uuid: input.session_id,
+      // The time keeps this task apart from one that an earlier container of the session recorded.
+      uuid: `${input.session_id}:${now}`,
       unseen: true,
       helper: undefined,
       message: { content: '' },
