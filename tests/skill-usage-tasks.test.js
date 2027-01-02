@@ -474,6 +474,52 @@ describe('a cloud session with no transcript', () => {
     expect(newest()).toEqual([])
   })
 
+  const wake = (reason, body) => `<wake reason="${reason}">\n  <thread>${body}</thread>\n</wake>`
+
+  it('keeps work in a session whose first hooked prompt is a notice', async () => {
+    const notice = wake('thread-computer-status', '<system-note>status=linked</system-note>')
+    await cloud('UserPromptSubmit', { prompt: notice, prompt_id: 'p1' })
+    await cloud('SubagentStart', { agent_id: 'a1' })
+    await tool('Skill', { skill: 'toolbox:council' }, { agent_id: 'a1' })
+    await tool('Skill', { skill: 'fix-bug' })
+    await cloud('Stop')
+    await tool('Bash', { command: 'ls' })
+    await cloud('Stop')
+    expect(newest()).toMatchObject([
+      { from: 'unknown', skills: ['fix-bug'], subagent_skills: ['council'], tool_calls: 3 },
+    ])
+  })
+
+  it('logs nothing for a notice that led to no work', async () => {
+    await cloud('UserPromptSubmit', { prompt: wake('status', ''), prompt_id: 'p1' })
+    await cloud('Stop')
+    await cloud('UserPromptSubmit', { prompt: 'Tidy the header', prompt_id: 'p2' })
+    await cloud('Stop')
+    expect(newest()).toMatchObject([{ from: 'human', index: 0 }])
+  })
+
+  it('keeps both requests when a message sent mid-turn carries the same prompt id', async () => {
+    await cloud('UserPromptSubmit', { prompt: 'The export is broken', prompt_id: 'p1' })
+    await tool('Skill', { skill: 'toolbox:fix-bug' })
+    await tool('Bash', { command: 'ls' })
+    clock += 1000
+    await cloud('UserPromptSubmit', { prompt: 'Also add a CSV option', prompt_id: 'p1' })
+    await tool('Skill', { skill: 'toolbox:tdd' })
+    await cloud('Stop')
+    expect(newest().map((row) => row.skills)).toEqual([['fix-bug'], ['tdd']])
+  })
+
+  it('keeps the earlier row when a session goes on in a new container', async () => {
+    await tool('Skill', { skill: 'toolbox:fix-bug' })
+    await cloud('Stop')
+    rmSync(join(dir, 'task-sessions'), { recursive: true })
+    clock += 1000
+    await tool('Bash', { command: 'ls' })
+    await cloud('Stop')
+    const ids = sent.map((body) => body.properties.task_id)
+    expect(new Set(ids).size).toBe(2)
+  })
+
   it('keeps work whose request came before the plugin loaded', async () => {
     await tool('Bash', { command: 'ls' })
     await cloud('Stop')

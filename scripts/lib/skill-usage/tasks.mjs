@@ -52,7 +52,7 @@ const synthetic = (cwd = '') => isBenchPath(cwd) || TEMP.test(cwd)
 
 /**
  * `{ from, text }` when a record opens a task, else null. `from` is `human`, `agent`, `script` for a
- * program that ran `claude -p`, or `unknown` when the request came before the hooks did. A program
+ * program that ran `claude -p`, or `unknown` when no hook saw the request. A program
  * wraps the request in its own instructions, so its words say nothing about which skills fit.
  */
 export function opening(record) {
@@ -81,15 +81,24 @@ export function opening(record) {
 
 const answered = (task) => task.records.some((record) => record.type === 'assistant')
 
+/** Work a hook saw: a tool call, or anything a subagent did. */
+const isWork = (record) =>
+  record.recorded &&
+  (record.helper || (record.type === 'assistant' && record.message.content.length > 0))
+
 /**
- * The tasks of a session. A subagent recorded from hooks belongs to the task it was first seen in,
+ * The tasks of a session. In a cloud session the first prompt a hook sees can be a notice that opens
+ * no task; work that follows it gets a task of its own. A subagent recorded from hooks belongs to the task it was first seen in,
  * however long it runs; one of the `earlier` ones belongs to a task before these records.
  */
 function split(records, earlier = []) {
   const tasks = []
   const owners = new Map()
+  let notice = null
   for (const record of records) {
     if (record.isSidechain) continue
+    if (!tasks.length && notice && isWork(record))
+      tasks.push({ from: 'unknown', text: '', start: notice, records: [] })
     if (record.helper) {
       if (!owners.has(record.helper) && !earlier.includes(record.helper))
         owners.set(record.helper, tasks.at(-1))
@@ -97,10 +106,11 @@ function split(records, earlier = []) {
       continue
     }
     // Hooks that ran at once can each have noted the same unseen request.
-    if (record.unseen && tasks.some((task) => task.start.uuid === record.uuid)) continue
+    if (record.unseen && tasks.length) continue
     const opened = opening(record)
     if (opened) tasks.push({ ...opened, start: record, records: [] })
-    else tasks.at(-1)?.records.push(record)
+    else if (tasks.length) tasks.at(-1).records.push(record)
+    else if (record.recorded && record.type === 'user') notice ??= record
   }
   // A command Claude never answered (/model, /clear) says nothing about the task before it.
   return tasks.filter((task) => answered(task) || !task.slash)
